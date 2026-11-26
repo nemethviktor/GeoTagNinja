@@ -510,8 +510,7 @@
       <Version>0.21.1</Version>
     </PackageReference>
     <!-- System.Data.SQLite 2.x P/Invokes "e_sqlite3" but declares no dependency that supplies it.
-         The package's own build assets refuse AnyCPU and copy into runtimes\win-x64
-ative, which a
+         The package's own build assets refuse AnyCPU and copy into runtimes\win-x64\native, which a
          .NET Framework exe never probes, so they are excluded and the x64 DLL is copied flat below. -->
     <PackageReference Include="SkiaSharp">
       <Version>3.119.4</Version>
@@ -585,4 +584,19 @@ ative, which a
       <ReferencePath Include="@(_InstallerRefsKeep);@(_InstallerRuntimeSwap)" />
     </ItemGroup>
   </Target>
+  <!-- Fail the build, not the user: every file in Setup\RequiredFiles.txt (SQLite's native DLLs among them) must have
+       landed in the output folder. The e_sqlite3.dll copy above depends on $(NuGetPackageRoot) and a pinned package
+       version, so a stale restore or a version bump used to skip it silently and the installer shipped without it
+       (issue 239). -->
+  <Target Name="CheckRequiredFilesInOutput" AfterTargets="Build">
+    <ReadLinesFromFile File="$(MSBuildProjectDirectory)\GeoTagNinja.Setup\RequiredFiles.txt">
+      <Output TaskParameter="Lines" ItemName="RequiredFileLine" />
+    </ReadLinesFromFile>
+    <ItemGroup>
+      <RequiredFile Include="@(RequiredFileLine)" Condition="'%(Identity)' != '' And !$([System.String]::new('%(Identity)').StartsWith('#'))" />
+      <MissingRequiredFile Include="@(RequiredFile)" Condition="!Exists('$(OutDir)%(Identity)')" />
+    </ItemGroup>
+    <Error Condition="'@(MissingRequiredFile)' != ''" Text="Missing from the output folder $(OutDir): @(MissingRequiredFile, ', '). See GeoTagNinja.Setup\RequiredFiles.txt." />
+  </Target>
+
 </Project>

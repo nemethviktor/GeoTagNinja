@@ -73,6 +73,19 @@ switch ($Action) {
         if ($top -and [int]$top.Matches[0].Groups[1].Value -ne $build) {
             Write-Warning "The exe is build $build but the top changelog entry is build $($top.Matches[0].Groups[1].Value)."
         }
+        # Every file in RequiredFiles.txt must be inside the MSI itself (File table), not merely in the output folder.
+        $wi = New-Object -ComObject WindowsInstaller.Installer
+        $db = $wi.OpenDatabase($msi, 0)
+        $view = $db.OpenView('SELECT FileName FROM File')
+        $view.Execute()
+        $inMsi = @()
+        while ($rec = $view.Fetch()) {
+            $inMsi += ($rec.StringData(1) -split '\|')[-1]
+        }
+        $required = Get-Content 'GeoTagNinja.Setup\RequiredFiles.txt' | Where-Object { $_.Trim() -and -not $_.StartsWith('#') } | ForEach-Object { Split-Path -Leaf $_.Trim() }
+        $missing = $required | Where-Object { $inMsi -notcontains $_ }
+        if ($missing) { throw "The MSI is missing: $($missing -join ', ')" }
+        Write-Host "MSI contains all $(@($required).Count) required files."
         $dest = Join-Path $root "release\b$build"
         New-Item -ItemType Directory -Force -Path $dest | Out-Null
         Copy-Item -LiteralPath $msi -Destination $dest -Force

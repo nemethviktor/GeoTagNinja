@@ -1,4 +1,4 @@
-﻿<Project Sdk="WixToolset.Sdk/7.0.0">
+<Project Sdk="WixToolset.Sdk/7.0.0">
   <!-- Installer for GeoTagNinja (WiX v7, builds an .msi). Replaces the old Visual Studio Installer Projects
        GeoTagNinja_Setup.vdproj. It packages the *Release* build output of GeoTagNinja.csproj, so build that first
        (`msbuild.ps1 -Action Installer` does both). Not in GeoTagNinja.sln on purpose: Visual Studio cannot open a .wixproj without the HeatWave extension. -->
@@ -30,5 +30,18 @@
   <Target Name="CheckAppBuilt" BeforeTargets="BeforeBuild">
     <Error Condition="!Exists('$(AppBinDir)GeoTagNinja.exe')"
            Text="GeoTagNinja.exe not found in $(AppBinDir). Build GeoTagNinja.csproj in Release first (a Release solution build does this)." />
+  </Target>
+
+  <!-- Refuse to build an MSI from an output folder that lacks something the app needs (issue 239). Same list as the
+       main project's own post-build check and InstallerRequiredFilesTests. -->
+  <Target Name="CheckRequiredFiles" BeforeTargets="BeforeBuild" DependsOnTargets="CheckAppBuilt">
+    <ReadLinesFromFile File="$(MSBuildProjectDirectory)\RequiredFiles.txt">
+      <Output TaskParameter="Lines" ItemName="RequiredFileLine" />
+    </ReadLinesFromFile>
+    <ItemGroup>
+      <RequiredFile Include="@(RequiredFileLine)" Condition="'%(Identity)' != '' And !$([System.String]::new('%(Identity)').StartsWith('#'))" />
+      <MissingRequiredFile Include="@(RequiredFile)" Condition="!Exists('$(AppBinDir)%(Identity)')" />
+    </ItemGroup>
+    <Error Condition="'@(MissingRequiredFile)' != ''" Text="Missing from $(AppBinDir): @(MissingRequiredFile, ', '). See RequiredFiles.txt." />
   </Target>
 </Project>
