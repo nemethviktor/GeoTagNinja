@@ -2105,4 +2105,16 @@
   <data name="lbl_MapSearch_NoSuggestions" xml:space="preserve">
     <value>பரிந்துரைகள் இல்லை - விரிவாகத் தேட Enter அழுத்தவும்.</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_PositionsFound" xml:space="preserve">
+    <value>{0} இடங்கள் கண்டறியப்பட்டுள்ளன.</value>
+    <comment>Location: Import/Export GPX. {0} is the number of positions found</comment>
+  </data>
+  <data name="Generic_Review" xml:space="preserve">
+    <value>மதிப்பாய்வு</value>
+    <comment>Location: button, review what an import would change</comment>
+  </data>
+  <data name="Generic_Apply" xml:space="preserve">
+    <value>பயன்படுத்து</value>
+    <comment>Location: button</comment>
+  </data>
 </root>

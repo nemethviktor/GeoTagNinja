@@ -2046,4 +2046,16 @@ ArcGIS は 2024 年 6 月に登録手続きを変更しました。[こちら](h
   <data name="lbl_MapSearch_NoSuggestions" xml:space="preserve">
     <value>候補はありません - Enter キーを押して、より広い範囲で検索してください。</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_PositionsFound" xml:space="preserve">
+    <value>{0} 件の位置が見つかりました。</value>
+    <comment>Location: Import/Export GPX. {0} is the number of positions found</comment>
+  </data>
+  <data name="Generic_Review" xml:space="preserve">
+    <value>確認</value>
+    <comment>Location: button, review what an import would change</comment>
+  </data>
+  <data name="Generic_Apply" xml:space="preserve">
+    <value>適用</value>
+    <comment>Location: button</comment>
+  </data>
 </root>

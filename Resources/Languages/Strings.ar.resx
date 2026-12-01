@@ -2046,4 +2046,16 @@
   <data name="lbl_MapSearch_NoSuggestions" xml:space="preserve">
     <value>لا توجد اقتراحات - اضغط Enter للبحث على نطاق أوسع.</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_PositionsFound" xml:space="preserve">
+    <value>تم العثور على {0} موضعًا.</value>
+    <comment>Location: Import/Export GPX. {0} is the number of positions found</comment>
+  </data>
+  <data name="Generic_Review" xml:space="preserve">
+    <value>مراجعة</value>
+    <comment>Location: button, review what an import would change</comment>
+  </data>
+  <data name="Generic_Apply" xml:space="preserve">
+    <value>تطبيق</value>
+    <comment>Location: button</comment>
+  </data>
 </root>

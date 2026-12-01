@@ -2046,4 +2046,16 @@ Kullanmak için Ayarlar&apos;ı açın, Dil listesinden seçin ve uygulamayı ye
   <data name="lbl_MapSearch_NoSuggestions" xml:space="preserve">
     <value>Öneri yok - daha geniş arama için Enter tuşuna basın.</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_PositionsFound" xml:space="preserve">
+    <value>{0} konum bulundu.</value>
+    <comment>Location: Import/Export GPX. {0} is the number of positions found</comment>
+  </data>
+  <data name="Generic_Review" xml:space="preserve">
+    <value>İncele</value>
+    <comment>Location: button, review what an import would change</comment>
+  </data>
+  <data name="Generic_Apply" xml:space="preserve">
+    <value>Uygula</value>
+    <comment>Location: button</comment>
+  </data>
 </root>

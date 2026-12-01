@@ -2,6 +2,7 @@
 
 **Build 9xxx [202xxxxx]** (upcoming release)
 - NEW & UPDATED:
+	- A GPX/track import no longer tags the photos straight away (#240). Once the track has been matched, a box says `N positions have been found.` with `Cancel`, `Review` and `Apply`. `Apply` tags the photos and returns to the main window, `Review` lists, per file, the old and new coordinates (plus ExifTool's output) with `Apply` and `Cancel`, and `Cancel` leaves everything as it was (the track is not overlaid on the map either). This replaces the old "Do you want to see the report?" question that came after the tags had been applied.
 	- Changing the language in `Settings` no longer needs a restart: the main window (menus, buttons, labels, tooltips and the file list column headers) switches as soon as you click `OK`, and windows opened afterwards use the new language. (Dark mode, imperial/metric and settings import still ask for a restart.) The folder tree captions and the "No image to show" text switch too.
 	- The map's place search now asks for results in the app's language (GeoNames, Nominatim, and Photon where it supports that language), so place names come back in, say, Hungarian. Ranking is unchanged.
 	- New setting `Check for updates (once a week)` in `Settings` (on by default, as before). Switched off, GeoTagNinja never goes online to look for a newer version of itself or of ExifTool. Groundwork (`UpdateCheckPolicy`, not switched on) for turning the checks off for good on Windows 7.

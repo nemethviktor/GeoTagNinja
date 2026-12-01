@@ -125,6 +125,12 @@ internal sealed class WinFormsDialogs : IUiHost
         ReportBox.Show(text: text);
     }
 
+    public bool ConfirmTrackImport(int positionCount,
+                                   string reviewText)
+    {
+        return TrackImportChoiceBox.Ask(positionCount: positionCount, reviewText: reviewText);
+    }
+
     public void ExitApplication()
     {
         Application.Exit();

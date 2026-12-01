@@ -3518,5 +3518,32 @@ namespace GeoTagNinja.Resources.Languages {
                 return ResourceManager.GetString("btn_FfmpegBrowse", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} positions have been found..
+        /// </summary>
+        public static string mbx_FrmImportExportGpx_PositionsFound {
+            get {
+                return ResourceManager.GetString("mbx_FrmImportExportGpx_PositionsFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Review.
+        /// </summary>
+        public static string Generic_Review {
+            get {
+                return ResourceManager.GetString("Generic_Review", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Apply.
+        /// </summary>
+        public static string Generic_Apply {
+            get {
+                return ResourceManager.GetString("Generic_Apply", resourceCulture);
+            }
+        }
     }
 }

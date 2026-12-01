@@ -2047,4 +2047,16 @@ Um sie zu verwenden, öffnen Sie die Einstellungen, wählen Sie sie in der Liste
   <data name="lbl_MapSearch_NoSuggestions" xml:space="preserve">
     <value>Keine Vorschläge – drücken Sie Enter, um weiter zu suchen.</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_PositionsFound" xml:space="preserve">
+    <value>{0} Positionen wurden gefunden.</value>
+    <comment>Location: Import/Export GPX. {0} is the number of positions found</comment>
+  </data>
+  <data name="Generic_Review" xml:space="preserve">
+    <value>Prüfen</value>
+    <comment>Location: button, review what an import would change</comment>
+  </data>
+  <data name="Generic_Apply" xml:space="preserve">
+    <value>Übernehmen</value>
+    <comment>Location: button</comment>
+  </data>
 </root>

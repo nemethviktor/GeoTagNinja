@@ -2046,4 +2046,16 @@ ArcGIS 自 2024 年 6 月起更改了注册流程。请在[此处](https://locat
   <data name="lbl_MapSearch_NoSuggestions" xml:space="preserve">
     <value>没有建议 - 按 Enter 键进行更广泛的搜索。</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_PositionsFound" xml:space="preserve">
+    <value>已找到 {0} 个位置。</value>
+    <comment>Location: Import/Export GPX. {0} is the number of positions found</comment>
+  </data>
+  <data name="Generic_Review" xml:space="preserve">
+    <value>检查</value>
+    <comment>Location: button, review what an import would change</comment>
+  </data>
+  <data name="Generic_Apply" xml:space="preserve">
+    <value>应用</value>
+    <comment>Location: button</comment>
+  </data>
 </root>

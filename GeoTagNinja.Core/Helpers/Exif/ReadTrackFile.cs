@@ -10,6 +10,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Serialization;
 using static GeoTagNinja.Model.SourcesAndAttributes;
@@ -18,6 +19,27 @@ namespace GeoTagNinja.Helpers.Exif;
 
 internal static class ReadTrackFile
 {
+    /// <summary>
+    ///     A position found for a file, held back until the user has said whether to apply it.
+    /// </summary>
+    private sealed class PendingTrackTag(
+        DirectoryElement element,
+        IDictionary<ElementAttribute, IConvertible> valuesInTrackFile,
+        string latitude,
+        string longitude,
+        string altitude,
+        string previousLatitude,
+        string previousLongitude)
+    {
+        internal DirectoryElement Element { get; } = element;
+        internal IDictionary<ElementAttribute, IConvertible> ValuesInTrackFile { get; } = valuesInTrackFile;
+        internal string Latitude { get; } = latitude;
+        internal string Longitude { get; } = longitude;
+        internal string Altitude { get; } = altitude;
+        internal string PreviousLatitude { get; } = previousLatitude;
+        internal string PreviousLongitude { get; } = previousLongitude;
+    }
+
     /// <summary>
     ///     Fires off a command to try to parse Track files and link them up with data in
     ///     the main grid
@@ -49,6 +71,7 @@ internal static class ReadTrackFile
         Directory.CreateDirectory(path: $@"{HelperVariables.UserDataFolderPath}\tmpLocFiles");
         List<string> trackFileList = [];
         List<string> imageFileList = [];
+        List<PendingTrackTag> pendingTags = [];
         if (UiServices.Host != null)
         {
             // trackFileList
@@ -161,26 +184,7 @@ internal static class ReadTrackFile
                             if (matchedElement != null)
                             {
 
-                                ElementAttribute[] trackFileOverwrites =
-                                {
-                                    ElementAttribute.GPSLatitude,
-                                    ElementAttribute.GPSLongitude,
-                                    ElementAttribute.GPSAltitude,
-                                    ElementAttribute.GPSDOP,
-                                    ElementAttribute.GPSHPositioningError
-                                };
-
-                                ElementAttribute[] toponomyDeletes =
-                                {
-                                    ElementAttribute.CountryCode,
-                                    ElementAttribute.Country,
-                                    ElementAttribute.City,
-                                    ElementAttribute.State,
-                                    ElementAttribute.Sublocation
-                                };
-
                                 DirectoryElement dirElemFileToModify = matchedElement;
-                                string fileNameWithoutPath = dirElemFileToModify.ItemNameWithoutPath;
 
                                 // get the current stuff, either from DE3 or Orig or just blank if none.
                                 // we're doing this so we can compare if the data received from the track parse is different from the one in the file
@@ -216,86 +220,14 @@ internal static class ReadTrackFile
                                       currentAltitude == altitudeInTrackFile);
                                 if (coordinatesHaveChanged)
                                 {
-                                    UiServices.SetStatusText(text: $"Processing: {fileNameWithoutPath}");
-
-                                    UiServices.MarkFileListItemChanged(directoryElement: dirElemFileToModify);
-
-                                    foreach (ElementAttribute attribute in trackFileOverwrites)
-                                    {
-                                        SetValueFromTrackFile(
-                                            dirElemFileToModify: dirElemFileToModify,
-                                            valuesInTrackFile: valuesInTrackFile,
-                                            attribute: attribute);
-                                    }
-
-                                    // clear city, state etc
-                                    foreach (ElementAttribute attribute in
-                                             toponomyDeletes)
-                                    {
-                                        dirElemFileToModify.RemoveAttributeValue(
-                                            attribute: attribute,
-                                            version: DirectoryElement.AttributeVersion
-                                                                     .Stage3ReadyToWrite);
-                                    }
-
-                                    // pull from web
-                                    if (!doNotReverseGeoCode)
-                                    {
-                                        HelperVariables.OperationAPIReturnedOKResponse =
-                                            true;
-                                        DataTable dtToponomy =
-                                            ReadExifData
-                                               .DTFromAPIExifGetToponomyFromWebOrSQL(
-                                                    lat: strLatInTrackFile.ToString(
-                                                        provider: CultureInfo.InvariantCulture),
-                                                    lng: strLngInTrackFile.ToString(
-                                                        provider: CultureInfo.InvariantCulture),
-                                                    fileNameWithoutPath: fileNameWithoutPath);
-
-                                        if (HelperVariables
-                                           .OperationAPIReturnedOKResponse)
-                                        {
-                                            List<(ElementAttribute attribute, string toponomyOverwriteVal)>
-                                                toponomyOverwrites =
-                                                [
-                                                    (ElementAttribute.CountryCode,
-                                                     dtToponomy.Rows[index: 0][columnName: ToponomyColumns.DefaultEnglishNamesToColumnHeaders[
-                                                         ReadExifData.GetToponomyDataColumnName(
-                                                             DefaultColumnNamesFromElementAttributesForFileEditing.CountryCode, true)]].ToString()),
-                                                    (ElementAttribute.Country,
-                                                     dtToponomy.Rows[index: 0][columnName: ToponomyColumns.DefaultEnglishNamesToColumnHeaders[
-                                                         ReadExifData.GetToponomyDataColumnName(
-                                                             DefaultColumnNamesFromElementAttributesForFileEditing.Country, true)]].ToString()),
-                                                    (ElementAttribute.City,
-                                                     dtToponomy.Rows[index: 0][columnName: ToponomyColumns.DefaultEnglishNamesToColumnHeaders[
-                                                         ReadExifData.GetToponomyDataColumnName(
-                                                             DefaultColumnNamesFromElementAttributesForFileEditing.City, true)]].ToString()),
-                                                    (ElementAttribute.State,
-                                                     dtToponomy.Rows[index: 0][columnName: ToponomyColumns.DefaultEnglishNamesToColumnHeaders[
-                                                         ReadExifData.GetToponomyDataColumnName(
-                                                             DefaultColumnNamesFromElementAttributesForFileEditing.State, true)]].ToString()),
-                                                    (ElementAttribute.Sublocation,
-                                                     dtToponomy.Rows[index: 0][columnName: ToponomyColumns.DefaultEnglishNamesToColumnHeaders[
-                                                         ReadExifData.GetToponomyDataColumnName(
-                                                             DefaultColumnNamesFromElementAttributesForFileEditing.Sublocation, true)]].ToString()),
-                                                ];
-
-                                            foreach ((ElementAttribute attribute, string
-                                                     toponomyOverwriteVal) in toponomyOverwrites)
-                                            {
-                                                // these are all strings
-                                                dirElemFileToModify
-                                                   .SetAttributeValueAnyType(
-                                                        attribute: attribute,
-                                                        value: toponomyOverwriteVal,
-                                                        version: DirectoryElement.AttributeVersion
-                                                           .Stage3ReadyToWrite,
-                                                        isMarkedForDeletion: false);
-                                            }
-                                        }
-                                    }
-
-                                    await UiServices.RefreshFileListRowAsync(directoryElement: dirElemFileToModify);
+                                    pendingTags.Add(item: new PendingTrackTag(
+                                        element: dirElemFileToModify,
+                                        valuesInTrackFile: valuesInTrackFile,
+                                        latitude: strLatInTrackFile,
+                                        longitude: strLngInTrackFile,
+                                        altitude: altitudeInTrackFile,
+                                        previousLatitude: currentLat,
+                                        previousLongitude: currentLng));
                                 }
                             }
                         }
@@ -312,10 +244,23 @@ internal static class ReadTrackFile
 #endif
                 }
             }
+        }
 
-            // this triggers ExifTool
-            if (getTrackDataOverlay is TrackOverlaySetting.OverlayForAllDates or
-                TrackOverlaySetting.OverlayForOverlappingDates)
+        if (UiServices.Host != null)
+        {
+            bool apply = pendingTags.Count > 0 && UiServices.ConfirmTrackImport(
+                positionCount: pendingTags.Count,
+                reviewText: BuildReviewText());
+            if (apply)
+            {
+                await ApplyPendingTagsAsync();
+            }
+
+            // The overlay (the track drawn on the map) is separate from the tags, but cancelling means
+            // "do nothing with this track", so it is skipped as well.
+            if ((apply || pendingTags.Count == 0) &&
+                getTrackDataOverlay is TrackOverlaySetting.OverlayForAllDates or
+                    TrackOverlaySetting.OverlayForOverlappingDates)
             {
                 await ReadTrackFilePath.ExifReadTrackFileForMapping(trackFileList: trackFileList,
                     overlayDateSetting: getTrackDataOverlay, overlayDateList: overlayDateList, TZVal: TZVal);
@@ -323,17 +268,110 @@ internal static class ReadTrackFile
             }
         }
 
-        UiDialogResult dialogResult =
-            UiServices.ShowMessageBoxWithResult(
-                message: HelperControlAndMessageBoxHandling.ReturnControlText(
-                    controlName: "mbx_FrmImportExportGpx_AskUserWantsReport",
-                    fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.MessageBox),
-                icon: UiMessageIcon.Question,
-                buttons: UiMessageButtons.YesNo);
-
-        if (dialogResult == UiDialogResult.Yes)
+        // One line per file, so the user can see what Apply would do; ExifTool's own output follows, for problems.
+        string BuildReviewText()
         {
-            UiServices.ShowReport(text: HelperVariables._sOutputAndErrorMsg);
+            StringBuilder sb = new();
+            foreach (PendingTrackTag pending in pendingTags)
+            {
+                _ = sb.AppendLine(value:
+                    $"{pending.Element.ItemNameWithoutPath}: {pending.PreviousLatitude}, {pending.PreviousLongitude}" +
+                    $" -> {pending.Latitude}, {pending.Longitude} ({pending.Altitude})");
+            }
+
+            if (!string.IsNullOrWhiteSpace(value: HelperVariables._sOutputAndErrorMsg))
+            {
+                _ = sb.AppendLine().AppendLine(value: HelperVariables._sOutputAndErrorMsg);
+            }
+
+            return sb.ToString();
+        }
+
+        async Task ApplyPendingTagsAsync()
+        {
+            ElementAttribute[] trackFileOverwrites =
+            {
+                ElementAttribute.GPSLatitude,
+                ElementAttribute.GPSLongitude,
+                ElementAttribute.GPSAltitude,
+                ElementAttribute.GPSDOP,
+                ElementAttribute.GPSHPositioningError
+            };
+
+            ElementAttribute[] toponomyDeletes =
+            {
+                ElementAttribute.CountryCode,
+                ElementAttribute.Country,
+                ElementAttribute.City,
+                ElementAttribute.State,
+                ElementAttribute.Sublocation
+            };
+
+            foreach (PendingTrackTag pending in pendingTags)
+            {
+                DirectoryElement dirElemFileToModify = pending.Element;
+                string fileNameWithoutPath = dirElemFileToModify.ItemNameWithoutPath;
+                UiServices.SetStatusText(text: $"Processing: {fileNameWithoutPath}");
+                UiServices.MarkFileListItemChanged(directoryElement: dirElemFileToModify);
+
+                foreach (ElementAttribute attribute in trackFileOverwrites)
+                {
+                    SetValueFromTrackFile(
+                        dirElemFileToModify: dirElemFileToModify,
+                        valuesInTrackFile: pending.ValuesInTrackFile,
+                        attribute: attribute);
+                }
+
+                // clear city, state etc
+                foreach (ElementAttribute attribute in toponomyDeletes)
+                {
+                    dirElemFileToModify.RemoveAttributeValue(
+                        attribute: attribute,
+                        version: DirectoryElement.AttributeVersion.Stage3ReadyToWrite);
+                }
+
+                // pull from web
+                if (!doNotReverseGeoCode)
+                {
+                    HelperVariables.OperationAPIReturnedOKResponse = true;
+                    DataTable dtToponomy = ReadExifData.DTFromAPIExifGetToponomyFromWebOrSQL(
+                        lat: pending.Latitude.ToString(provider: CultureInfo.InvariantCulture),
+                        lng: pending.Longitude.ToString(provider: CultureInfo.InvariantCulture),
+                        fileNameWithoutPath: fileNameWithoutPath);
+
+                    if (HelperVariables.OperationAPIReturnedOKResponse)
+                    {
+                        (ElementAttribute attribute, DefaultColumnNamesFromElementAttributesForFileEditing column)[] toponomyColumns =
+                        [
+                            (ElementAttribute.CountryCode,
+                             DefaultColumnNamesFromElementAttributesForFileEditing.CountryCode),
+                            (ElementAttribute.Country,
+                             DefaultColumnNamesFromElementAttributesForFileEditing.Country),
+                            (ElementAttribute.City,
+                             DefaultColumnNamesFromElementAttributesForFileEditing.City),
+                            (ElementAttribute.State,
+                             DefaultColumnNamesFromElementAttributesForFileEditing.State),
+                            (ElementAttribute.Sublocation,
+                             DefaultColumnNamesFromElementAttributesForFileEditing.Sublocation)
+                        ];
+
+                        foreach ((ElementAttribute attribute, DefaultColumnNamesFromElementAttributesForFileEditing column) in toponomyColumns)
+                        {
+                            // these are all strings
+                            dirElemFileToModify.SetAttributeValueAnyType(
+                                attribute: attribute,
+                                value: dtToponomy.Rows[index: 0][columnName: ToponomyColumns
+                                                                            .DefaultEnglishNamesToColumnHeaders[
+                                                                                ReadExifData.GetToponomyDataColumnName(
+                                                                                    column, true)]].ToString(),
+                                version: DirectoryElement.AttributeVersion.Stage3ReadyToWrite,
+                                isMarkedForDeletion: false);
+                        }
+                    }
+                }
+
+                await UiServices.RefreshFileListRowAsync(directoryElement: dirElemFileToModify);
+            }
         }
 
         string GetCurrentValue(DirectoryElement dirElemFileToModify,

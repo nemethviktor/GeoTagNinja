@@ -2643,4 +2643,16 @@ To use it, open Settings, pick it in the Language list and restart the app. The 
     <value>No suggestions - press Enter to search more widely.</value>
     <comment>Text in the map's place-search box (map.html). Refer to the English for translation pls.</comment>
   </data>
+  <data name="mbx_FrmImportExportGpx_PositionsFound" xml:space="preserve">
+    <value>{0} positions have been found.</value>
+    <comment>Location: Import/Export GPX. {0} is the number of positions found</comment>
+  </data>
+  <data name="Generic_Review" xml:space="preserve">
+    <value>Review</value>
+    <comment>Location: button, review what an import would change</comment>
+  </data>
+  <data name="Generic_Apply" xml:space="preserve">
+    <value>Apply</value>
+    <comment>Location: button</comment>
+  </data>
 </root>

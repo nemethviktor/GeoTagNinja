@@ -2046,4 +2046,16 @@ ArcGIS ২০২৪ সালের জুন থেকে তাদের ন�
   <data name="lbl_MapSearch_NoSuggestions" xml:space="preserve">
     <value>কোনো পরামর্শ নেই - আরও বিস্তৃত অনুসন্ধানের জন্য Enter চাপুন।</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_PositionsFound" xml:space="preserve">
+    <value>{0}টি অবস্থান পাওয়া গেছে।</value>
+    <comment>Location: Import/Export GPX. {0} is the number of positions found</comment>
+  </data>
+  <data name="Generic_Review" xml:space="preserve">
+    <value>পর্যালোচনা</value>
+    <comment>Location: button, review what an import would change</comment>
+  </data>
+  <data name="Generic_Apply" xml:space="preserve">
+    <value>প্রয়োগ করুন</value>
+    <comment>Location: button</comment>
+  </data>
 </root>

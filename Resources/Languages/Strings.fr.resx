@@ -2105,4 +2105,16 @@ Pour l&apos;utiliser, ouvrez les Paramètres, choisissez-la dans la liste Langue
   <data name="lbl_MapSearch_NoSuggestions" xml:space="preserve">
     <value>Aucune suggestion - appuyez sur Entrée pour élargir la recherche.</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_PositionsFound" xml:space="preserve">
+    <value>{0} positions ont été trouvées.</value>
+    <comment>Location: Import/Export GPX. {0} is the number of positions found</comment>
+  </data>
+  <data name="Generic_Review" xml:space="preserve">
+    <value>Vérifier</value>
+    <comment>Location: button, review what an import would change</comment>
+  </data>
+  <data name="Generic_Apply" xml:space="preserve">
+    <value>Appliquer</value>
+    <comment>Location: button</comment>
+  </data>
 </root>

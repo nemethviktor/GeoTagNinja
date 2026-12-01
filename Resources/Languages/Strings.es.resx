@@ -2046,4 +2046,16 @@ Para usarlo, abra Configuración, elíjalo en la lista Idioma y reinicie la apli
   <data name="lbl_MapSearch_NoSuggestions" xml:space="preserve">
     <value>No hay sugerencias: pulsa Enter para buscar en un área más amplia.</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_PositionsFound" xml:space="preserve">
+    <value>Se han encontrado {0} posiciones.</value>
+    <comment>Location: Import/Export GPX. {0} is the number of positions found</comment>
+  </data>
+  <data name="Generic_Review" xml:space="preserve">
+    <value>Revisar</value>
+    <comment>Location: button, review what an import would change</comment>
+  </data>
+  <data name="Generic_Apply" xml:space="preserve">
+    <value>Aplicar</value>
+    <comment>Location: button</comment>
+  </data>
 </root>

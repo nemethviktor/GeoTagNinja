@@ -159,6 +159,14 @@ internal interface IUiHost
     void ShowReport(string text);
 
     /// <summary>
+    ///     After a track import has matched positions to files: tells the user how many were found and lets them
+    ///     cancel, review (the host shows <paramref name="reviewText" /> with Apply / Cancel) or apply right away.
+    /// </summary>
+    /// <returns>True when the positions should be applied.</returns>
+    bool ConfirmTrackImport(int positionCount,
+                            string reviewText);
+
+    /// <summary>
     ///     Closes the application (a start-up problem that can't be recovered from).
     /// </summary>
     void ExitApplication();
@@ -287,6 +295,12 @@ internal static class UiServices
     internal static void ShowReport(string text)
     {
         Host?.ShowReport(text: text);
+    }
+
+    internal static bool ConfirmTrackImport(int positionCount,
+                                            string reviewText)
+    {
+        return Host?.ConfirmTrackImport(positionCount: positionCount, reviewText: reviewText) ?? false;
     }
 
     internal static void ExitApplication()

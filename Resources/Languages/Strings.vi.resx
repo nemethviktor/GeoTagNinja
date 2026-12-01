@@ -2046,4 +2046,16 @@ Hiện các địa điểm được tìm trước qua GeoNames (dùng tên ngư�
   <data name="lbl_MapSearch_NoSuggestions" xml:space="preserve">
     <value>Không có gợi ý - nhấn Enter để tìm kiếm rộng hơn.</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_PositionsFound" xml:space="preserve">
+    <value>Đã tìm thấy {0} vị trí.</value>
+    <comment>Location: Import/Export GPX. {0} is the number of positions found</comment>
+  </data>
+  <data name="Generic_Review" xml:space="preserve">
+    <value>Xem lại</value>
+    <comment>Location: button, review what an import would change</comment>
+  </data>
+  <data name="Generic_Apply" xml:space="preserve">
+    <value>Áp dụng</value>
+    <comment>Location: button</comment>
+  </data>
 </root>

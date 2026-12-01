@@ -79,7 +79,7 @@ Open `Manage Favourites` from `Settings` > `Favourites` or from the `Manage...` 
 
 Open `Import/Export GPX` from the `File` menu, or use the two toolbar buttons: `Import` opens the dialog on its `Import` tab, `Export` on its `Export` tab. Both need at least one file selected.
 
-- **Import**: reads a GPX, KML or similar track file and matches your photos to it by time. The track can be overlaid on the map first, so you can decide whether it is the right one. Check the time zone and offset options: the camera's clock and the track's clock must agree.
+- **Import**: reads a GPX, KML or similar track file and matches your photos to it by time. The track can be overlaid on the map first, so you can decide whether it is the right one. Check the time zone and offset options: the camera's clock and the track's clock must agree. When the track has been matched, a box tells you how many positions were found: `Apply` tags the photos, `Review` first lists what would change per file (with `Apply` and `Cancel`), and `Cancel` changes nothing.
 - **Export**: writes the selected photos' positions to a `GPX` or `KML` track. The file extension you choose picks the format. Photos missing a coordinate or a timestamp (or an altitude, if `Include altitude` is ticked) are left out.
 
 ## Batch Rename {#batch-rename}

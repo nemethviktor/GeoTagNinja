@@ -192,6 +192,7 @@
     <Compile Include="Helpers\UI\SkiaBridge.cs" />
     <Compile Include="Helpers\Data\ThumbnailImages.cs" />
     <Compile Include="Helpers\UI\ReportBox.cs" />
+    <Compile Include="Helpers\UI\TrackImportChoiceBox.cs" />
     <Compile Include="Helpers\UI\ToponomyPicker.cs" />
     <Compile Include="Helpers\Data\MenuSettings.cs" />
     <Compile Include="Helpers\UI\ControlTraversal.cs" />
