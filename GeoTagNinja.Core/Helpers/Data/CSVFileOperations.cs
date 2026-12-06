@@ -24,9 +24,12 @@ internal static class CSVFileOperations
             ? new StreamReader(path: fileNameWithPath, encoding: Encoding.UTF8)
             : new StreamReader(path: fileNameWithPath);
 
-        using CsvReader csv = new(reader: reader, culture: CultureInfo.InvariantCulture);
-        // Do any configuration to `CsvReader` before creating CsvDataReader.
-        using CsvDataReader dr = new(csv: csv);
+        // CsvHelper 34 replaced the constructors with factories and options. The old code used the invariant
+        // culture with a comma; 34 would otherwise auto-detect the separator, so pin it to keep behaviour.
+        // The CsvReader owns (and disposes) the StreamReader.
+        CsvReaderOptions options = new() { Separator = ',', FormatProvider = CultureInfo.InvariantCulture };
+        using CsvReader csv = CsvReader.Create(textReader: reader, options: options, leaveOpen: false);
+        using CsvDataReader dr = new(reader: csv, leaveOpen: true);
         dt.Load(reader: dr);
 
         return dt;
