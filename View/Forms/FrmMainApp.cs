@@ -1685,7 +1685,8 @@ public partial class FrmMainApp : Form
         // override the user's "retain zoom" preference every time the selection changes. When
         // a zoom level has actually been captured, pan to the same center point instead but
         // keep the current zoom. Shared by the full-page rebuild and the in-place update paths so
-        // both recenter identically.
+        // both recenter identically. The fit is capped at zoom 18 (the old map limit) because the map itself now
+        // zooms to 21 (#241) and a single photo would otherwise open at street-corner level.
         string BuildRecenterMapScript()
         {
             int? retainedZoomLevel = _currentMapZoomLevel ?? _lastZoomLevel;
@@ -1698,7 +1699,7 @@ public partial class FrmMainApp : Form
 
             char curlyOpen = '{';
             char curlyClose = '}';
-            return $"map.fitBounds([[{dblMinLat.ToString(provider: CultureInfo.InvariantCulture)}, {dblMinLng.ToString(provider: CultureInfo.InvariantCulture)}], [{dblMaxLat.ToString(provider: CultureInfo.InvariantCulture)}, {dblMaxLng.ToString(provider: CultureInfo.InvariantCulture)}]], {curlyOpen}padding: [50, 50]{curlyClose});";
+            return $"map.fitBounds([[{dblMinLat.ToString(provider: CultureInfo.InvariantCulture)}, {dblMinLng.ToString(provider: CultureInfo.InvariantCulture)}], [{dblMaxLat.ToString(provider: CultureInfo.InvariantCulture)}, {dblMaxLng.ToString(provider: CultureInfo.InvariantCulture)}]], {curlyOpen}padding: [50, 50], maxZoom: 18{curlyClose});";
         }
 
         string BuildMapInitialViewScript()

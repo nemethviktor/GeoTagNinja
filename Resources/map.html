@@ -42,34 +42,39 @@
         const attribution_esri = '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>';
         const attribution_carto = '&copy; <a href="https://carto.com/">carto.com</a> contributors';
 
+        // Zoom: maxNativeZoom is the deepest level the provider really serves; maxZoom (21) lets the user keep zooming
+        // past it, with Leaflet stretching the last real tiles. Esri is served as plain 256px tiles (it has no 512px ones,
+        // so the old tileSize 512 / zoomOffset -1 trick only upscaled them and looked blurry); Leaflet zoom == Esri level.
+        const mapMaxZoom = 21;
+
         var lyr_streets_esri = L.tileLayer(
             street_url_esri, {
                 id: 'MapID',
-                maxZoom: 18,
-                tileSize: 512,
-                zoomOffset: -1,
+                maxNativeZoom: 19,
+                maxZoom: mapMaxZoom,
                 attribution: attribution_esri
         });
 
         var lyr_streets_osm = L.tileLayer(
             street_url_osm, {
-                maxZoom: 18,
+                maxNativeZoom: 19,
+                maxZoom: mapMaxZoom,
                 attribution: attribution_osm
         });
 
         var lyr_satellite_esri = L.tileLayer(
             satellite_url_esri, {
                 id: 'MapID',
-                maxZoom: 18,
-                tileSize: 512,
-                zoomOffset: -1,
+                maxNativeZoom: 19,
+                maxZoom: mapMaxZoom,
                 attribution: attribution_esri
         });
 		
         var lyr_streets_carto = L.tileLayer(
             street_url_carto, {
                 minZoom: 3,
-                maxZoom: 17,
+                maxNativeZoom: 20,
+                maxZoom: mapMaxZoom,
                 attribution: attribution_carto
         });
 
