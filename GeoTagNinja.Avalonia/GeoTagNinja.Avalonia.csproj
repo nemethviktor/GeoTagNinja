@@ -28,6 +28,8 @@
     <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
     <!-- MIT; separate from the framework since Avalonia 12. A virtualising grid of tiles for the thumbnail view. -->
     <PackageReference Include="Avalonia.Controls.ItemsRepeater" Version="12.0.0" />
+    <!-- The map: Leaflet in a WebView2. Same package as the WinForms app. -->
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4078.44" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <!-- System.Data.SQLite 2.x (used by Core) loads SQLite through SQLitePCLRaw; the WinForms project lists the same two
          packages by hand. Keep the versions equal to its. -->
@@ -40,6 +42,9 @@
   <ItemGroup>
     <Content Include="..\Resources\exiftool.exe" Link="Resources\exiftool.exe" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\Resources\exiftool-*.zip" Link="Resources\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The map page and its arrow-head plug-in (read at run time by Core's MapPage). -->
+    <Content Include="..\Resources\map.html" Link="Resources\map.html" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\Resources\leaflet.polylineDecorator.js" Link="Resources\leaflet.polylineDecorator.js" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\Resources\.ExifTool_config" Link="Resources\.ExifTool_config" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 

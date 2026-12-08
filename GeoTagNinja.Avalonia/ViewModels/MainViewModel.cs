@@ -63,6 +63,9 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty]
     private string _previewMessage = string.Empty;
 
+    /// <summary>The map pane (shows the selected files' positions).</summary>
+    public MapViewModel Map { get; } = new();
+
     /// <summary>The rows of the open folder, in the order the scan found them (the grid sorts them for display).</summary>
     public ObservableCollection<FileRowViewModel> Rows { get; } = [];
 
@@ -214,6 +217,7 @@ public sealed partial class MainViewModel : ObservableObject
 
         SelectedRows = rows;
         _ = UpdatePreviewAsync();
+        Map.ShowSelection(files: GetSelectedElements());
     }
 
     /// <summary>

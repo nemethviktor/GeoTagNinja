@@ -50,8 +50,22 @@ public partial class MainWindow : Window
         BuildThemeMenu();
         _viewModel.ScrollToRequested += ScrollToFile;
         _viewModel.SelectionChangedFromCode += MirrorSelectionToGrid;
+        ConnectMap();
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+O"), Command = new RelayAction(action: () => _ = PickFolderAsync()) });
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "F5"), Command = new RelayAction(action: () => _ = _viewModel.RefreshAsync()) });
+    }
+
+    /// <summary>
+    ///     Joins the map pane's view model to the browser control: scripts go to the page, the page's messages and
+    ///     "loaded" signal come back, and a browser that can't start is reported.
+    /// </summary>
+    private void ConnectMap()
+    {
+        MapHost.CoreReady += MapWebViewSetup.Configure;
+        MapHost.WebMessageReceived += _viewModel.Map.OnWebMessage;
+        MapHost.NavigationCompleted += _viewModel.Map.OnPageLoaded;
+        MapHost.InitialisationFailed += _viewModel.Map.OnUnavailable;
+        _viewModel.Map.ScriptRequested += MapHost.ExecuteScript;
     }
 
     /// <summary>Adds one checkable entry per registered theme to View > Theme.</summary>
@@ -297,6 +311,18 @@ public partial class MainWindow : Window
         {
             _viewModel.StatusText = $"Start-up failed: {ex.Message}";
             return;
+        }
+
+        // The page needs the settings (map colours, search language) that the start-up has just loaded. A map that
+        // can't be built must not stop the folder from opening.
+        try
+        {
+            MapHost.NavigateToString(html: _viewModel.Map.BuildPage());
+        }
+        catch (Exception ex)
+        {
+            NLog.LogManager.GetCurrentClassLogger().Error(exception: ex, message: "The map page could not be built");
+            _viewModel.Map.OnUnavailable(exception: ex);
         }
 
         await _viewModel.OpenFolderAsync(folder: Startup.AvaloniaStartup.GetStartFolder(folderToLaunchIn: folderToLaunchIn));

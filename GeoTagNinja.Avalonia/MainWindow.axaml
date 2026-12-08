@@ -1,6 +1,7 @@
 ﻿<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:GeoTagNinja.Avalonia.ViewModels"
+        xmlns:c="using:GeoTagNinja.Avalonia.Controls"
         x:Class="GeoTagNinja.Avalonia.MainWindow"
         x:DataType="vm:MainViewModel"
         Title="GeoTagNinja (Avalonia pre-release)"
@@ -51,9 +52,11 @@
       </DockPanel>
     </Border>
 
-    <!-- Left: the files (details grid or thumbnail tiles, one at a time). Right: the preview of the selected file. -->
-    <Grid ColumnDefinitions="*,5,380">
-      <Grid Grid.Column="0">
+    <!-- Same arrangement as the WinForms window. Left: the files (details grid or thumbnail tiles, one at a time) with the
+         preview of the selected file below them. Right: the map (the Exif tab joins it later). -->
+    <Grid ColumnDefinitions="*,5,440">
+      <Grid Grid.Column="0" RowDefinitions="*,5,240">
+      <Grid Grid.Row="0">
             <DataGrid x:Name="FileGrid" ItemsSource="{Binding Rows}" AutoGenerateColumns="False"
                       IsReadOnly="True" IsVisible="{Binding !ThumbnailsVisible}" CanUserSortColumns="True" CanUserResizeColumns="True" CanUserReorderColumns="True"
                       SelectionMode="Extended" GridLinesVisibility="Horizontal"
@@ -99,15 +102,32 @@
         </ScrollViewer>
       </Grid>
 
-      <GridSplitter Grid.Column="1" ResizeDirection="Columns" Background="{DynamicResource Brush.Border}" />
+      <GridSplitter Grid.Row="1" ResizeDirection="Rows" Background="{DynamicResource Brush.Border}" />
 
-      <Border Grid.Column="2" Background="{DynamicResource Brush.SurfaceAlt}" Padding="8">
+      <Border Grid.Row="2" Background="{DynamicResource Brush.SurfaceAlt}" Padding="8">
         <Panel>
           <Image Source="{Binding PreviewImage}" Stretch="Uniform" />
           <TextBlock Text="{Binding PreviewMessage}" HorizontalAlignment="Center" VerticalAlignment="Center"
                      Foreground="{DynamicResource Brush.TextDisabled}" />
         </Panel>
       </Border>
+      </Grid>
+
+      <GridSplitter Grid.Column="1" ResizeDirection="Columns" Background="{DynamicResource Brush.Border}" />
+
+      <!-- Right: the map. It is a native window, so nothing Avalonia draws can overlap it. -->
+      <Grid Grid.Column="2">
+        <DockPanel Background="{DynamicResource Brush.SurfaceAlt}">
+          <TextBlock DockPanel.Dock="Bottom" Margin="8,4" Text="{Binding Map.PickedText}"
+                     Foreground="{DynamicResource Brush.TextDisabled}" />
+          <Panel>
+            <c:WebView2Host x:Name="MapHost" IsVisible="{Binding Map.IsAvailable}" />
+            <TextBlock Text="{Binding Map.UnavailableMessage}" TextWrapping="Wrap" Margin="12"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Foreground="{DynamicResource Brush.TextDisabled}" />
+          </Panel>
+        </DockPanel>
+      </Grid>
     </Grid>
   </DockPanel>
 </Window>
