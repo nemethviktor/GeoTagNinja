@@ -1,6 +1,7 @@
 ﻿using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using GeoTagNinja.Avalonia.Themes;
 
 namespace GeoTagNinja.Avalonia;
 
@@ -15,7 +16,9 @@ public class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            desktop.MainWindow = new MainWindow();
+            ThemeService themeService = new(application: this, store: new FileThemePreferenceStore());
+            themeService.ApplyStored();
+            desktop.MainWindow = new MainWindow(themeService: themeService);
         }
 
         base.OnFrameworkInitializationCompleted();
