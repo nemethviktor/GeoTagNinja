@@ -51,6 +51,15 @@ public partial class MainWindow : Window
         _viewModel.ScrollToRequested += ScrollToFile;
         _viewModel.SelectionChangedFromCode += MirrorSelectionToGrid;
         ConnectMap();
+        _viewModel.FolderTree.PropertyChanged += (_,
+                                                 e) =>
+        {
+            if (e.PropertyName == nameof(FolderTreeViewModel.IsVisible))
+            {
+                ApplyFolderTreeWidth();
+            }
+        };
+        KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+B"), Command = new RelayAction(action: () => _viewModel.FolderTree.IsVisible = !_viewModel.FolderTree.IsVisible) });
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+O"), Command = new RelayAction(action: () => _ = PickFolderAsync()) });
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "F5"), Command = new RelayAction(action: () => _ = _viewModel.RefreshAsync()) });
     }
@@ -66,6 +75,84 @@ public partial class MainWindow : Window
         MapHost.NavigationCompleted += _viewModel.Map.OnPageLoaded;
         MapHost.InitialisationFailed += _viewModel.Map.OnUnavailable;
         _viewModel.Map.ScriptRequested += MapHost.ExecuteScript;
+    }
+
+    /// <summary>Makes the tree's column as wide as stored when the tree is shown, and nothing when it is hidden.</summary>
+    private void ApplyFolderTreeWidth()
+    {
+        MainColumns.ColumnDefinitions[0].Width = _viewModel.FolderTree.IsVisible
+            ? new GridLength(value: _viewModel.FolderTree.Width)
+            : new GridLength(value: 0);
+        MainColumns.ColumnDefinitions[1].Width = _viewModel.FolderTree.IsVisible ? new GridLength(value: 5) : new GridLength(value: 0);
+    }
+
+    private void OnFolderTreeSplitterDragCompleted(object sender,
+                                                   VectorEventArgs e)
+    {
+        _viewModel.FolderTree.SaveWidth(width: (int)MainColumns.ColumnDefinitions[0].ActualWidth);
+    }
+
+    private void OnHideFolderTreeClick(object sender,
+                                       RoutedEventArgs e)
+    {
+        _viewModel.FolderTree.IsVisible = false;
+    }
+
+    private void OnRefreshFolderTreeClick(object sender,
+                                          RoutedEventArgs e)
+    {
+        _ = RefreshFolderTreeAsync();
+    }
+
+    /// <summary>Re-reads the drives and takes the tree back to the folder the list shows.</summary>
+    private async Task RefreshFolderTreeAsync()
+    {
+        await _viewModel.FolderTree.ReloadRootsAsync();
+        await _viewModel.FolderTree.SelectFolderAsync(path: _viewModel.FolderPath);
+    }
+
+    /// <summary>
+    ///     Builds the favourites menu each time it opens: "add"/"remove" for the folder the list shows, then the favourite
+    ///     folders (each opens when clicked).
+    /// </summary>
+    private void OnFavouritesOpening(object sender,
+                                     EventArgs e)
+    {
+        FolderTreeViewModel tree = _viewModel.FolderTree;
+        MenuFlyout flyout = (MenuFlyout)sender;
+        flyout.Items.Clear();
+
+        string current = _viewModel.FolderPath;
+        bool isFavourite = !string.IsNullOrEmpty(value: current) && tree.IsFavourite(path: current);
+        MenuItem toggle = new() { Header = isFavourite ? tree.Captions.RemoveCurrent : tree.Captions.AddCurrent };
+        toggle.Click += (_,
+                         _) =>
+        {
+            if (isFavourite)
+            {
+                tree.RemoveFavourite(path: current);
+            }
+            else
+            {
+                tree.AddFavourite(path: current);
+            }
+        };
+        flyout.Items.Add(toggle);
+        flyout.Items.Add(new Separator());
+
+        if (tree.Favourites.Count == 0)
+        {
+            flyout.Items.Add(new MenuItem { Header = tree.Captions.NoFavourites, IsEnabled = false });
+            return;
+        }
+
+        foreach (string path in tree.Favourites)
+        {
+            MenuItem item = new() { Header = path };
+            item.Click += (_,
+                           _) => tree.ChooseFolder(path: path);
+            flyout.Items.Add(item);
+        }
     }
 
     /// <summary>Adds one checkable entry per registered theme to View > Theme.</summary>
@@ -312,6 +399,10 @@ public partial class MainWindow : Window
             _viewModel.StatusText = $"Start-up failed: {ex.Message}";
             return;
         }
+
+        // The folder tree needs the settings database (favourites, width, shown or hidden).
+        await _viewModel.FolderTree.InitialiseAsync();
+        ApplyFolderTreeWidth();
 
         // The page needs the settings (map colours, search language) that the start-up has just loaded. A map that
         // can't be built must not stop the folder from opening.

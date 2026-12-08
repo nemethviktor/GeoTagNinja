@@ -27,6 +27,8 @@
         <MenuItem Header="E_xit" InputGesture="Alt+F4" Click="OnExitClick" />
       </MenuItem>
       <MenuItem Header="_View">
+        <MenuItem Header="Folder _tree" ToggleType="CheckBox" IsChecked="{Binding FolderTree.IsVisible, Mode=TwoWay}" InputGesture="Ctrl+B" />
+        <Separator />
         <MenuItem x:Name="DetailsMenuItem" Header="_Details" ToggleType="Radio" GroupName="ViewMode" IsChecked="True" Click="OnShowDetailsClick" />
         <MenuItem x:Name="ThumbnailsMenuItem" Header="Th_umbnails" ToggleType="Radio" GroupName="ViewMode" Click="OnShowThumbnailsClick" />
         <Separator />
@@ -54,7 +56,43 @@
 
     <!-- Same arrangement as the WinForms window. Left: the files (details grid or thumbnail tiles, one at a time) with the
          preview of the selected file below them. Right: the map (the Exif tab joins it later). -->
-    <Grid ColumnDefinitions="*,5,440">
+    <Grid x:Name="MainColumns" ColumnDefinitions="260,5,*">
+      <!-- The folder tree. Hidden by View > Folder tree (Ctrl+B): the column collapses to nothing. -->
+      <DockPanel x:Name="FolderTreePanel" Grid.Column="0" x:DataType="vm:FolderTreeViewModel"
+                 DataContext="{Binding FolderTree}" IsVisible="{Binding IsVisible}"
+                 Background="{DynamicResource Brush.SurfaceAlt}">
+        <DockPanel DockPanel.Dock="Top" Margin="6,4">
+          <Button DockPanel.Dock="Right" Content="X" ToolTip.Tip="{Binding Captions.Hide}" Padding="6,2" Click="OnHideFolderTreeClick" />
+          <Button DockPanel.Dock="Right" Content="R" ToolTip.Tip="{Binding Captions.Refresh}" Padding="6,2" Margin="0,0,4,0" Click="OnRefreshFolderTreeClick" />
+          <Button DockPanel.Dock="Right" Content="*" ToolTip.Tip="{Binding Captions.Favourites}" Padding="6,2" Margin="0,0,4,0">
+            <Button.Flyout>
+              <!-- Items are rebuilt each time it opens (see OnFavouritesOpening): they depend on the current folder. -->
+              <MenuFlyout Opening="OnFavouritesOpening" />
+            </Button.Flyout>
+          </Button>
+          <TextBlock Text="{Binding Captions.Title}" VerticalAlignment="Center" FontWeight="SemiBold"
+                     Foreground="{DynamicResource Brush.Text}" />
+        </DockPanel>
+        <TreeView ItemsSource="{Binding Roots}" SelectedItem="{Binding SelectedNode, Mode=TwoWay}"
+                  Background="Transparent">
+          <TreeView.Styles>
+            <!-- Each node's expanded state is its own, so the tree can be expanded by code. -->
+            <Style Selector="TreeViewItem" x:DataType="vm:FolderNodeViewModel">
+              <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
+            </Style>
+          </TreeView.Styles>
+          <TreeView.DataTemplates>
+            <TreeDataTemplate DataType="vm:FolderNodeViewModel" ItemsSource="{Binding Children}">
+              <TextBlock Text="{Binding Name}" Foreground="{DynamicResource Brush.Text}" />
+            </TreeDataTemplate>
+          </TreeView.DataTemplates>
+        </TreeView>
+      </DockPanel>
+
+      <GridSplitter Grid.Column="1" ResizeDirection="Columns" Background="{DynamicResource Brush.Border}"
+                    IsVisible="{Binding FolderTree.IsVisible}" DragCompleted="OnFolderTreeSplitterDragCompleted" />
+
+      <Grid Grid.Column="2" ColumnDefinitions="*,5,440">
       <Grid Grid.Column="0" RowDefinitions="*,5,240">
       <Grid Grid.Row="0">
             <DataGrid x:Name="FileGrid" ItemsSource="{Binding Rows}" AutoGenerateColumns="False"
@@ -127,6 +165,7 @@
                        Foreground="{DynamicResource Brush.TextDisabled}" />
           </Panel>
         </DockPanel>
+      </Grid>
       </Grid>
     </Grid>
   </DockPanel>

@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using GeoTagNinja.Avalonia.Services;
 using GeoTagNinja.Helpers;
 using GeoTagNinja.Helpers.Exif;
+using GeoTagNinja.Helpers.FileSystem;
 using GeoTagNinja.Model;
 using NLog;
 using SkiaSharp;
@@ -66,6 +67,35 @@ public sealed partial class MainViewModel : ObservableObject
     /// <summary>The map pane (shows the selected files' positions).</summary>
     public MapViewModel Map { get; } = new();
 
+    /// <summary>The folder tree at the left (drives, folders, favourites).</summary>
+    public FolderTreeViewModel FolderTree { get; } = new();
+
+    public MainViewModel()
+    {
+        // A folder picked in the tree or the favourites menu opens like a typed path.
+        FolderTree.FolderChosen += path => _ = OpenFolderIfDifferentAsync(folder: path);
+    }
+
+    /// <summary>
+    ///     Opens a folder chosen in the tree, unless the list is already showing it (a refresh is what F5 is for). A folder
+    ///     that has disappeared since the tree was drawn makes the tree re-read its drives.
+    /// </summary>
+    private async Task OpenFolderIfDifferentAsync(string folder)
+    {
+        if (!System.IO.Directory.Exists(path: folder))
+        {
+            await FolderTree.ReloadRootsAsync();
+            await FolderTree.SelectFolderAsync(path: FolderPath);
+            return;
+        }
+
+        if (!string.Equals(a: FolderBookmarks.Normalise(path: folder), b: FolderBookmarks.Normalise(path: FolderPath),
+                comparisonType: StringComparison.OrdinalIgnoreCase))
+        {
+            await OpenFolderAsync(folder: folder);
+        }
+    }
+
     /// <summary>The rows of the open folder, in the order the scan found them (the grid sorts them for display).</summary>
     public ObservableCollection<FileRowViewModel> Rows { get; } = [];
 
@@ -109,6 +139,7 @@ public sealed partial class MainViewModel : ObservableObject
         _loadCts = cts;
 
         FolderPath = folder.EndsWith(value: "\\") ? folder : $"{folder}\\";
+        _ = FolderTree.SelectFolderAsync(path: FolderPath); // keep the tree on the folder the list shows
         foreach (FileRowViewModel row in Rows)
         {
             row.ReleaseThumbnail();
