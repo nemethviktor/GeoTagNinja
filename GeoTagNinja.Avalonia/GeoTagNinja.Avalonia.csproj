@@ -24,6 +24,21 @@
     <PackageReference Include="Avalonia" Version="12.1.6" />
     <PackageReference Include="Avalonia.Desktop" Version="12.1.6" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.6" />
+    <!-- MIT. (Deprecated upstream: its replacement, TreeDataGrid, is an Accelerate component and not allowed here.) -->
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <!-- System.Data.SQLite 2.x (used by Core) loads SQLite through SQLitePCLRaw; the WinForms project lists the same two
+         packages by hand. Keep the versions equal to its. -->
+    <PackageReference Include="SQLitePCLRaw.core" Version="3.0.5" />
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="3.53.3" />
+  </ItemGroup>
+
+  <!-- Core looks for ExifTool and its config under <exe folder>\Resources (HelperVariables.ResourcesFolderPath), as
+       the WinForms app lays them out, so the same files are copied there. -->
+  <ItemGroup>
+    <Content Include="..\Resources\exiftool.exe" Link="Resources\exiftool.exe" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\Resources\exiftool-*.zip" Link="Resources\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\Resources\.ExifTool_config" Link="Resources\.ExifTool_config" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

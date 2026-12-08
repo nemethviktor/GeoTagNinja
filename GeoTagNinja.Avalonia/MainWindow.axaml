@@ -1,19 +1,57 @@
 ﻿<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:GeoTagNinja.Avalonia.ViewModels"
         x:Class="GeoTagNinja.Avalonia.MainWindow"
+        x:DataType="vm:MainViewModel"
         Title="GeoTagNinja (Avalonia pre-release)"
         Width="1200" Height="800"
         Background="{DynamicResource Brush.Surface}">
+  <!-- Layout: menu on top, address bar, the file list filling the middle, status bar at the bottom. Colours only come
+       from the Brush.* theme resources (see Themes/Semantic.axaml). Captions are English until the localisation phase. -->
   <DockPanel>
+    <Menu DockPanel.Dock="Top">
+      <MenuItem Header="_File">
+        <MenuItem Header="_Open folder..." InputGesture="Ctrl+O" Click="OnOpenFolderClick" />
+        <MenuItem Header="_Refresh" InputGesture="F5" Click="OnRefreshClick" />
+        <Separator />
+        <MenuItem Header="E_xit" InputGesture="Alt+F4" Click="OnExitClick" />
+      </MenuItem>
+      <MenuItem Header="_View">
+        <!-- Filled in from ThemeService.Themes by the code-behind, so a new theme appears here without XAML changes. -->
+        <MenuItem x:Name="ThemeMenu" Header="_Theme" />
+      </MenuItem>
+    </Menu>
+
+    <Border DockPanel.Dock="Bottom" Background="{DynamicResource Brush.SurfaceAlt}"
+            BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,1,0,0" Padding="8,4">
+      <DockPanel>
+        <ProgressBar DockPanel.Dock="Right" IsIndeterminate="True" IsVisible="{Binding IsBusy}" Width="120" />
+        <TextBlock Text="{Binding StatusText}" Foreground="{DynamicResource Brush.Text}" VerticalAlignment="Center" />
+      </DockPanel>
+    </Border>
+
     <Border DockPanel.Dock="Top" Background="{DynamicResource Brush.SurfaceAlt}"
             BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,0,0,1" Padding="8">
-      <StackPanel Orientation="Horizontal" Spacing="8">
-        <TextBlock Text="Theme" VerticalAlignment="Center" Foreground="{DynamicResource Brush.Text}" />
-        <ComboBox x:Name="ThemePicker" MinWidth="160" />
-      </StackPanel>
+      <DockPanel LastChildFill="True">
+        <Button DockPanel.Dock="Left" Content="Up" Margin="0,0,8,0" Click="OnUpClick" />
+        <Button DockPanel.Dock="Right" Content="Go" Margin="8,0,0,0" Click="OnGoClick" />
+        <TextBox x:Name="FolderBox" Text="{Binding FolderPath, Mode=OneWay}" KeyDown="OnFolderBoxKeyDown" />
+      </DockPanel>
     </Border>
-    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center"
-               Foreground="{DynamicResource Brush.TextDisabled}"
-               Text="GeoTagNinja Avalonia pre-release - work in progress" />
+
+    <DataGrid x:Name="FileGrid" ItemsSource="{Binding Rows}" AutoGenerateColumns="False"
+              IsReadOnly="True" CanUserSortColumns="True" CanUserResizeColumns="True" CanUserReorderColumns="True"
+              SelectionMode="Extended" GridLinesVisibility="Horizontal"
+              DoubleTapped="OnGridDoubleTapped" SelectionChanged="OnGridSelectionChanged">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="File name" Binding="{Binding Name}" Width="260" />
+        <DataGridTextColumn Header="Coordinates" Binding="{Binding Coordinates}" Width="200" />
+        <DataGridTextColumn Header="Taken" Binding="{Binding TakenDate}" Width="160" />
+        <DataGridTextColumn Header="City" Binding="{Binding City}" Width="140" />
+        <DataGridTextColumn Header="Country" Binding="{Binding Country}" Width="140" />
+        <DataGridTextColumn Header="Make" Binding="{Binding Make}" Width="120" />
+        <DataGridTextColumn Header="Model" Binding="{Binding Model}" Width="*" />
+      </DataGrid.Columns>
+    </DataGrid>
   </DockPanel>
 </Window>
