@@ -288,3 +288,11 @@ What stays in the WinForms project is WinForms by nature: `Helpers/UI/*` (`Theme
 
 Views in `GeoTagNinja.Avalonia` never use literal colours: they bind `{DynamicResource Brush.Surface}`, `Brush.SurfaceAlt`, `Brush.Text`, `Brush.TextDisabled`, `Brush.Border` and `Brush.Accent`, which `Themes/Semantic.axaml` defines per Light and Dark variant. `Themes/ThemeService.cs` holds the registry (`ThemeService.Themes`) and applies a theme: it sets `RequestedThemeVariant` and merges the theme's optional override dictionary after `Semantic.axaml`. To add a theme, add a dictionary that redefines some `Brush.*` keys under `ThemeDictionaries` for its base variant, and one `ThemeDefinition` line. The choice is stored by `IThemePreferenceStore` (a text file in `%APPDATA%\GeoTagNinja` for now; it moves to the SQLite settings once the Avalonia start-up opens that database). Theme names are English literals until the localisation phase.
 
+## Avalonia shell (avalonia-port branch)
+
+`GeoTagNinja.Avalonia` reuses Core's start-up and folder reading unchanged. `App` registers `AvaloniaUiHost` as `UiServices.Host` (the Avalonia answer to every "tell the user / refresh the list" call in Core), shows `MainWindow`, and `Startup/AvaloniaStartup` then runs the same steps as `FrmMainApp` (database, settings, language, favourites, rules) and starts ExifTool. `MainViewModel.OpenFolderAsync` scans a folder through `DirectoryElementCollection` (rows appear as files are found), then `StartBackgroundMetadataRead` fills the metadata columns; `FileRowViewModel` just wraps a `DirectoryElement`. Things to know:
+
+- The file list is Avalonia's `DataGrid` (MIT but deprecated upstream; its successor TreeDataGrid is an Accelerate component, which CLAUDE.md rules out). If it proves too limited, the options are a hand-built virtualised list or the free "Table" control Avalonia promised for v12 (not published yet).
+- The Avalonia exe shares `%APPDATA%\GeoTagNinja` (settings database, ExifTool install) with the WinForms app but logs to `logfile-avalonia.txt`. It needs the same ExifTool files under `Resources` (copied by the csproj) and, because Core uses System.Data.SQLite 2.x, the `SQLitePCLRaw.*` packages listed in its csproj.
+- Dialogs, the map, the thumbnail view, editing and localisation are not ported yet; `AvaloniaUiHost` logs and does nothing for those Core calls.
+
