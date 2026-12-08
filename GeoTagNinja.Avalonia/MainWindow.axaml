@@ -59,12 +59,12 @@
                       SelectionMode="Extended" GridLinesVisibility="Horizontal"
                       DoubleTapped="OnGridDoubleTapped" SelectionChanged="OnGridSelectionChanged">
               <DataGrid.Columns>
-                <DataGridTextColumn Header="File name" Binding="{Binding Name}" Width="260" />
-                <DataGridTextColumn Header="Coordinates" Binding="{Binding Coordinates}" Width="200" />
-                <DataGridTextColumn Header="Taken" Binding="{Binding TakenDate}" Width="160" />
-                <DataGridTextColumn Header="City" Binding="{Binding City}" Width="140" />
-                <DataGridTextColumn Header="Country" Binding="{Binding Country}" Width="140" />
-                <DataGridTextColumn Header="Make" Binding="{Binding Make}" Width="120" />
+                <DataGridTextColumn Header="File name" Binding="{Binding Name}" Width="240" />
+                <DataGridTextColumn Header="Coordinates" Binding="{Binding Coordinates}" Width="190" />
+                <DataGridTextColumn Header="Taken" Binding="{Binding TakenDate}" Width="150" />
+                <DataGridTextColumn Header="City" Binding="{Binding City}" Width="130" />
+                <DataGridTextColumn Header="Country" Binding="{Binding Country}" Width="170" />
+                <DataGridTextColumn Header="Make" Binding="{Binding Make}" Width="150" />
                 <DataGridTextColumn Header="Model" Binding="{Binding Model}" Width="*" />
               </DataGrid.Columns>
             </DataGrid>

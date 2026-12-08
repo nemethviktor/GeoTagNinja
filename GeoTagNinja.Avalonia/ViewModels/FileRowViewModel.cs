@@ -47,8 +47,24 @@ public sealed class FileRowViewModel : ObservableObject
     /// <summary>True when the file has edits that are not written yet.</summary>
     public bool IsDirty => Element.HasDirtyAttributes();
 
-    /// <summary>GPS position as text ("lat; lng"), or empty when the file has none (or isn't read yet).</summary>
-    public string Coordinates => Get(attribute: ElementAttribute.Coordinates);
+    /// <summary>
+    ///     GPS position as text ("lat;lng"), or empty when the file has none (or isn't read yet). Not a stored attribute:
+    ///     like the WinForms list, it is put together from the newest latitude and longitude (so a staged edit shows).
+    /// </summary>
+    public string Coordinates
+    {
+        get
+        {
+            if (IsFolder)
+            {
+                return string.Empty;
+            }
+
+            string latitude = NewestValue(attribute: ElementAttribute.GPSLatitude);
+            string longitude = NewestValue(attribute: ElementAttribute.GPSLongitude);
+            return latitude.Length == 0 && longitude.Length == 0 ? string.Empty : $"{latitude};{longitude}";
+        }
+    }
 
     public string TakenDate => Get(attribute: ElementAttribute.TakenDate);
 
@@ -117,6 +133,16 @@ public sealed class FileRowViewModel : ObservableObject
         Bitmap old = Thumbnail;
         Thumbnail = null;
         old?.Dispose();
+    }
+
+    /// <summary>The attribute's newest version (original or staged edit) in the display format, or "" when it has none.</summary>
+    private string NewestValue(ElementAttribute attribute)
+    {
+        return Element.GetAttributeValueAsString(
+            attribute: attribute,
+            version: Element.GetMaxAttributeVersion(attribute: attribute),
+            notFoundValue: string.Empty,
+            context: ValueFormatContext.Display);
     }
 
     /// <summary>Folders have no metadata; for files the newest value is shown in the display format.</summary>
