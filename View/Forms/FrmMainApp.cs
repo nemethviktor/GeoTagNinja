@@ -9,7 +9,6 @@ using GeoTagNinja.Helpers.Map;
 using GeoTagNinja.Helpers.Startup;
 using GeoTagNinja.Helpers.Text;
 using GeoTagNinja.Helpers.UI;
-using GeoTagNinja.View.Controls;
 using GeoTagNinja.Helpers.Update;
 using GeoTagNinja.Model;
 using GeoTagNinja.View.Dialogs;
@@ -507,15 +506,45 @@ public partial class FrmMainApp : Form
         // {
         //     await Task.Delay(500);
         // }
-        // one-off "this changed" messages for users upgrading from older builds
+        // one-off "this changed" messages (and the what's-new notes) for users upgrading from older builds. They open a
+        // dialog with a WebView2 in it, which needs the main window to be on screen and the map's own WebView2 to
+        // have got going, so wait for both rather than opening it from inside OnLoad.
+        await WaitUntilShownAsync();
         UpgradeNotices.ShowPendingNotices();
         // Windows 7 users: once, support for it ends in 2027
         LegacyWindowsNotice.ShowIfNeeded();
 
         await APIVersionCheckers.CheckForNewVersions();
 
-        LaunchAutoUpdater();
+        // with update checks off AutoUpdater must not run either: it would offer whatever the last check left in
+        // updateJsonData.json
+        if (UpdateCheckPolicy.IsEnabled)
+        {
+            LaunchAutoUpdater();
+        }
         Log.Info(message: "OnLoad: Done.");
+    }
+
+    /// <summary>
+    /// Completes once the main window is visible, plus a short pause so the map's WebView2 can finish starting.
+    /// </summary>
+    private async Task WaitUntilShownAsync()
+    {
+        if (!Visible)
+        {
+            TaskCompletionSource<bool> shown = new();
+            void OnShownOnce(object sender,
+                             EventArgs e)
+            {
+                Shown -= OnShownOnce;
+                _ = shown.TrySetResult(result: true);
+            }
+
+            Shown += OnShownOnce;
+            await shown.Task;
+        }
+
+        await Task.Delay(millisecondsDelay: 1500);
     }
 
     /// <summary>
@@ -1154,6 +1183,26 @@ public partial class FrmMainApp : Form
         return (LatCoordinate, LngCoordinate);
     }
 
+    /// <summary>
+    ///     The map search box's own texts in the current app language, as a JSON object literal for map.html.
+    /// </summary>
+    private static string MapSearchTextsJson() =>
+        JsonSerializer.Serialize(value: new Dictionary<string, string>
+        {
+            ["placeholder"] = HelperControlAndMessageBoxHandling.ReturnControlText(
+                controlName: "lbl_MapSearch_Placeholder",
+                fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.Label),
+            ["searching"] = HelperControlAndMessageBoxHandling.ReturnControlText(
+                controlName: "lbl_MapSearch_Searching",
+                fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.Label),
+            ["noResults"] = HelperControlAndMessageBoxHandling.ReturnControlText(
+                controlName: "lbl_MapSearch_NoResults",
+                fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.Label),
+            ["noSuggestions"] = HelperControlAndMessageBoxHandling.ReturnControlText(
+                controlName: "lbl_MapSearch_NoSuggestions",
+                fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.Label)
+        });
+
     private void UpdateWebView(IDictionary<string, string> replacements)
     {
         string htmlCode = _mapHtmlTemplateCode;
@@ -1163,6 +1212,10 @@ public partial class FrmMainApp : Form
         // The ArcGIS key is only used if the (currently disabled) ArcGIS provider in map.html is re-enabled.
         htmlCode = htmlCode.Replace(oldValue: "replaceGeoNamesUserName",
             newValue: JsonSerializer.Serialize(value: HelperVariables.UserSettingGeoNamesUserName ?? ""));
+        htmlCode = htmlCode.Replace(oldValue: "replaceSearchLanguage",
+            newValue: JsonSerializer.Serialize(value: HelperVariables.AppLanguage ?? ""));
+        htmlCode = htmlCode.Replace(oldValue: "replaceSearchTexts",
+            newValue: MapSearchTextsJson());
         htmlCode = htmlCode.Replace(oldValue: "replaceArcGisApiKey",
             newValue: JsonSerializer.Serialize(value: HelperVariables.UserSettingArcGisApiKey ?? ""));
 
@@ -1632,7 +1685,8 @@ public partial class FrmMainApp : Form
         // override the user's "retain zoom" preference every time the selection changes. When
         // a zoom level has actually been captured, pan to the same center point instead but
         // keep the current zoom. Shared by the full-page rebuild and the in-place update paths so
-        // both recenter identically.
+        // both recenter identically. The fit is capped at zoom 18 (the old map limit) because the map itself now
+        // zooms to 21 (#241) and a single photo would otherwise open at street-corner level.
         string BuildRecenterMapScript()
         {
             int? retainedZoomLevel = _currentMapZoomLevel ?? _lastZoomLevel;
@@ -1645,7 +1699,7 @@ public partial class FrmMainApp : Form
 
             char curlyOpen = '{';
             char curlyClose = '}';
-            return $"map.fitBounds([[{dblMinLat.ToString(provider: CultureInfo.InvariantCulture)}, {dblMinLng.ToString(provider: CultureInfo.InvariantCulture)}], [{dblMaxLat.ToString(provider: CultureInfo.InvariantCulture)}, {dblMaxLng.ToString(provider: CultureInfo.InvariantCulture)}]], {curlyOpen}padding: [50, 50]{curlyClose});";
+            return $"map.fitBounds([[{dblMinLat.ToString(provider: CultureInfo.InvariantCulture)}, {dblMinLng.ToString(provider: CultureInfo.InvariantCulture)}], [{dblMaxLat.ToString(provider: CultureInfo.InvariantCulture)}, {dblMaxLng.ToString(provider: CultureInfo.InvariantCulture)}]], {curlyOpen}padding: [50, 50], maxZoom: 18{curlyClose});";
         }
 
         string BuildMapInitialViewScript()
@@ -2880,12 +2934,32 @@ public partial class FrmMainApp : Form
         }
     }
     /// <summary>
-    ///     Handles the tsb_ImportExportGPX_Click event -> shows the FrmImportExportGpx Form
+    ///     Handles the tsb_ImportGPX_Click event -> shows the FrmImportExportGpx Form on its Import tab
     /// </summary>
     /// <param name="sender">Unused</param>
     /// <param name="e">Unused</param>
-    private void tsb_ImportExportGPX_Click(object sender,
-                                           EventArgs e)
+    private void tsb_ImportGPX_Click(object sender,
+                                     EventArgs e)
+    {
+        ShowImportExportFromToolbar(tabName: "tpg_ImportExport_Import");
+    }
+
+    /// <summary>
+    ///     Handles the tsb_ExportGPX_Click event -> shows the FrmImportExportGpx Form on its Export tab
+    /// </summary>
+    /// <param name="sender">Unused</param>
+    /// <param name="e">Unused</param>
+    private void tsb_ExportGPX_Click(object sender,
+                                     EventArgs e)
+    {
+        ShowImportExportFromToolbar(tabName: "tpg_ImportExport_Export");
+    }
+
+    /// <summary>
+    ///     Shows the FrmImportExportGpx Form on the requested tab, provided at least one file is selected.
+    /// </summary>
+    /// <param name="tabName">Name of the TabPage to open: tpg_ImportExport_Import or tpg_ImportExport_Export</param>
+    private void ShowImportExportFromToolbar(string tabName)
     {
         bool validFilesToImport = false;
         foreach (ListViewItem lvi in lvw_FileList.SelectedItems)
@@ -2905,6 +2979,7 @@ public partial class FrmMainApp : Form
             {
                 StartPosition = FormStartPosition.CenterScreen
             };
+            frmImportGpx.SelectTab(tabName: tabName);
             _ = frmImportGpx.ShowDialog();
         }
         else
@@ -3341,10 +3416,18 @@ public partial class FrmMainApp : Form
             _ = hydrationTask.ContinueWith(
                 continuationAction: _ =>
                 {
-                    if (!IsDisposed && !loadToken.IsCancellationRequested)
+                    if (IsDisposed)
+                    {
+                        return;
+                    }
+
+                    if (!loadToken.IsCancellationRequested)
                     {
                         lvw_FileList.ResortAfterHydration();
                     }
+
+                    // The status bar showed the read's progress; this turns it back to "Ready" with the final counts.
+                    FileListViewReadWrite.ListViewCountItemsWithGeoData();
                 },
                 scheduler: TaskScheduler.FromCurrentSynchronizationContext());
 
@@ -3924,10 +4007,46 @@ context: ValueFormatContext.Display));
                 controlName: "FrmSettings"
             )
         };
+        string languageBefore = AppLanguage;
         _ = FrmSettings.ShowDialog();
+
+        if (AppLanguage != languageBefore)
+        {
+            ReapplyLanguage();
+        }
 
         // a settings import may have changed the view mode or thumbnail size
         SyncViewFromSettings();
+    }
+
+    /// <summary>
+    ///     Re-translates the main form after the app language was changed in Settings, so no restart is needed.
+    ///     Dialogs are created fresh each time and look the language up on demand, so only what this form (and the
+    ///     file list) translated once at startup has to be redone.
+    /// </summary>
+    private void ReapplyLanguage()
+    {
+        SuspendLayout();
+        AppStartupAssignLabelsToObjects(atStartup: false);
+        lvw_FileList.RefreshColumnHeaderText();
+        if (_folderTreePanel != null)
+        {
+            _folderTreePanel.Captions = BuildFolderTreeCaptions();
+        }
+
+        ResumeLayout();
+
+        // the map page was built with the old language for its place search; update it in place.
+        try
+        {
+            _ = wbv_MapArea.CoreWebView2?.ExecuteScriptAsync(
+                javaScript:
+                $"if (typeof setSearchTexts === 'function') {{ setSearchTexts({JsonSerializer.Serialize(value: AppLanguage ?? "")}, {MapSearchTextsJson()}); }}");
+        }
+        catch (Exception ex)
+        {
+            Log.Warn(message: $"Could not update the map search language: {ex.Message}");
+        }
     }
 
     /// <summary>
@@ -3993,6 +4112,13 @@ context: ValueFormatContext.Display));
         _ = Process.Start(
             fileName:
             "https://github.com/nemethviktor/GeoTagNinja/issues/new?template=bug_report.md");
+    }
+
+    private void tsb_Donate_Click(object sender, EventArgs e)
+    {
+        _ = Process.Start(
+           fileName:
+           "https://buymeacoffee.com/nemethv");
     }
 
     private void tmi_Help_Donate_BuyMeCoffee_Click(object sender, EventArgs e)

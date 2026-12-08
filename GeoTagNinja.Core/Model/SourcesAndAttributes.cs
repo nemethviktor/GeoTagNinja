@@ -133,7 +133,8 @@ public static class SourcesAndAttributes
                         [
                             "XMP:GPSAltitude",
                             "EXIF:GPSAltitude",
-                            "GPS:GPSAltitude"
+                            "GPS:GPSAltitude",
+                            "Composite:GPSAltitude"
                         ],
                         OutAttributes =
                         [
@@ -155,7 +156,8 @@ public static class SourcesAndAttributes
                         [
                             "XMP:GPSAltitudeRef",
                             "EXIF:GPSAltitudeRef",
-                            "GPS:GPSAltitudeRef"
+                            "GPS:GPSAltitudeRef",
+                            "Composite:GPSAltitudeRef"
                         ],
                         OutAttributes =
                         [
@@ -297,7 +299,8 @@ public static class SourcesAndAttributes
                         [
                             "XMP:GPSLatitude",
                             "EXIF:GPSLatitude",
-                            "GPS:GPSLatitude"
+                            "GPS:GPSLatitude",
+                            "Composite:GPSLatitude"
                         ],
                         OutAttributes =
                         [
@@ -339,7 +342,8 @@ public static class SourcesAndAttributes
                         [
                             "XMP:GPSLongitude",
                             "EXIF:GPSLongitude",
-                            "GPS:GPSLongitude"
+                            "GPS:GPSLongitude",
+                            "Composite:GPSLongitude"
                         ],
                         OutAttributes =
                         [
@@ -687,7 +691,8 @@ public static class SourcesAndAttributes
                         InAttributes =
                         [
                             "XMP:DateTimeOriginal",
-                            "EXIF:DateTimeOriginal"
+                            "EXIF:DateTimeOriginal",
+                            "QuickTime:CreationDate"
                         ],
                         OutAttributes =
                         [
@@ -706,7 +711,8 @@ public static class SourcesAndAttributes
                         InAttributes =
                         [
                             "XMP:CreateDate",
-                            "EXIF:CreateDate"
+                            "EXIF:CreateDate",
+                            "QuickTime:CreateDate"
                         ],
                         OutAttributes =
                         [
@@ -1321,8 +1327,8 @@ public static class SourcesAndAttributes
     ///     Represents a mapping between an element and its attributes in the GeoTagNinja application.
     /// </summary>
     /// <remarks>
-    ///     This struct is used to map an element to its attributes, including input and output attributes, IPTC keywords, XMP
-    ///     subjects, and geodata information.
+    ///     This struct is used to map an element to its attributes, including input and output attributes and geodata
+    ///     information.
     ///     It also contains the order ID for the element and a flag indicating whether the element contains geodata.
     /// </remarks>
     private struct ElementAttributeMapping
@@ -1332,8 +1338,6 @@ public static class SourcesAndAttributes
         public Type TypeOfElement;
         public List<string> InAttributes;
         public List<string> OutAttributes;
-        public List<string> IPTCKeywords;
-        public List<string> XMPSubjects;
         public int OrderID;
         public bool isGeoData;
     }

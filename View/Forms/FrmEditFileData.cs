@@ -46,6 +46,7 @@ public partial class FrmEditFileData : Form
         KeyPreview = true; // send keypress to the Form first
 
         InitializeComponent();
+        FrmHelp.Attach(form: this, topicId: "edit-files");
 
         Log.Trace(message: "InitializeComponent OK");
 
@@ -563,7 +564,6 @@ public partial class FrmEditFileData : Form
                                            DirectoryElement.AttributeVersion maxAttributeVersion)
         {
             string name = dtp.Name; // again, this is for debugging.
-            DateTime directoryElementDateTimeOriginal = default;
             DateTime directoryElementDateTimeMaxVersion = default;
 
             // Update ref ticket #147:
@@ -611,15 +611,16 @@ public partial class FrmEditFileData : Form
 
                 totalShiftedSeconds =
                     ShiftTimeForDateTimePicker(
-                        whatToShift: TimeShiftTypes.TakenDate,
+                        whatToShift: dtp == dtp_CreateDate
+                            ? TimeShiftTypes.CreateDate
+                            : TimeShiftTypes.TakenDate,
                         dirElemFileToModify: directoryElement);
 
-                // if we don't have "orignal", ie the user just added the date (inserted) then try get that.
+                // if we don't have "orignal", ie the user just added the date (inserted) then use the newest version.
                 // it wouldn't be null because that was ascertained when we entered this method.
-                dtp.Value = directoryElementDateTimeOriginalNullable is not null
-                    ? totalShiftedSeconds != 0
-                    ? directoryElementDateTimeOriginal.AddSeconds(value: totalShiftedSeconds)
-                    : directoryElementDateTimeMaxVersion
+                dtp.Value = directoryElementDateTimeOriginalNullable is { } originalDateTime &&
+                            totalShiftedSeconds != 0
+                    ? originalDateTime.AddSeconds(value: totalShiftedSeconds)
                     : directoryElementDateTimeMaxVersion;
 
             }
@@ -1117,7 +1118,13 @@ public partial class FrmEditFileData : Form
         int tzStartInt)
     {
         // cbx_OffsetTime.FindString(TZ, 18) doesn't seem to work so....
-        for (int i = 0; i <= cbx_OffsetTime.Items.Count; i++)
+        if (string.IsNullOrEmpty(value: TZ))
+        {
+            return;
+        }
+
+        // Strictly "<": "<=" read one past the end and threw when no entry matched (#238).
+        for (int i = 0; i < cbx_OffsetTime.Items.Count; i++)
         {
             string cbxText = cbx_OffsetTime.Items[index: i]
                                            .ToString();
@@ -1337,13 +1344,14 @@ public partial class FrmEditFileData : Form
                                 attribute: attribute,
                                 version: DirectoryElement.AttributeVersion
                                                          .Stage1EditFormIntraTabTransferQueue,
-                                context: ValueFormatContext.Display),
+                                context: ValueFormatContext.RoundTrip),
                             version: DirectoryElement.AttributeVersion
                                                      .Stage3ReadyToWrite,
                             isMarkedForDeletion: dirElemFileToModify
                                .IsMarkedForDeletion(attribute: attribute,
                                     version: DirectoryElement.AttributeVersion
-                                                             .Stage1EditFormIntraTabTransferQueue));
+                                                             .Stage1EditFormIntraTabTransferQueue),
+                            context: ValueFormatContext.RoundTrip);
 
                         // remove from Stage1EditFormIntraTabTransferQueue
                         dirElemFileToModify.RemoveAttributeValue(

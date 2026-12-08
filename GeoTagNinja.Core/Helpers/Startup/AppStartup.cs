@@ -119,7 +119,12 @@ internal static class AppStartup
         {
             string lang = ApplicationSettings.DataReadSQLiteSettings(
                 dataTable: HelperVariables.DtHelperDataApplicationSettings, settingTabPage: "tpg_Application",
-                settingId: "cbx_Language") ?? "en"; // default to "en".
+                settingId: "cbx_Language");
+            if (string.IsNullOrEmpty(value: lang))
+            {
+                // Never chosen (a new user): follow Windows if we are translated well enough into its language.
+                lang = LanguageManager.ResolveDefaultLanguage();
+            }
 
             Log.Info(message: $"AppLanguage lang is{lang}");
 
@@ -133,9 +138,9 @@ internal static class AppStartup
                 _ => lang
             };
 
-            CultureInfo cultureInfo = CultureInfo.GetCultureInfo(name: HelperVariables.AppLanguage);
+            CultureInfo cultureInfo = LanguageManager.CultureFor(code: HelperVariables.AppLanguage);
 
-            Thread.CurrentThread.CurrentUICulture = new CultureInfo(name: cultureInfo.ToString());
+            Thread.CurrentThread.CurrentUICulture = new CultureInfo(name: cultureInfo.Name);
 
             Log.Info(message: $"AppLanguage is{HelperVariables.AppLanguage}");
         }
@@ -262,7 +267,8 @@ internal static class AppStartup
             {
                 { "UserSettingArcGisApiKey", "tbx_ARCGIS_APIKey" },
                 { "UserSettingGeoNamesUserName", "tbx_GeoNames_UserName" },
-                { "UserSettingGeoNamesPwd", "tbx_GeoNames_Pwd" }
+                { "UserSettingGeoNamesPwd", "tbx_GeoNames_Pwd" },
+                { "UserSettingFfmpegPath", "tbx_FfmpegPath" }
             },
             [key: "tpg_ImportExport_Import"] = new Dictionary<string, string>
             {
@@ -295,7 +301,8 @@ internal static class AppStartup
                 { "UserSettingShowThumbnails", "ckb_ShowThumbnails" },
                 { "UserSettingRetainMapZoom", "ckb_RetainMapZoom" },
                 { "UserSettingDoNotDownloadAltitude", "ckb_DoNotDownloadAltitude" },
-                { "UserSettingPreserveFileModifiedDate", "ckb_PreserveFileModifiedDate" }
+                { "UserSettingPreserveFileModifiedDate", "ckb_PreserveFileModifiedDate" },
+                { "UserSettingEnableVideoFiles", "ckb_EnableVideoFiles" }
             },
             [key: "tpg_ImportExport_Import"] = new Dictionary<string, string>
             {
@@ -311,7 +318,8 @@ internal static class AppStartup
 
                 { "UserSettingAlwaysRecenterMap", "ckb_AlwaysRecenterMap"},
                 { "UserSettingSyncGeoKeywords", "ckb_SyncGeoKeywords"},
-                { "UserSettingShowChangelogAfterUpdate", "ckb_ShowChangelogAfterUpdate"}
+                { "UserSettingShowChangelogAfterUpdate", "ckb_ShowChangelogAfterUpdate"},
+                { "UserSettingCheckForUpdates", "ckb_CheckForUpdates"}
             }
         };
 

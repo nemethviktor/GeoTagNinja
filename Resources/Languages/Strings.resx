@@ -1686,6 +1686,10 @@ Yes: rename the rest.  No: stop; all files stay as they were.</value>
     <value>About...</value>
     <comment>Open About Box</comment>
   </data>
+  <data name="tmi_Help_Help" xml:space="preserve">
+    <value>Help</value>
+    <comment>Help menu: open the Help window (F1)</comment>
+  </data>
   <data name="tmi_Help_BugReport" xml:space="preserve">
     <value>File a bug report (GitHub)</value>
     <comment>Open Browser to GitHub and file a bug report.</comment>
@@ -1762,8 +1766,11 @@ Yes: rename the rest.  No: stop; all files stay as they were.</value>
   <data name="tsb_GetAllFromWeb" xml:space="preserve">
     <value>Get Toponomy &amp; Altitude info for all of the selected files</value>
   </data>
-  <data name="tsb_ImportExportGPX" xml:space="preserve">
-    <value>Import/Export GPX/JSON Track Files</value>
+  <data name="tsb_ImportGPX" xml:space="preserve">
+    <value>Import GPX/JSON Track Files</value>
+  </data>
+  <data name="tsb_ExportGPX" xml:space="preserve">
+    <value>Export Track File (GPX/KML)</value>
   </data>
   <data name="tsb_OneFolderUp" xml:space="preserve">
     <value>Parent Folder</value>
@@ -2026,6 +2033,10 @@ That said the code _should_ be able to comprehend other layouts. Note if the cli
     <value>Ready</value>
     <comment>The word "Ready"</comment>
   </data>
+  <data name="Generic_ReadingMetadataProgress" xml:space="preserve">
+    <value>Reading metadata: {0} of {1}</value>
+    <comment>Status bar while the background metadata read is running. {0} is the number of files read so far, {1} the number of files in the folder. Shown in place of "Ready".</comment>
+  </data>
   <data name="Generic_Total" xml:space="preserve">
     <value>Total</value>
     <comment>The word "Total"</comment>
@@ -2142,7 +2153,7 @@ That said the code _should_ be able to comprehend other layouts. Note if the cli
   </data>
   <data name="gbx_FavouriteDetails" xml:space="preserve">
     <value>Details</value>
-    <comment>Manage Favourites dialog: heading of the selected favourite&apos;s details</comment>
+    <comment>Manage Favourites dialog: heading of the selected favourite's details</comment>
   </data>
   <data name="gbx_FavouriteAdditionalInfo" xml:space="preserve">
     <value>Additional info</value>
@@ -2162,11 +2173,11 @@ That said the code _should_ be able to comprehend other layouts. Note if the cli
   </data>
   <data name="ckb_FavouriteAutoAssign" xml:space="preserve">
     <value>Auto assign</value>
-    <comment>Manage Favourites dialog: photos inside the radius get this favourite&apos;s location details automatically</comment>
+    <comment>Manage Favourites dialog: photos inside the radius get this favourite's location details automatically</comment>
   </data>
   <data name="ckb_FavouriteSnap" xml:space="preserve">
     <value>Snap images to favourite position</value>
-    <comment>Manage Favourites dialog: auto-assigned photos also take the favourite&apos;s coordinates</comment>
+    <comment>Manage Favourites dialog: auto-assigned photos also take the favourite's coordinates</comment>
   </data>
   <data name="lbl_FavouriteTimeZone" xml:space="preserve">
     <value>Time zone:</value>
@@ -2532,8 +2543,116 @@ That said the code _should_ be able to comprehend other layouts. Note if the cli
     <value>After an update, show what has changed</value>
     <comment>Location: Settings</comment>
   </data>
+  <data name="ckb_CheckForUpdates" xml:space="preserve">
+    <value>Check for updates (once a week)</value>
+    <comment>Location: Settings</comment>
+  </data>
   <data name="mbx_Helper_InfoRemoveGeoDataKeywordsRemain" xml:space="preserve">
     <value>The location data has been removed, but your keywords have not been touched: any place names or "geo:" keywords in them stay as they were. To have them follow location changes, turn on "Keep keywords in step with the location" in Settings.</value>
     <comment>Location: Remove geodata</comment>
+  </data>
+  <data name="tmi_View_FolderTree" xml:space="preserve">
+    <value>Folder tree</value>
+    <comment>View menu: show or hide the folder tree at the left of the window (Ctrl+B)</comment>
+  </data>
+  <data name="lbl_FolderTree_Title" xml:space="preserve">
+    <value>Folders</value>
+    <comment>Title of the folder tree panel</comment>
+  </data>
+  <data name="tsb_FolderTree_Favourites" xml:space="preserve">
+    <value>Favourite folders</value>
+    <comment>Folder tree: tooltip of the star button that opens the favourite folders</comment>
+  </data>
+  <data name="tmi_FolderTree_AddCurrent" xml:space="preserve">
+    <value>Add current folder to favourites</value>
+    <comment>Folder tree: favourites menu entry</comment>
+  </data>
+  <data name="tmi_FolderTree_RemoveCurrent" xml:space="preserve">
+    <value>Remove current folder from favourites</value>
+    <comment>Folder tree: favourites menu entry</comment>
+  </data>
+  <data name="tmi_FolderTree_NoFavourites" xml:space="preserve">
+    <value>(no favourite folders yet)</value>
+    <comment>Folder tree: shown in the favourites menu when it is empty</comment>
+  </data>
+  <data name="tsb_FolderTree_Refresh" xml:space="preserve">
+    <value>Refresh the folder tree</value>
+    <comment>Folder tree: tooltip of the refresh button</comment>
+  </data>
+  <data name="tsb_FolderTree_Hide" xml:space="preserve">
+    <value>Hide the folder tree (Ctrl+B)</value>
+    <comment>Folder tree: tooltip of the close button</comment>
+  </data>
+  <data name="cmi_FolderTree_AddThis" xml:space="preserve">
+    <value>Add to favourites</value>
+    <comment>Folder tree: right-click menu on a folder</comment>
+  </data>
+  <data name="cmi_FolderTree_RemoveThis" xml:space="preserve">
+    <value>Remove from favourites</value>
+    <comment>Folder tree: right-click menu on a folder</comment>
+  </data>
+  <data name="tsb_Donate" xml:space="preserve">
+    <value>BuyMeACoffee (donate, opens in browser)</value>
+    <comment>Donate button in the main menu</comment>
+  </data>
+  <data name="ckb_EnableVideoFiles" xml:space="preserve">
+    <value>Show video files (experimental)</value>
+    <comment>Settings: shows MP4/MOV etc. in the file list. Experimental, read-only for now</comment>
+  </data>
+  <data name="mbx_Helper_WarningVideoExperimental" xml:space="preserve">
+    <value>Video support is experimental. Video files can be read (their location and date are shown), and their location and descriptive details (title, caption, keywords, place names, rating) can be saved, but dates can&apos;t be saved yet. Reopen the folder to see the video files.</value>
+    <comment>Shown when the user ticks the video option in Settings</comment>
+  </data>
+  <data name="mbx_Helper_WarningVideoNotWritable" xml:space="preserve">
+    <value>Dates and some other details can&apos;t be saved to video files yet, so those changes were not written. Everything else was saved.</value>
+    <comment>Shown after a save that included video files, which are skipped</comment>
+  </data>
+  <data name="lbl_FfmpegPath" xml:space="preserve">
+    <value>Path to ffmpeg (optional, for video previews)</value>
+    <comment>Settings: where ffmpeg is, so video files can get a preview picture</comment>
+  </data>
+  <data name="btn_FfmpegBrowse" xml:space="preserve">
+    <value>Browse...</value>
+    <comment>Settings: browse for the ffmpeg program</comment>
+  </data>
+  <data name="mbx_UpgradeNotice_ArcGisKeyNoLongerNeeded" xml:space="preserve">
+    <value>The map&apos;s search box no longer needs an ArcGIS API key.
+
+It now looks places up with GeoNames (using the username from your Settings), then Photon, then Nominatim, so there is nothing to register for it any more. A key you saved earlier is no longer used.</value>
+    <comment>One-off message after an upgrade (shown in the app's language)</comment>
+  </data>
+  <data name="mbx_UpgradeNotice_NewLanguage" xml:space="preserve">
+    <value>GeoTagNinja is now available in {0}, the language your Windows is set to.
+
+To use it, open Settings, pick it in the Language list and restart the app. The translations are first drafts, so corrections are welcome (see the readme for how to help). If you prefer English, there is nothing to do.</value>
+    <comment>One-off message after an upgrade, for users still on English whose Windows is set to a language the app now has. {0} = that language's name. Shown in that language.</comment>
+  </data>
+  <data name="lbl_MapSearch_Placeholder" xml:space="preserve">
+    <value>Enter an address or place e.g. 1 York St</value>
+    <comment>Text in the map's place-search box (map.html). Refer to the English for translation pls.</comment>
+  </data>
+  <data name="lbl_MapSearch_Searching" xml:space="preserve">
+    <value>Searching...</value>
+    <comment>Text in the map's place-search box (map.html). Refer to the English for translation pls.</comment>
+  </data>
+  <data name="lbl_MapSearch_NoResults" xml:space="preserve">
+    <value>No results found.</value>
+    <comment>Text in the map's place-search box (map.html). Refer to the English for translation pls.</comment>
+  </data>
+  <data name="lbl_MapSearch_NoSuggestions" xml:space="preserve">
+    <value>No suggestions - press Enter to search more widely.</value>
+    <comment>Text in the map's place-search box (map.html). Refer to the English for translation pls.</comment>
+  </data>
+  <data name="mbx_FrmImportExportGpx_PositionsFound" xml:space="preserve">
+    <value>{0} positions have been found.</value>
+    <comment>Location: Import/Export GPX. {0} is the number of positions found</comment>
+  </data>
+  <data name="Generic_Review" xml:space="preserve">
+    <value>Review</value>
+    <comment>Location: button, review what an import would change</comment>
+  </data>
+  <data name="Generic_Apply" xml:space="preserve">
+    <value>Apply</value>
+    <comment>Location: button</comment>
   </data>
 </root>

@@ -141,6 +141,13 @@ internal static class HelperVariables
     /// </summary>
     internal static bool UserSettingShowChangelogAfterUpdate = true;
 
+    /// <summary>
+    ///     The user's "Check for updates" choice: on (the default) checks for a newer GeoTagNinja and ExifTool at most
+    ///     once a week, off never does. Do not read it directly to decide whether to go online: ask
+    ///     <c>UpdateCheckPolicy.IsEnabled</c>, which also applies the (not yet armed) Windows 7 override.
+    /// </summary>
+    internal static bool UserSettingCheckForUpdates = true;
+
     internal static bool UserSettingDoNotDownloadAltitude = false;
 
     /// <summary>
@@ -148,6 +155,17 @@ internal static class HelperVariables
     ///     stamping it with the time of the save. Off by default.
     /// </summary>
     internal static bool UserSettingPreserveFileModifiedDate = false;
+
+    /// <summary>
+    ///     Whether video files (MP4, MOV, ...) are listed. Experimental and read-only for now, so off unless the user asks.
+    /// </summary>
+    internal static bool UserSettingEnableVideoFiles = false;
+
+    /// <summary>
+    ///     Where ffmpeg is (the file, or the folder holding it), so video files can get a preview picture. Blank, or not a
+    ///     working ffmpeg, means the platform's own thumbnail is used instead (see <see cref="Exif.VideoFrameProvider" />).
+    /// </summary>
+    internal static string UserSettingFfmpegPath = "";
 
     internal static bool UserSettingImportGPXUseParticularTimeZone;
     internal static bool UserSettingImportGPXUseDST;

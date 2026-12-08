@@ -38,7 +38,7 @@ There is a "short" (15 mins) demo on [YouTube](https://youtu.be/ulP1ZG7mH-I) if 
 
 - Windows 7+ x64 is needed. As I mentioned in the Roadmap support for Win7 will end in early 2027; existing compatible builds will be retained on GitHub.
 - **IMPORTANT:** You'll need a GeoNames username and password to use toponym search (the username is also used first by the map's search box). Register for free [here](https://www.geonames.org/)
-    - Copypaste from above: I've been told that by default the GeoNames API usage is disabled for (some?) new accounts. In that case you have to activate the free web service ---> After registering and clicking the link in the activation email, you still need to activate your account for using web services. To do so, go to your `Manage Account` page [ [http://www.geonames.org/manageaccount](http://www.geonames.org/manageaccount) ] make sure your email shows up correctly. From here, click the `Free Webservice` activation link.
+    - Copypaste from below: I've been told that by default the GeoNames API usage is disabled for (some?) new accounts. In that case you have to activate the free web service ---> After registering and clicking the link in the activation email, you still need to activate your account for using web services. To do so, go to your `Manage Account` page [ [http://www.geonames.org/manageaccount](http://www.geonames.org/manageaccount) ] make sure your email shows up correctly. From here, click the `Free Webservice` activation link.
 - The map's search box no longer needs registration of its own. It tries [GeoNames](https://www.geonames.org/) first (using the username you've entered in `Settings`, place names only), then [Photon](https://photon.komoot.io/) (OpenStreetMap data, suggestions as you type), and finally [Nominatim](https://nominatim.openstreetmap.org/) (OpenStreetMap data, only when you press Enter). Street addresses are found by Photon and Nominatim. The old ArcGIS API key is no longer needed or offered in `Settings`.
 - WebView2 is required but should come with your OS most likely. If not, get it from [here](https://go.microsoft.com/fwlink/p/?LinkId=2124703)
 
@@ -59,20 +59,20 @@ There is a "short" (15 mins) demo on [YouTube](https://youtu.be/ulP1ZG7mH-I) if 
 - Batch Rename (`Ctrl+Shift+R`): rename, move or copy many files at once from a pattern (folder name, text, sequence number, dates, metadata, find-and-replace), with presets, a preview and XMP sidecars following along
 - Remove all geodata from files in one go
 - Flat Mode: load all subfolders of the current folder at once
-- Thumbnail View (switch from the `View` menu at any time; resize with `Ctrl` + mouse wheel, the slider or the menu), plus previews for common image types including RAW, HEIC, PNG and WEBP
+- Thumbnail View (switch from the `View` menu at any time; resize with `Ctrl` + mouse wheel, the slider or the menu), plus previews for common image types including RAW, HEIC, PNG and WEBP. Video files (MP4, MOV, ...) can be listed, their location and dates read, and their location and descriptive details (title, caption, keywords, place names...) saved, with the experimental `Show video files` setting
+- Folder tree at the left of the main window (`Ctrl+B`) with favourite folders, `Edit File(s)` tabs for categories/keywords, source/description and contact details, templates, and Manage Favourites with radius, auto-assign and snap
+- Also opens `AVIF`, `CRW`, `CRM`, `PSD` and `PSB` files
 - Streaming folder load with progress on the taskbar button; loading a folder can be cancelled
 - Dark Mode (including a dark map option) and a choice of map layers
 - Optionally leave a file's modified date untouched when saving (`Settings`), so a photo keeps showing when it was taken rather than when its location was added
+- Built-in Help (`F1`): getting started, every main feature and a keyboard-shortcut list, opening at the right topic from each dialog
 - Export and import Settings and Custom Rules
-- Translatable via Weblate; currently available in several languages (see [Translation Progress](#translation-progress))
-- Automatic ExifTool updates and in-app update checks; the update prompt shows what has changed since your version, and after an update the new entries are shown once (switch off in Settings)
+- Translatable via Weblate; available in about 25 languages, the machine-made ones awaiting a human check (see [Translations](#translations,-contributions-&-pull-requests) and [Translation Progress](#translation-progress))
+- Automatic ExifTool updates and in-app update checks; the update prompt shows what has changed since your version, and after an update the new entries are shown once; both can be switched off in Settings
 
 ### Upcoming Features & Changes:
 
-The following are changes that are in the `master` branch but haven't been built as part of a release yet:
-
-- `Thumbnail View` has moved from `Settings` to the new `View` menu (`View` > `Details` / `Thumbnails`; your previous choice carries over) and can be switched at any time without restarting. The thumbnail size can be changed with `Ctrl` + mouse wheel, the slider under the list, or `View` > `Thumbnail Size`. Thumbnails are now generated in the background (the ones you can see first), are no longer slow on RAW files, and are remembered between sessions in `thumbnailcache.sqlite` in the Roaming folder (it is safe to delete). In Thumbnail View you can sort from `View` > `Sort By`, rename with `F2`, drag a rectangle over empty space to select several pictures, and right-click (or `Shift`+`F10`) for the usual actions; there are no column headers, so filtering by column is `Details` only.
-- `Edit File(s)` has three new tabs ported from the old GeoSetter-style dialog: `Categories/Keywords`, `Source/Description` and `Contact` (artist, credit, copyright, caption, headline, byline, creator address/phone/e-mail/URL and so on). The `...` button beside most text fields offers `Insert from`/`Copy to` another field, `Copy Selection to Categories/Keywords` the most recently used values of that field, and `Forget a Remembered Item` to drop a typo or test entry from that list. `Load from Template...`, `Save as Template...` and `Load from Image...` (under the tabs) move a chosen set of values between the photo, a saved template and another image; dates and the time zone are unticked by default. The `Location` tab also gained the coordinates as degrees-minutes-seconds, `Image Direction` (with a compass), `Dest. Latitude`/`Dest. Longitude` and `Get from Web` for the altitude.
+Nothing yet: everything in `master` is in the latest release (Build 9823). See [`changelog.md`](changelog.md) for what each release brought.
 
 ## Parameters
 
@@ -133,7 +133,7 @@ Things to note:
 
 If you want to build the project, Visual Studio is the most straightforward option. That said, the main project can also be built from VS Code.
 
-There are 2 parts to the project. One is the "main" app, the other is the installer. The installer is a Visual Studio Installer Projects (`.vdproj`) project in `GeoTagNinja_Setup/`, part of `GeoTagNinja.sln`. It needs the "Microsoft Visual Studio Installer Projects" extension, and MSBuild can't build it, so build it from the VS IDE (Release). It packages the Release build output, and some of its source paths are absolute (`C:\Users\<you>\AppData\Local\build\...`), so on another machine re-point those in the IDE. The `.msi` it produces is git-ignored.
+There are 2 parts to the project. One is the "main" app, the other is the installer. The installer is a [WiX](https://wixtoolset.org) v7 project (`GeoTagNinja.Setup.wixproj`, with `Package.wxs` and `Files.wxs`) in `GeoTagNinja.Setup/`, kept out of `GeoTagNinja.sln`. It builds from the command line (double-click `build-installer.bat` in the repo root, or `powershell -File .vscode\msbuild.ps1 -Action Installer`, or the `Build installer` VS Code task): a Release build of the app and the tests, then the installer, and the `.msi` lands in `%LOCALAPPDATA%\build\GeoTagNinja\GeoTagNinja.Setup\bin\x64\Release\GeoTagNinja_Setup.msi` (git-ignored). It packages the Release output by wildcard, so a new DLL or translation needs no installer edit.; the project file accepts its EULA (`<AcceptEula>wix7</AcceptEula>`). The installer's `UpgradeCode` (in `Package.wxs`) is what makes a new release replace an older install, including ones made by the old Visual Studio Installer Projects setup, so it must never change.
 
 For the "main" project you should be okay without anything separate once the proper toolchain is installed. This repo is an older-style .NET Framework 4.8 WinForms project, so VS Code is fine as an editor/task runner but it still relies on the Visual Studio/MSBuild toolchain underneath.
 
@@ -150,12 +150,13 @@ The repo includes VS Code workspace files under `.vscode/` for the main app:
 - `Run GeoTagNinja (Debug x64)`
 - `Run GeoTagNinja Avalonia pre-release (Debug x64)` (builds the solution, then starts the Avalonia exe from `%LOCALAPPDATA%\build\GeoTagNinja\GeoTagNinja.Avalonia\`)
 - `Test GeoTagNinja` (runs the NUnit tests against the Debug build)
+- `Build installer (Release x64 + MSI)` (Release solution build and tests, then the WiX installer)
 
 `GeoTagNinja.Avalonia/` is the in-progress Avalonia rewrite (modern .NET, `net10.0-windows`, Windows 10 and 11). It builds as part of the same solution build. It is a pre-release effort and the WinForms app stays the main app for now. Avalonia itself is MIT and needs no licence key.
 
 The tasks call `.vscode\msbuild.ps1`, which finds MSBuild through `vswhere`. F5 launches the exe from `%LOCALAPPDATA%\build\GeoTagNinja\`.
 
-`GeoTagNinja_Setup/` (the installer) is deliberately **not** part of the VS Code workflow. It is a Visual Studio Installer Projects `.vdproj`, which MSBuild skips with warning `MSB4078` (harmless, it appears in every solution build) and which only builds from the Visual Studio IDE. The `.vscode` tasks build, run and test the app only.
+`GeoTagNinja.Setup/` (the WiX installer) is deliberately not in `GeoTagNinja.sln`: Visual Studio can only open a `.wixproj` with the (free) FireGiant HeatWave extension, so the project is built from the command line instead. Edit its `.wxs` files as plain text.
 
 ### Tests
 
@@ -169,7 +170,14 @@ There is currently no preset release cycle. I don't expect one to happen in a sy
 
 ## Translations, Contributions & Pull Requests
 
-The project is now available for translation via [Weblate](https://hosted.weblate.org/engage/geotagninja/) - any translations and new additions (new languages) will sync to the project and be included in future builds.
+GeoTagNinja is translated via [Weblate](https://hosted.weblate.org/engage/geotagninja/). Anything you translate or correct there syncs to the project and is included in future builds, and a new language you add on Weblate will appear in the app once it has been translated.
+
+**How the translations are made.** Before this was set up, most of the non-English translations were incomplete and often very rough, and I can't write or check most of these languages myself. So for roughly the 30 most widely spoken languages (plus a few I've been asked for) every string that nobody has translated yet has been filled in with an LLM-made first draft, and new or changed English text gets the same treatment. Those drafts are **a starting point, not a finished translation**: they are checked mechanically (placeholders such as `{0}`, line breaks, `&&`) but not for wording. Please do check them, and correct anything that reads oddly, uses the wrong term or is plain wrong.
+
+- **A translation that a person has written is never overwritten.** The drafts only fill gaps. If a Weblate translator has chosen a rendering (for example, translating a brand name that I would have left alone), it stays, unless the English text behind it changes.
+- **Not on the list?** Languages outside the most widely spoken ones are left to Weblate; add yours there and it will show up in the app.
+- **Which language you get.** A new user starts in their Windows display language if the app is at least 80% translated into it, otherwise in English. The choice in `Settings` always wins, and nothing is stored until you make one.
+- Arabic, Persian and Urdu are translated, but the windows are not (yet) mirrored for right-to-left reading.
 
 As for code updates, I'm generally happy for anyone competent to add pull requests but I don't always sync the commits as they come with GitHub until there is an actual release - it's therefore possible that my local commits are lightyears away from the public ones. If you'd like to do a pull request, drop a message/open a ticket first please and we can sync the details.
 

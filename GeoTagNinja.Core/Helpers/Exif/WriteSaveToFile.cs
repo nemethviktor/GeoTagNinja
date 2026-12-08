@@ -42,6 +42,7 @@ internal static class WriteSaveToFile
 
         bool failWriteNothingEnabled = false;
         bool queueWasEmpty = true;
+        bool skippedVideoFile = false;
 
         UiServices.SetTaskbarProgress(state: UiTaskbarProgress.Indeterminate);
         string exifArgsForOriginalFile = "";
@@ -59,6 +60,29 @@ internal static class WriteSaveToFile
                 string folderNameToWrite = Path.GetDirectoryName(path: dirElemFileToModify.FileNameWithPath);
                 if (File.Exists(path: fileNameWithPath))
                 {
+                    // A video has no EXIF block: ExifTool drops the GPS tags written for photos and still reports
+                    // success. Only its location is written, as the QuickTime location atoms players read
+                    // (VideoLocationArguments); other staged changes to it are not written and the user is told. A video
+                    // with nothing to write is skipped before any argument is built, and its edits stay staged.
+                    List<string> videoLocationLines = null;
+                    if (SupportedFileExtensions.IsVideoFile(fileNameOrExtension: fileNameWithoutPath))
+                    {
+                        VideoLocationArguments.Plan videoPlan = VideoLocationArguments.PlanFor(element: dirElemFileToModify, useImperial: HelperVariables.UserSettingUseImperial);
+                        if (videoPlan.HasOtherEdits)
+                        {
+                            skippedVideoFile = true;
+                        }
+
+                        if (!videoPlan.HasWritableEdit)
+                        {
+                            Log.Warn(message: $"{fileNameWithPath} - nothing writable staged for this video (only its location and XMP metadata can be written). Skipped.");
+                            skippedVideoFile = true;
+                            continue;
+                        }
+
+                        videoLocationLines = videoPlan.Lines;
+                    }
+
                     exifArgsForOriginalFile = "";
                     exifArgsForSidecar = "";
                     string fileExtension = Path.GetExtension(path: fileNameWithoutPath)
@@ -133,11 +157,12 @@ internal static class WriteSaveToFile
                             exifArgsForSidecar: ref exifArgsForSidecar);
                     }
 
-                    // this is re issue #159 and blocking certain warnings from cropping up
-                    // -api
-                    UpdateArgsFile(argfileToUpdate: ArgfileToUpdate.Orig, whatText: "-api",
-                        exifArgsForOriginalFile: ref exifArgsForOriginalFile,
-                        exifArgsForSidecar: ref exifArgsForSidecar);
+                    // (No "-api" line here. #159 added "-api" followed by a "NoWarning=(...)" line to hide harmless ExifTool
+                    // warnings; #165 moved that filtering to the app (ExifToolOperator.ignoreExifToolWarningsList) and deleted the
+                    // second line but left the first. A bare "-api" makes ExifTool take the NEXT argument as an API option name
+                    // and drop it, so the first tag line of every write was lost: masked for a photo (the first line is a GPS
+                    // latitude that is written again under another name), but a video's location would lose one of its two
+                    // atoms.)
 
                     UpdateArgsFile(argfileToUpdate: ArgfileToUpdate.SideCar, whatText: Path.Combine(
                             path1: folderNameToWrite, path2:
@@ -219,6 +244,16 @@ internal static class WriteSaveToFile
                         bool deleteTagAlreadyAdded = false;
 
                         // add tags to argsFile
+                        if (videoLocationLines != null)
+                        {
+                            foreach (string videoLine in videoLocationLines)
+                            {
+                                UpdateArgsFile(argfileToUpdate: ArgfileToUpdate.Orig, whatText: videoLine,
+                                    exifArgsForOriginalFile: ref exifArgsForOriginalFile,
+                                    exifArgsForSidecar: ref exifArgsForSidecar);
+                            }
+                        }
+
                         foreach (DataRow dataRow in dtFileWriteQueue.Rows)
                         {
                             string settingId = dataRow[columnName: "settingId"]
@@ -242,6 +277,18 @@ internal static class WriteSaveToFile
                             catch
                             {
                                 // ignore.
+                            }
+
+                            // A video: its location is written above; of the rest only what can go into its XMP (see
+                            // VideoLocationArguments), and only those tags, as ExifTool drops the IPTC/EXIF ones for a video.
+                            if (videoLocationLines != null)
+                            {
+                                if (!VideoLocationArguments.IsXmpWritable(attribute: attribute))
+                                {
+                                    continue;
+                                }
+
+                                orderedTags = VideoLocationArguments.XmpTagsOnly(tags: orderedTags);
                             }
 
                             Log.Trace(message: $"{fileNameWithPath} - {settingId}: {settingValue}");
@@ -548,11 +595,10 @@ internal static class WriteSaveToFile
             Log.Info(message: "Starting ExifTool.");
             ///////////////
 
-            await ExifToolOperator.RunExifTool(exiftoolCmd: exiftoolCmd,
-                                                         initiator: ExifToolInititators.ExifWriteExifToFile,
-                                                         processOriginalFile: processOriginalFile,
-                                                         writeXmpSideCar: writeXMPSideCar
-            );
+            await RunWriteWithRetry(argsFile: argsFile,
+                                    exiftoolCmd: exiftoolCmd,
+                                    processOriginalFile: processOriginalFile,
+                                    writeXMPSideCar: writeXMPSideCar);
         }
         else if (!queueWasEmpty)
         {
@@ -564,7 +610,7 @@ internal static class WriteSaveToFile
                 icon: UiMessageIcon.Warning,
                 buttons: UiMessageButtons.OK);
         }
-        else
+        else if (!skippedVideoFile)
         {
             Log.Info(message: "Queue was empty. Nothing Written.");
             UiServices.ShowMessageBox(
@@ -575,10 +621,139 @@ internal static class WriteSaveToFile
                 buttons: UiMessageButtons.OK);
         }
 
+        if (skippedVideoFile)
+        {
+            UiServices.ShowMessageBox(
+                message: HelperControlAndMessageBoxHandling.ReturnControlText(
+                    controlName: "mbx_Helper_WarningVideoNotWritable",
+                    fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.MessageBox),
+                icon: UiMessageIcon.Warning,
+                buttons: UiMessageButtons.OK);
+        }
+
         ///////////////
         UiServices.SetTaskbarProgress(state: UiTaskbarProgress.NoProgress);
         UiServices.SetStatusText(text: $"{HelperControlAndMessageBoxHandling.ReturnControlText("Generic_Ready", HelperControlAndMessageBoxHandling.FakeControlTypes.Generic)}.");
         FileLocking.FilesAreBeingSaved = false;
+    }
+
+    private const int MaxQuietRetryPasses = 20;
+    private const int MaxPassesWithoutProgress = 3;
+    private const int RetryDelayMilliseconds = 1000;
+
+    /// <summary>
+    ///     Runs the write argfile through ExifTool. Cloud-backed folders (Proton Drive, #237) can make files vanish
+    ///     for a moment after a neighbour was written, so ExifTool answers "File not found" for files that exist and
+    ///     only about one file per run gets saved. The files reported missing are therefore retried quietly, after a
+    ///     short pause, for as long as each pass makes progress. Whatever is still failing then gets a final run that
+    ///     shows ExifTool's messages as usual, so a genuinely missing file is still reported (just a few seconds later).
+    /// </summary>
+    private static async Task RunWriteWithRetry(string argsFile,
+                                                string exiftoolCmd,
+                                                bool processOriginalFile,
+                                                bool writeXMPSideCar)
+    {
+        List<List<string>> blocks = ReadArgBlocks(argsFile: argsFile);
+        HashSet<string> missingFiles = new(comparer: StringComparer.OrdinalIgnoreCase);
+        int passesWithoutProgress = 0;
+        int previousMissingCount = int.MaxValue;
+
+        for (int pass = 0; pass < MaxQuietRetryPasses; pass++)
+        {
+            missingFiles.Clear();
+            await ExifToolOperator.RunExifTool(exiftoolCmd: exiftoolCmd,
+                                               initiator: ExifToolInititators.ExifWriteExifToFile,
+                                               processOriginalFile: processOriginalFile,
+                                               writeXmpSideCar: writeXMPSideCar,
+                                               missingFiles: missingFiles);
+
+            if (missingFiles.Count == 0)
+            {
+                return;
+            }
+
+            passesWithoutProgress = missingFiles.Count < previousMissingCount ? 0 : passesWithoutProgress + 1;
+            previousMissingCount = missingFiles.Count;
+            Log.Info(message: $"Pass {pass + 1}: {missingFiles.Count} file(s) reported as not found ({string.Join(separator: ", ", values: missingFiles)}).");
+
+            if (passesWithoutProgress >= MaxPassesWithoutProgress)
+            {
+                break;
+            }
+
+            // keep only the blocks of the files that failed
+            blocks = blocks.Where(predicate: block => missingFiles.Contains(item: ExifToolOperator.NormaliseArgPath(path: block[index: 0])))
+                           .ToList();
+            if (blocks.Count == 0)
+            {
+                // ExifTool named something that is not one of ours; nothing to retry, so don't hide it.
+                break;
+            }
+
+            WriteArgBlocks(argsFile: argsFile, blocks: blocks);
+            await Task.Delay(millisecondsDelay: RetryDelayMilliseconds);
+        }
+
+        // Last go, loud: shows the user whatever still cannot be written.
+        if (missingFiles.Count > 0)
+        {
+            List<List<string>> remaining = blocks.Where(predicate: block => missingFiles.Contains(item: ExifToolOperator.NormaliseArgPath(path: block[index: 0])))
+                                                 .ToList();
+            if (remaining.Count > 0)
+            {
+                WriteArgBlocks(argsFile: argsFile, blocks: remaining);
+            }
+
+            await ExifToolOperator.RunExifTool(exiftoolCmd: exiftoolCmd,
+                                               initiator: ExifToolInititators.ExifWriteExifToFile,
+                                               processOriginalFile: processOriginalFile,
+                                               writeXmpSideCar: writeXMPSideCar);
+        }
+    }
+
+    /// <summary>
+    ///     Splits the argfile into one block per ExifTool command (a block ends at its "-execute" line). The first line
+    ///     of a block is the file path it applies to.
+    /// </summary>
+    private static List<List<string>> ReadArgBlocks(string argsFile)
+    {
+        List<List<string>> blocks = [];
+        List<string> current = [];
+        foreach (string line in File.ReadAllLines(path: argsFile, encoding: Encoding.UTF8))
+        {
+            if (line == "-execute")
+            {
+                if (current.Count > 0)
+                {
+                    blocks.Add(item: current);
+                }
+
+                current = [];
+            }
+            else if (line.Length > 0)
+            {
+                current.Add(item: line);
+            }
+        }
+
+        return blocks;
+    }
+
+    private static void WriteArgBlocks(string argsFile,
+                                       List<List<string>> blocks)
+    {
+        StringBuilder sb = new();
+        foreach (List<string> block in blocks)
+        {
+            foreach (string line in block)
+            {
+                _ = sb.Append(value: line).Append(value: Environment.NewLine);
+            }
+
+            _ = sb.Append(value: "-execute").Append(value: Environment.NewLine);
+        }
+
+        File.WriteAllText(path: argsFile, contents: sb.ToString(), encoding: Encoding.UTF8);
     }
 
     /// <summary>

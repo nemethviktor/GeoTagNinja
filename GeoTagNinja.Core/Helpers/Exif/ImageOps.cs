@@ -76,7 +76,8 @@ internal static class ImageOps
             colorType: SKColorType.Bgra8888, alphaType: SKAlphaType.Premul));
         using SKCanvas canvas = new(bitmap: oriented);
         canvas.SetMatrix(matrix: matrix);
-        canvas.DrawBitmap(bitmap: bitmap, x: 0, y: 0);
+        // Flips and quarter turns only, so nearest-neighbour sampling copies every pixel exactly.
+        canvas.DrawBitmap(bitmap: bitmap, x: 0, y: 0, sampling: new SKSamplingOptions());
         return oriented;
     }
 

@@ -14,6 +14,14 @@
     <AssemblyName>GeoTagNinja.Core</AssemblyName>
     <RootNamespace>GeoTagNinja</RootNamespace>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <!-- Same auto-incrementing scheme as the exe (Properties\AssemblyInfo.cs). It must not stay at 1.0.0.0: the MSI only
+         replaces an installed DLL with a higher version, so a Core rebuilt at 1.0.0.0 was never installed over the old
+         one and the new exe then failed with "Could not load type" against the stale Core. Deterministic=false is what
+         lets the wildcard resolve. FileVersion is left to the compiler (= AssemblyVersion): the SDK would otherwise
+         stamp a fixed 1.0.0.0 file version, which is what the installer compares. -->
+    <Deterministic>false</Deterministic>
+    <AssemblyVersion>1.19.*</AssemblyVersion>
+    <GenerateAssemblyFileVersionAttribute>false</GenerateAssemblyFileVersionAttribute>
   </PropertyGroup>
 
   <!-- Strings.resx and its translations stay at Resources/Languages in the repo root, where Weblate expects them.
@@ -21,6 +29,8 @@
   <ItemGroup>
     <Compile Include="..\Resources\Languages\Strings.Designer.cs" Link="Resources\Languages\Strings.Designer.cs" />
     <EmbeddedResource Include="..\Resources\Languages\Strings*.resx" Link="Resources\Languages\%(Filename)%(Extension)" />
+    <!-- The text of the in-app Help (F1); see Helpers/Help/HelpContent.cs. -->
+    <EmbeddedResource Include="Helpers\Help\help.md" LogicalName="GeoTagNinja.Helpers.Help.help.md" />
   </ItemGroup>
 
   <ItemGroup>
@@ -30,17 +40,17 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="CsvHelper" Version="33.1.0" />
-    <PackageReference Include="Magick.NET-Q16-OpenMP-x64" Version="15.0.0" />
+    <PackageReference Include="CsvHelper" Version="34.1.0" />
+    <PackageReference Include="Magick.NET-Q16-OpenMP-x64" Version="15.1.1" />
     <PackageReference Include="Markdig" Version="1.6.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="NLog" Version="6.2.2" />
     <PackageReference Include="RestSharp" Version="114.1.0" />
     <PackageReference Include="Sdcb.LibRaw" Version="0.21.1.7" />
     <PackageReference Include="Sdcb.LibRaw.runtime.win64" Version="0.21.1" />
-    <PackageReference Include="SkiaSharp" Version="3.119.4" />
+    <PackageReference Include="SkiaSharp" Version="4.159.0" />
     <PackageReference Include="System.Data.SQLite" Version="2.0.4" />
-    <PackageReference Include="System.IO.Hashing" Version="10.0.13" />
+    <PackageReference Include="System.IO.Hashing" Version="11.0.0" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
@@ -50,8 +60,8 @@
     <Reference Include="System.Web" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Xml.Linq" />
-    <PackageReference Include="System.Text.Json" Version="10.0.13" />
-    <PackageReference Include="System.Collections.Immutable" Version="10.0.13" />
+    <PackageReference Include="System.Text.Json" Version="11.0.0" />
+    <PackageReference Include="System.Collections.Immutable" Version="11.0.0" />
     <PackageReference Include="Microsoft.Bcl.HashCode" Version="6.0.0" />
     <PackageReference Include="System.ValueTuple" Version="4.6.2" />
   </ItemGroup>

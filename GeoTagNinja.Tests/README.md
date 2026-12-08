@@ -45,10 +45,11 @@ the move to PackageReference, NuGet needs that spelled out. Don't remove it.
 
 ## What they cover, and why
 
-Every value-handling fixture is a `[TestFixtureSource]` over a dozen or so cultures — `en-US`, `en-GB`,
-`en-AU`, `en-IN`, `es-AR`, `hu-HU` , `fi-FI`, `ar-SA`, `ar-EG`, `de-CH`, `fr-FR`, `ja-JP`, `th-TH`,— so each test runs once per locale. The set is chosen
-in `Cultures.cs` to break every assumption the code has historically made: month-first vs day-first
-vs year-first dates, dot vs comma decimals, and lakh vs thousand grouping plus some fancy cultures.
+Every value-handling fixture is a `[TestFixtureSource]` over the seven cultures in `Cultures.cs` — `en-US`, `en-GB`,
+`es-AR`, `fi-FI`, `ja-JP`, `ar-SA`, `th-TH` — so each test runs once per locale. They are chosen to break every assumption
+the code has historically made: month-first vs day-first vs year-first dates, dot vs comma decimals, non-breaking-space
+grouping, Arabic digits and the Buddhist year. (There used to be thirteen; the extra six never caught anything the seven
+did not.) Logic that cannot depend on the locale does not use the matrix.
 
 | Fixture | Guards against |
 | --- | --- |
@@ -58,6 +59,11 @@ vs year-first dates, dot vs comma decimals, and lakh vs thousand grouping plus s
 | `TagTransformationTests` | The per-tag clean-up of raw ExifTool output — rationals, units, the "35 mm equivalent" phrasing. |
 | `FavouriteMatcherTests` (and `FavouriteGroupingTests`) | Deciding which favourite a photo is in: distance, the south/west sign convention, nearest-wins, and a favourite's text position being read the same under every locale. Wrong here means photos relabelled (or, with Snap, moved) to the wrong place. |
 | `ReadPipelineParityTests` | The track-file reader drifting away from the file reader again. They were separate implementations of the same transformations until they were merged; these assert both entry points give the same typed values for the same tags. |
+| `VideoTagTests` | Video clips: the location and dates read from the QuickTime tags ExifTool reports (Samsung and iPhone-style clips, a zero create date, photo tags still winning), the video extension helper, and that the folder scan only sees video when the setting is on. |
+| `VideoFrameProviderTests` | Which ffmpeg the Settings path points at (a file, a folder, quoted, missing, junk characters), that a file that is not ffmpeg is not taken for one, and the fallback order (invalid ffmpeg to the platform thumbnail to nothing). No ffmpeg is run. |
+| `VideoLocationArgumentsTests` | The ExifTool arguments for a video's location: the `lat, lon[, alt]` text is invariant in every locale, both QuickTime atoms are written, a coordinate not staged is kept from the file, imperial altitude goes in as metres, a removed value is not resurrected, removal clears everything, which attributes can go into a video's XMP (and that only their XMP tags are kept), and dates and EXIF-only values are flagged instead of written. |
+| `InstallerLanguageCoverageTests` | The WiX installer's `Files.wxs` losing the `**\GeoTagNinja.Core.resources.dll` wildcard that ships every translation (without it the installed app offers English only). Reads `Files.wxs` as text (one of the few tests that touch a source file). |
+| `InstallerRequiredFilesTests` | A file the app cannot run without (`GeoTagNinja.Setup/RequiredFiles.txt`: SQLite's native DLLs, Skia, Magick, LibRaw, WebView2 loader, `map.html`) missing from the build output, or `Files.wxs` no longer shipping root DLLs by wildcard. The build-output check is skipped when the app has not been built for the running configuration. |
 
 ## The bug these found on day one
 

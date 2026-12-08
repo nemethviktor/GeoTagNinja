@@ -3131,11 +3131,20 @@ namespace GeoTagNinja.Resources.Languages {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Import/Export GPX/JSON Track Files.
+        ///   Looks up a localized string similar to Export Track File (GPX/KML).
         /// </summary>
-        public static string tsb_ImportExportGPX {
+        public static string tsb_ExportGPX {
             get {
-                return ResourceManager.GetString("tsb_ImportExportGPX", resourceCulture);
+                return ResourceManager.GetString("tsb_ExportGPX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Import GPX/JSON Track Files.
+        /// </summary>
+        public static string tsb_ImportGPX {
+            get {
+                return ResourceManager.GetString("tsb_ImportGPX", resourceCulture);
             }
         }
         
@@ -3462,6 +3471,78 @@ namespace GeoTagNinja.Resources.Languages {
         public static string tmi_View_SortBy_Descending {
             get {
                 return ResourceManager.GetString("tmi_View_SortBy_Descending", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show video files (experimental).
+        /// </summary>
+        public static string ckb_EnableVideoFiles {
+            get {
+                return ResourceManager.GetString("ckb_EnableVideoFiles", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Video support is experimental. Video files can be read (their location and date are shown), and their location and descriptive details (title, caption, keywords, place names, rating) can be saved, but dates can&apos;t be saved yet. Reopen the folder to see the video files..
+        /// </summary>
+        public static string mbx_Helper_WarningVideoExperimental {
+            get {
+                return ResourceManager.GetString("mbx_Helper_WarningVideoExperimental", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dates and some other details can&apos;t be saved to video files yet, so those changes were not written. Everything else was saved..
+        /// </summary>
+        public static string mbx_Helper_WarningVideoNotWritable {
+            get {
+                return ResourceManager.GetString("mbx_Helper_WarningVideoNotWritable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Path to ffmpeg (optional, for video previews).
+        /// </summary>
+        public static string lbl_FfmpegPath {
+            get {
+                return ResourceManager.GetString("lbl_FfmpegPath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Browse....
+        /// </summary>
+        public static string btn_FfmpegBrowse {
+            get {
+                return ResourceManager.GetString("btn_FfmpegBrowse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} positions have been found..
+        /// </summary>
+        public static string mbx_FrmImportExportGpx_PositionsFound {
+            get {
+                return ResourceManager.GetString("mbx_FrmImportExportGpx_PositionsFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Review.
+        /// </summary>
+        public static string Generic_Review {
+            get {
+                return ResourceManager.GetString("Generic_Review", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Apply.
+        /// </summary>
+        public static string Generic_Apply {
+            get {
+                return ResourceManager.GetString("Generic_Apply", resourceCulture);
             }
         }
     }

@@ -64,13 +64,31 @@
         "-ExecutionPolicy",
         "Bypass",
         "-File",
-        "${workspaceFolder}\.vscode\msbuild.ps1",
+        "${workspaceFolder}\\.vscode\\msbuild.ps1",
         "-Action",
         "RunAvalonia"
       ],
       "dependsOn": "Build GeoTagNinja (Debug x64)",
       "dependsOrder": "sequence",
       "problemMatcher": []
+    },
+    {
+      "label": "Build installer (Release x64 + MSI)",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}\\.vscode\\msbuild.ps1",
+        "-Action",
+        "Installer"
+      ],
+      "dependsOn": "Restore GeoTagNinja packages",
+      "dependsOrder": "sequence",
+      "group": "build",
+      "problemMatcher": "$msCompile"
     },
     {
       "label": "Test GeoTagNinja",

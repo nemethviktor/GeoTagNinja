@@ -18,10 +18,16 @@ internal static class SupportedFileExtensions
     {
         string[] result =
         {
+            "360	GoPro 360 video (MP4-based, experimental)",
+            "3g2	3GPP2 video (QuickTime-based, experimental)",
+            "3gp	3GPP video (QuickTime-based, experimental)",
             "arq	Sony Alpha Pixel-Shift RAW (TIFF-based)",
             "arw	Sony Alpha RAW (TIFF-based)",
+            "avif	AV1 Image File Format (QuickTime-based)",
             "cr2	Canon RAW 2 (TIFF-based) (CR2 spec)",
             "cr3	Canon RAW 3 (QuickTime-based) (CR3 spec)",
+            "crm	Canon Cinema RAW Light (QuickTime-based)",
+            "crw	Canon RAW (CIFF)",
             "dcp	DNG Camera Profile (DNG-like)",
             "dng	Digital Negative (TIFF-based)",
             "erf	Epson RAW Format (TIFF-based)",
@@ -43,9 +49,13 @@ internal static class SupportedFileExtensions
             "jpx	JPEG 2000 image [Compound/Extended]",
             "jxl	JPEG XL (codestream and ISO BMFF)",
             "jxr	Windows HD Photo / Media Photo / JPEG XR (TIFF-based)",
+            "lrv	GoPro low-resolution video (MP4-based, experimental)",
+            "m4v	iTunes video (MPEG-4, experimental)",
             "mef	Mamiya (RAW) Electronic Format (TIFF-based)",
             "mie	Meta Information Encapsulation (MIE specification)",
             "mos	Creo Leaf Mosaic (TIFF-based)",
+            "mov	Apple QuickTime movie (experimental)",
+            "mp4	MPEG-4 video (experimental)",
             "mpo	Extended Multi-Picture format (JPEG with MPF extensions)",
             "mrw	Minolta RAW",
             "nef	Nikon (RAW) Electronic Format (TIFF-based)",
@@ -54,6 +64,8 @@ internal static class SupportedFileExtensions
             "ori	Olympus RAW Format (TIFF-based)",
             "pef	Pentax (RAW) Electronic Format (TIFF-based)",
             "png	Portable Network Graphics",
+            "psb	Photoshop Large Document",
+            "psd	Photoshop Document",
             "raf	FujiFilm RAW Format",
             "raw	Kyocera Contax N Digital RAW",
             "rw2	Panasonic RAW 2 (TIFF-based)",
@@ -68,6 +80,35 @@ internal static class SupportedFileExtensions
             "x3f	Sigma/Foveon RAW"
         };
         return result;
+    }
+
+    /// <summary>
+    ///     The video extensions in <see cref="AllCompatibleExtensions" />. They are listed and read like photos (their
+    ///     location and dates come from the QuickTime atoms), but only their location can be written, by
+    ///     <see cref="Exif.VideoLocationArguments" />: ExifTool silently drops the EXIF/GPS tags written for photos when
+    ///     the target is an MP4/MOV, so a generic save would claim success and change nothing a player can see.
+    /// </summary>
+    private static readonly HashSet<string> VideoExtensions = new(comparer: System.StringComparer.OrdinalIgnoreCase)
+    {
+        "360", "3g2", "3gp", "lrv", "m4v", "mov", "mp4"
+    };
+
+    /// <summary>
+    ///     Whether the file is a video (see <see cref="VideoExtensions" />).
+    /// </summary>
+    /// <param name="fileNameOrExtension">A file name, path or bare extension, with or without the leading dot.</param>
+    internal static bool IsVideoFile(string fileNameOrExtension)
+    {
+        if (string.IsNullOrWhiteSpace(value: fileNameOrExtension))
+        {
+            return false;
+        }
+
+        string extension = fileNameOrExtension.Contains(value: ".")
+            ? System.IO.Path.GetExtension(path: fileNameOrExtension)
+            : fileNameOrExtension;
+
+        return VideoExtensions.Contains(item: extension.TrimStart('.'));
     }
 
     /// <summary>
@@ -94,7 +135,8 @@ internal static class SupportedFileExtensions
 
     /// <summary>
     ///     Extracts only the file name extensions from the list of
-    ///     AllCompatibleExtensions. The returned array is a copy and
+    ///     AllCompatibleExtensions, leaving out the video ones unless the user has switched video support on
+    ///     (<see cref="HelperVariables.UserSettingEnableVideoFiles" />). The returned array is a copy and
     ///     can be used freely.
     /// </summary>
     /// <returns>An array of file extensions supported</returns>
@@ -113,7 +155,10 @@ internal static class SupportedFileExtensions
                                  ?.Trim();
         }
 
-        return allowedExtensions;
+        return HelperVariables.UserSettingEnableVideoFiles
+            ? allowedExtensions
+            : allowedExtensions.Where(predicate: extension => !IsVideoFile(fileNameOrExtension: extension))
+                               .ToArray();
     }
 
     /// <summary>

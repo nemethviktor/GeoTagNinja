@@ -1,10 +1,12 @@
 ﻿using NLog;
 using GeoTagNinja.Helpers;
 using GeoTagNinja.Helpers.Data;
+using GeoTagNinja.Helpers.Exif;
 using GeoTagNinja.Helpers.FileSystem;
 using GeoTagNinja.Helpers.Localisation;
 using GeoTagNinja.Helpers.Startup;
 using GeoTagNinja.Helpers.UI;
+using GeoTagNinja.Helpers.Update;
 using GeoTagNinja.Model;
 using GeoTagNinja.View.Dialogs;
 using System;
@@ -32,7 +34,6 @@ public partial class FrmSettings : Form
     private static List<Control> _lstTpgApplicationControls = []; // do not rename
     private static List<Control> _lstTpgGeoNamesControls = []; // do not rename
     private static bool _importHasBeenProcessed;
-    private bool _ignoreRestartWarnings;
     private string _languageSavedInSQL;
     private bool _nowLoadingSettingsData;
 
@@ -56,7 +57,7 @@ public partial class FrmSettings : Form
     ];
 
     private readonly List<string> _checkBoxesWithTrueDefaultValue =
-        ["ckb_AlwaysRecenterMap", "ckb_SyncGeoKeywords", "ckb_ShowChangelogAfterUpdate"];
+        ["ckb_AlwaysRecenterMap", "ckb_SyncGeoKeywords", "ckb_ShowChangelogAfterUpdate", "ckb_CheckForUpdates"];
 
     /// <summary>
     ///     This Form provides an interface for the user to edit various app and file-specific settings.
@@ -64,12 +65,24 @@ public partial class FrmSettings : Form
     public FrmSettings()
     {
         InitializeComponent();
+        FrmHelp.Attach(form: this, topicId: "settings");
         AddCodeCreatedCheckBox(name: "ckb_SyncGeoKeywords");
         AddCodeCreatedCheckBox(name: "ckb_ShowChangelogAfterUpdate");
+        AddCodeCreatedCheckBox(name: "ckb_CheckForUpdates");
+        AddCodeCreatedCheckBox(name: "ckb_EnableVideoFiles");
+        AddFfmpegPathControls();
 
         // this one is largely responsible for disabling the detection of "new" (changed) data. (ie when going from "noting" to "something")
         _nowLoadingSettingsData = true;
         AssignControlLabelsAndValues();
+        // Not armed yet (see UpdateCheckPolicy.ForceOffOnWindows7): when update checks are locked off the box shows
+        // as unticked and can't be changed.
+        if (UpdateCheckPolicy.IsLockedOff &&
+            Controls.Find(key: "ckb_CheckForUpdates", searchAllChildren: true).FirstOrDefault() is CheckBox updatesBox)
+        {
+            updatesBox.Checked = false;
+            updatesBox.Enabled = false;
+        }
         _nowLoadingSettingsData = false;
     }
 
@@ -111,6 +124,70 @@ public partial class FrmSettings : Form
         checkBox.CheckStateChanged += Any_ckb_CheckStateChanged;
         gbx_AppSettings.Controls.Add(value: checkBox);
         gbx_AppSettings.Height = Math.Max(val1: gbx_AppSettings.Height, val2: checkBox.Bottom + 12);
+    }
+
+    /// <summary>
+    ///     Adds the row for the optional ffmpeg path (a label, a text box and a Browse button) under everything else in
+    ///     the Application group, in code like the code-created checkboxes. The names are the setting id and the captions'
+    ///     resource names. A path that does not point at a file or a folder holding ffmpeg is shown in red; whether it
+    ///     really is ffmpeg is checked when a video needs a picture (see <c>VideoFrameProvider</c>).
+    /// </summary>
+    private void AddFfmpegPathControls()
+    {
+        int bottom = 0;
+        foreach (Control child in gbx_AppSettings.Controls)
+        {
+            bottom = Math.Max(val1: bottom, val2: child.Bottom);
+        }
+
+        Label label = new()
+        {
+            Name = "lbl_FfmpegPath",
+            AutoSize = true,
+            Location = new Point(x: 15, y: bottom + 12)
+        };
+        TextBox textBox = new()
+        {
+            Name = "tbx_FfmpegPath",
+            Width = 320,
+            Location = new Point(x: 15, y: label.Bottom + 20)
+        };
+        Button browse = new()
+        {
+            Name = "btn_FfmpegBrowse",
+            AutoSize = true,
+            UseVisualStyleBackColor = true,
+            Location = new Point(x: textBox.Right + 6, y: textBox.Top - 1)
+        };
+
+        textBox.TextChanged += Any_tbx_TextChanged;
+        textBox.TextChanged += (sender,
+                                args) =>
+        {
+            TextBox box = (TextBox)sender;
+            box.ForeColor = string.IsNullOrWhiteSpace(value: box.Text) ||
+                            VideoFrameProvider.ResolveFfmpegPath(configured: box.Text) != null
+                ? SystemColors.WindowText
+                : Color.Firebrick;
+        };
+        browse.Click += (sender,
+                         args) =>
+        {
+            using OpenFileDialog dialog = new()
+            {
+                Filter = "ffmpeg|ffmpeg.exe|*.exe|*.exe", // a program name: nothing to translate
+                CheckFileExists = true
+            };
+            if (dialog.ShowDialog() == DialogResult.OK)
+            {
+                textBox.Text = dialog.FileName;
+            }
+        };
+
+        gbx_AppSettings.Controls.Add(value: label);
+        gbx_AppSettings.Controls.Add(value: textBox);
+        gbx_AppSettings.Controls.Add(value: browse);
+        gbx_AppSettings.Height = Math.Max(val1: gbx_AppSettings.Height, val2: textBox.Bottom + 12);
     }
 
     private void AssignControlLabelsAndValues()
@@ -181,7 +258,7 @@ public partial class FrmSettings : Form
                             dataTable: HelperVariables.DtHelperDataApplicationSettings,
                             settingTabPage: parentNameToUse,
                             settingId: cbx.Name
-                        ) ?? HelperVariables.DefaultEnglishString).ToLower().Substring(startIndex: 0, length: 2);
+                        ) ?? HelperVariables.AppLanguage ?? HelperVariables.DefaultEnglishString).ToLower().Substring(startIndex: 0, length: 2);
 
                     native =
                         SessionDataTables.DataGetFirstOrDefaultFromDataTable(
@@ -269,6 +346,12 @@ public partial class FrmSettings : Form
         foreach (string ext in
                  SupportedFileExtensions.AllCompatibleExtensions())
         {
+            if (!HelperVariables.UserSettingEnableVideoFiles &&
+                SupportedFileExtensions.IsVideoFile(fileNameOrExtension: ext.Split('\t')[0]))
+            {
+                continue;
+            }
+
             _ = lbx_fileExtensions.Items.Add(item: ext);
         }
 
@@ -736,6 +819,7 @@ public partial class FrmSettings : Form
     private void btn_Generic_OK_Click(object sender,
                                       EventArgs e)
     {
+        bool languageChanged = false;
         if (!_importHasBeenProcessed)
         {
             IEnumerable<Control> controls = ControlTraversal.GetAllControls(control: this);
@@ -752,10 +836,7 @@ public partial class FrmSettings : Form
                                 ckb == ckb_UseDarkMode
                                )
                             {
-                                if (!_ignoreRestartWarnings)
-                                {
-                                    WarnUserToRestartApp();
-                                }
+                                WarnUserToRestartApp();
                             }
                         }
                     }
@@ -767,10 +848,9 @@ public partial class FrmSettings : Form
                         {
                             if (cbx == cbx_Language)
                             {
-                                if (!_ignoreRestartWarnings)
-                                {
-                                    WarnUserToRestartApp();
-                                }
+                                // no restart needed: the new language is applied below, once saved, and the main
+                                // form re-translates itself when this dialog closes (FrmMainApp.ReapplyLanguage).
+                                languageChanged = true;
                             }
                             else if (cbx == cbx_TryUseGeoNamesLanguage)
                             {
@@ -838,6 +918,12 @@ public partial class FrmSettings : Form
             }
 
             ApplicationSettings.DataTransferSQLiteSettingsFromPreQueue();
+
+            if (languageChanged)
+            {
+                // re-reads cbx_Language from the settings just saved; sets AppLanguage and the UI culture.
+                _ = AppStartup.AppStartupReadAppLanguage();
+            }
         }
 
         HelperVariables.DtHelperDataApplicationSettingsPreQueue.Clear();
@@ -1078,6 +1164,18 @@ public partial class FrmSettings : Form
                       .Split('\t')
                       .FirstOrDefault()}_{ckb.Name}"
     : ckb.Name;
+            if (controlName == "ckb_EnableVideoFiles" &&
+                ckb.Checked)
+            {
+                // video is experimental and read-only for now: say so before it is relied on
+                Themer.ShowMessageBox(
+                    message: HelperControlAndMessageBoxHandling.ReturnControlText(
+                        controlName: "mbx_Helper_WarningVideoExperimental",
+                        fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.MessageBox),
+                    icon: MessageBoxIcon.Warning,
+                    buttons: MessageBoxButtons.OK);
+            }
+
             if (controlName == "ckb_ReplaceBlankToponyms")
             {
                 tbx_ReplaceBlankToponyms.Enabled = ckb.Checked;
