@@ -6,6 +6,8 @@ using Avalonia.Platform.Storage;
 using GeoTagNinja.Avalonia.Services;
 using GeoTagNinja.Avalonia.Themes;
 using GeoTagNinja.Avalonia.ViewModels;
+using GeoTagNinja.Helpers.UI;
+using GeoTagNinja.Model;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -61,6 +63,8 @@ public partial class MainWindow : Window
         };
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+B"), Command = new RelayAction(action: () => _viewModel.FolderTree.IsVisible = !_viewModel.FolderTree.IsVisible) });
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+O"), Command = new RelayAction(action: () => _ = PickFolderAsync()) });
+        KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+S"), Command = new RelayAction(action: () => _ = _viewModel.SaveAsync(selectedOnly: true)) });
+        KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+Shift+S"), Command = new RelayAction(action: () => _ = _viewModel.SaveAsync(selectedOnly: false)) });
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "F5"), Command = new RelayAction(action: () => _ = _viewModel.RefreshAsync()) });
     }
 
@@ -210,6 +214,81 @@ public partial class MainWindow : Window
                                 RoutedEventArgs e)
     {
         _ = _viewModel.RefreshAsync();
+    }
+
+    private void OnSaveSelectedClick(object sender,
+                                     RoutedEventArgs e)
+    {
+        _ = _viewModel.SaveAsync(selectedOnly: true);
+    }
+
+    private void OnSaveAllClick(object sender,
+                                RoutedEventArgs e)
+    {
+        _ = _viewModel.SaveAsync(selectedOnly: false);
+    }
+
+    /// <summary>
+    ///     "Apply position": stages the position last picked on the map on the selected files. Like the WinForms app it
+    ///     asks whether to look up the place names too, and, for files where none is found, whether to blank the old ones.
+    /// </summary>
+    private async void OnApplyPositionClick(object sender,
+                                            RoutedEventArgs e)
+    {
+        if (_viewModel.Map.LastPicked is not { } picked)
+        {
+            _viewModel.StatusText = "Click the map (or drag the marker) to pick a position first.";
+            return;
+        }
+
+        string lat = FormattableString.Invariant(formattable: $"{picked.lat}");
+        string lng = FormattableString.Invariant(formattable: $"{picked.lng}");
+        bool lookUp = UiServices.ShowMessageBoxWithResult(
+            message: HelperControlAndMessageBoxHandling.ReturnControlText(
+                controlName: "lbl_QuestionAddToponomy",
+                fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.Label),
+            icon: UiMessageIcon.Question,
+            buttons: UiMessageButtons.YesNo) == UiDialogResult.Yes;
+
+        IReadOnlyList<DirectoryElement> noPlace = await _viewModel.ApplyPositionToSelectionAsync(
+            latitude: lat, longitude: lng, lookUpPlace: lookUp);
+        if (noPlace.Count > 0 &&
+            UiServices.ShowMessageBoxWithResult(
+                message: HelperControlAndMessageBoxHandling.ReturnControlText(
+                    controlName: "mbx_FrmMainApp_QuestionNoRowsFromAPI",
+                    fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.MessageBox),
+                icon: UiMessageIcon.Question,
+                buttons: UiMessageButtons.YesNo) == UiDialogResult.Yes)
+        {
+            _viewModel.ClearPlaceNames(files: noPlace);
+        }
+    }
+
+    private bool _closeConfirmed;
+
+    /// <summary>
+    ///     Closing with edits that were never written asks first (save, discard or stay). The window is held open while
+    ///     the question and any save run, then closed again once the answer allows it.
+    /// </summary>
+    protected override void OnClosing(WindowClosingEventArgs e)
+    {
+        base.OnClosing(e);
+        if (_closeConfirmed || e.Cancel)
+        {
+            return;
+        }
+
+        e.Cancel = true;
+        _ = ConfirmCloseAsync();
+    }
+
+    private async Task ConfirmCloseAsync()
+    {
+        if (await _viewModel.CanLeaveFolderAsync(appClosing: true))
+        {
+            _closeConfirmed = true;
+            Close();
+        }
     }
 
     private void OnExitClick(object sender,

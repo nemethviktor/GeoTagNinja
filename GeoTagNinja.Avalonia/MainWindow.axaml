@@ -24,6 +24,9 @@
         <MenuItem Header="_Open folder..." InputGesture="Ctrl+O" Click="OnOpenFolderClick" />
         <MenuItem Header="_Refresh" InputGesture="F5" Click="OnRefreshClick" />
         <Separator />
+        <MenuItem Header="_Save selected" InputGesture="Ctrl+S" Click="OnSaveSelectedClick" />
+        <MenuItem Header="Save _all" InputGesture="Ctrl+Shift+S" Click="OnSaveAllClick" />
+        <Separator />
         <MenuItem Header="E_xit" InputGesture="Alt+F4" Click="OnExitClick" />
       </MenuItem>
       <MenuItem Header="_View">
@@ -156,8 +159,13 @@
       <!-- Right: the map. It is a native window, so nothing Avalonia draws can overlap it. -->
       <Grid Grid.Column="2">
         <DockPanel Background="{DynamicResource Brush.SurfaceAlt}">
-          <TextBlock DockPanel.Dock="Bottom" Margin="8,4" Text="{Binding Map.PickedText}"
-                     Foreground="{DynamicResource Brush.TextDisabled}" />
+          <DockPanel DockPanel.Dock="Bottom" Margin="8,4">
+            <Button DockPanel.Dock="Right" Content="Apply position to selected"
+                    IsEnabled="{Binding HasSelectedFiles}" Click="OnApplyPositionClick"
+                    ToolTip.Tip="Stages the picked map position on the selected files. Save to write it." />
+            <TextBlock Text="{Binding Map.PickedText}" VerticalAlignment="Center"
+                       Foreground="{DynamicResource Brush.TextDisabled}" />
+          </DockPanel>
           <Panel>
             <c:WebView2Host x:Name="MapHost" IsVisible="{Binding Map.IsAvailable}" />
             <TextBlock Text="{Binding Map.UnavailableMessage}" TextWrapping="Wrap" Margin="12"

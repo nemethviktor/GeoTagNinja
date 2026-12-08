@@ -133,6 +133,12 @@ public sealed partial class MainViewModel : ObservableObject
             return;
         }
 
+        // Edits that were never written: ask first (save, discard or stay), as the WinForms app does.
+        if (!await CanLeaveFolderAsync(appClosing: false))
+        {
+            return;
+        }
+
         // Leaving the previous folder: stop its work so it can't add rows to this one.
         _loadCts?.Cancel();
         CancellationTokenSource cts = new();
@@ -195,6 +201,147 @@ public sealed partial class MainViewModel : ObservableObject
             if (_loadCts == cts)
             {
                 IsBusy = false;
+            }
+        }
+    }
+
+    /// <summary>
+    ///     Asks what to do with edits that are staged but not yet written (save, discard or cancel) and reports whether
+    ///     the folder (or the app) may be left. Rows are redrawn afterwards, since saving or discarding changes them.
+    /// </summary>
+    /// <param name="appClosing">True when the window is closing (so the question is only asked once).</param>
+    public async Task<bool> CanLeaveFolderAsync(bool appClosing)
+    {
+        await Operators.FsoCheckOutstandingFileDataOkayToChangeFolderAsync(isTheAppClosing: appClosing);
+        bool okay = HelperVariables.OperationChangeFolderIsOkay;
+        if (okay)
+        {
+            foreach (FileRowViewModel row in Rows)
+            {
+                row.Refresh();
+            }
+        }
+
+        return okay;
+    }
+
+    /// <summary>True when the selection holds at least one file (not just folders): enables position actions.</summary>
+    public bool HasSelectedFiles => SelectedRows.Any(predicate: row => !row.IsFolder);
+
+    /// <summary>
+    ///     Stages a position (latitude, longitude and the Coordinates composite) on every selected file, optionally
+    ///     with the place names from GeoNames, and marks the rows as changed. Nothing is written to the files yet.
+    /// </summary>
+    /// <param name="latitude">Latitude as invariant text.</param>
+    /// <param name="longitude">Longitude as invariant text.</param>
+    /// <param name="lookUpPlace">Whether to also fill country, state, city and so on from the position.</param>
+    /// <returns>The files for which the lookup found no place (empty when no lookup was asked for); their old place names are kept.</returns>
+    public async Task<IReadOnlyList<DirectoryElement>> ApplyPositionToSelectionAsync(string latitude,
+                                                                                      string longitude,
+                                                                                      bool lookUpPlace)
+    {
+        List<DirectoryElement> files = GetSelectedElements()
+                                      .Where(predicate: element => element.Type == DirectoryElement.ElementType.File)
+                                      .ToList();
+        List<DirectoryElement> notFound = [];
+        FileLocking.FileListBeingUpdated = true;
+        try
+        {
+            foreach (DirectoryElement file in files)
+            {
+                // A file still being read by ExifTool must not be edited under it.
+                while (FileLocking.GenericLockCheckLockFile(fileNameWithoutPath: file.ItemNameWithoutPath))
+                {
+                    await Task.Delay(millisecondsDelay: 10);
+                }
+
+                foreach ((SourcesAndAttributes.ElementAttribute attribute, string value) in new[]
+                         {
+                             (SourcesAndAttributes.ElementAttribute.GPSLatitude, latitude),
+                             (SourcesAndAttributes.ElementAttribute.GPSLongitude, longitude),
+                             (SourcesAndAttributes.ElementAttribute.Coordinates, $"{latitude};{longitude}")
+                         })
+                {
+                    file.SetAttributeValueAnyType(
+                        attribute: attribute,
+                        value: value,
+                        version: DirectoryElement.AttributeVersion.Stage3ReadyToWrite,
+                        isMarkedForDeletion: false);
+                }
+
+                if (lookUpPlace)
+                {
+                    // The lookup may call the web, so it runs off the UI thread.
+                    bool found = await Task.Run(function: () => ToponomyStaging.StageFromPosition(
+                        file: file, latitude: latitude, longitude: longitude));
+                    if (!found)
+                    {
+                        notFound.Add(item: file);
+                    }
+                }
+
+                RefreshRow(directoryElement: file);
+            }
+        }
+        finally
+        {
+            FileLocking.FileListBeingUpdated = false;
+        }
+
+        StatusText = $"Position applied to {files.Count} file(s); save to write it.";
+        return notFound;
+    }
+
+    /// <summary>Stages blank place names (country, state, city, sublocation) on these files and redraws them.</summary>
+    public void ClearPlaceNames(IEnumerable<DirectoryElement> files)
+    {
+        foreach (DirectoryElement file in files)
+        {
+            ToponomyStaging.StageBlankPlace(file: file);
+            RefreshRow(directoryElement: file);
+        }
+    }
+
+    /// <summary>
+    ///     Writes the staged edits to the files (ExifTool) and redraws their rows. Waits first for any read or save
+    ///     still running, as the file may be locked by it.
+    /// </summary>
+    /// <param name="selectedOnly">True for the selected files, false for every file with pending edits.</param>
+    public async Task SaveAsync(bool selectedOnly)
+    {
+        while (FileLocking.FileListBeingUpdated || FileLocking.FilesAreBeingSaved)
+        {
+            await Task.Delay(millisecondsDelay: 10);
+        }
+
+        HashSet<string> guids = selectedOnly
+            ? HelperVariables.DirectoryElements.FindDirtyElements(optionalListOfDEs: GetSelectedElements()
+                                                                     .Where(predicate: element => element.Type == DirectoryElement.ElementType.File)
+                                                                     .ToList())
+            : HelperVariables.DirectoryElements.FindDirtyElements();
+        if (guids.Count == 0)
+        {
+            StatusText = "Nothing to save.";
+            return;
+        }
+
+        IsBusy = true;
+        try
+        {
+            await WriteSaveToFile.ExifWriteExifToFile(distinctGUIDs: guids);
+        }
+        catch (Exception ex)
+        {
+            Log.Error(exception: ex, message: "Saving failed");
+            StatusText = $"Saving failed: {ex.Message}";
+        }
+        finally
+        {
+            FileLocking.FilesAreBeingSaved = false;
+            IsBusy = false;
+            foreach (FileRowViewModel row in Rows)
+            {
+                row.Refresh();
             }
         }
     }
