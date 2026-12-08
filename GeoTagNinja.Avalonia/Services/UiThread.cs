@@ -38,6 +38,15 @@ internal static class UiThread
     }
 
     /// <summary>
+    ///     Completes once everything already queued with <see cref="Post" /> has run. Core reports found files from a
+    ///     worker thread, so after the scan returns some of those rows may still be waiting in the queue.
+    /// </summary>
+    internal static Task FlushAsync()
+    {
+        return Dispatcher.UIThread.InvokeAsync(callback: () => { }, priority: DispatcherPriority.Background).GetTask();
+    }
+
+    /// <summary>
     ///     Queues an action on the UI thread without waiting (or runs it at once when already there).
     /// </summary>
     internal static void Post(Action action)

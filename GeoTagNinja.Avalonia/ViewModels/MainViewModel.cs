@@ -1,8 +1,11 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using Avalonia.Media.Imaging;
+using CommunityToolkit.Mvvm.ComponentModel;
 using GeoTagNinja.Avalonia.Services;
 using GeoTagNinja.Helpers;
+using GeoTagNinja.Helpers.Exif;
 using GeoTagNinja.Model;
 using NLog;
+using SkiaSharp;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -14,18 +17,27 @@ namespace GeoTagNinja.Avalonia.ViewModels;
 
 /// <summary>
 ///     State and actions of the main window: which folder is open, its files (as <see cref="FileRowViewModel" />s), the
-///     status text and the selection. It drives Core's <see cref="DirectoryElementCollection" /> (scan, then the
-///     background ExifTool read) and keeps no UI types, so it can be tested without a window.
+///     view mode (details grid or thumbnail tiles), the selection, the preview of the selected file and the status
+///     text. It drives Core's <see cref="DirectoryElementCollection" /> (scan, then the background ExifTool read) and
+///     Core's thumbnail and preview loaders, and keeps no controls, so it can be tested without a window.
 /// </summary>
 public sealed partial class MainViewModel : ObservableObject
 {
     private static readonly Logger Log = LogManager.GetCurrentClassLogger();
 
+    /// <summary>How long the selection must rest before the preview loads, so arrowing through files stays smooth.</summary>
+    private static readonly TimeSpan PreviewDelay = TimeSpan.FromMilliseconds(value: 120);
+
     /// <summary>Cancels the scan and metadata read of the folder being left when another one is opened.</summary>
     private CancellationTokenSource _loadCts;
 
-    /// <summary>Row lookup by model element, so a metadata update finds its row without scanning the list.</summary>
+    /// <summary>Cancels the preview request that a newer selection supersedes.</summary>
+    private CancellationTokenSource _previewCts;
+
+    /// <summary>Row lookup by model element, so a metadata or thumbnail update finds its row without scanning the list.</summary>
     private readonly Dictionary<DirectoryElement, FileRowViewModel> _rowsByElement = [];
+
+    private readonly ThumbnailService _thumbnails = new();
 
     /// <summary>The folder shown in the address bar (always with a trailing backslash once a folder is open).</summary>
     [ObservableProperty]
@@ -39,18 +51,40 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty]
     private bool _isBusy;
 
+    /// <summary>True to show the thumbnail tiles instead of the details grid.</summary>
+    [ObservableProperty]
+    private bool _thumbnailsVisible;
+
+    /// <summary>The preview of the single selected file, or null (nothing selected, still loading, or no preview).</summary>
+    [ObservableProperty]
+    private Bitmap _previewImage;
+
+    /// <summary>Why there is no preview picture ("No preview available"), or empty.</summary>
+    [ObservableProperty]
+    private string _previewMessage = string.Empty;
+
     /// <summary>The rows of the open folder, in the order the scan found them (the grid sorts them for display).</summary>
     public ObservableCollection<FileRowViewModel> Rows { get; } = [];
 
-    /// <summary>The rows currently selected in the grid. The view keeps this up to date.</summary>
-    public IList<FileRowViewModel> SelectedRows { get; set; } = [];
+    /// <summary>The rows currently selected, whichever view the user selected them in.</summary>
+    public IReadOnlyList<FileRowViewModel> SelectedRows { get; private set; } = [];
+
+    /// <summary>The picture size of a thumbnail tile on screen (the cache stores 128 or 256 px).</summary>
+    public int ThumbnailDisplaySize { get; } = 128;
+
+    /// <summary>The cache size the tiles read from; the view passes it to <see cref="FileRowViewModel.LoadThumbnail" />.</summary>
+    public int ThumbnailBucket => _thumbnails.Bucket;
 
     /// <summary>Raised when something asks the list to scroll a file into view (the view does the scrolling).</summary>
     public event Action<string> ScrollToRequested;
 
+    /// <summary>Raised after <see cref="SelectedRows" /> was changed from code (the view mirrors it into its controls).</summary>
+    public event Action SelectionChangedFromCode;
+
     /// <summary>
     ///     Opens a folder: cancels whatever is still loading, empties the list, shows the files as the scan finds them
-    ///     and then lets ExifTool fill in the metadata columns in the background.
+    ///     and then lets ExifTool fill in the metadata columns in the background. While the thumbnail view is showing,
+    ///     thumbnails are made alongside.
     /// </summary>
     /// <param name="folder">The folder to open. A path that doesn't exist is ignored with a status message.</param>
     public async Task OpenFolderAsync(string folder)
@@ -72,13 +106,20 @@ public sealed partial class MainViewModel : ObservableObject
         _loadCts = cts;
 
         FolderPath = folder.EndsWith(value: "\\") ? folder : $"{folder}\\";
+        foreach (FileRowViewModel row in Rows)
+        {
+            row.ReleaseThumbnail();
+        }
+
         Rows.Clear();
         _rowsByElement.Clear();
+        SetSelection(rows: []);
+        RestartThumbnailsIfVisible();
         IsBusy = true;
 
         try
         {
-            // 1. Scan: rows appear as the files are found. Core calls back on the thread that awaits, i.e. this one.
+            // 1. Scan: rows appear as the files are found.
             await HelperVariables.DirectoryElements.ParseFolderOrFileListToDEsAsync(
                 folderOrCollectionFileName: FolderPath,
                 updateProgressHandler: text => UiThread.Post(action: () => StatusText = text),
@@ -92,6 +133,8 @@ public sealed partial class MainViewModel : ObservableObject
                 return;
             }
 
+            await UiThread.FlushAsync();
+            SortRows();
             StatusText = $"{CountFiles()} files - reading metadata ...";
 
             // 2. ExifTool read, one file at a time off the UI thread; each finished file refreshes its row.
@@ -151,6 +194,60 @@ public sealed partial class MainViewModel : ObservableObject
         return OpenFolderAsync(folder: target);
     }
 
+    /// <summary>
+    ///     Replaces the selection (called by the grid or the tiles when the user selects). Updates each row's
+    ///     <see cref="FileRowViewModel.IsSelected" /> and, when exactly one file is selected, loads its preview.
+    /// </summary>
+    /// <param name="rows">The newly selected rows.</param>
+    public void SetSelection(IReadOnlyList<FileRowViewModel> rows)
+    {
+        HashSet<FileRowViewModel> wanted = [.. rows];
+        foreach (FileRowViewModel row in SelectedRows.Where(predicate: row => !wanted.Contains(item: row)))
+        {
+            row.IsSelected = false;
+        }
+
+        foreach (FileRowViewModel row in rows)
+        {
+            row.IsSelected = true;
+        }
+
+        SelectedRows = rows;
+        _ = UpdatePreviewAsync();
+    }
+
+    /// <summary>
+    ///     Selection change that comes from code (select all, or from tile clicks): sets it and lets the grid mirror it.
+    /// </summary>
+    public void SetSelectionFromCode(IReadOnlyList<FileRowViewModel> rows)
+    {
+        SetSelection(rows: rows);
+        SelectionChangedFromCode?.Invoke();
+    }
+
+    /// <summary>
+    ///     A tile came on screen: shows its thumbnail from the cache if there is one, and tells the worker the
+    ///     visible files are the ones wanted first.
+    /// </summary>
+    public void TileShown(FileRowViewModel row)
+    {
+        row.IsOnScreen = true;
+        row.LoadThumbnail(bucket: _thumbnails.Bucket);
+    }
+
+    /// <summary>A tile left the screen: frees its decoded picture.</summary>
+    public void TileHidden(FileRowViewModel row)
+    {
+        row.IsOnScreen = false;
+        row.ReleaseThumbnail();
+    }
+
+    /// <summary>Asks the worker to do these files (the ones on screen) before the rest.</summary>
+    public void PrioritiseThumbnails(IEnumerable<FileRowViewModel> visibleRows)
+    {
+        _thumbnails.Prioritise(elements: visibleRows.Select(selector: row => row.Element).ToList());
+    }
+
     /// <summary>Redraws the row of an element after its values changed. UI thread only.</summary>
     internal void RefreshRow(DirectoryElement directoryElement)
     {
@@ -172,12 +269,127 @@ public sealed partial class MainViewModel : ObservableObject
         return SelectedRows.Select(selector: row => row.Element).ToList();
     }
 
+    /// <summary>Starts or stops thumbnail production when the view mode changes.</summary>
+    partial void OnThumbnailsVisibleChanged(bool value)
+    {
+        if (!value)
+        {
+            _thumbnails.Stop();
+            return;
+        }
+
+        RestartThumbnailsIfVisible();
+        foreach (FileRowViewModel row in Rows)
+        {
+            _thumbnails.Queue(element: row.Element);
+        }
+    }
+
+    /// <summary>
+    ///     (Re)starts the thumbnail worker for the current folder when the tiles are showing; nothing is produced
+    ///     while the details grid is shown (thumbnails are not wanted there).
+    /// </summary>
+    private void RestartThumbnailsIfVisible()
+    {
+        if (ThumbnailsVisible)
+        {
+            _thumbnails.Restart(displaySize: ThumbnailDisplaySize, onReady: OnThumbnailReady);
+        }
+    }
+
+    /// <summary>
+    ///     A thumbnail reached the cache (worker thread): if its tile is on screen, shows it.
+    /// </summary>
+    private void OnThumbnailReady(DirectoryElement element)
+    {
+        UiThread.Post(action: () =>
+        {
+            if (_rowsByElement.TryGetValue(key: element, value: out FileRowViewModel row) && row.IsOnScreen)
+            {
+                row.LoadThumbnail(bucket: _thumbnails.Bucket);
+            }
+        });
+    }
+
     /// <summary>Adds the row for a newly found element and remembers it for later updates. UI thread only.</summary>
     private void AddRow(DirectoryElement element)
     {
         FileRowViewModel row = new(element: element);
         _rowsByElement[element] = row;
         Rows.Add(item: row);
+        _thumbnails.Queue(element: element);
+    }
+
+    /// <summary>
+    ///     Shows the preview of the selected file: waits a moment (a newer selection cancels this one), loads it off the
+    ///     UI thread through Core's <see cref="PreviewLoader" />, and puts it in <see cref="PreviewImage" />.
+    /// </summary>
+    private async Task UpdatePreviewAsync()
+    {
+        _previewCts?.Cancel();
+        CancellationTokenSource cts = new();
+        _previewCts = cts;
+
+        FileRowViewModel single = SelectedRows.Count == 1 && !SelectedRows[0].IsFolder ? SelectedRows[0] : null;
+        Bitmap old = PreviewImage;
+        PreviewImage = null;
+        old?.Dispose();
+        PreviewMessage = string.Empty;
+        if (single == null)
+        {
+            return;
+        }
+
+        try
+        {
+            await Task.Delay(delay: PreviewDelay, cancellationToken: cts.Token);
+            using SKBitmap loaded = await PreviewLoader.LoadAsync(directoryElement: single.Element, ct: cts.Token);
+            if (cts.IsCancellationRequested)
+            {
+                return;
+            }
+
+            if (loaded == null)
+            {
+                PreviewMessage = "No preview available";
+                return;
+            }
+
+            PreviewImage = SkiaAvalonia.ToBitmap(source: loaded);
+        }
+        catch (OperationCanceledException)
+        {
+            // superseded by a newer selection
+        }
+        catch (Exception ex)
+        {
+            Log.Error(exception: ex, message: $"Preview failed for '{single.Element.FileNameWithPath}'");
+            if (!cts.IsCancellationRequested)
+            {
+                PreviewMessage = "No preview available";
+            }
+        }
+    }
+
+    /// <summary>
+    ///     Puts the rows in the order a file manager shows them: "..", then drives and folders, then files, each group by
+    ///     name (case-insensitive). The scan delivers files in whatever order the disk gives them, which the thumbnail
+    ///     tiles would otherwise show as-is (the grid also sorts by clicking a header). Called when the scan is done.
+    /// </summary>
+    private void SortRows()
+    {
+        List<FileRowViewModel> sorted = Rows
+                                        .OrderBy(keySelector: row => row.Element.Type == DirectoryElement.ElementType.ParentDirectory ? 0 : row.IsFolder ? 1 : 2)
+                                        .ThenBy(keySelector: row => row.Name, comparer: StringComparer.OrdinalIgnoreCase)
+                                        .ToList();
+        for (int target = 0; target < sorted.Count; target++)
+        {
+            int current = Rows.IndexOf(item: sorted[target]);
+            if (current != target)
+            {
+                Rows.Move(oldIndex: current, newIndex: target);
+            }
+        }
     }
 
     /// <summary>How many real files (not folders) are listed.</summary>

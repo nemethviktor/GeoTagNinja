@@ -1,4 +1,5 @@
 ﻿using Avalonia.Controls;
+using Avalonia.Threading;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
@@ -6,6 +7,7 @@ using GeoTagNinja.Avalonia.Services;
 using GeoTagNinja.Avalonia.Themes;
 using GeoTagNinja.Avalonia.ViewModels;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -19,6 +21,17 @@ public partial class MainWindow : Window
 {
     private readonly MainViewModel _viewModel;
     private readonly ThemeService _themeService;
+
+    /// <summary>The tiles currently on screen and their index in the list (for "visible first" thumbnail order).</summary>
+    private readonly Dictionary<FileRowViewModel, int> _visibleTiles = [];
+
+    private bool _prioritiseQueued;
+
+    /// <summary>The row a Shift-click range starts from (the last plain or Ctrl click).</summary>
+    private int _selectionAnchor;
+
+    /// <summary>True while the grid's selection is being set from the view model (so it isn't read back as a user change).</summary>
+    private bool _mirroringSelection;
 
     /// <summary>Only for the XAML designer and loader.</summary>
     public MainWindow() : this(viewModel: new MainViewModel(), themeService: null)
@@ -36,6 +49,7 @@ public partial class MainWindow : Window
         DataContext = viewModel;
         BuildThemeMenu();
         _viewModel.ScrollToRequested += ScrollToFile;
+        _viewModel.SelectionChangedFromCode += MirrorSelectionToGrid;
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+O"), Command = new RelayAction(action: () => _ = PickFolderAsync()) });
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "F5"), Command = new RelayAction(action: () => _ = _viewModel.RefreshAsync()) });
     }
@@ -140,7 +154,132 @@ public partial class MainWindow : Window
     private void OnGridSelectionChanged(object sender,
                                         SelectionChangedEventArgs e)
     {
-        _viewModel.SelectedRows = FileGrid.SelectedItems.OfType<FileRowViewModel>().ToList();
+        if (!_mirroringSelection)
+        {
+            _viewModel.SetSelection(rows: FileGrid.SelectedItems.OfType<FileRowViewModel>().ToList());
+        }
+    }
+
+    /// <summary>Makes the grid show the view model's selection (after it was changed from the tiles).</summary>
+    private void MirrorSelectionToGrid()
+    {
+        _mirroringSelection = true;
+        try
+        {
+            FileGrid.SelectedItems.Clear();
+            foreach (FileRowViewModel row in _viewModel.SelectedRows)
+            {
+                FileGrid.SelectedItems.Add(row);
+            }
+        }
+        finally
+        {
+            _mirroringSelection = false;
+        }
+    }
+
+    private void OnShowDetailsClick(object sender,
+                                    RoutedEventArgs e)
+    {
+        _viewModel.ThumbnailsVisible = false;
+        MirrorSelectionToGrid();
+    }
+
+    private void OnShowThumbnailsClick(object sender,
+                                       RoutedEventArgs e)
+    {
+        _viewModel.ThumbnailsVisible = true;
+    }
+
+    /// <summary>A tile was created for a row that came into view: show its thumbnail and ask for the visible ones first.</summary>
+    private void OnTilePrepared(object sender,
+                                ItemsRepeaterElementPreparedEventArgs e)
+    {
+        if (e.Element.DataContext is FileRowViewModel row)
+        {
+            _visibleTiles[row] = e.Index;
+            _viewModel.TileShown(row: row);
+            QueuePrioritise();
+        }
+    }
+
+    /// <summary>A tile scrolled out of view: its decoded picture is freed.</summary>
+    private void OnTileClearing(object sender,
+                                ItemsRepeaterElementClearingEventArgs e)
+    {
+        if (e.Element.DataContext is FileRowViewModel row)
+        {
+            _ = _visibleTiles.Remove(key: row);
+            _viewModel.TileHidden(row: row);
+        }
+    }
+
+    /// <summary>
+    ///     Passes the on-screen files to the thumbnail worker, once per burst of scrolling (many tiles are prepared in
+    ///     one layout pass).
+    /// </summary>
+    private void QueuePrioritise()
+    {
+        if (_prioritiseQueued)
+        {
+            return;
+        }
+
+        _prioritiseQueued = true;
+        Dispatcher.UIThread.Post(action: () =>
+        {
+            _prioritiseQueued = false;
+            _viewModel.PrioritiseThumbnails(visibleRows: _visibleTiles.OrderBy(keySelector: pair => pair.Value).Select(selector: pair => pair.Key));
+        }, priority: DispatcherPriority.Background);
+    }
+
+    /// <summary>
+    ///     Tile selection as in a file manager: click selects only that tile, Ctrl+click toggles it, Shift+click selects
+    ///     the range from the last click.
+    /// </summary>
+    private void OnTilePointerPressed(object sender,
+                                      PointerPressedEventArgs e)
+    {
+        if (sender is not Control { DataContext: FileRowViewModel row } ||
+            !e.GetCurrentPoint(relativeTo: this).Properties.IsLeftButtonPressed)
+        {
+            return;
+        }
+
+        int index = _viewModel.Rows.IndexOf(item: row);
+        List<FileRowViewModel> selection;
+        if (e.KeyModifiers.HasFlag(flag: KeyModifiers.Shift))
+        {
+            int from = Math.Min(val1: _selectionAnchor, val2: index);
+            int to = Math.Max(val1: _selectionAnchor, val2: index);
+            selection = _viewModel.Rows.Skip(count: from).Take(count: to - from + 1).ToList();
+        }
+        else if (e.KeyModifiers.HasFlag(flag: KeyModifiers.Control))
+        {
+            selection = [.. _viewModel.SelectedRows];
+            if (!selection.Remove(item: row))
+            {
+                selection.Add(item: row);
+            }
+
+            _selectionAnchor = index;
+        }
+        else
+        {
+            selection = [row];
+            _selectionAnchor = index;
+        }
+
+        _viewModel.SetSelectionFromCode(rows: selection);
+    }
+
+    private void OnTileDoubleTapped(object sender,
+                                    TappedEventArgs e)
+    {
+        if (sender is Control { DataContext: FileRowViewModel row })
+        {
+            _ = _viewModel.OpenRowAsync(row: row);
+        }
     }
 
     /// <summary>

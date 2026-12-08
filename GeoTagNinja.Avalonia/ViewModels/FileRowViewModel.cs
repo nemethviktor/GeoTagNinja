@@ -1,4 +1,7 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using Avalonia.Media.Imaging;
+using CommunityToolkit.Mvvm.ComponentModel;
+using GeoTagNinja.Avalonia.Services;
+using GeoTagNinja.Helpers.Data;
 using GeoTagNinja.Model;
 using static GeoTagNinja.Model.SourcesAndAttributes;
 
@@ -8,9 +11,13 @@ namespace GeoTagNinja.Avalonia.ViewModels;
 ///     One row of the file list: a thin, display-only wrapper around a <see cref="DirectoryElement" /> (a file, a
 ///     sub-folder, the ".." entry or a drive). The values are read from the model on demand, so after ExifTool has
 ///     delivered metadata or an edit changed a value, <see cref="Refresh" /> is all the grid needs to redraw the row.
+///     The same row object serves the details grid and the thumbnail tiles.
 /// </summary>
 public sealed class FileRowViewModel : ObservableObject
 {
+    private Bitmap _thumbnail;
+    private bool _isSelected;
+
     /// <param name="element">The model element this row shows.</param>
     public FileRowViewModel(DirectoryElement element)
     {
@@ -25,6 +32,17 @@ public sealed class FileRowViewModel : ObservableObject
 
     /// <summary>True for entries that can be opened as a folder (sub-folder, "..", drive).</summary>
     public bool IsFolder => Element.Type != DirectoryElement.ElementType.File;
+
+    /// <summary>
+    ///     What a tile shows in place of a picture: the file type in capitals ("JPG"), or the kind of folder entry.
+    /// </summary>
+    public string Kind => Element.Type switch
+    {
+        DirectoryElement.ElementType.File => Element.Extension.TrimStart('.').ToUpperInvariant(),
+        DirectoryElement.ElementType.ParentDirectory => "Up",
+        DirectoryElement.ElementType.Drive => "Drive",
+        _ => "Folder"
+    };
 
     /// <summary>True when the file has edits that are not written yet.</summary>
     public bool IsDirty => Element.HasDirtyAttributes();
@@ -43,12 +61,62 @@ public sealed class FileRowViewModel : ObservableObject
     public string Model => Get(attribute: ElementAttribute.Model);
 
     /// <summary>
+    ///     The thumbnail picture, or null while there is none (not made yet, a folder, or the tile is off screen: see
+    ///     <see cref="ReleaseThumbnail" />).
+    /// </summary>
+    public Bitmap Thumbnail
+    {
+        get => _thumbnail;
+        private set => SetProperty(field: ref _thumbnail, newValue: value);
+    }
+
+    /// <summary>Whether the row is selected (shared by the grid and the tiles through <see cref="MainViewModel" />).</summary>
+    public bool IsSelected
+    {
+        get => _isSelected;
+        internal set => SetProperty(field: ref _isSelected, newValue: value);
+    }
+
+    /// <summary>
+    ///     True while a tile for this row exists on screen. Only such rows decode their thumbnail, so a folder of
+    ///     thousands of files holds a few dozen bitmaps, not thousands.
+    /// </summary>
+    internal bool IsOnScreen { get; set; }
+
+    /// <summary>
     ///     Tells the grid that every value of this row may have changed (new metadata read, edit staged or written).
     ///     Must be called on the UI thread.
     /// </summary>
     public void Refresh()
     {
         OnPropertyChanged(propertyName: string.Empty);
+    }
+
+    /// <summary>
+    ///     Shows the thumbnail from Core's cache, when it is there (it is cheap: a small JPEG). Does nothing for folders
+    ///     or when the thumbnail hasn't been made yet; the thumbnail service reports again when it has. UI thread only.
+    /// </summary>
+    /// <param name="bucket">The cache size the thumbnail service works at.</param>
+    internal void LoadThumbnail(int bucket)
+    {
+        if (IsFolder || Thumbnail != null)
+        {
+            return;
+        }
+
+        byte[] jpeg = ThumbnailCache.TryGetBytes(fileNameWithPath: Element.FileNameWithPath, size: bucket);
+        if (jpeg != null)
+        {
+            Thumbnail = SkiaAvalonia.FromJpeg(jpeg: jpeg);
+        }
+    }
+
+    /// <summary>Drops the decoded picture (the tile scrolled away); the JPEG stays in Core's cache. UI thread only.</summary>
+    internal void ReleaseThumbnail()
+    {
+        Bitmap old = Thumbnail;
+        Thumbnail = null;
+        old?.Dispose();
     }
 
     /// <summary>Folders have no metadata; for files the newest value is shown in the display format.</summary>
