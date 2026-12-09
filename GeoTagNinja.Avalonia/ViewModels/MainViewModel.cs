@@ -394,6 +394,7 @@ public sealed partial class MainViewModel : ObservableObject
         }
 
         SelectedRows = rows;
+        OnPropertyChanged(propertyName: nameof(HasSelectedFiles));
         _ = UpdatePreviewAsync();
         Map.ShowSelection(files: GetSelectedElements());
     }
