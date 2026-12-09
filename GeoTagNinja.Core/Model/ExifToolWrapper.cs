@@ -133,9 +133,7 @@ public class ExifTool : IDisposable
             throw new ApplicationException(message: "Failed to load ExifTool. 'ExifTool.exe' should be located in the same directory as the application or on the path.", innerException: err);
         }
 
-        // ProcessStartInfo in .NET Framework doesn't have a StandardInputEncoding property (though it does in .NET Core)
-        // So, we have to wrap it this way.
-        m_in = new StreamWriter(stream: m_exifTool.StandardInput.BaseStream, encoding: s_Utf8NoBOM);
+        m_in = m_exifTool.StandardInput;
         m_out = m_exifTool.StandardOutput;
     }
 

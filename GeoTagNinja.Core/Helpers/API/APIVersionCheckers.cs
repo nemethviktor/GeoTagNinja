@@ -21,22 +21,30 @@ using static GeoTagNinja.Helpers.API.GTNReleaseAPIResponse;
 
 namespace GeoTagNinja.Helpers.API;
 
-public class TimedWebClient : WebClient
+/// <summary>
+///     Small blocking "download this text" helper with a timeout, on one shared <see cref="HttpClient" />
+///     (it replaces the old WebClient subclass: WebClient is obsolete on modern .NET).
+/// </summary>
+public static class TimedWeb
 {
-    // via https://stackoverflow.com/a/12879118/3968494
-    // Timeout in milliseconds, default = 600,000 msec
-    public int Timeout { get; set; }
+    private static readonly HttpClient Client = new() { Timeout = System.Threading.Timeout.InfiniteTimeSpan };
 
-    public TimedWebClient()
+    /// <summary>Downloads a text file. Throws (timeout, HTTP error, no network) like WebClient did.</summary>
+    /// <param name="address">The url.</param>
+    /// <param name="timeoutMilliseconds">Gives up after this long.</param>
+    /// <param name="encoding">How to read the text; UTF-8 if not given.</param>
+    public static string DownloadString(string address,
+                                        int timeoutMilliseconds,
+                                        System.Text.Encoding encoding = null)
     {
-        Timeout = 600000;
-    }
-
-    protected override WebRequest GetWebRequest(Uri address)
-    {
-        WebRequest objWebRequest = base.GetWebRequest(address: address);
-        objWebRequest.Timeout = Timeout;
-        return objWebRequest;
+        using System.Threading.CancellationTokenSource timeout = new(millisecondsDelay: timeoutMilliseconds);
+        byte[] bytes = Task.Run(function: async () =>
+        {
+            using HttpResponseMessage response = await Client.GetAsync(requestUri: address, cancellationToken: timeout.Token).ConfigureAwait(continueOnCapturedContext: false);
+            _ = response.EnsureSuccessStatusCode();
+            return await response.Content.ReadAsByteArrayAsync(cancellationToken: timeout.Token).ConfigureAwait(continueOnCapturedContext: false);
+        }).GetAwaiter().GetResult();
+        return (encoding ?? System.Text.Encoding.UTF8).GetString(bytes: bytes);
     }
 }
 
@@ -56,7 +64,7 @@ internal static class APIVersionCheckers
         decimal returnVal;
         try
         {
-            onlineExifToolVer = new TimedWebClient { Timeout = 2000 }.DownloadString(address: URL);
+            onlineExifToolVer = TimedWeb.DownloadString(address: URL, timeoutMilliseconds: 2000);
             parsedResult = decimal.TryParse(s: onlineExifToolVer, style: NumberStyles.Any,
                                             provider: CultureInfo.InvariantCulture,
                                             result: out decimal parsedDecimal);

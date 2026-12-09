@@ -309,3 +309,7 @@ The base theme is **FluentAvalonia** (`FluentAvaloniaUI` 3.1, MIT, built for Ava
 ## Metadata read speed
 
 `DirectoryElementCollection.RunHydrationInternal` reads the folder with a small pool of ExifTool processes: the collection's own plus up to five more (at most half the CPU cores, one extra per 150 files), started for the read and disposed after it. Measured: ExifTool costs about 15 ms of CPU per file whether files come one per request or in a batch of 400, but separate processes scale almost linearly (four read 1,200 files in 4.6 s). The `onUpdated` and `onProgress` callbacks are still called one at a time (under a lock), so the WinForms and Avalonia handlers need no changes. Workers share the priority work list, so visible files still come first.
+
+## Modern .NET on avalonia-port
+
+With net48 gone from this branch, shared code adopts modern .NET where it pays: `TimedWeb` (a shared `HttpClient`) replaces the obsolete `WebClient` subclass, and `ExifTool` uses `ProcessStartInfo.StandardInputEncoding` instead of wrapping the stdin stream. Further candidates: `System.Text.Json` for `Newtonsoft.Json`, async file and HTTP APIs, a dedicated `Lock` instead of `lock (this)`. Do these when touching the code, not as a sweep.

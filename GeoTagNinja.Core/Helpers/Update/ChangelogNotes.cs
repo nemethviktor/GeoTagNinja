@@ -55,8 +55,8 @@ internal static class ChangelogNotes
     {
         try
         {
-            return new TimedWebClient { Timeout = 4000, Encoding = Encoding.UTF8 }.DownloadString(
-                address: TagUrl(build: build));
+            return TimedWeb.DownloadString(
+                address: TagUrl(build: build), timeoutMilliseconds: 4000, encoding: Encoding.UTF8);
         }
         catch (Exception ex)
         {
