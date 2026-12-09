@@ -79,10 +79,8 @@ internal static class ToponomyStaging
             version: EditSession.ShownVersion(file: file, attribute: ElementAttribute.CreateDate),
             notFoundValue: default) ?? default;
         string offset = UtcOffsetText(ianaTimeZone: timeZoneId, atTime: createDate);
-        if (offset != null)
-        {
-            staged.Add(item: (ElementAttribute.OffsetTime, offset));
-        }
+        // No usable zone from the web: fall back to UTC, as the WinForms form did.
+        staged.Add(item: (ElementAttribute.OffsetTime, offset ?? "+00:00"));
 
         foreach ((ElementAttribute attribute, string value) in staged)
         {

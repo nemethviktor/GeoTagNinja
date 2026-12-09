@@ -284,6 +284,32 @@ public sealed partial class EditFieldViewModel : ObservableObject
         _suppressNotification = false;
     }
 
+    /// <summary>
+    ///     Selects the zone-list entry that has the given offset and ticks "use DST" when only its daylight saving offset
+    ///     matches, without staging anything (the offset text is already staged). Used after "Get from web", so the
+    ///     drop-down shows the zone the place is in. Leaves the drop-down alone when no entry matches.
+    /// </summary>
+    internal void SelectZoneFor(string offset)
+    {
+        if (!IsOffset || string.IsNullOrWhiteSpace(value: offset))
+        {
+            return;
+        }
+
+        string standard = Choices.FirstOrDefault(predicate: item => item.Length >= 7 && item.Substring(startIndex: 1, length: 6) == offset);
+        string daylight = standard == null ? Choices.FirstOrDefault(predicate: item => item.Length >= 14 && item.Substring(startIndex: 8, length: 6) == offset) : null;
+        if (standard == null && daylight == null)
+        {
+            return;
+        }
+
+        bool wasSuppressed = _suppressNotification;
+        _suppressNotification = true;
+        SelectedZone = standard ?? daylight;
+        UseDst = standard == null;
+        _suppressNotification = wasSuppressed;
+    }
+
     /// <summary>Puts <see cref="Text" /> in the number box.</summary>
     private void ShowNumber()
     {

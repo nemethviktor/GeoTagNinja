@@ -387,11 +387,19 @@ public sealed partial class EditFileViewModel : ObservableObject
             Message = ApiResultMessage(found: found);
             SyncKeywords();
             ShowFile(index: _session.Files.ToList().IndexOf(item: file));
+            ShowZoneOfOffset();
         }
         finally
         {
             IsBusy = false;
         }
+    }
+
+    /// <summary>After a web lookup: shows the zone (and DST tick) behind the staged offset in the drop-down, as WinForms did.</summary>
+    private void ShowZoneOfOffset()
+    {
+        EditFieldViewModel offset = FieldOf(attribute: ElementAttribute.OffsetTime);
+        offset?.SelectZoneFor(offset: offset.Text);
     }
 
     /// <summary>
@@ -424,6 +432,7 @@ public sealed partial class EditFileViewModel : ObservableObject
             Message = ApiResultMessage(found: done > 0);
             SyncKeywords();
             ShowFile(index: _session.Files.ToList().IndexOf(item: shown));
+            ShowZoneOfOffset();
         }
         finally
         {
