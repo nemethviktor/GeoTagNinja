@@ -2059,4 +2059,10 @@ Um sie zu verwenden, öffnen Sie die Einstellungen, wählen Sie sie in der Liste
     <value>Übernehmen</value>
     <comment>Location: button</comment>
   </data>
+  <data name="mbx_FrmEditFileData_InfoNoPlaceFound" xml:space="preserve">
+    <value>Für diese Position wurde kein Ort gefunden.</value>
+  </data>
+  <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
+    <value>Einige Werte sind ungültig (rot markiert). Korrigieren oder leeren Sie sie zuerst.</value>
+  </data>
 </root>

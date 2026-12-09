@@ -2058,4 +2058,10 @@ Kullanmak için Ayarlar&apos;ı açın, Dil listesinden seçin ve uygulamayı ye
     <value>Uygula</value>
     <comment>Location: button</comment>
   </data>
+  <data name="mbx_FrmEditFileData_InfoNoPlaceFound" xml:space="preserve">
+    <value>Bu konum için bir yer bulunamadı.</value>
+  </data>
+  <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
+    <value>Bazı değerler geçersiz (kırmızıyla işaretli). Önce bunları düzeltin veya temizleyin.</value>
+  </data>
 </root>

@@ -2058,4 +2058,10 @@ ArcGIS는 2024년 6월부터 등록 절차를 변경했습니다. [여기](https
     <value>적용</value>
     <comment>Location: button</comment>
   </data>
+  <data name="mbx_FrmEditFileData_InfoNoPlaceFound" xml:space="preserve">
+    <value>이 위치에 대한 장소를 찾을 수 없습니다.</value>
+  </data>
+  <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
+    <value>잘못된 값이 있습니다(빨간색으로 표시됨). 먼저 수정하거나 지워 주세요.</value>
+  </data>
 </root>

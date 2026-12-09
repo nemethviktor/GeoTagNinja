@@ -2058,4 +2058,10 @@ ArcGIS ২০২৪ সালের জুন থেকে তাদের ন�
     <value>প্রয়োগ করুন</value>
     <comment>Location: button</comment>
   </data>
+  <data name="mbx_FrmEditFileData_InfoNoPlaceFound" xml:space="preserve">
+    <value>এই অবস্থানের জন্য কোনো স্থান পাওয়া যায়নি।</value>
+  </data>
+  <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
+    <value>কিছু মান বৈধ নয় (লাল চিহ্নিত)। প্রথমে সেগুলো সংশোধন করুন বা মুছে ফেলুন।</value>
+  </data>
 </root>

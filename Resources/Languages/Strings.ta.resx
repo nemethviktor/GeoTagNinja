@@ -2117,4 +2117,10 @@
     <value>பயன்படுத்து</value>
     <comment>Location: button</comment>
   </data>
+  <data name="mbx_FrmEditFileData_InfoNoPlaceFound" xml:space="preserve">
+    <value>இந்த நிலைக்கு இடம் எதுவும் கிடைக்கவில்லை.</value>
+  </data>
+  <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
+    <value>சில மதிப்புகள் செல்லாதவை (சிவப்பு நிறத்தில் குறிக்கப்பட்டுள்ளன). முதலில் அவற்றைச் சரிசெய்யவும் அல்லது அழிக்கவும்.</value>
+  </data>
 </root>

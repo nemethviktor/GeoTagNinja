@@ -2058,4 +2058,10 @@ ArcGIS نے جون 2024 سے اپنا رجسٹریشن کا عمل تبدیل ک
     <value>لاگو کریں</value>
     <comment>Location: button</comment>
   </data>
+  <data name="mbx_FrmEditFileData_InfoNoPlaceFound" xml:space="preserve">
+    <value>اس مقام کے لیے کوئی جگہ نہیں ملی۔</value>
+  </data>
+  <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
+    <value>کچھ قدریں درست نہیں ہیں (سرخ رنگ سے نشان زد)۔ پہلے انہیں درست کریں یا خالی کریں۔</value>
+  </data>
 </root>

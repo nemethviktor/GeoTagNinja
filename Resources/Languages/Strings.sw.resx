@@ -2058,4 +2058,10 @@ Ili kuitumia, fungua Mipangilio, chagua lugha hiyo kwenye orodha ya Lugha kisha 
     <value>Tekeleza</value>
     <comment>Location: button</comment>
   </data>
+  <data name="mbx_FrmEditFileData_InfoNoPlaceFound" xml:space="preserve">
+    <value>Hakuna mahali palipopatikana kwa nafasi hii.</value>
+  </data>
+  <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
+    <value>Baadhi ya thamani si sahihi (zimewekwa alama nyekundu). Zirekebishe au ufute kwanza.</value>
+  </data>
 </root>

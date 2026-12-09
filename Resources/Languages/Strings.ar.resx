@@ -2058,4 +2058,10 @@
     <value>تطبيق</value>
     <comment>Location: button</comment>
   </data>
+  <data name="mbx_FrmEditFileData_InfoNoPlaceFound" xml:space="preserve">
+    <value>لم يُعثر على أي مكان لهذا الموقع.</value>
+  </data>
+  <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
+    <value>بعض القيم غير صالحة (مُعلَّمة باللون الأحمر). صحّحها أو امسحها أولاً.</value>
+  </data>
 </root>

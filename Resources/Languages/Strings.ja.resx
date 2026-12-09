@@ -2058,4 +2058,10 @@ ArcGIS は 2024 年 6 月に登録手続きを変更しました。[こちら](h
     <value>適用</value>
     <comment>Location: button</comment>
   </data>
+  <data name="mbx_FrmEditFileData_InfoNoPlaceFound" xml:space="preserve">
+    <value>この位置に対応する場所が見つかりませんでした。</value>
+  </data>
+  <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
+    <value>無効な値があります（赤色で表示）。先に修正するか削除してください。</value>
+  </data>
 </root>

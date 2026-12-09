@@ -2058,4 +2058,10 @@ Hiện các địa điểm được tìm trước qua GeoNames (dùng tên ngư�
     <value>Áp dụng</value>
     <comment>Location: button</comment>
   </data>
+  <data name="mbx_FrmEditFileData_InfoNoPlaceFound" xml:space="preserve">
+    <value>Không tìm thấy địa điểm nào cho vị trí này.</value>
+  </data>
+  <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
+    <value>Một số giá trị không hợp lệ (được đánh dấu màu đỏ). Hãy sửa hoặc xóa chúng trước.</value>
+  </data>
 </root>

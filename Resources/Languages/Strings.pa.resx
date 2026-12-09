@@ -2058,4 +2058,10 @@ ArcGIS ਨੇ ਜੂਨ 2024 ਤੋਂ ਆਪਣੀ ਰਜਿਸਟ੍ਰੇਸ�
     <value>ਲਾਗੂ ਕਰੋ</value>
     <comment>Location: button</comment>
   </data>
+  <data name="mbx_FrmEditFileData_InfoNoPlaceFound" xml:space="preserve">
+    <value>ਇਸ ਸਥਿਤੀ ਲਈ ਕੋਈ ਥਾਂ ਨਹੀਂ ਮਿਲੀ।</value>
+  </data>
+  <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
+    <value>ਕੁਝ ਮੁੱਲ ਵੈਧ ਨਹੀਂ ਹਨ (ਲਾਲ ਰੰਗ ਵਿੱਚ ਨਿਸ਼ਾਨਬੱਧ)। ਪਹਿਲਾਂ ਉਹਨਾਂ ਨੂੰ ਠੀਕ ਕਰੋ ਜਾਂ ਖਾਲੀ ਕਰੋ।</value>
+  </data>
 </root>

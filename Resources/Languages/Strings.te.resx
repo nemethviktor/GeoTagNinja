@@ -2058,4 +2058,10 @@ ArcGIS జూన్ 2024 నుండి వారి నమోదు ప్ర�
     <value>వర్తింపజేయి</value>
     <comment>Location: button</comment>
   </data>
+  <data name="mbx_FrmEditFileData_InfoNoPlaceFound" xml:space="preserve">
+    <value>ఈ స్థానానికి ఏ ప్రదేశమూ కనుగొనబడలేదు.</value>
+  </data>
+  <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
+    <value>కొన్ని విలువలు చెల్లనివి (ఎరుపు రంగులో గుర్తించబడ్డాయి). ముందుగా వాటిని సరిచేయండి లేదా ఖాళీ చేయండి.</value>
+  </data>
 </root>

@@ -2058,4 +2058,10 @@ ArcGIS از ژوئن ۲۰۲۴ روند ثبت‌نام خود را تغییر د
     <value>اعمال</value>
     <comment>Location: button</comment>
   </data>
+  <data name="mbx_FrmEditFileData_InfoNoPlaceFound" xml:space="preserve">
+    <value>برای این موقعیت مکانی یافت نشد.</value>
+  </data>
+  <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
+    <value>برخی مقادیر نامعتبرند (با رنگ قرمز مشخص شده‌اند). ابتدا آن‌ها را اصلاح یا پاک کنید.</value>
+  </data>
 </root>

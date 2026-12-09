@@ -2058,4 +2058,10 @@ Untuk menggunakannya, buka Pengaturan, pilih di daftar Bahasa, lalu mulai ulang 
     <value>Terapkan</value>
     <comment>Location: button</comment>
   </data>
+  <data name="mbx_FrmEditFileData_InfoNoPlaceFound" xml:space="preserve">
+    <value>Tidak ditemukan lokasi untuk posisi ini.</value>
+  </data>
+  <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
+    <value>Beberapa nilai tidak valid (ditandai merah). Perbaiki atau kosongkan terlebih dahulu.</value>
+  </data>
 </root>

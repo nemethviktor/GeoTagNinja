@@ -2058,4 +2058,10 @@ Használatához nyissa meg a Beállításokat, válassza ki a Nyelv listából, 
     <value>Alkalmaz</value>
     <comment>Location: button</comment>
   </data>
+  <data name="mbx_FrmEditFileData_InfoNoPlaceFound" xml:space="preserve">
+    <value>Ehhez a helyzethez nem található hely.</value>
+  </data>
+  <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
+    <value>Néhány érték érvénytelen (pirossal jelölve). Előbb javítsa vagy törölje őket.</value>
+  </data>
 </root>

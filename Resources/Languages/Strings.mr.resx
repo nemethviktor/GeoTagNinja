@@ -2058,4 +2058,10 @@ ArcGIS ने जून 2024 पासून त्यांची नोंद�
     <value>लागू करा</value>
     <comment>Location: button</comment>
   </data>
+  <data name="mbx_FrmEditFileData_InfoNoPlaceFound" xml:space="preserve">
+    <value>या स्थानासाठी कोणतेही ठिकाण सापडले नाही.</value>
+  </data>
+  <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
+    <value>काही मूल्ये वैध नाहीत (लाल रंगात चिन्हांकित). प्रथम ती दुरुस्त करा किंवा रिकामी करा.</value>
+  </data>
 </root>

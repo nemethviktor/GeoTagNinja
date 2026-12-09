@@ -2117,4 +2117,10 @@ Pour l&apos;utiliser, ouvrez les Paramètres, choisissez-la dans la liste Langue
     <value>Appliquer</value>
     <comment>Location: button</comment>
   </data>
+  <data name="mbx_FrmEditFileData_InfoNoPlaceFound" xml:space="preserve">
+    <value>Aucun lieu n'a été trouvé pour cette position.</value>
+  </data>
+  <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
+    <value>Certaines valeurs ne sont pas valides (en rouge). Corrigez-les ou effacez-les d'abord.</value>
+  </data>
 </root>

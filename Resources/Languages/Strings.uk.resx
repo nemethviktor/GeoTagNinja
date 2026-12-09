@@ -2058,4 +2058,10 @@ ArcGIS змінили процес реєстрації з червня 2024 р�
     <value>Застосувати</value>
     <comment>Location: button</comment>
   </data>
+  <data name="mbx_FrmEditFileData_InfoNoPlaceFound" xml:space="preserve">
+    <value>Для цієї позиції місце не знайдено.</value>
+  </data>
+  <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
+    <value>Деякі значення недійсні (позначено червоним). Спочатку виправте їх або очистіть.</value>
+  </data>
 </root>

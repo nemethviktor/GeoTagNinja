@@ -2058,4 +2058,10 @@ Para usar, abra as Configurações, escolha-o na lista Idioma e reinicie o aplic
     <value>Aplicar</value>
     <comment>Location: button</comment>
   </data>
+  <data name="mbx_FrmEditFileData_InfoNoPlaceFound" xml:space="preserve">
+    <value>Nenhum local foi encontrado para esta posição.</value>
+  </data>
+  <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
+    <value>Alguns valores não são válidos (marcados em vermelho). Corrija-os ou apague-os primeiro.</value>
+  </data>
 </root>

@@ -2058,4 +2058,10 @@ ArcGIS ने जून 2024 से अपनी पंजीकरण प्र
     <value>लागू करें</value>
     <comment>Location: button</comment>
   </data>
+  <data name="mbx_FrmEditFileData_InfoNoPlaceFound" xml:space="preserve">
+    <value>इस स्थिति के लिए कोई स्थान नहीं मिला।</value>
+  </data>
+  <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
+    <value>कुछ मान मान्य नहीं हैं (लाल रंग में चिह्नित)। पहले उन्हें सुधारें या खाली करें।</value>
+  </data>
 </root>

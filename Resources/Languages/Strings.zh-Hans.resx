@@ -2058,4 +2058,10 @@ ArcGIS 自 2024 年 6 月起更改了注册流程。请在[此处](https://locat
     <value>应用</value>
     <comment>Location: button</comment>
   </data>
+  <data name="mbx_FrmEditFileData_InfoNoPlaceFound" xml:space="preserve">
+    <value>未找到该位置对应的地点。</value>
+  </data>
+  <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
+    <value>部分值无效（已标红）。请先更正或清空这些值。</value>
+  </data>
 </root>
