@@ -167,7 +167,7 @@
       <Grid Grid.Row="0">
             <DataGrid x:Name="FileGrid" ItemsSource="{Binding Rows}" AutoGenerateColumns="False"
                       IsReadOnly="True" IsVisible="{Binding !ThumbnailsVisible}" CanUserSortColumns="True" CanUserResizeColumns="True" CanUserReorderColumns="True"
-                      SelectionMode="Extended" GridLinesVisibility="Horizontal" Sorting="OnGridSorting"
+                      SelectionMode="Extended" GridLinesVisibility="All" VerticalGridLinesBrush="#30808080" Sorting="OnGridSorting"
                       LoadingRow="OnGridLoadingRow" UnloadingRow="OnGridUnloadingRow" DoubleTapped="OnGridDoubleTapped" SelectionChanged="OnGridSelectionChanged">
             </DataGrid>
 
