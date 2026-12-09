@@ -97,7 +97,8 @@ public partial class EditFileDataWindow : Window
             (visual.FindAncestorOfType<NumericUpDown>(includeSelf: true) != null ||
              visual.FindAncestorOfType<CalendarDatePicker>(includeSelf: true) != null ||
              visual.FindAncestorOfType<TimePicker>(includeSelf: true) != null ||
-             visual.FindAncestorOfType<ComboBox>(includeSelf: true) is { IsEditable: true } ||
+             visual.FindAncestorOfType<ComboBox>(includeSelf: true) is { IsEditable: true } or { IsDropDownOpen: true } ||
+             visual.FindAncestorOfType<ComboBoxItem>(includeSelf: true) != null ||
              visual.FindAncestorOfType<Button>(includeSelf: true) != null ||
              visual.FindAncestorOfType<ListBox>(includeSelf: true) != null ||
              visual.FindAncestorOfType<TextBox>(includeSelf: true) is { AcceptsReturn: true }))
