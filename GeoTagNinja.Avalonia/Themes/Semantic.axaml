@@ -15,6 +15,9 @@
       <!-- Backing for the toolbar bitmaps, which are drawn in dark blues and reds: none on light, a light chip on dark. -->
       <SolidColorBrush x:Key="Brush.IconChip">Transparent</SolidColorBrush>
       <SolidColorBrush x:Key="Brush.IconChipHover">#14000000</SolidColorBrush>
+      <!-- A file with edits that are not written yet (WinForms showed these rows in red). -->
+      <SolidColorBrush x:Key="Brush.Edited">#C42B1C</SolidColorBrush>
+      <SolidColorBrush x:Key="Brush.EditedSubtle">#1FC42B1C</SolidColorBrush>
     </ResourceDictionary>
     <ResourceDictionary x:Key="Dark">
       <SolidColorBrush x:Key="Brush.Surface">#202020</SolidColorBrush>
@@ -27,6 +30,8 @@
       <SolidColorBrush x:Key="Brush.SelectedSubtle">#444CA3EB</SolidColorBrush>
       <SolidColorBrush x:Key="Brush.IconChip">#D9D9D9</SolidColorBrush>
       <SolidColorBrush x:Key="Brush.IconChipHover">#FFFFFF</SolidColorBrush>
+      <SolidColorBrush x:Key="Brush.Edited">#FF6F61</SolidColorBrush>
+      <SolidColorBrush x:Key="Brush.EditedSubtle">#33FF6F61</SolidColorBrush>
     </ResourceDictionary>
   </ResourceDictionary.ThemeDictionaries>
 </ResourceDictionary>

@@ -625,6 +625,12 @@ public sealed partial class MainViewModel : ObservableObject
         }
     }
 
+    /// <summary>Shows the current selection on the map again (its positions may have changed). UI thread only.</summary>
+    internal void RefreshMap()
+    {
+        Map.ShowSelection(files: GetSelectedElements());
+    }
+
     /// <summary>Asks the view to scroll the named entry into view (Core wants this after a rename or import).</summary>
     internal void RequestScrollTo(string fileName)
     {

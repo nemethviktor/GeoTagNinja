@@ -29,6 +29,13 @@
     <Style Selector="Border.tile:pointerover">
       <Setter Property="Background" Value="{DynamicResource Brush.Hover}" />
     </Style>
+    <Style Selector="Border.tile.edited">
+      <Setter Property="BorderBrush" Value="{DynamicResource Brush.Edited}" />
+    </Style>
+    <Style Selector="DataGridRow.edited">
+      <Setter Property="Background" Value="{DynamicResource Brush.EditedSubtle}" />
+      <Setter Property="Foreground" Value="{DynamicResource Brush.Edited}" />
+    </Style>
     <Style Selector="Border.tile.selected">
       <Setter Property="Background" Value="{DynamicResource Brush.SelectedSubtle}" />
       <Setter Property="BorderBrush" Value="{DynamicResource Brush.Accent}" />
@@ -154,7 +161,7 @@
             <DataGrid x:Name="FileGrid" ItemsSource="{Binding Rows}" AutoGenerateColumns="False"
                       IsReadOnly="True" IsVisible="{Binding !ThumbnailsVisible}" CanUserSortColumns="True" CanUserResizeColumns="True" CanUserReorderColumns="True"
                       SelectionMode="Extended" GridLinesVisibility="Horizontal" Sorting="OnGridSorting"
-                      DoubleTapped="OnGridDoubleTapped" SelectionChanged="OnGridSelectionChanged">
+                      LoadingRow="OnGridLoadingRow" UnloadingRow="OnGridUnloadingRow" DoubleTapped="OnGridDoubleTapped" SelectionChanged="OnGridSelectionChanged">
             </DataGrid>
 
         <!-- Thumbnail tiles: ItemsRepeater only creates the tiles that are on screen. Selection is handled in the
@@ -167,7 +174,7 @@
             </ItemsRepeater.Layout>
             <ItemsRepeater.ItemTemplate>
               <DataTemplate x:DataType="vm:FileRowViewModel">
-                <Border Classes="tile" Classes.selected="{Binding IsSelected}" CornerRadius="8" Padding="6"
+                <Border Classes="tile" Classes.selected="{Binding IsSelected}" Classes.edited="{Binding IsDirty}" CornerRadius="8" Padding="6"
                         PointerPressed="OnTilePointerPressed" DoubleTapped="OnTileDoubleTapped">
                   <StackPanel Spacing="4">
                     <Panel Height="128">

@@ -15,6 +15,7 @@ using GeoTagNinja.Helpers.Data;
 using GeoTagNinja.Helpers.UI;
 using GeoTagNinja.Model;
 using System;
+using System.ComponentModel;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -236,6 +237,38 @@ public partial class MainWindow : Window
 
     /// <summary>The grid's columns by key, as built from the user's layout.</summary>
     private readonly Dictionary<string, DataGridColumn> _columnsByKey = [];
+
+    /// <summary>A grid row came on screen: marks it as edited when the file has unwritten edits, and keeps it in step.</summary>
+    private void OnGridLoadingRow(object sender, DataGridRowEventArgs e)
+    {
+        if (e.Row.DataContext is FileRowViewModel row)
+        {
+            e.Row.Classes.Set(name: "edited", value: row.IsDirty);
+            row.PropertyChanged += MarkRowEdited;
+            e.Row.Tag = row;
+        }
+    }
+
+    private void OnGridUnloadingRow(object sender, DataGridRowEventArgs e)
+    {
+        if (e.Row.Tag is FileRowViewModel row)
+        {
+            row.PropertyChanged -= MarkRowEdited;
+            e.Row.Tag = null;
+        }
+    }
+
+    /// <summary>The edited state of a row changed (after Refresh): restyles its grid row.</summary>
+    private void MarkRowEdited(object sender, PropertyChangedEventArgs e)
+    {
+        if (sender is FileRowViewModel row)
+        {
+            foreach (DataGridRow gridRow in FileGrid.GetVisualDescendants().OfType<DataGridRow>().Where(predicate: candidate => ReferenceEquals(objA: candidate.Tag, objB: row)))
+            {
+                gridRow.Classes.Set(name: "edited", value: row.IsDirty);
+            }
+        }
+    }
 
     /// <summary>Widths the user had set for columns that are hidden now, so showing them again restores the width.</summary>
     private readonly Dictionary<string, int> _hiddenWidths = [];
