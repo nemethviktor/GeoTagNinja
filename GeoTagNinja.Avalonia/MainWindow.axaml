@@ -6,7 +6,8 @@
         x:DataType="vm:MainViewModel"
         Title="GeoTagNinja (Avalonia pre-release)"
         Width="1200" Height="800"
-        Background="{DynamicResource Brush.Surface}">
+        TransparencyLevelHint="Mica,AcrylicBlur,None"
+        Background="Transparent">
   <!-- Layout: menu on top, address bar, the file list filling the middle, status bar at the bottom. Colours only come
        from the Brush.* theme resources (see Themes/Semantic.axaml). Captions are English until the localisation phase. -->
   <Window.Styles>
@@ -68,9 +69,9 @@
                  DataContext="{Binding FolderTree}" IsVisible="{Binding IsVisible}"
                  Background="{DynamicResource Brush.SurfaceAlt}">
         <DockPanel DockPanel.Dock="Top" Margin="6,4">
-          <Button DockPanel.Dock="Right" Content="X" ToolTip.Tip="{Binding Captions.Hide}" Padding="6,2" Click="OnHideFolderTreeClick" />
-          <Button DockPanel.Dock="Right" Content="R" ToolTip.Tip="{Binding Captions.Refresh}" Padding="6,2" Margin="0,0,4,0" Click="OnRefreshFolderTreeClick" />
-          <Button DockPanel.Dock="Right" Content="*" ToolTip.Tip="{Binding Captions.Favourites}" Padding="6,2" Margin="0,0,4,0">
+          <Button DockPanel.Dock="Right" Content="&#xE711;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" ToolTip.Tip="{Binding Captions.Hide}" Padding="6,2" Click="OnHideFolderTreeClick" />
+          <Button DockPanel.Dock="Right" Content="&#xE72C;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" ToolTip.Tip="{Binding Captions.Refresh}" Padding="6,2" Margin="0,0,4,0" Click="OnRefreshFolderTreeClick" />
+          <Button DockPanel.Dock="Right" Content="&#xE734;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" ToolTip.Tip="{Binding Captions.Favourites}" Padding="6,2" Margin="0,0,4,0">
             <Button.Flyout>
               <!-- Items are rebuilt each time it opens (see OnFavouritesOpening): they depend on the current folder. -->
               <MenuFlyout Opening="OnFavouritesOpening" />
