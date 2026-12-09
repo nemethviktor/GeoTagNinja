@@ -182,8 +182,8 @@ internal static class ReadExifData
                         if (!string.IsNullOrEmpty(value: DataPointValueInSQL))
                         {
                             string? DataPointConditionValue = $"{dataRow[columnName: "DataPointConditionValue"]}";
-                            string? DataPointValueInSQLLC = DataPointValueInSQL.ToLower();
-                            string? DataPointConditionValueLC = DataPointConditionValue.ToLower();
+                            string? DataPointValueInSQLLC = DataPointValueInSQL.ToLowerInvariant();
+                            string? DataPointConditionValueLC = DataPointConditionValue.ToLowerInvariant();
                             bool comparisonIsTrue = false;
                             switch (DataPointConditionType)
                             {
@@ -195,21 +195,21 @@ internal static class ReadExifData
 
                                     break;
                                 case "Contains":
-                                    if (DataPointValueInSQLLC.Contains(value: DataPointConditionValueLC))
+                                    if (DataPointValueInSQLLC.IndexOf(value: DataPointConditionValueLC, comparisonType: StringComparison.Ordinal) >= 0)
                                     {
                                         comparisonIsTrue = true;
                                     }
 
                                     break;
                                 case "StartsWith":
-                                    if (DataPointValueInSQLLC.StartsWith(value: DataPointConditionValueLC))
+                                    if (DataPointValueInSQLLC.StartsWith(value: DataPointConditionValueLC, comparisonType: StringComparison.Ordinal))
                                     {
                                         comparisonIsTrue = true;
                                     }
 
                                     break;
                                 case "EndsWith":
-                                    if (DataPointValueInSQLLC.EndsWith(value: DataPointConditionValueLC))
+                                    if (DataPointValueInSQLLC.EndsWith(value: DataPointConditionValueLC, comparisonType: StringComparison.Ordinal))
                                     {
                                         comparisonIsTrue = true;
                                     }
@@ -322,17 +322,17 @@ internal static class ReadExifData
                     }
                 }
 
-                if (!customRuleChangedState)
+                if (!customRuleChangedState && !isPredeterminedCountry)
                 {
                     State = AdminName1InSQL;
                 }
 
-                if (!customRuleChangedCity)
+                if (!customRuleChangedCity && !isPredeterminedCountry)
                 {
                     City = ToponymNameInSQL;
                 }
 
-                if (!customRuleChangedSublocation)
+                if (!customRuleChangedSublocation && !isPredeterminedCountry)
                 {
                     Sublocation = "";
                 }
@@ -590,8 +590,8 @@ internal static class ReadExifData
                                     if (!string.IsNullOrEmpty(value: DataPointValueInAPI))
                                     {
                                         string? DataPointConditionValue = $"{dataRow[columnName: "DataPointConditionValue"]}";
-                                        string? DataPointValueInAPILC = DataPointValueInAPI?.ToLower();
-                                        string? DataPointConditionValueLC = DataPointConditionValue.ToLower();
+                                        string? DataPointValueInAPILC = DataPointValueInAPI?.ToLowerInvariant();
+                                        string? DataPointConditionValueLC = DataPointConditionValue.ToLowerInvariant();
                                         bool comparisonIsTrue = false;
                                         switch (DataPointConditionType)
                                         {
@@ -603,21 +603,21 @@ internal static class ReadExifData
 
                                                 break;
                                             case "Contains":
-                                                if (DataPointValueInAPILC.Contains(value: DataPointConditionValueLC))
+                                                if (DataPointValueInAPILC.IndexOf(value: DataPointConditionValueLC, comparisonType: StringComparison.Ordinal) >= 0)
                                                 {
                                                     comparisonIsTrue = true;
                                                 }
 
                                                 break;
                                             case "StartsWith":
-                                                if (DataPointValueInAPILC.StartsWith(value: DataPointConditionValueLC))
+                                                if (DataPointValueInAPILC.StartsWith(value: DataPointConditionValueLC, comparisonType: StringComparison.Ordinal))
                                                 {
                                                     comparisonIsTrue = true;
                                                 }
 
                                                 break;
                                             case "EndsWith":
-                                                if (DataPointValueInAPILC.EndsWith(value: DataPointConditionValueLC))
+                                                if (DataPointValueInAPILC.EndsWith(value: DataPointConditionValueLC, comparisonType: StringComparison.Ordinal))
                                                 {
                                                     comparisonIsTrue = true;
                                                 }
@@ -729,17 +729,17 @@ internal static class ReadExifData
                                 }
                             }
 
-                            if (!customRuleChangedState)
+                            if (!customRuleChangedState && !isPredeterminedCountry)
                             {
                                 State = AdminName1InAPI;
                             }
 
-                            if (!customRuleChangedCity)
+                            if (!customRuleChangedCity && !isPredeterminedCountry)
                             {
                                 City = ToponymNameInAPI;
                             }
 
-                            if (!customRuleChangedSublocation)
+                            if (!customRuleChangedSublocation && !isPredeterminedCountry)
                             {
                                 Sublocation = "";
                             }

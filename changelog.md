@@ -9,6 +9,8 @@
 	- The map's place search now asks for results in the app's language (GeoNames, Nominatim, and Photon where it supports that language), so place names come back in, say, Hungarian. Ranking is unchanged.
 	- New setting `Check for updates (once a week)` in `Settings` (on by default, as before). Switched off, GeoTagNinja never goes online to look for a newer version of itself or of ExifTool. Groundwork (`UpdateCheckPolicy`, not switched on) for turning the checks off for good on Windows 7.
 - FIXED:
+	- Custom rules (`Settings` > `Custom Rules`) now match upper and lower case the same way on every PC. On a Turkish or Azeri Windows, `I` and `i` were not treated as the same letter, so a rule such as "Contains Istanbul" could miss "istanbul", and the comparison also depended on the PC's language settings.
+	- With `Include predetermined countries` ticked, a country whose city comes from a fixed GeoNames level (say Germany, where the city is `AdminName2`) lost that city whenever none of your rules matched: the city, state and sublocation were reset as if the country had no fixed level. They now keep the normal result when no rule applies.
 	- `Remove cached data` (the file list's right-click menu) said data had been removed whenever the session had any cached places at all; it now says so only when it found something for the selected photos.
 	- `Open coordinates in ...` on a photo with no position opened a web page with empty coordinates; it now says there are no coordinates.
 	- `Select None` (right-click menu) left selected folders selected; it now clears everything.
