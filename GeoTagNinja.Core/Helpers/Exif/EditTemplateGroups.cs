@@ -158,6 +158,60 @@ internal static class EditTemplateGroups
                parsed == NullEquivalents.DateTime;
     }
 
+    /// <summary>
+    ///     Reads another file through the app's own ExifTool process and the same parser the folder read uses, so the file
+    ///     is understood exactly as it would be if it were in the list ("Load from Image").
+    /// </summary>
+    internal static Dictionary<ElementAttribute, string> ReadFromImage(string path)
+    {
+        List<KeyValuePair<string, string>> properties = [];
+        ExifTool exifTool = HelperVariables.DirectoryElements?.ExifTool;
+        if (exifTool != null)
+        {
+            exifTool.GetProperties(filename: path, propertiesRead: properties);
+        }
+        else
+        {
+            using ExifTool temporary = new();
+            temporary.GetProperties(filename: path, propertiesRead: properties);
+        }
+
+        Dictionary<string, string> tags = properties.GroupBy(keySelector: pair => pair.Key)
+                                                    .ToDictionary(keySelector: group => group.Key,
+                                                        elementSelector: group => group.First().Value);
+        return Capture(parsed: ExifTagSetParser.ParseTagSet(dictTagsIn: tags));
+    }
+
+    /// <summary>
+    ///     Stages the ticked groups' values on the file as ordinary pending edits (the stage the dialog's own boxes write
+    ///     to), so they are reviewed and saved like anything typed by hand.
+    /// </summary>
+    internal static void StageOnFile(DirectoryElement file,
+                                     IReadOnlyDictionary<ElementAttribute, string> values,
+                                     IEnumerable<TemplateGroup> groups)
+    {
+        foreach (ElementAttribute attribute in groups.SelectMany(selector: group => group.Attributes)
+                                                     .Where(predicate: values.ContainsKey))
+        {
+            file.SetAttributeValueAnyType(attribute: attribute, value: values[key: attribute],
+                version: DirectoryElement.AttributeVersion.Stage1EditFormIntraTabTransferQueue,
+                isMarkedForDeletion: false, context: ValueFormatContext.RoundTrip);
+        }
+    }
+
+    /// <summary>The values of the ticked groups only (what "Save as Template" stores).</summary>
+    internal static Dictionary<ElementAttribute, string> Chosen(IReadOnlyDictionary<ElementAttribute, string> values,
+                                                                IEnumerable<TemplateGroup> groups)
+    {
+        Dictionary<ElementAttribute, string> chosen = [];
+        foreach (ElementAttribute attribute in groups.SelectMany(selector: group => group.Attributes).Where(predicate: values.ContainsKey))
+        {
+            chosen[key: attribute] = values[key: attribute];
+        }
+
+        return chosen;
+    }
+
     /// <summary>The groups that have at least one attribute with a value in <paramref name="values" />.</summary>
     internal static List<TemplateGroup> GroupsWithValues(IReadOnlyDictionary<ElementAttribute, string> values)
     {

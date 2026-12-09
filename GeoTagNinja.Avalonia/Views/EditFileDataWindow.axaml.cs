@@ -1,4 +1,10 @@
 ﻿using Avalonia.Controls;
+using Avalonia.Platform.Storage;
+using GeoTagNinja.Helpers.Exif;
+using GeoTagNinja.Helpers.Data;
+using GeoTagNinja.Helpers.UI;
+using GeoTagNinja.Avalonia.Services;
+using System.Threading.Tasks;
 using Avalonia.VisualTree;
 using GeoTagNinja.Helpers.Data;
 using GeoTagNinja.Model;
@@ -113,6 +119,89 @@ public partial class EditFileDataWindow : Window
         if (e.Source is Control { DataContext: EditFieldViewModel field } && EditFileViewModel.IsLocationField(field: field))
         {
             _viewModel.SyncKeywords();
+        }
+    }
+
+    /// <summary>"Load from Template": picks a saved template and its groups, and puts them on the file shown.</summary>
+    private async void OnLoadFromTemplateClick(object sender,
+                                               RoutedEventArgs e)
+    {
+        if (_viewModel.CurrentFile == null)
+        {
+            return;
+        }
+
+        EditTemplateViewModel model = new(mode: TemplateNameMode.Load, title: EditFileViewModel.ButtonTitle(key: "btn_LoadFromTemplate"),
+            values: new System.Collections.Generic.Dictionary<GeoTagNinja.Model.SourcesAndAttributes.ElementAttribute, string>());
+        if (await new EditTemplateWindow(viewModel: model).ShowDialog<bool>(owner: this))
+        {
+            _viewModel.ApplyTemplateValues(values: model.Values, groups: model.TickedGroups);
+        }
+    }
+
+    /// <summary>"Load from Image": reads another file and puts chosen values of it on the file shown.</summary>
+    private async void OnLoadFromImageClick(object sender,
+                                            RoutedEventArgs e)
+    {
+        if (_viewModel.CurrentFile == null)
+        {
+            return;
+        }
+
+        string title = EditFileViewModel.ButtonTitle(key: "btn_LoadFromImage");
+        System.Collections.Generic.IReadOnlyList<IStorageFile> picked = await StorageProvider.OpenFilePickerAsync(
+            options: new FilePickerOpenOptions { Title = title, AllowMultiple = false });
+        string path = picked.Count > 0 ? picked[0].TryGetLocalPath() : null;
+        if (path == null)
+        {
+            return;
+        }
+
+        System.Collections.Generic.Dictionary<GeoTagNinja.Model.SourcesAndAttributes.ElementAttribute, string> values;
+        try
+        {
+            values = await Task.Run(function: () => EditTemplateGroups.ReadFromImage(path: path));
+        }
+        catch (System.Exception)
+        {
+            values = [];
+        }
+
+        if (values.Count == 0)
+        {
+            UiServices.ShowMessageBox(message: HelperControlAndMessageBoxHandling.ReturnControlText(controlName: "mbx_FrmEditFileData_InfoImageHasNothingToLoad", fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.MessageBox) is { Length: > 0 } text && text != "mbx_FrmEditFileData_InfoImageHasNothingToLoad"
+                ? text
+                : "That file has nothing this form can load.", icon: UiMessageIcon.Information);
+            return;
+        }
+
+        EditTemplateViewModel model = new(mode: TemplateNameMode.None, title: System.IO.Path.GetFileName(path: path), values: values);
+        if (await new EditTemplateWindow(viewModel: model).ShowDialog<bool>(owner: this))
+        {
+            _viewModel.ApplyTemplateValues(values: values, groups: model.TickedGroups);
+        }
+    }
+
+    /// <summary>"Save as Template": stores chosen values of the file shown under a name.</summary>
+    private async void OnSaveAsTemplateClick(object sender,
+                                             RoutedEventArgs e)
+    {
+        if (_viewModel.CurrentFile == null)
+        {
+            return;
+        }
+
+        System.Collections.Generic.Dictionary<GeoTagNinja.Model.SourcesAndAttributes.ElementAttribute, string> values = _viewModel.CurrentValues();
+        EditTemplateViewModel model = new(mode: TemplateNameMode.Save, title: EditFileViewModel.ButtonTitle(key: "btn_SaveAsTemplate"), values: values);
+        if (!await new EditTemplateWindow(viewModel: model).ShowDialog<bool>(owner: this))
+        {
+            return;
+        }
+
+        if (!EditTemplates.Write(templateName: model.TemplateName.Trim(),
+                values: EditTemplateGroups.ToNamed(values: EditTemplateGroups.Chosen(values: values, groups: model.TickedGroups))))
+        {
+            UiServices.ShowMessageBox(message: "The template could not be saved.", icon: UiMessageIcon.Error);
         }
     }
 

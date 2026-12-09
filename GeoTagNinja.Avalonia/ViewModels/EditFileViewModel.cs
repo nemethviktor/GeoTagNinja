@@ -541,6 +541,42 @@ public sealed partial class EditFileViewModel : ObservableObject
         return EditKeywordSync.LocationAttributes.Contains(item: field.Definition.Attribute);
     }
 
+    #region Templates and Load from Image
+
+    /// <summary>What the current file shows now, as the values a template stores (empty when no file).</summary>
+    internal Dictionary<ElementAttribute, string> CurrentValues()
+    {
+        return _current == null ? [] : EditTemplateGroups.Capture(element: _current);
+    }
+
+    /// <summary>Stages the ticked groups' values on the current file and redraws the dialog from them.</summary>
+    internal void ApplyTemplateValues(IReadOnlyDictionary<ElementAttribute, string> values,
+                                      IEnumerable<TemplateGroup> groups)
+    {
+        if (_current == null)
+        {
+            return;
+        }
+
+        EditTemplateGroups.StageOnFile(file: _current, values: values, groups: groups);
+        _ = _keywordSync.Sync(element: _current);
+        ShowFile(index: _session.Files.ToList().IndexOf(item: _current));
+    }
+
+    /// <summary>The caption of a button of the dialog without its "..." or mnemonic, for window titles.</summary>
+    internal static string ButtonTitle(string key)
+    {
+        return EditFieldViewModel.LocalisedOr(controlName: key, type: HelperControlAndMessageBoxHandling.FakeControlTypes.Button, fallback: key).TrimEnd('.');
+    }
+
+    internal string LoadFromTemplateCaption { get; } = EditFieldViewModel.LocalisedOr(controlName: "btn_LoadFromTemplate", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Button, fallback: "Load from Template...");
+
+    internal string LoadFromImageCaption { get; } = EditFieldViewModel.LocalisedOr(controlName: "btn_LoadFromImage", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Button, fallback: "Load from Image...");
+
+    internal string SaveAsTemplateCaption { get; } = EditFieldViewModel.LocalisedOr(controlName: "btn_SaveAsTemplate", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Button, fallback: "Save as Template...");
+
+    #endregion
+
     #region "..." menu of the free-text fields
 
     /// <summary>The fields that have the "..." menu, in tab order.</summary>
