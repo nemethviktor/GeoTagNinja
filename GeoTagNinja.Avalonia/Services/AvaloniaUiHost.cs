@@ -64,7 +64,7 @@ internal sealed class AvaloniaUiHost : IUiHost
 
     public void SetTaskbarProgress(UiTaskbarProgress state)
     {
-        // Taskbar progress needs a Windows-specific hook; later.
+        TaskbarProgress.SetState(state: state);
     }
 
     public void ProcessUiEvents()

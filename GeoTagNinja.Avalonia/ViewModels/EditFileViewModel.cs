@@ -599,9 +599,12 @@ public sealed partial class EditFileViewModel : ObservableObject
 
     private void CommitLocked()
     {
-        foreach (DirectoryElement file in _session.Files.Where(predicate: EditSession.HasPendingEdits))
+        // The taskbar button shows how far the files have come, as in WinForms.
+        List<DirectoryElement> edited = _session.Files.Where(predicate: EditSession.HasPendingEdits).ToList();
+        for (int done = 0; done < edited.Count; done++)
         {
-            _ = _keywordSync.Sync(element: file);
+            _ = _keywordSync.Sync(element: edited[done]);
+            TaskbarProgress.SetValue(completed: done + 1, total: edited.Count);
         }
 
         _session.RememberHistory(attributes: _allFields.Where(predicate: candidate => candidate.HasHistory || candidate.IsList).Select(selector: candidate => candidate.Definition.Attribute));
@@ -609,6 +612,8 @@ public sealed partial class EditFileViewModel : ObservableObject
         {
             _main.RefreshRow(directoryElement: file);
         }
+
+        TaskbarProgress.SetState(state: UiTaskbarProgress.NoProgress);
     }
 
     /// <summary>
