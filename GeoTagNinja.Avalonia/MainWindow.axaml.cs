@@ -17,6 +17,8 @@ using GeoTagNinja.Helpers.UI;
 using GeoTagNinja.Model;
 using System;
 using System.ComponentModel;
+using System.IO;
+using System.IO.Compression;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -375,6 +377,15 @@ public partial class MainWindow : Window
         ToolTip.SetTip(element: ApplyPositionButton, value: Caption(key: "ttp_ApplyPositionToSelected", fallback: "Stages the picked map position on the selected files. Save to write it.", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Label));
         UpButton.Content = Menu(key: "tsb_OneFolderUp", fallback: "Up");
 
+        FavouritesMenuItem.Header = Menu(key: "tmi_Settings_Favourites", fallback: "Manage Favourites");
+        ImportFavouritesMenuItem.Header = Menu(key: "tmi_File_ImportFavouritesFromGeoSetter", fallback: "Import favourites from GeoSetter");
+        SaveFavouriteButton.Content = Menu(key: "btn_SaveFavourite", fallback: "Save");
+        LoadFavouriteButton.Content = Menu(key: "btn_LoadFavourite", fallback: "Load");
+        ManageFavouritesButton.Content = Menu(key: "btn_ManageFavourites", fallback: "Manage");
+        ToolTip.SetTip(element: SaveFavouriteButton, value: Caption(key: "ttp_SaveFavourite", fallback: "", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Label));
+        ToolTip.SetTip(element: LoadFavouriteButton, value: Caption(key: "ttp_LoadFavourite", fallback: "", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Label));
+        ToolTip.SetTip(element: ManageFavouritesButton, value: Caption(key: "ttp_ManageFavourites", fallback: "", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Label));
+
         _viewModel.LoadToolbarCaptions();
         _viewModel.FolderTree.LoadCaptions();
         _viewModel.Map.LoadCaptions();
@@ -385,6 +396,117 @@ public partial class MainWindow : Window
         }
 
         BuildSortMenu();
+    }
+
+    // ---- Favourite locations ---------------------------------------------------------------------------------
+
+    private void OnFavouritePicked(object sender,
+                                   SelectionChangedEventArgs e)
+    {
+        // an item was picked from the list (typing does not raise this): go there.
+        if (e.AddedItems.Count > 0)
+        {
+            _viewModel.FavouriteText = e.AddedItems[0] as string ?? _viewModel.FavouriteText;
+            _viewModel.OnFavouritePicked();
+        }
+    }
+
+    private void OnSaveFavouriteClick(object sender,
+                                      RoutedEventArgs e)
+    {
+        _viewModel.SaveFavourite();
+    }
+
+    private void OnLoadFavouriteClick(object sender,
+                                      RoutedEventArgs e)
+    {
+        _viewModel.LoadFavourite();
+    }
+
+    private async void OnManageFavouritesClick(object sender,
+                                               RoutedEventArgs e)
+    {
+        ManageFavouritesWindow dialog = new(viewModel: new FavouritesViewModel(selectedPhoto: _viewModel.FirstSelectedFile));
+        _ = await dialog.ShowDialog<bool>(owner: this);
+        _viewModel.ReloadFavourites();
+    }
+
+    /// <summary>File > Import favourites from GeoSetter: its geosetter_settings.zip, or the favorites.xml inside it.</summary>
+    private async void OnImportGeoSetterFavouritesClick(object sender,
+                                                        RoutedEventArgs e)
+    {
+        IReadOnlyList<IStorageFile> picked = await StorageProvider.OpenFilePickerAsync(options: new FilePickerOpenOptions
+        {
+            AllowMultiple = false,
+            Title = Caption(key: "ofd_tmi_File_ImportFavouritesFromGeoSetter_SelectFile", fallback: "Select the GeoSetter export", type: HelperControlAndMessageBoxHandling.FakeControlTypes.OpenFileDialog),
+            FileTypeFilter =
+            [
+                new FilePickerFileType(name: "GeoSetter (geosetter_settings.zip, favorites.xml)") { Patterns = ["*.zip", "*.xml"] }
+            ]
+        });
+        string path = picked.FirstOrDefault()?.TryGetLocalPath();
+        if (path == null)
+        {
+            return;
+        }
+
+        Favourites.GeoSetterImportResult result = await Task.Run(function: () => ImportGeoSetter(path: path));
+
+        string Text(string key, string fallback) => Caption(key: key, fallback: fallback, type: HelperControlAndMessageBoxHandling.FakeControlTypes.MessageBox);
+        if (result.Error != null)
+        {
+            UiServices.ShowMessageBox(message: Text(key: "mbx_FrmMainApp_ErrorImportGeoSetterFavourites", fallback: "The GeoSetter favourites could not be imported.") + Environment.NewLine + result.Error,
+                icon: UiMessageIcon.Error, buttons: UiMessageButtons.OK);
+            return;
+        }
+
+        _viewModel.ReloadFavourites();
+        string message = Text(key: "mbx_FrmMainApp_InfoImportGeoSetterFavouritesDone", fallback: "Favourites imported:") + Environment.NewLine + result.Imported;
+        if (result.Skipped > 0)
+        {
+            message += Environment.NewLine + string.Format(format: Text(key: "mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped", fallback: "{0} entries had no name or no usable position and were skipped."), arg0: result.Skipped);
+        }
+
+        UiServices.ShowMessageBox(message: message, icon: UiMessageIcon.Information, buttons: UiMessageButtons.OK);
+    }
+
+    /// <summary>Imports from the zip (favorites.xml only) or the xml file itself. Off the UI thread.</summary>
+    private static Favourites.GeoSetterImportResult ImportGeoSetter(string path)
+    {
+        string temp = null;
+        try
+        {
+            string xmlPath = path;
+            if (string.Equals(a: Path.GetExtension(path: path), b: ".zip", comparisonType: StringComparison.OrdinalIgnoreCase))
+            {
+                // Only favorites.xml is taken out of the archive, into a folder of its own that is removed afterwards
+                // (extracting every entry under its stored name would let a crafted archive write elsewhere).
+                using ZipArchive archive = ZipFile.OpenRead(archiveFileName: path);
+                ZipArchiveEntry entry = archive.Entries.FirstOrDefault(predicate: candidate => string.Equals(a: candidate.Name, b: "favorites.xml", comparisonType: StringComparison.OrdinalIgnoreCase));
+                if (entry == null)
+                {
+                    return new Favourites.GeoSetterImportResult(Imported: 0, Skipped: 0, Error: "favorites.xml");
+                }
+
+                temp = Path.Combine(path1: Path.GetTempPath(), path2: "GeoTagNinja_" + Guid.NewGuid().ToString(format: "N"));
+                _ = Directory.CreateDirectory(path: temp);
+                xmlPath = Path.Combine(path1: temp, path2: "favorites.xml");
+                entry.ExtractToFile(destinationFileName: xmlPath);
+            }
+
+            return Favourites.ImportGeoSetterFavourites(fileNameToParse: xmlPath);
+        }
+        catch (Exception ex)
+        {
+            return new Favourites.GeoSetterImportResult(Imported: 0, Skipped: 0, Error: ex.Message);
+        }
+        finally
+        {
+            if (temp != null && Directory.Exists(path: temp))
+            {
+                Directory.Delete(path: temp, recursive: true);
+            }
+        }
     }
 
     private async void OnSettingsClick(object sender,
@@ -1230,6 +1352,7 @@ public partial class MainWindow : Window
         BuildColumns();
         BuildSortMenu();
         await _viewModel.FolderTree.InitialiseAsync();
+        _viewModel.ReloadFavourites();
         ApplyLanguage();
         WireContextMenus();
         ApplyFolderTreeWidth();

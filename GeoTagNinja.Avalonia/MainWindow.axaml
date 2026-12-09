@@ -52,6 +52,8 @@
         <MenuItem x:Name="SaveAllMenuItem" Header="Save _all" InputGesture="Ctrl+S" Click="OnSaveAllClick" />
         <MenuItem x:Name="SaveSelectedMenuItem" Header="_Save selected" InputGesture="Ctrl+Shift+S" Click="OnSaveSelectedClick" />
         <Separator />
+        <MenuItem x:Name="ImportFavouritesMenuItem" Header="Import favourites from GeoSetter..." Click="OnImportGeoSetterFavouritesClick" />
+        <Separator />
         <MenuItem x:Name="CopyGeoMenuItem" Header="Copy All Geodata" InputGesture="Ctrl+Shift+C" Click="OnCopyGeoDataClick" />
         <MenuItem x:Name="PasteGeoMenuItem" Header="Paste Geodata" InputGesture="Ctrl+Shift+V" Click="OnPasteGeoDataClick" />
         <Separator />
@@ -59,6 +61,7 @@
       </MenuItem>
       <MenuItem x:Name="SettingsMenu" Header="_Settings">
         <MenuItem x:Name="SettingsMenuItem" Header="_Settings..." Click="OnSettingsClick" />
+        <MenuItem x:Name="FavouritesMenuItem" Header="_Favourites..." Click="OnManageFavouritesClick" />
       </MenuItem>
       <MenuItem x:Name="ViewMenu" Header="_View">
         <MenuItem x:Name="FolderTreeMenuItem" Header="Folder _tree" ToggleType="CheckBox" IsChecked="{Binding FolderTree.IsVisible, Mode=TwoWay}" InputGesture="Ctrl+B" />
@@ -217,13 +220,23 @@
       <!-- Right: the map. It is a native window, so nothing Avalonia draws can overlap it. -->
       <Grid Grid.Column="2">
         <DockPanel Background="{DynamicResource Brush.SurfaceAlt}">
-          <DockPanel DockPanel.Dock="Bottom" Margin="8,4">
+          <StackPanel DockPanel.Dock="Bottom" Spacing="4" Margin="8,4">
+          <!-- The favourite locations: pick one to go there, Save the selected photo's place under the name typed, Load a favourite onto the selected photos, or Manage them. -->
+          <DockPanel>
+            <Button x:Name="ManageFavouritesButton" DockPanel.Dock="Right" Content="Manage" Margin="6,0,0,0" Click="OnManageFavouritesClick" />
+            <Button x:Name="LoadFavouriteButton" DockPanel.Dock="Right" Content="Load" Margin="6,0,0,0" Click="OnLoadFavouriteClick" />
+            <Button x:Name="SaveFavouriteButton" DockPanel.Dock="Right" Content="Save" Margin="6,0,0,0" Click="OnSaveFavouriteClick" />
+            <ComboBox x:Name="FavouritesCombo" IsEditable="True" ItemsSource="{Binding FavouriteNames}" Text="{Binding FavouriteText, Mode=TwoWay}"
+                      HorizontalAlignment="Stretch" SelectionChanged="OnFavouritePicked" />
+          </DockPanel>
+          <DockPanel>
             <Button x:Name="ApplyPositionButton" DockPanel.Dock="Right" Content="Apply position to selected"
                     IsEnabled="{Binding HasSelectedFiles}" Click="OnApplyPositionClick"
                     ToolTip.Tip="Stages the picked map position on the selected files. Save to write it." />
             <TextBlock Text="{Binding Map.PickedText}" VerticalAlignment="Center"
                        Foreground="{DynamicResource Brush.TextDisabled}" />
           </DockPanel>
+          </StackPanel>
           <Panel>
             <c:WebView2Host x:Name="MapHost" IsVisible="{Binding Map.IsAvailable}" />
             <TextBlock Text="{Binding Map.UnavailableMessage}" TextWrapping="Wrap" Margin="12"

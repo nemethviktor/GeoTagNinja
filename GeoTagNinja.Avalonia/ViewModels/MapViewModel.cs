@@ -130,6 +130,26 @@ public sealed partial class MapViewModel : ObservableObject
             recenter: recenter,
             retainedZoom: HelperVariables.UserSettingRetainMapZoom ? _state.RetainedZoom : null);
 
+        Send(script: script);
+    }
+
+    /// <summary>
+    ///     Moves the map to a position (a favourite chosen in the drop-down), puts the marker there and makes it the
+    ///     picked position, so "Apply position to selected" can use it.
+    /// </summary>
+    internal void ShowPosition(double latitude,
+                               double longitude)
+    {
+        List<(double lat, double lng)> coordinates = [(latitude, longitude)];
+        _lastShown = coordinates;
+        LastPicked = (latitude, longitude, false);
+        PickedText = FormattableString.Invariant(formattable: $"{latitude};{longitude}");
+        Send(script: MapScripts.ShowMarkers(coordinates: coordinates, recenter: true,
+            retainedZoom: HelperVariables.UserSettingRetainMapZoom ? _state.RetainedZoom : null));
+    }
+
+    private void Send(string script)
+    {
         if (_pageReady)
         {
             ScriptRequested?.Invoke(obj: script);

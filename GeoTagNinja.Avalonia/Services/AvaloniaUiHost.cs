@@ -148,6 +148,7 @@ internal sealed class AvaloniaUiHost : IUiHost
 
     public void ReloadFavouritesDropDown()
     {
-        // The favourites picker is part of the main window's later work.
+        // Called from wherever the favourites changed (the dialog, an import, the start-up read), maybe off the UI thread.
+        UiThread.Post(action: _mainViewModel.ReloadFavourites);
     }
 }

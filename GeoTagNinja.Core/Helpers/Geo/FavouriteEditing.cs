@@ -1,4 +1,4 @@
-using GeoTagNinja.Helpers.Data;
+﻿using GeoTagNinja.Helpers.Data;
 using GeoTagNinja.Model;
 using System;
 using System.Collections.Generic;
@@ -162,6 +162,28 @@ internal static class FavouriteEditing
             : favourite.City;
         favourite.FavouriteName = FavouriteGrouping.UniqueName(baseName: suggestedName,
             existingNames: (all ?? []).Select(selector: existing => existing.FavouriteName));
+        return favourite;
+    }
+
+    /// <summary>
+    ///     The favourite the Save button makes: the photo's position, altitude and place names under
+    ///     <paramref name="name" />. Saving over an existing favourite refreshes those but keeps what a photo cannot
+    ///     tell us: radius, auto-assign, snap, time zone and keywords. Null for a folder or a photo with no position.
+    /// </summary>
+    internal static Favourite SaveFromPhoto(DirectoryElement directoryElement,
+                                            string name,
+                                            Favourite existing)
+    {
+        Favourite favourite = Favourites.FromDirectoryElement(directoryElement: directoryElement, favouriteName: name?.Trim());
+        if (favourite != null && existing != null)
+        {
+            favourite.Radius = existing.Radius;
+            favourite.AutoAssign = existing.AutoAssign;
+            favourite.Snap = existing.Snap;
+            favourite.TimeZoneId = existing.TimeZoneId;
+            favourite.Keywords = [.. existing.Keywords ?? []];
+        }
+
         return favourite;
     }
 

@@ -1,4 +1,4 @@
-using GeoTagNinja.Helpers;
+﻿using GeoTagNinja.Helpers;
 using GeoTagNinja.Helpers.Data;
 using GeoTagNinja.Helpers.Geo;
 using GeoTagNinja.Model;
@@ -329,6 +329,36 @@ public class FavouriteEditingTests
         Assert.That(one, Is.Not.Null);
         Assert.That(one.FavouriteName, Is.EqualTo("Budapest (2)"));
         Assert.That(one.GPSLatitude, Is.EqualTo("47.5071"));
+    }
+
+    [Test]
+    public void SaveFromPhoto_KeepsWhatAPhotoCannotTell_AndRefusesFolders()
+    {
+        DirectoryElement photo = File(name: "pic.jpg");
+        Set(de: photo, attribute: ElementAttribute.GPSLatitude, value: "10.5");
+        Set(de: photo, attribute: ElementAttribute.GPSLatitudeRef, value: "North");
+        Set(de: photo, attribute: ElementAttribute.GPSLongitude, value: "20.25");
+        Set(de: photo, attribute: ElementAttribute.GPSLongitudeRef, value: "East");
+
+        Favourite existing = Fav(name: "Home");
+        existing.Radius = 300;
+        existing.AutoAssign = true;
+        existing.Snap = true;
+        existing.TimeZoneId = "Europe/Budapest";
+        existing.Keywords = ["family"];
+
+        Favourite saved = FavouriteEditing.SaveFromPhoto(directoryElement: photo, name: " Home ", existing: existing);
+        Assert.That(saved.FavouriteName, Is.EqualTo("Home"));
+        Assert.That(saved.GPSLatitude, Is.EqualTo("10.5")); // the photo's position, not the old one
+        Assert.That(saved.Radius, Is.EqualTo(300));
+        Assert.That(saved.AutoAssign && saved.Snap, Is.True);
+        Assert.That(saved.TimeZoneId, Is.EqualTo("Europe/Budapest"));
+        Assert.That(saved.Keywords, Is.EqualTo(new[] { "family" }));
+        saved.Keywords.Add(item: "x");
+        Assert.That(existing.Keywords, Is.EqualTo(new[] { "family" })); // a copy, not shared
+
+        DirectoryElement folder = new(itemNameWithoutPath: "d", type: DirectoryElement.ElementType.SubDirectory, fileNameWithPath: @"C:\d");
+        Assert.That(FavouriteEditing.SaveFromPhoto(directoryElement: folder, name: "x", existing: null), Is.Null);
     }
 
     [Test]

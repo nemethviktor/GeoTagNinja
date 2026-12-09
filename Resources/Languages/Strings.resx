@@ -2694,6 +2694,12 @@ To use it, open Settings, pick it in the Language list and restart the app. The 
   <data name="lbl_ClickMapToPick" xml:space="preserve">
     <value>Click the map to pick a position</value>
   </data>
+  <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
+    <value>Delete the favourite '{0}'?</value>
+  </data>
+  <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
+    <value>{0} entries had no name or no usable position and were skipped.</value>
+  </data>
   <data name="lbl_Theme" xml:space="preserve">
     <value>Theme</value>
   </data>

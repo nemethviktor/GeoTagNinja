@@ -957,6 +957,7 @@ public sealed partial class MainViewModel : ObservableObject
 
         foreach (DirectoryElement element in batch)
         {
+            AutoAssignFavourites(directoryElement: element);
             RefreshRow(directoryElement: element);
         }
     }
