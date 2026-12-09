@@ -2,6 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:GeoTagNinja.Avalonia.ViewModels"
         xmlns:g="using:System.Globalization"
+        xmlns:views="using:GeoTagNinja.Avalonia.Views"
         x:Class="GeoTagNinja.Avalonia.Views.EditFileDataWindow"
         x:DataType="vm:EditFileViewModel"
         Width="980" Height="800" MinWidth="760" MinHeight="520"
@@ -87,7 +88,13 @@
                                 ItemsSource="{Binding Choices}" HorizontalAlignment="Stretch"
                                 Classes.edited="{Binding IsEdited}" />
                       <Grid Grid.Column="1" IsVisible="{Binding IsOffset}" ColumnDefinitions="*,Auto,110" ColumnSpacing="8">
-                        <ComboBox ItemsSource="{Binding Choices}" SelectedItem="{Binding SelectedZone, Mode=TwoWay}" HorizontalAlignment="Stretch" />
+                        <ComboBox ItemsSource="{Binding Choices}" SelectedItem="{Binding SelectedZone, Mode=TwoWay}" HorizontalAlignment="Stretch">
+                          <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                              <TextBlock Text="{Binding ., Converter={x:Static views:ZoneCaption.Friendly}}" TextTrimming="CharacterEllipsis" />
+                            </DataTemplate>
+                          </ComboBox.ItemTemplate>
+                        </ComboBox>
                         <CheckBox Grid.Column="1" Content="{Binding UseDstCaption}" IsChecked="{Binding UseDst, Mode=TwoWay}" />
                         <TextBox Grid.Column="2" Text="{Binding Text}" IsReadOnly="True" Classes.edited="{Binding IsEdited}" ToolTip.Tip="{Binding InfoTip}" />
                       </Grid>
