@@ -2064,4 +2064,85 @@ ArcGIS ने जून 2024 पासून त्यांची नोंद�
   <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
     <value>काही मूल्ये वैध नाहीत (लाल रंगात चिन्हांकित). प्रथम ती दुरुस्त करा किंवा रिकामी करा.</value>
   </data>
+  <data name="lbl_Theme" xml:space="preserve">
+    <value>थीम</value>
+  </data>
+  <data name="btn_AddRule" xml:space="preserve">
+    <value>नियम जोडा</value>
+  </data>
+  <data name="btn_MoveUp" xml:space="preserve">
+    <value>वर हलवा</value>
+  </data>
+  <data name="btn_MoveDown" xml:space="preserve">
+    <value>खाली हलवा</value>
+  </data>
+  <data name="lbl_RulesAppliedOnOk" xml:space="preserve">
+    <value>नियमांमधील बदल OK क्लिक केल्यावर लागू होतात; Cancel केल्याने ते रद्द होतात. आधीच शोधलेल्या फाइल्सना हे बदल लागू करण्यासाठी फाइल्सवर उजवे-क्लिक करा आणि “कॅश केलेला डेटा काढा” निवडा.</value>
+  </data>
+  <data name="mbx_FrmSettings_QuestionDiscardChanges" xml:space="preserve">
+    <value>तुमचे बदल जतन न करता सेटिंग्ज बंद करायच्या?</value>
+  </data>
+  <data name="lbl_CustomRulesExplanation" xml:space="preserve">
+    <value>**ही एक प्रगत सुविधा आहे.** *AdminName1-4* आणि *ToponymName* ही GeoNames एखाद्या ठिकाणासाठी परत देणारी नावे आहेत. यातील काही समजत नसेल, तर इथे काहीही बदलू नका.
+
+- प्रत्येक नियम असे सांगतो: ठिकाणाची एखादी किंमत (*काय*) एखाद्या मजकुराशी **जुळते**, **समाविष्ट करते**, **ने सुरू होते** किंवा **ने संपते** (*किंमत*), **तर** राज्य, शहर किंवा उपस्थान (*मग*) GeoNames पैकी एक किंमत, काहीही नाही, किंवा सानुकूल मजकूर (*बनते*) **बनते**.
+- *सानुकूल निकाल* वगळता प्रत्येक स्तंभ आवश्यक आहे. *सानुकूल निकाल* फक्त तेव्हाच वापरला जातो जेव्हा *बनते* “सानुकूल मजकूर” असते.
+- जुळणी मोठ्या-लहान अक्षरांकडे दुर्लक्ष करते.
+- नियम वरपासून खालपर्यंत चालतात, त्यामुळे राज्य, शहर आणि उपस्थान प्रत्येकासाठी शेवटचा जुळणारा नियम लागू होतो (खाली “नियम प्रक्रिया थांबवा” टिक केले असेल तर पहिला). क्रम बदलण्यासाठी वर हलवा आणि खाली हलवा बटणे वापरा.
+- ज्या देशांची शहरे आधीच ठरावीक GeoNames स्तरावरून घेतली जातात (शहर नेमणूक टॅब पहा), ते खाली “पूर्वनिर्धारित देश समाविष्ट करा” टिक केल्याशिवाय वगळले जातात.
+
+**उदाहरण:** लंडन, UK साठी GeoNames *AdminName2* = “Greater London” परत देते, जे टाकून दिले जाते कारण शहर साधारणपणे *ToponymName* मधून येते. हे शहर म्हणून वापरण्यासाठी नियम जोडा: *काय* = AdminName2, *जर* = आहे, *किंमत* = Greater London, *मग* = शहर, *बनते* = AdminName2. दुसरा नियम जोडा, ज्यात *मग* = उपस्थान आणि *बनते* = ToponymName असेल.
+
+अधिक माहिती: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
+  </data>
+  <data name="lbl_CustomCityLogicExplanation" xml:space="preserve">
+    <value>**ही एक प्रगत सुविधा आहे.** *AdminName1-4* आणि *ToponymName* ही GeoNames एखाद्या ठिकाणासाठी परत देणारी नावे आहेत. यातील काही समजत नसेल, तर इथे काहीही बदलू नका.
+
+प्रत्येक देशासाठी, कोणते GeoNames नाव **शहर** बनेल ते निवडा; नंतर toponym **उपस्थान** बनतो. *अपरिभाषित* वर सेट केलेला देश toponym ला शहर म्हणून वापरतो, आणि सानुकूल नियम टॅबवर स्वतःचे नियम देता येणारा हा एकमेव प्रकार आहे (इतर प्रकारही तिथे समाविष्ट केल्याशिवाय).
+
+अधिक माहिती: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
+  </data>
+  <data name="lbl_RegisterGeoNames" xml:space="preserve">
+    <value>निर्देशांकांवरून (देश, शहर इत्यादी) ठिकाणे शोधण्यासाठी तुम्हाला एक मोफत [GeoNames](https://www.geonames.org/login) खाते लागेल. नोंदणीनंतर, त्याच्या [खाते पृष्ठावर](https://www.geonames.org/manageaccount) खात्यासाठी **Free Web Services** सक्षम करा, आणि खाली वापरकर्तानाव टाका.</value>
+  </data>
+  <data name="lbl_RegisterArcGis" xml:space="preserve">
+    <value>नकाशा शोधासाठी तुम्हाला ArcGIS API की लागेल. ArcGIS ने जून 2024 मध्ये नोंदणी बदलली: [येथे नोंदणी करा](https://location.arcgis.com/sign-up/). तुम्हाला portal URL विचारला जाईल; काहीही चालेल.
+
+1. **Developer credential creator**, नंतर **New Item**, नंतर **Developer Credentials** वर जा.
+2. **API Key** निवडा (OAuth नाही).
+3. कालबाह्यता शक्य तितकी पुढे (एक वर्ष) सेट करा आणि **Referrers** रिकामे ठेवा.
+4. पुढील पृष्ठावर **Geocoding (not stored)** निवडा, **Item Access** वगळा, आणि कोणतेही शीर्षक द्या.
+5. **Generate the API key and go to item details page. I am ready to copy and save the key.** क्लिक करा.
+6. विचारल्यावर की जतन करा. ती चुकल्यास, दुसरी तयार करावी लागेल.</value>
+  </data>
+  <data name="lbl_ConditionStartsWith" xml:space="preserve">
+    <value>ने सुरू होते</value>
+  </data>
+  <data name="lbl_ConditionEndsWith" xml:space="preserve">
+    <value>ने संपते</value>
+  </data>
+  <data name="lbl_OutcomeNullEmpty" xml:space="preserve">
+    <value>काहीही नाही (रिकामे)</value>
+  </data>
+  <data name="lbl_OutcomeCustom" xml:space="preserve">
+    <value>सानुकूल मजकूर</value>
+  </data>
+  <data name="lbl_AllocationUndefined" xml:space="preserve">
+    <value>अपरिभाषित</value>
+  </data>
+  <data name="gbx_SettingsMap" xml:space="preserve">
+    <value>नकाशा</value>
+  </data>
+  <data name="gbx_SettingsFiles" xml:space="preserve">
+    <value>फाइल वाचणे आणि लिहिणे</value>
+  </data>
+  <data name="gbx_SettingsDisplay" xml:space="preserve">
+    <value>भाषा, एकके आणि दिसणे</value>
+  </data>
+  <data name="gbx_SettingsUpdates" xml:space="preserve">
+    <value>अपडेट</value>
+  </data>
+  <data name="gbx_SettingsVideo" xml:space="preserve">
+    <value>व्हिडिओ</value>
+  </data>
 </root>

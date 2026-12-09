@@ -2064,4 +2064,85 @@ ArcGIS జూన్ 2024 నుండి వారి నమోదు ప్ర�
   <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
     <value>కొన్ని విలువలు చెల్లనివి (ఎరుపు రంగులో గుర్తించబడ్డాయి). ముందుగా వాటిని సరిచేయండి లేదా ఖాళీ చేయండి.</value>
   </data>
+  <data name="lbl_Theme" xml:space="preserve">
+    <value>థీమ్</value>
+  </data>
+  <data name="btn_AddRule" xml:space="preserve">
+    <value>నియమాన్ని జోడించు</value>
+  </data>
+  <data name="btn_MoveUp" xml:space="preserve">
+    <value>పైకి తరలించు</value>
+  </data>
+  <data name="btn_MoveDown" xml:space="preserve">
+    <value>కిందకు తరలించు</value>
+  </data>
+  <data name="lbl_RulesAppliedOnOk" xml:space="preserve">
+    <value>మీరు OK క్లిక్ చేసినప్పుడు నియమాలలో మార్పులు వర్తిస్తాయి; Cancel వాటిని విస్మరిస్తుంది. ఇప్పటికే మీరు వెతికిన ఫైళ్లకు వాటిని వర్తింపజేయడానికి, ఫైళ్లపై రైట్-క్లిక్ చేసి Remove Cached Data ఎంచుకోండి.</value>
+  </data>
+  <data name="mbx_FrmSettings_QuestionDiscardChanges" xml:space="preserve">
+    <value>మీ మార్పులను సేవ్ చేయకుండా సెట్టింగ్‌లను మూసివేయాలా?</value>
+  </data>
+  <data name="lbl_CustomRulesExplanation" xml:space="preserve">
+    <value>**ఇది అధునాతన ఫీచర్.** *AdminName1-4* మరియు *ToponymName* అనేవి ఒక ప్రదేశం కోసం GeoNames అందించే పేర్లు. వీటి అర్థం మీకు తెలియకపోతే, ఇక్కడ ఏమీ మార్చాల్సిన అవసరం లేదు.
+
+- ప్రతి నియమం ఇలా చెబుతుంది: ప్రదేశం యొక్క విలువ (*What*) ఏదైనా వచనానికి **సమానం**, **కలిగి ఉంటే**, **తో ప్రారంభమైతే** లేదా **తో ముగిస్తే** (*If*) (*Value*), **అప్పుడు** రాష్ట్రం, నగరం లేదా ఉప-స్థానం (*Then*) GeoNames విలువల్లో ఒకటిగా, ఏమీ లేకుండా, లేదా అనుకూల వచనంగా (*Becomes*) **మారుతుంది**.
+- *Custom Outcome* తప్ప ప్రతి కాలమ్ తప్పనిసరి; అది *Becomes* "Custom text" అయినప్పుడు మాత్రమే ఉపయోగించబడుతుంది.
+- సరిపోల్చేటప్పుడు పెద్ద, చిన్న అక్షరాలు పట్టించుకోబడవు.
+- నియమాలు పై నుండి కిందకు అమలవుతాయి; కాబట్టి రాష్ట్రం, నగరం, ఉప-స్థానం ప్రతిదానికీ చివరిగా సరిపోలిన నియమం గెలుస్తుంది (దిగువన "Stop processing rules" టిక్ చేస్తే మొదటిది). నియమాలను క్రమాన్ని మార్చడానికి Move up, Move down బటన్లను ఉపయోగించండి.
+- నగరాలు ఇప్పటికే ఒక స్థిర GeoNames స్థాయి నుండి తీసుకోబడే దేశాలు (City Assignment ట్యాబ్ చూడండి) దిగువన "Include predetermined countries" టిక్ చేయకపోతే మినహాయించబడతాయి.
+
+**ఉదాహరణ:** లండన్, UK కోసం GeoNames *AdminName2* = "Greater London" ఇస్తుంది; నగరాలు సాధారణంగా *ToponymName* నుండి వస్తాయి కాబట్టి అది విస్మరించబడుతుంది. దానిని నగరంగా ఉపయోగించడానికి ఒక నియమం జోడించండి: *What* = AdminName2, *If* = Is, *Value* = Greater London, *Then* = City, *Becomes* = AdminName2. *Then* = Sublocation మరియు *Becomes* = ToponymName ఉన్న రెండో నియమాన్ని జోడించండి.
+
+మరింత నేపథ్యం: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
+  </data>
+  <data name="lbl_CustomCityLogicExplanation" xml:space="preserve">
+    <value>**ఇది అధునాతన ఫీచర్.** *AdminName1-4* మరియు *ToponymName* అనేవి ఒక ప్రదేశం కోసం GeoNames అందించే పేర్లు. వీటి అర్థం మీకు తెలియకపోతే, ఇక్కడ ఏమీ మార్చాల్సిన అవసరం లేదు.
+
+ప్రతి దేశానికి, ఏ GeoNames పేరు **నగరం** అవుతుందో ఎంచుకోండి; ఆ తర్వాత toponym **ఉప-స్థానం** అవుతుంది. *Undefined*కి సెట్ చేసిన దేశం toponymను నగరంగా ఉపయోగిస్తుంది; Custom Rules ట్యాబ్‌లో మీ స్వంత నియమాలను ఇవ్వగలిగేది ఇదొక్కటే (అక్కడ ఇతరాలను చేర్చితే తప్ప).
+
+మరింత నేపథ్యం: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
+  </data>
+  <data name="lbl_RegisterGeoNames" xml:space="preserve">
+    <value>అక్షాంశాల నుండి ప్రదేశాలను (దేశం, నగరం మొదలైనవి) వెతకడానికి ఉచిత [GeoNames](https://www.geonames.org/login) ఖాతా అవసరం. సైన్ అప్ చేసిన తర్వాత, దాని [ఖాతా పేజీ](https://www.geonames.org/manageaccount)లో ఖాతా కోసం **Free Web Services**ను ఎనేబుల్ చేసి, దిగువన యూజర్‌నేమ్ నమోదు చేయండి.</value>
+  </data>
+  <data name="lbl_RegisterArcGis" xml:space="preserve">
+    <value>మ్యాప్ శోధనను ఉపయోగించడానికి ArcGIS API కీ అవసరం. ArcGIS జూన్ 2024లో తన రిజిస్ట్రేషన్‌ను మార్చింది: [ఇక్కడ సైన్ అప్ చేయండి](https://location.arcgis.com/sign-up/). పోర్టల్ URL అడుగుతారు; ఏదైనా సరిపోతుంది.
+
+1. **Developer credential creator**కు వెళ్లండి, తర్వాత **New Item**, తర్వాత **Developer Credentials**.
+2. **API Key**ని ఎంచుకోండి (OAuth కాదు).
+3. గడువు తేదీని అనుమతించినంత ముందుకు (ఒక సంవత్సరం) సెట్ చేసి, **Referrers**ను ఖాళీగా వదలండి.
+4. తదుపరి పేజీలో **Geocoding (not stored)**ని ఎంచుకోండి, **Item Access**ను దాటవేయండి, ఏదైనా శీర్షిక ఇవ్వండి.
+5. **Generate the API key and go to item details page. I am ready to copy and save the key.** పై క్లిక్ చేయండి.
+6. అడిగినప్పుడు కీని సేవ్ చేయండి. మిస్ అయితే, మరొకటి జనరేట్ చేయాలి.</value>
+  </data>
+  <data name="lbl_ConditionStartsWith" xml:space="preserve">
+    <value>తో ప్రారంభమవుతుంది</value>
+  </data>
+  <data name="lbl_ConditionEndsWith" xml:space="preserve">
+    <value>తో ముగుస్తుంది</value>
+  </data>
+  <data name="lbl_OutcomeNullEmpty" xml:space="preserve">
+    <value>ఏమీ లేదు (ఖాళీ)</value>
+  </data>
+  <data name="lbl_OutcomeCustom" xml:space="preserve">
+    <value>అనుకూల వచనం</value>
+  </data>
+  <data name="lbl_AllocationUndefined" xml:space="preserve">
+    <value>నిర్వచించబడలేదు</value>
+  </data>
+  <data name="gbx_SettingsMap" xml:space="preserve">
+    <value>మ్యాప్</value>
+  </data>
+  <data name="gbx_SettingsFiles" xml:space="preserve">
+    <value>ఫైళ్లను చదవడం మరియు రాయడం</value>
+  </data>
+  <data name="gbx_SettingsDisplay" xml:space="preserve">
+    <value>భాష, యూనిట్లు మరియు రూపురేఖలు</value>
+  </data>
+  <data name="gbx_SettingsUpdates" xml:space="preserve">
+    <value>నవీకరణలు</value>
+  </data>
+  <data name="gbx_SettingsVideo" xml:space="preserve">
+    <value>వీడియో</value>
+  </data>
 </root>

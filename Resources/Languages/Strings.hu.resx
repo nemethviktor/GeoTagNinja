@@ -2064,4 +2064,85 @@ Használatához nyissa meg a Beállításokat, válassza ki a Nyelv listából, 
   <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
     <value>Néhány érték érvénytelen (pirossal jelölve). Előbb javítsa vagy törölje őket.</value>
   </data>
+  <data name="lbl_Theme" xml:space="preserve">
+    <value>Téma</value>
+  </data>
+  <data name="btn_AddRule" xml:space="preserve">
+    <value>Szabály hozzáadása</value>
+  </data>
+  <data name="btn_MoveUp" xml:space="preserve">
+    <value>Fel</value>
+  </data>
+  <data name="btn_MoveDown" xml:space="preserve">
+    <value>Le</value>
+  </data>
+  <data name="lbl_RulesAppliedOnOk" xml:space="preserve">
+    <value>A szabályok módosításai az OK gombra kattintáskor lépnek életbe; a Mégse elveti őket. Ha már lekérdezett fájlokra szeretné alkalmazni őket, kattintson jobb gombbal a fájlokra, és válassza a Gyorsítótárazott adatok eltávolítása lehetőséget.</value>
+  </data>
+  <data name="mbx_FrmSettings_QuestionDiscardChanges" xml:space="preserve">
+    <value>Bezárja a beállításokat a módosítások mentése nélkül?</value>
+  </data>
+  <data name="lbl_CustomRulesExplanation" xml:space="preserve">
+    <value>**Ez egy haladó funkció.** Az *AdminName1-4* és a *ToponymName* a GeoNames által egy helyhez visszaadott nevek. Ha ezek nem jelentenek Önnek semmit, valószínűleg nem kell itt módosítania.
+
+- Minden szabály azt mondja: **ha** a hely egy értéke (*Mi*) **egyenlő**, **tartalmazza**, **ezzel kezdődik** vagy **ezzel végződik** valamilyen szöveg (*Érték*), **akkor** a tartomány, a város vagy az al-hely (*Akkor*) **a következő lesz**: egy GeoNames-érték, semmi, vagy egyéni szöveg (*Ez lesz*).
+- Minden oszlop kötelező, kivéve az *Egyéni eredmény* oszlopot, amelyet csak akkor használunk, ha az *Ez lesz* értéke "Egyéni szöveg".
+- Az egyezés nem tesz különbséget kis- és nagybetűk között.
+- A szabályok felülről lefelé futnak, ezért a tartomány, a város és az al-hely esetében mindegyiknél az utolsó egyező szabály érvényesül (az első, ha alul a "Szabályfeldolgozás leállítása" be van jelölve). A sorrendet a Fel és a Le gombokkal módosíthatja.
+- Azok az országok, amelyek városait már a GeoNames egy rögzített szintjéről vesszük (lásd a Városhozzárendelés fület), kimaradnak, hacsak alul be nem jelöli az "Előre meghatározott országok belevétele" opciót.
+
+**Példa:** a brit Londonra a GeoNames az *AdminName2* = "Greater London" értéket adja, amelyet elvetünk, mert a városokat rendszerint a *ToponymName* adja. Ha ezt szeretné városként használni, adjon hozzá egy szabályt: *Mi* = AdminName2, *Ha* = Egyenlő, *Érték* = Greater London, *Akkor* = Város, *Ez lesz* = AdminName2. Adjon hozzá egy második szabályt *Akkor* = Al-hely és *Ez lesz* = ToponymName beállítással.
+
+További háttér: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
+  </data>
+  <data name="lbl_CustomCityLogicExplanation" xml:space="preserve">
+    <value>**Ez egy haladó funkció.** Az *AdminName1-4* és a *ToponymName* a GeoNames által egy helyhez visszaadott nevek. Ha ezek nem jelentenek Önnek semmit, valószínűleg nem kell itt módosítania.
+
+Minden országhoz válassza ki, melyik GeoNames-név legyen a **Város**; a toponímum ekkor az **Al-hely** lesz. A *Meghatározatlan* értékre állított ország a toponímumot használja városként, és ez az egyetlen típus, amelyre saját szabályokat adhat az Egyéni szabályok fülön (kivéve, ha ott a többit is felveszi).
+
+További háttér: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
+  </data>
+  <data name="lbl_RegisterGeoNames" xml:space="preserve">
+    <value>Ahhoz, hogy koordinátákból helyeket kereshessen (ország, város stb.), szüksége van egy ingyenes [GeoNames](https://www.geonames.org/login) fiókra. A regisztráció után engedélyezze a fiókhoz a **Free Web Services** szolgáltatást a [fiókoldalon](https://www.geonames.org/manageaccount), majd írja be alul a felhasználónevet.</value>
+  </data>
+  <data name="lbl_RegisterArcGis" xml:space="preserve">
+    <value>A térképes kereséshez ArcGIS API-kulcsra van szüksége. Az ArcGIS 2024 júniusában megváltoztatta a regisztrációt: [itt regisztrálhat](https://location.arcgis.com/sign-up/). Portál URL-t fognak kérni; bármi megteszi.
+
+1. Lépjen a **Developer credential creator** menübe, majd a **New Item**, majd a **Developer Credentials** menüpontra.
+2. Válassza az **API Key** lehetőséget (nem OAuth).
+3. Állítsa a lejárati időt a lehető legtávolabbira (egy év), a **Referrers** mezőt pedig hagyja üresen.
+4. A következő oldalon válassza a **Geocoding (not stored)** lehetőséget, hagyja ki az **Item Access** részt, és adjon neki tetszőleges címet.
+5. Kattintson a **Generate the API key and go to item details page. I am ready to copy and save the key.** gombra.
+6. Amikor kéri, mentse el a kulcsot. Ha lemarad róla, új kulcsot kell generálnia.</value>
+  </data>
+  <data name="lbl_ConditionStartsWith" xml:space="preserve">
+    <value>Ezzel kezdődik</value>
+  </data>
+  <data name="lbl_ConditionEndsWith" xml:space="preserve">
+    <value>Ezzel végződik</value>
+  </data>
+  <data name="lbl_OutcomeNullEmpty" xml:space="preserve">
+    <value>Semmi (üres)</value>
+  </data>
+  <data name="lbl_OutcomeCustom" xml:space="preserve">
+    <value>Egyéni szöveg</value>
+  </data>
+  <data name="lbl_AllocationUndefined" xml:space="preserve">
+    <value>Meghatározatlan</value>
+  </data>
+  <data name="gbx_SettingsMap" xml:space="preserve">
+    <value>Térkép</value>
+  </data>
+  <data name="gbx_SettingsFiles" xml:space="preserve">
+    <value>Fájlok olvasása és írása</value>
+  </data>
+  <data name="gbx_SettingsDisplay" xml:space="preserve">
+    <value>Nyelv, mértékegységek és megjelenés</value>
+  </data>
+  <data name="gbx_SettingsUpdates" xml:space="preserve">
+    <value>Frissítések</value>
+  </data>
+  <data name="gbx_SettingsVideo" xml:space="preserve">
+    <value>Videó</value>
+  </data>
 </root>

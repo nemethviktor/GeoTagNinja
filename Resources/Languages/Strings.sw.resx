@@ -2064,4 +2064,85 @@ Ili kuitumia, fungua Mipangilio, chagua lugha hiyo kwenye orodha ya Lugha kisha 
   <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
     <value>Baadhi ya thamani si sahihi (zimewekwa alama nyekundu). Zirekebishe au ufute kwanza.</value>
   </data>
+  <data name="lbl_Theme" xml:space="preserve">
+    <value>Mandhari</value>
+  </data>
+  <data name="btn_AddRule" xml:space="preserve">
+    <value>Ongeza kanuni</value>
+  </data>
+  <data name="btn_MoveUp" xml:space="preserve">
+    <value>Sogeza juu</value>
+  </data>
+  <data name="btn_MoveDown" xml:space="preserve">
+    <value>Sogeza chini</value>
+  </data>
+  <data name="lbl_RulesAppliedOnOk" xml:space="preserve">
+    <value>Mabadiliko ya kanuni yanatumika unapobofya OK; Cancel huyaondoa. Ili kuyatumia kwenye faili ulizoshatafuta tayari, bofya kulia faili hizo kisha uchague Ondoa Data Iliyohifadhiwa.</value>
+  </data>
+  <data name="mbx_FrmSettings_QuestionDiscardChanges" xml:space="preserve">
+    <value>Funga mipangilio bila kuhifadhi mabadiliko yako?</value>
+  </data>
+  <data name="lbl_CustomRulesExplanation" xml:space="preserve">
+    <value>**Hiki ni kipengele cha kina.** *AdminName1-4* na *ToponymName* ni majina ambayo GeoNames hurejesha kwa mahali. Ikiwa hayakuelezi chochote, pengine hutaki kubadilisha chochote hapa.
+
+- Kila kanuni inasema: **ikiwa** thamani ya mahali (*What*) **ni**, **ina**, **inaanza na** au **inaishia na** maandishi fulani (*Value*), **basi** Jimbo, Jiji au Sehemu Ndogo (*Then*) **inakuwa** mojawapo ya thamani za GeoNames, hakuna kitu, au maandishi maalum (*Becomes*).
+- Kila safu inahitajika, isipokuwa *Custom Outcome*, ambayo hutumika tu wakati *Becomes* ni "Custom text".
+- Ulinganishaji hautofautishi herufi kubwa na ndogo.
+- Kanuni hutekelezwa kutoka juu hadi chini, kwa hiyo kwa kila moja ya Jimbo, Jiji na Sehemu Ndogo, kanuni ya mwisho inayolingana ndiyo inayoshinda (ya kwanza, ikiwa "Stop processing rules" imechaguliwa hapa chini). Tumia vitufe vya Move up na Move down kupanga upya.
+- Nchi ambazo miji yake tayari imechukuliwa kutoka ngazi maalum ya GeoNames (angalia kichupo cha City Assignment) hazijumuishwi isipokuwa uchague "Include predetermined countries" hapa chini.
+
+**Mfano:** kwa London, UK, GeoNames hurejesha *AdminName2* = "Greater London", ambalo hutupwa kwa sababu miji kwa kawaida hutoka *ToponymName*. Ili kulitumia kama jiji, ongeza kanuni: *What* = AdminName2, *If* = Ni, *Value* = Greater London, *Then* = City, *Becomes* = AdminName2. Ongeza kanuni ya pili yenye *Then* = Sublocation na *Becomes* = ToponymName.
+
+Maelezo zaidi: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
+  </data>
+  <data name="lbl_CustomCityLogicExplanation" xml:space="preserve">
+    <value>**Hiki ni kipengele cha kina.** *AdminName1-4* na *ToponymName* ni majina ambayo GeoNames hurejesha kwa mahali. Ikiwa hayakuelezi chochote, pengine hutaki kubadilisha chochote hapa.
+
+Kwa kila nchi, chagua jina la GeoNames litakalokuwa **Jiji**; toponym kisha itakuwa **Sehemu Ndogo**. Nchi iliyowekwa kuwa *Undefined* hutumia toponym kama jiji, na ndiyo pekee unayoweza kuwekea kanuni zako mwenyewe kwenye kichupo cha Custom Rules (isipokuwa ujumuishe nyingine hapo).
+
+Maelezo zaidi: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
+  </data>
+  <data name="lbl_RegisterGeoNames" xml:space="preserve">
+    <value>Unahitaji akaunti ya bure ya [GeoNames](https://www.geonames.org/login) ili kutafuta mahali kutoka kwenye viwianishi (nchi, jiji na kadhalika). Baada ya kujisajili, washa **Free Web Services** kwa akaunti yako kwenye [ukurasa wa akaunti](https://www.geonames.org/manageaccount), kisha weka jina la mtumiaji hapa chini.</value>
+  </data>
+  <data name="lbl_RegisterArcGis" xml:space="preserve">
+    <value>Unahitaji ufunguo wa API wa ArcGIS ili kutumia utafutaji wa ramani. ArcGIS ilibadilisha usajili wake Juni 2024: [jisajili hapa](https://location.arcgis.com/sign-up/). Utaulizwa URL ya portal; chochote kitafaa.
+
+1. Nenda kwa **Developer credential creator**, kisha **New Item**, kisha **Developer Credentials**.
+2. Chagua **API Key** (si OAuth).
+3. Weka muda wa kuisha mbele iwezekanavyo (mwaka mmoja) na uache **Referrers** tupu.
+4. Kwenye ukurasa unaofuata chagua **Geocoding (not stored)**, ruka **Item Access**, na upe jina lolote.
+5. Bofya **Generate the API key and go to item details page. I am ready to copy and save the key.**
+6. Hifadhi ufunguo utakapoulizwa. Ukiukosa, itabidi utengeneze mwingine.</value>
+  </data>
+  <data name="lbl_ConditionStartsWith" xml:space="preserve">
+    <value>Inaanza na</value>
+  </data>
+  <data name="lbl_ConditionEndsWith" xml:space="preserve">
+    <value>Inaishia na</value>
+  </data>
+  <data name="lbl_OutcomeNullEmpty" xml:space="preserve">
+    <value>Hakuna kitu (tupu)</value>
+  </data>
+  <data name="lbl_OutcomeCustom" xml:space="preserve">
+    <value>Maandishi maalum</value>
+  </data>
+  <data name="lbl_AllocationUndefined" xml:space="preserve">
+    <value>Undefined</value>
+  </data>
+  <data name="gbx_SettingsMap" xml:space="preserve">
+    <value>Ramani</value>
+  </data>
+  <data name="gbx_SettingsFiles" xml:space="preserve">
+    <value>Kusoma na kuandika faili</value>
+  </data>
+  <data name="gbx_SettingsDisplay" xml:space="preserve">
+    <value>Lugha, vipimo na mwonekano</value>
+  </data>
+  <data name="gbx_SettingsUpdates" xml:space="preserve">
+    <value>Masasisho</value>
+  </data>
+  <data name="gbx_SettingsVideo" xml:space="preserve">
+    <value>Video</value>
+  </data>
 </root>

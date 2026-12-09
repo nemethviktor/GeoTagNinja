@@ -2064,4 +2064,85 @@ Untuk menggunakannya, buka Pengaturan, pilih di daftar Bahasa, lalu mulai ulang 
   <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
     <value>Beberapa nilai tidak valid (ditandai merah). Perbaiki atau kosongkan terlebih dahulu.</value>
   </data>
+  <data name="lbl_Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="btn_AddRule" xml:space="preserve">
+    <value>Tambah aturan</value>
+  </data>
+  <data name="btn_MoveUp" xml:space="preserve">
+    <value>Naikkan</value>
+  </data>
+  <data name="btn_MoveDown" xml:space="preserve">
+    <value>Turunkan</value>
+  </data>
+  <data name="lbl_RulesAppliedOnOk" xml:space="preserve">
+    <value>Perubahan aturan diterapkan saat Anda mengklik OK; Batal membuangnya. Untuk menerapkannya ke file yang sudah Anda cari, klik kanan file dan pilih Hapus Data Cache.</value>
+  </data>
+  <data name="mbx_FrmSettings_QuestionDiscardChanges" xml:space="preserve">
+    <value>Tutup pengaturan tanpa menyimpan perubahan Anda?</value>
+  </data>
+  <data name="lbl_CustomRulesExplanation" xml:space="preserve">
+    <value>**Ini adalah fitur lanjutan.** *AdminName1-4* dan *ToponymName* adalah nama yang dikembalikan GeoNames untuk suatu tempat. Jika itu tidak berarti bagi Anda, Anda mungkin tidak perlu mengubah apa pun di sini.
+
+- Setiap aturan berbunyi: **jika** nilai tempat (*Apa*) **adalah**, **mengandung**, **diawali dengan** atau **diakhiri dengan** teks tertentu (*Nilai*), **maka** Provinsi, Kota atau Sub-lokasi (*Maka*) **menjadi** salah satu nilai GeoNames, kosong, atau teks kustom (*Menjadi*).
+- Setiap kolom wajib diisi, kecuali *Hasil Kustom*, yang hanya dipakai jika *Menjadi* berisi "Teks kustom".
+- Pencocokan tidak membedakan huruf besar dan kecil.
+- Aturan dijalankan dari atas ke bawah, jadi untuk setiap Provinsi, Kota dan Sub-lokasi, aturan yang cocok terakhir yang berlaku (atau yang pertama, jika "Hentikan pemrosesan aturan" dicentang di bawah). Gunakan tombol Naikkan dan Turunkan untuk mengurutkannya ulang.
+- Negara yang kotanya sudah diambil dari tingkat GeoNames tetap (lihat tab Penugasan Kota) dikecualikan, kecuali Anda mencentang "Sertakan negara yang sudah ditentukan" di bawah.
+
+**Contoh:** untuk London, Inggris, GeoNames mengembalikan *AdminName2* = "Greater London", yang dibuang karena kota biasanya diambil dari *ToponymName*. Untuk menggunakannya sebagai kota, tambahkan aturan: *Apa* = AdminName2, *Jika* = Adalah, *Nilai* = Greater London, *Maka* = Kota, *Menjadi* = AdminName2. Tambahkan aturan kedua dengan *Maka* = Sub-lokasi dan *Menjadi* = ToponymName.
+
+Latar belakang lainnya: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
+  </data>
+  <data name="lbl_CustomCityLogicExplanation" xml:space="preserve">
+    <value>**Ini adalah fitur lanjutan.** *AdminName1-4* dan *ToponymName* adalah nama yang dikembalikan GeoNames untuk suatu tempat. Jika itu tidak berarti bagi Anda, Anda mungkin tidak perlu mengubah apa pun di sini.
+
+Untuk setiap negara, pilih nama GeoNames mana yang menjadi **Kota**; toponim kemudian menjadi **Sub-lokasi**. Negara yang diatur ke *Tidak ditentukan* menggunakan toponim sebagai kota, dan merupakan satu-satunya jenis yang bisa Anda beri aturan sendiri di tab Aturan Kustom (kecuali jika Anda menyertakan yang lain di sana).
+
+Latar belakang lainnya: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
+  </data>
+  <data name="lbl_RegisterGeoNames" xml:space="preserve">
+    <value>Anda memerlukan akun [GeoNames](https://www.geonames.org/login) gratis untuk mencari tempat dari koordinat (negara, kota, dan sebagainya). Setelah mendaftar, aktifkan **Free Web Services** untuk akun tersebut di [halaman akun](https://www.geonames.org/manageaccount), lalu masukkan nama pengguna di bawah.</value>
+  </data>
+  <data name="lbl_RegisterArcGis" xml:space="preserve">
+    <value>Anda memerlukan kunci API ArcGIS untuk menggunakan pencarian peta. ArcGIS mengubah pendaftarannya pada Juni 2024: [daftar di sini](https://location.arcgis.com/sign-up/). Anda akan diminta URL portal; apa saja boleh.
+
+1. Buka **Developer credential creator**, lalu **New Item**, lalu **Developer Credentials**.
+2. Pilih **API Key** (bukan OAuth).
+3. Atur masa berlaku sejauh yang diizinkan (satu tahun) dan biarkan **Referrers** kosong.
+4. Di halaman berikutnya pilih **Geocoding (not stored)**, lewati **Item Access**, dan beri judul apa saja.
+5. Klik **Generate the API key and go to item details page. I am ready to copy and save the key.**
+6. Simpan kunci saat diminta. Jika terlewat, Anda harus membuat kunci lain.</value>
+  </data>
+  <data name="lbl_ConditionStartsWith" xml:space="preserve">
+    <value>Diawali dengan</value>
+  </data>
+  <data name="lbl_ConditionEndsWith" xml:space="preserve">
+    <value>Diakhiri dengan</value>
+  </data>
+  <data name="lbl_OutcomeNullEmpty" xml:space="preserve">
+    <value>Kosong (tidak ada)</value>
+  </data>
+  <data name="lbl_OutcomeCustom" xml:space="preserve">
+    <value>Teks kustom</value>
+  </data>
+  <data name="lbl_AllocationUndefined" xml:space="preserve">
+    <value>Tidak ditentukan</value>
+  </data>
+  <data name="gbx_SettingsMap" xml:space="preserve">
+    <value>Peta</value>
+  </data>
+  <data name="gbx_SettingsFiles" xml:space="preserve">
+    <value>Membaca dan menulis file</value>
+  </data>
+  <data name="gbx_SettingsDisplay" xml:space="preserve">
+    <value>Bahasa, satuan, dan tampilan</value>
+  </data>
+  <data name="gbx_SettingsUpdates" xml:space="preserve">
+    <value>Pembaruan</value>
+  </data>
+  <data name="gbx_SettingsVideo" xml:space="preserve">
+    <value>Video</value>
+  </data>
 </root>

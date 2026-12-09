@@ -2064,4 +2064,85 @@ ArcGIS는 2024년 6월부터 등록 절차를 변경했습니다. [여기](https
   <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
     <value>잘못된 값이 있습니다(빨간색으로 표시됨). 먼저 수정하거나 지워 주세요.</value>
   </data>
+  <data name="lbl_Theme" xml:space="preserve">
+    <value>테마</value>
+  </data>
+  <data name="btn_AddRule" xml:space="preserve">
+    <value>규칙 추가</value>
+  </data>
+  <data name="btn_MoveUp" xml:space="preserve">
+    <value>위로 이동</value>
+  </data>
+  <data name="btn_MoveDown" xml:space="preserve">
+    <value>아래로 이동</value>
+  </data>
+  <data name="lbl_RulesAppliedOnOk" xml:space="preserve">
+    <value>규칙 변경 사항은 확인을 클릭하면 적용되고, 취소하면 버려집니다. 이미 조회한 파일에 적용하려면 파일을 마우스 오른쪽 버튼으로 클릭한 다음 “캐시된 데이터 제거”를 선택하세요.</value>
+  </data>
+  <data name="mbx_FrmSettings_QuestionDiscardChanges" xml:space="preserve">
+    <value>변경 사항을 저장하지 않고 설정을 닫으시겠습니까?</value>
+  </data>
+  <data name="lbl_CustomRulesExplanation" xml:space="preserve">
+    <value>**고급 기능입니다.** *AdminName1-4*와 *ToponymName*은 GeoNames가 장소에 대해 반환하는 이름입니다. 이것이 무엇인지 잘 모르겠다면 여기서 아무것도 바꾸지 않는 것이 좋습니다.
+
+- 각 규칙의 의미: 장소의 값(*대상*)이 어떤 텍스트(*값*)와 **같거나**, **포함하거나**, **로 시작하거나**, **로 끝나면**, **그러면** 시/도, 시/군/구 또는 세부 위치(*결과 위치*)가 GeoNames 값 중 하나, 비움, 또는 사용자 지정 텍스트(*변경 값*) 중 하나로 **바뀝니다**.
+- *사용자 지정 결과*를 제외한 모든 열은 필수입니다. *사용자 지정 결과*는 *변경 값*이 “사용자 지정 텍스트”일 때만 사용됩니다.
+- 대소문자는 구분하지 않습니다.
+- 규칙은 위에서 아래로 실행되므로, 시/도, 시/군/구, 세부 위치 각각에 대해 마지막으로 일치한 규칙이 적용됩니다(아래에서 “규칙 처리 중지”를 선택한 경우에는 처음 일치한 규칙). 위로 이동과 아래로 이동 버튼으로 순서를 바꿀 수 있습니다.
+- 도시가 이미 고정된 GeoNames 수준에서 가져오는 국가(도시 할당 탭 참조)는 아래에서 “미리 정의된 국가 포함”을 선택하지 않는 한 제외됩니다.
+
+**예:** 영국 런던의 경우 GeoNames는 *AdminName2* = “Greater London”을 반환하지만, 도시는 보통 *ToponymName*에서 가져오므로 이 값은 버려집니다. 이를 도시로 쓰려면 규칙을 추가하세요: *대상* = AdminName2, *조건* = 같음, *값* = Greater London, *결과 위치* = 도시, *변경 값* = AdminName2. 그리고 *결과 위치* = 세부 위치, *변경 값* = ToponymName인 두 번째 규칙을 추가하세요.
+
+자세한 배경: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255)</value>
+  </data>
+  <data name="lbl_CustomCityLogicExplanation" xml:space="preserve">
+    <value>**고급 기능입니다.** *AdminName1-4*와 *ToponymName*은 GeoNames가 장소에 대해 반환하는 이름입니다. 이것이 무엇인지 잘 모르겠다면 여기서 아무것도 바꾸지 않는 것이 좋습니다.
+
+각 국가에 대해 어떤 GeoNames 이름을 **도시**로 사용할지 선택하세요. 그러면 ToponymName이 **세부 위치**가 됩니다. *정의되지 않음*으로 설정한 국가는 ToponymName을 도시로 사용하며, 사용자 지정 규칙 탭에서 직접 규칙을 설정할 수 있는 유일한 유형입니다(다른 유형도 거기에 포함하지 않는 한).
+
+자세한 배경: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255)</value>
+  </data>
+  <data name="lbl_RegisterGeoNames" xml:space="preserve">
+    <value>좌표(국가, 도시 등)로 장소를 조회하려면 무료 [GeoNames](https://www.geonames.org/login) 계정이 필요합니다. 가입한 후 [계정 페이지](https://www.geonames.org/manageaccount)에서 계정의 **Free Web Services**를 활성화하고, 아래에 사용자 이름을 입력하세요.</value>
+  </data>
+  <data name="lbl_RegisterArcGis" xml:space="preserve">
+    <value>지도 검색을 사용하려면 ArcGIS API 키가 필요합니다. ArcGIS는 2024년 6월에 등록 방식을 변경했습니다: [여기에서 가입하세요](https://location.arcgis.com/sign-up/). 포털 URL을 묻는 메시지가 표시되며, 아무 값이나 입력해도 됩니다.
+
+1. **Developer credential creator**, **New Item**, **Developer Credentials** 순서로 이동합니다.
+2. **API Key**를 선택합니다(OAuth 아님).
+3. 만료일은 허용되는 가장 먼 날짜(1년)로 설정하고, **Referrers**는 비워 둡니다.
+4. 다음 페이지에서 **Geocoding (not stored)**를 선택하고, **Item Access**는 건너뛴 다음 원하는 제목을 입력합니다.
+5. **Generate the API key and go to item details page. I am ready to copy and save the key.**를 클릭합니다.
+6. 메시지가 나타나면 키를 저장하세요. 놓치면 다시 생성해야 합니다.</value>
+  </data>
+  <data name="lbl_ConditionStartsWith" xml:space="preserve">
+    <value>다음으로 시작</value>
+  </data>
+  <data name="lbl_ConditionEndsWith" xml:space="preserve">
+    <value>다음으로 끝남</value>
+  </data>
+  <data name="lbl_OutcomeNullEmpty" xml:space="preserve">
+    <value>없음(비움)</value>
+  </data>
+  <data name="lbl_OutcomeCustom" xml:space="preserve">
+    <value>사용자 지정 텍스트</value>
+  </data>
+  <data name="lbl_AllocationUndefined" xml:space="preserve">
+    <value>정의되지 않음</value>
+  </data>
+  <data name="gbx_SettingsMap" xml:space="preserve">
+    <value>지도</value>
+  </data>
+  <data name="gbx_SettingsFiles" xml:space="preserve">
+    <value>파일 읽기 및 쓰기</value>
+  </data>
+  <data name="gbx_SettingsDisplay" xml:space="preserve">
+    <value>언어, 단위 및 모양</value>
+  </data>
+  <data name="gbx_SettingsUpdates" xml:space="preserve">
+    <value>업데이트</value>
+  </data>
+  <data name="gbx_SettingsVideo" xml:space="preserve">
+    <value>동영상</value>
+  </data>
 </root>

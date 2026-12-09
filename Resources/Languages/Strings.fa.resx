@@ -2064,4 +2064,85 @@ ArcGIS از ژوئن ۲۰۲۴ روند ثبت‌نام خود را تغییر د
   <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
     <value>برخی مقادیر نامعتبرند (با رنگ قرمز مشخص شده‌اند). ابتدا آن‌ها را اصلاح یا پاک کنید.</value>
   </data>
+  <data name="lbl_Theme" xml:space="preserve">
+    <value>پوسته</value>
+  </data>
+  <data name="btn_AddRule" xml:space="preserve">
+    <value>افزودن قانون</value>
+  </data>
+  <data name="btn_MoveUp" xml:space="preserve">
+    <value>بالا بردن</value>
+  </data>
+  <data name="btn_MoveDown" xml:space="preserve">
+    <value>پایین بردن</value>
+  </data>
+  <data name="lbl_RulesAppliedOnOk" xml:space="preserve">
+    <value>تغییرات قوانین با کلیک روی تأیید اعمال می‌شود؛ با لغو، آن‌ها کنار گذاشته می‌شوند. برای اعمال آن‌ها روی فایل‌هایی که قبلاً جستجو کرده‌اید، روی فایل‌ها راست‌کلیک کنید و «حذف داده‌های کش‌شده» را انتخاب کنید.</value>
+  </data>
+  <data name="mbx_FrmSettings_QuestionDiscardChanges" xml:space="preserve">
+    <value>تنظیمات بدون ذخیرهٔ تغییرات بسته شود؟</value>
+  </data>
+  <data name="lbl_CustomRulesExplanation" xml:space="preserve">
+    <value>**این یک قابلیت پیشرفته است.** *AdminName1-4* و *ToponymName* نام‌هایی هستند که GeoNames برای یک مکان برمی‌گرداند. اگر این‌ها برایتان معنایی ندارند، احتمالاً نیازی به تغییر چیزی در اینجا ندارید.
+
+- هر قانون می‌گوید: **اگر** یکی از مقادیر مکان (*چه چیزی*) **باشد**، **شامل** باشد، **با ... شروع شود** یا **با ... تمام شود** یک متن (*مقدار*)، **آنگاه** استان، شهر یا زیرمکان (*آنگاه*) **تبدیل می‌شود به** یکی از مقادیر GeoNames، هیچ‌چیز، یا یک متن سفارشی (*تبدیل به*).
+- همهٔ ستون‌ها الزامی هستند، به‌جز *نتیجهٔ سفارشی* که فقط زمانی استفاده می‌شود که *تبدیل به* «متن سفارشی» باشد.
+- تطبیق، حروف بزرگ و کوچک را نادیده می‌گیرد.
+- قوانین از بالا به پایین اجرا می‌شوند، بنابراین برای هر یک از استان، شهر و زیرمکان، آخرین قانون منطبق برنده است (اگر «توقف پردازش قوانین» در پایین علامت خورده باشد، اولین قانون). برای مرتب‌کردن دوباره از دکمه‌های بالا بردن و پایین بردن استفاده کنید.
+- کشورهایی که شهرهایشان از قبل از یک سطح ثابت GeoNames گرفته می‌شود (به زبانهٔ تخصیص شهر نگاه کنید) کنار گذاشته می‌شوند، مگر اینکه در پایین «گنجاندن کشورهای از پیش تعیین‌شده» را علامت بزنید.
+
+**مثال:** برای لندن، بریتانیا، GeoNames مقدار *AdminName2* = "Greater London" را برمی‌گرداند که کنار گذاشته می‌شود، چون شهرها معمولاً از *ToponymName* گرفته می‌شوند. برای استفاده از آن به‌عنوان شهر، یک قانون اضافه کنید: *چه چیزی* = AdminName2، *اگر* = است، *مقدار* = Greater London، *آنگاه* = شهر، *تبدیل به* = AdminName2. یک قانون دوم با *آنگاه* = زیرمکان و *تبدیل به* = ToponymName اضافه کنید.
+
+زمینهٔ بیشتر: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
+  </data>
+  <data name="lbl_CustomCityLogicExplanation" xml:space="preserve">
+    <value>**این یک قابلیت پیشرفته است.** *AdminName1-4* و *ToponymName* نام‌هایی هستند که GeoNames برای یک مکان برمی‌گرداند. اگر این‌ها برایتان معنایی ندارند، احتمالاً نیازی به تغییر چیزی در اینجا ندارید.
+
+برای هر کشور، انتخاب کنید کدام نام GeoNames **شهر** شود؛ سپس توپونیم به **زیرمکان** تبدیل می‌شود. کشوری که روی *تعریف‌نشده* تنظیم شده، توپونیم را به‌عنوان شهر به کار می‌برد و تنها نوعی است که می‌توانید قوانین خودتان را برای آن در زبانهٔ قوانین سفارشی تعیین کنید (مگر اینکه سایر موارد را هم آنجا وارد کنید).
+
+زمینهٔ بیشتر: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
+  </data>
+  <data name="lbl_RegisterGeoNames" xml:space="preserve">
+    <value>برای یافتن مکان‌ها از روی مختصات (کشور، شهر و غیره) به یک حساب رایگان [GeoNames](https://www.geonames.org/login) نیاز دارید. پس از ثبت‌نام، **Free Web Services** را برای حساب در [صفحهٔ حساب](https://www.geonames.org/manageaccount) فعال کنید، سپس نام کاربری را در زیر وارد کنید.</value>
+  </data>
+  <data name="lbl_RegisterArcGis" xml:space="preserve">
+    <value>برای استفاده از جستجوی نقشه به کلید API ArcGIS نیاز دارید. ArcGIS ثبت‌نام خود را در ژوئن ۲۰۲۴ تغییر داد: [اینجا ثبت‌نام کنید](https://location.arcgis.com/sign-up/). از شما نشانی پورتال خواسته می‌شود؛ هر چیزی کافی است.
+
+1. به **Developer credential creator** بروید، سپس **New Item**، سپس **Developer Credentials**.
+2. **API Key** را انتخاب کنید (نه OAuth).
+3. تاریخ انقضا را تا حد مجاز دورتر تنظیم کنید (یک سال) و **Referrers** را خالی بگذارید.
+4. در صفحهٔ بعد **Geocoding (not stored)** را انتخاب کنید، **Item Access** را رد کنید و هر عنوانی بدهید.
+5. روی **Generate the API key and go to item details page. I am ready to copy and save the key.** کلیک کنید.
+6. وقتی خواسته شد کلید را ذخیره کنید. اگر آن را از دست بدهید، باید کلید دیگری بسازید.</value>
+  </data>
+  <data name="lbl_ConditionStartsWith" xml:space="preserve">
+    <value>شروع با</value>
+  </data>
+  <data name="lbl_ConditionEndsWith" xml:space="preserve">
+    <value>پایان با</value>
+  </data>
+  <data name="lbl_OutcomeNullEmpty" xml:space="preserve">
+    <value>هیچ‌چیز (خالی)</value>
+  </data>
+  <data name="lbl_OutcomeCustom" xml:space="preserve">
+    <value>متن سفارشی</value>
+  </data>
+  <data name="lbl_AllocationUndefined" xml:space="preserve">
+    <value>تعریف‌نشده</value>
+  </data>
+  <data name="gbx_SettingsMap" xml:space="preserve">
+    <value>نقشه</value>
+  </data>
+  <data name="gbx_SettingsFiles" xml:space="preserve">
+    <value>خواندن و نوشتن فایل‌ها</value>
+  </data>
+  <data name="gbx_SettingsDisplay" xml:space="preserve">
+    <value>زبان، واحدها و ظاهر</value>
+  </data>
+  <data name="gbx_SettingsUpdates" xml:space="preserve">
+    <value>به‌روزرسانی‌ها</value>
+  </data>
+  <data name="gbx_SettingsVideo" xml:space="preserve">
+    <value>ویدیو</value>
+  </data>
 </root>

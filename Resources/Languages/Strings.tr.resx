@@ -2064,4 +2064,85 @@ Kullanmak için Ayarlar&apos;ı açın, Dil listesinden seçin ve uygulamayı ye
   <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
     <value>Bazı değerler geçersiz (kırmızıyla işaretli). Önce bunları düzeltin veya temizleyin.</value>
   </data>
+  <data name="lbl_Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="btn_AddRule" xml:space="preserve">
+    <value>Kural ekle</value>
+  </data>
+  <data name="btn_MoveUp" xml:space="preserve">
+    <value>Yukarı taşı</value>
+  </data>
+  <data name="btn_MoveDown" xml:space="preserve">
+    <value>Aşağı taşı</value>
+  </data>
+  <data name="lbl_RulesAppliedOnOk" xml:space="preserve">
+    <value>Kurallardaki değişiklikler OK'e tıkladığınızda uygulanır; Cancel bunları siler. Daha önce aradığınız dosyalara uygulamak için dosyalara sağ tıklayıp Remove Cached Data seçeneğini seçin.</value>
+  </data>
+  <data name="mbx_FrmSettings_QuestionDiscardChanges" xml:space="preserve">
+    <value>Ayarlar, değişikliklerinizi kaydetmeden kapatılsın mı?</value>
+  </data>
+  <data name="lbl_CustomRulesExplanation" xml:space="preserve">
+    <value>**Bu gelişmiş bir özelliktir.** *AdminName1-4* ve *ToponymName*, GeoNames'in bir yer için döndürdüğü adlardır. Bunlar size bir şey ifade etmiyorsa, muhtemelen burada hiçbir şeyi değiştirmek istemezsiniz.
+
+- Her kural şunu söyler: bir yerin değeri (*What*) belirli bir metne **eşitse**, **içeriyorsa**, **ile başlıyorsa** veya **ile bitiyorsa** (*If*) (*Value*), **o zaman** Eyalet, Şehir veya Alt konum (*Then*) GeoNames değerlerinden birine, hiçbir şeye ya da özel bir metne (*Becomes*) **dönüşür**.
+- *Custom Outcome* dışındaki her sütun zorunludur; bu sütun yalnızca *Becomes* "Custom text" olduğunda kullanılır.
+- Eşleştirmede büyük ve küçük harf farkı gözetilmez.
+- Kurallar yukarıdan aşağıya çalışır; bu nedenle Eyalet, Şehir ve Alt konumun her biri için eşleşen son kural geçerli olur (aşağıdaki "Stop processing rules" işaretlenmişse ilk eşleşen kural). Sırayı değiştirmek için Move up ve Move down düğmelerini kullanın.
+- Şehirleri zaten sabit bir GeoNames düzeyinden alınan ülkeler (City Assignment sekmesine bakın), aşağıdaki "Include predetermined countries" işaretlenmedikçe dışarıda bırakılır.
+
+**Örnek:** Londra, Birleşik Krallık için GeoNames *AdminName2* = "Greater London" döndürür; şehirler normalde *ToponymName*'den alındığı için bu değer atılır. Bunu şehir olarak kullanmak için bir kural ekleyin: *What* = AdminName2, *If* = Is, *Value* = Greater London, *Then* = City, *Becomes* = AdminName2. *Then* = Sublocation ve *Becomes* = ToponymName olan ikinci bir kural ekleyin.
+
+Daha fazla bilgi: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
+  </data>
+  <data name="lbl_CustomCityLogicExplanation" xml:space="preserve">
+    <value>**Bu gelişmiş bir özelliktir.** *AdminName1-4* ve *ToponymName*, GeoNames'in bir yer için döndürdüğü adlardır. Bunlar size bir şey ifade etmiyorsa, muhtemelen burada hiçbir şeyi değiştirmek istemezsiniz.
+
+Her ülke için hangi GeoNames adının **Şehir** olacağını seçin; toponym daha sonra **Alt konum** olur. *Undefined* olarak ayarlanan bir ülke, toponymi şehir olarak kullanır ve Custom Rules sekmesinde kendi kurallarınızı verebileceğiniz tek türdür (oradaki diğerlerini eklemediğiniz sürece).
+
+Daha fazla bilgi: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
+  </data>
+  <data name="lbl_RegisterGeoNames" xml:space="preserve">
+    <value>Koordinatlardan yer (ülke, şehir vb.) aramak için ücretsiz bir [GeoNames](https://www.geonames.org/login) hesabına ihtiyacınız var. Kaydolduktan sonra, hesabınız için [hesap sayfasında](https://www.geonames.org/manageaccount) **Free Web Services** seçeneğini etkinleştirin, ardından aşağıya kullanıcı adınızı girin.</value>
+  </data>
+  <data name="lbl_RegisterArcGis" xml:space="preserve">
+    <value>Harita aramasını kullanmak için bir ArcGIS API anahtarına ihtiyacınız var. ArcGIS, kaydını Haziran 2024'te değiştirdi: [buradan kaydolun](https://location.arcgis.com/sign-up/). Bir portal URL'si istenecek; herhangi bir adres olabilir.
+
+1. **Developer credential creator** sayfasına gidin, ardından **New Item**, sonra **Developer Credentials**.
+2. **API Key** seçin (OAuth değil).
+3. Son kullanma tarihini izin verilen en uzak tarihe (bir yıl) ayarlayın ve **Referrers** alanını boş bırakın.
+4. Sonraki sayfada **Geocoding (not stored)** seçin, **Item Access** adımını atlayın ve herhangi bir başlık verin.
+5. **Generate the API key and go to item details page. I am ready to copy and save the key.** düğmesine tıklayın.
+6. İstendiğinde anahtarı kaydedin. Kaçırırsanız yeni bir anahtar oluşturmanız gerekir.</value>
+  </data>
+  <data name="lbl_ConditionStartsWith" xml:space="preserve">
+    <value>Şununla başlar</value>
+  </data>
+  <data name="lbl_ConditionEndsWith" xml:space="preserve">
+    <value>Şununla biter</value>
+  </data>
+  <data name="lbl_OutcomeNullEmpty" xml:space="preserve">
+    <value>Hiçbiri (boş)</value>
+  </data>
+  <data name="lbl_OutcomeCustom" xml:space="preserve">
+    <value>Özel metin</value>
+  </data>
+  <data name="lbl_AllocationUndefined" xml:space="preserve">
+    <value>Tanımsız</value>
+  </data>
+  <data name="gbx_SettingsMap" xml:space="preserve">
+    <value>Harita</value>
+  </data>
+  <data name="gbx_SettingsFiles" xml:space="preserve">
+    <value>Dosya okuma ve yazma</value>
+  </data>
+  <data name="gbx_SettingsDisplay" xml:space="preserve">
+    <value>Dil, birimler ve görünüm</value>
+  </data>
+  <data name="gbx_SettingsUpdates" xml:space="preserve">
+    <value>Güncellemeler</value>
+  </data>
+  <data name="gbx_SettingsVideo" xml:space="preserve">
+    <value>Video</value>
+  </data>
 </root>

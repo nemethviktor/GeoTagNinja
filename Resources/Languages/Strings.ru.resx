@@ -2064,4 +2064,85 @@
   <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
     <value>Некоторые значения недопустимы (выделены красным). Сначала исправьте их или очистите.</value>
   </data>
+  <data name="lbl_Theme" xml:space="preserve">
+    <value>Тема</value>
+  </data>
+  <data name="btn_AddRule" xml:space="preserve">
+    <value>Добавить правило</value>
+  </data>
+  <data name="btn_MoveUp" xml:space="preserve">
+    <value>Переместить вверх</value>
+  </data>
+  <data name="btn_MoveDown" xml:space="preserve">
+    <value>Переместить вниз</value>
+  </data>
+  <data name="lbl_RulesAppliedOnOk" xml:space="preserve">
+    <value>Изменения правил применяются при нажатии OK; Отмена отменяет их. Чтобы применить их к уже найденным файлам, щёлкните их правой кнопкой мыши и выберите «Удалить кэшированные данные».</value>
+  </data>
+  <data name="mbx_FrmSettings_QuestionDiscardChanges" xml:space="preserve">
+    <value>Закрыть настройки без сохранения изменений?</value>
+  </data>
+  <data name="lbl_CustomRulesExplanation" xml:space="preserve">
+    <value>**Это расширенная функция.** *AdminName1-4* и *ToponymName* — это названия, которые GeoNames возвращает для места. Если они вам ни о чём не говорят, скорее всего, ничего здесь менять не нужно.
+
+- Каждое правило означает: **если** значение места (*Что*) **равно**, **содержит**, **начинается с** или **заканчивается на** заданный текст (*Значение*), **то** область, город или подлокация (*Тогда*) **становится** одним из значений GeoNames, пустым, или пользовательским текстом (*Становится*).
+- Все столбцы обязательны, кроме *Пользовательский результат*, который используется только когда *Становится* равно «Пользовательский текст».
+- Сравнение не учитывает регистр.
+- Правила применяются сверху вниз, поэтому для области, города и подлокации побеждает последнее подходящее правило (или первое, если ниже отмечено «Прекратить обработку правил»). Для изменения порядка используйте кнопки «Переместить вверх» и «Переместить вниз».
+- Страны, города которых уже берутся с заданного уровня GeoNames (см. вкладку «Назначение городов»),пропускаются, если только ниже вы не отметите «Включить заранее заданные страны».
+
+**Пример:** для Лондона, Великобритания, GeoNames возвращает *AdminName2* = «Greater London». Это значение отбрасывается, потому что города обычно берутся из *ToponymName*. Чтобы использовать его как город, добавьте правило: *Что* = AdminName2, *Если* = Равно, *Значение* = Greater London, *Тогда* = Город, *Становится* = AdminName2. Добавьте второе правило с *Тогда* = Подлокация и *Становится* = ToponymName.
+
+Подробнее: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
+  </data>
+  <data name="lbl_CustomCityLogicExplanation" xml:space="preserve">
+    <value>**Это расширенная функция.** *AdminName1-4* и *ToponymName* — это названия, которые GeoNames возвращает для места. Если они вам ни о чём не говорят, скорее всего, ничего здесь менять не нужно.
+
+Для каждой страны выберите, какое название GeoNames станет **Городом**; топоним тогда становится **Подлокацией**. Страна, для которой выбрано «Не задано», использует топоним как город, и это единственный тип, для которого можно задать свои правила на вкладке «Пользовательские правила» (если только туда не включены и остальные).
+
+Подробнее: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
+  </data>
+  <data name="lbl_RegisterGeoNames" xml:space="preserve">
+    <value>Чтобы искать места по координатам (страна, город и т. д.), нужна бесплатная учётная запись [GeoNames](https://www.geonames.org/login). После регистрации включите **Free Web Services** для учётной записи на её [странице](https://www.geonames.org/manageaccount), затем введите имя пользователя ниже.</value>
+  </data>
+  <data name="lbl_RegisterArcGis" xml:space="preserve">
+    <value>Для поиска на карте нужен ключ API ArcGIS. ArcGIS изменил регистрацию в июне 2024 года: [зарегистрируйтесь здесь](https://location.arcgis.com/sign-up/). Вас попросят указать URL портала; подойдёт любой.
+
+1. Перейдите в **Developer credential creator**, затем **New Item**, затем **Developer Credentials**.
+2. Выберите **API Key** (не OAuth).
+3. Установите срок действия как можно дальше (один год) и оставьте **Referrers** пустым.
+4. На следующей странице выберите **Geocoding (not stored)**, пропустите **Item Access** и задайте любое название.
+5. Нажмите **Generate the API key and go to item details page. I am ready to copy and save the key.**
+6. Когда появится запрос, сохраните ключ. Если пропустите его, придётся создать новый.</value>
+  </data>
+  <data name="lbl_ConditionStartsWith" xml:space="preserve">
+    <value>Начинается с</value>
+  </data>
+  <data name="lbl_ConditionEndsWith" xml:space="preserve">
+    <value>Заканчивается на</value>
+  </data>
+  <data name="lbl_OutcomeNullEmpty" xml:space="preserve">
+    <value>Ничего (пусто)</value>
+  </data>
+  <data name="lbl_OutcomeCustom" xml:space="preserve">
+    <value>Пользовательский текст</value>
+  </data>
+  <data name="lbl_AllocationUndefined" xml:space="preserve">
+    <value>Не задано</value>
+  </data>
+  <data name="gbx_SettingsMap" xml:space="preserve">
+    <value>Карта</value>
+  </data>
+  <data name="gbx_SettingsFiles" xml:space="preserve">
+    <value>Чтение и запись файлов</value>
+  </data>
+  <data name="gbx_SettingsDisplay" xml:space="preserve">
+    <value>Язык, единицы измерения и оформление</value>
+  </data>
+  <data name="gbx_SettingsUpdates" xml:space="preserve">
+    <value>Обновления</value>
+  </data>
+  <data name="gbx_SettingsVideo" xml:space="preserve">
+    <value>Видео</value>
+  </data>
 </root>

@@ -2064,4 +2064,85 @@ ArcGIS 自 2024 年 6 月起更改了注册流程。请在[此处](https://locat
   <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
     <value>部分值无效（已标红）。请先更正或清空这些值。</value>
   </data>
+  <data name="lbl_Theme" xml:space="preserve">
+    <value>主题</value>
+  </data>
+  <data name="btn_AddRule" xml:space="preserve">
+    <value>添加规则</value>
+  </data>
+  <data name="btn_MoveUp" xml:space="preserve">
+    <value>上移</value>
+  </data>
+  <data name="btn_MoveDown" xml:space="preserve">
+    <value>下移</value>
+  </data>
+  <data name="lbl_RulesAppliedOnOk" xml:space="preserve">
+    <value>规则的更改在您点击 OK 时应用；点击 Cancel 则放弃更改。要将其应用于您已查询过的文件，请右键单击这些文件并选择 Remove Cached Data。</value>
+  </data>
+  <data name="mbx_FrmSettings_QuestionDiscardChanges" xml:space="preserve">
+    <value>关闭设置而不保存更改？</value>
+  </data>
+  <data name="lbl_CustomRulesExplanation" xml:space="preserve">
+    <value>**这是一项高级功能。** *AdminName1-4* 和 *ToponymName* 是 GeoNames 为某个地点返回的名称。如果您不清楚这些含义，那么您可能不需要在这里更改任何内容。
+
+- 每条规则的含义是：**如果**地点的某个值（*What*）**等于**、**包含**、**以……开头**或**以……结尾**某段文本（*Value*）（*If*），**则**省、市或子地点（*Then*）**变为** GeoNames 的某个值、空值，或自定义文本（*Becomes*）。
+- 除 *Custom Outcome* 外，每一列都是必填的；*Custom Outcome* 仅在 *Becomes* 为 "Custom text" 时使用。
+- 匹配时不区分大小写。
+- 规则从上到下依次执行，因此对于省、市和子地点中的每一项，最后一条匹配的规则生效（如果下方勾选了 "Stop processing rules"，则第一条匹配的规则生效）。使用 Move up 和 Move down 按钮调整顺序。
+- 城市已从固定 GeoNames 层级获取的国家（见 City Assignment 选项卡）将被排除，除非您在下方勾选 "Include predetermined countries"。
+
+**示例：** 对于英国伦敦，GeoNames 返回 *AdminName2* = "Greater London"，由于城市通常取自 *ToponymName*，该值会被舍弃。要将其用作城市，可添加一条规则：*What* = AdminName2，*If* = Is，*Value* = Greater London，*Then* = City，*Becomes* = AdminName2。再添加第二条规则：*Then* = Sublocation，*Becomes* = ToponymName。
+
+更多背景信息：[GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255)。</value>
+  </data>
+  <data name="lbl_CustomCityLogicExplanation" xml:space="preserve">
+    <value>**这是一项高级功能。** *AdminName1-4* 和 *ToponymName* 是 GeoNames 为某个地点返回的名称。如果您不清楚这些含义，那么您可能不需要在这里更改任何内容。
+
+对于每个国家，请选择哪个 GeoNames 名称将成为**城市**；随后 toponym 成为**子地点**。设置为 *Undefined* 的国家将使用 toponym 作为城市，并且这是唯一可以在 Custom Rules 选项卡中添加您自己规则的类型（除非您在那里也包含其他类型）。
+
+更多背景信息：[GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255)。</value>
+  </data>
+  <data name="lbl_RegisterGeoNames" xml:space="preserve">
+    <value>您需要一个免费的 [GeoNames](https://www.geonames.org/login) 账户，才能根据坐标查询地点（国家、城市等）。注册后，请在其[账户页面](https://www.geonames.org/manageaccount)为该账户启用 **Free Web Services**，然后在下方输入用户名。</value>
+  </data>
+  <data name="lbl_RegisterArcGis" xml:space="preserve">
+    <value>您需要 ArcGIS API 密钥才能使用地图搜索。ArcGIS 在 2024 年 6 月更改了注册方式：[在此注册](https://location.arcgis.com/sign-up/)。系统会要求您输入门户网站 URL；随便填写即可。
+
+1. 进入 **Developer credential creator**，然后 **New Item**，然后 **Developer Credentials**。
+2. 选择 **API Key**（而不是 OAuth）。
+3. 将有效期设置为允许的最长时间（一年），并将 **Referrers** 留空。
+4. 在下一页选择 **Geocoding (not stored)**，跳过 **Item Access**，并填写任意标题。
+5. 点击 **Generate the API key and go to item details page. I am ready to copy and save the key.**
+6. 出现提示时保存密钥。如果错过了，您需要重新生成一个。</value>
+  </data>
+  <data name="lbl_ConditionStartsWith" xml:space="preserve">
+    <value>以……开头</value>
+  </data>
+  <data name="lbl_ConditionEndsWith" xml:space="preserve">
+    <value>以……结尾</value>
+  </data>
+  <data name="lbl_OutcomeNullEmpty" xml:space="preserve">
+    <value>无（空）</value>
+  </data>
+  <data name="lbl_OutcomeCustom" xml:space="preserve">
+    <value>自定义文本</value>
+  </data>
+  <data name="lbl_AllocationUndefined" xml:space="preserve">
+    <value>未定义</value>
+  </data>
+  <data name="gbx_SettingsMap" xml:space="preserve">
+    <value>地图</value>
+  </data>
+  <data name="gbx_SettingsFiles" xml:space="preserve">
+    <value>读写文件</value>
+  </data>
+  <data name="gbx_SettingsDisplay" xml:space="preserve">
+    <value>语言、单位和外观</value>
+  </data>
+  <data name="gbx_SettingsUpdates" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="gbx_SettingsVideo" xml:space="preserve">
+    <value>视频</value>
+  </data>
 </root>

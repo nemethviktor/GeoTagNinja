@@ -2064,4 +2064,85 @@
   <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
     <value>بعض القيم غير صالحة (مُعلَّمة باللون الأحمر). صحّحها أو امسحها أولاً.</value>
   </data>
+  <data name="lbl_Theme" xml:space="preserve">
+    <value>السمة</value>
+  </data>
+  <data name="btn_AddRule" xml:space="preserve">
+    <value>إضافة قاعدة</value>
+  </data>
+  <data name="btn_MoveUp" xml:space="preserve">
+    <value>تحريك لأعلى</value>
+  </data>
+  <data name="btn_MoveDown" xml:space="preserve">
+    <value>تحريك لأسفل</value>
+  </data>
+  <data name="lbl_RulesAppliedOnOk" xml:space="preserve">
+    <value>تُطبَّق التغييرات على القواعد عند النقر على موافق؛ وإلغاء الأمر يتجاهلها. لتطبيقها على الملفات التي استعلمت عنها سابقاً، انقر بزر الماوس الأيمن على الملفات واختر إزالة البيانات المخزنة مؤقتاً.</value>
+  </data>
+  <data name="mbx_FrmSettings_QuestionDiscardChanges" xml:space="preserve">
+    <value>إغلاق الإعدادات دون حفظ التغييرات؟</value>
+  </data>
+  <data name="lbl_CustomRulesExplanation" xml:space="preserve">
+    <value>**هذه ميزة متقدمة.** *AdminName1-4* و*ToponymName* هما الاسمان اللذان يعيدهما GeoNames لأي مكان. إذا لم يكن ذلك يعني لك شيئاً، فربما لا تحتاج إلى تغيير أي شيء هنا.
+
+- تقول كل قاعدة: **إذا** كانت قيمة من المكان (*المصدر*) **تساوي**، أو **تحتوي على**، أو **تبدأ بـ**، أو **تنتهي بـ** نصاً معيناً (*القيمة*)، **فإن** الولاية أو المدينة أو الموقع الفرعي (*الإجراء*) **يصبح** أحد قيم GeoNames، أو لا شيء، أو نصاً مخصصاً (*يصبح*).
+- كل عمود مطلوب، باستثناء *النتيجة المخصصة* التي تُستخدم فقط عندما تكون قيمة *يصبح* "نص مخصص".
+- تتجاهل المطابقة فرق حالة الأحرف.
+- تُنفَّذ القواعد من الأعلى إلى الأسفل، لذا فإن آخر قاعدة مطابقة هي التي تسود لكل من الولاية والمدينة والموقع الفرعي (أو الأولى، إذا كان خيار "إيقاف معالجة القواعد" المحدد أدناه مفعّلاً). استخدم زري تحريك لأعلى وتحريك لأسفل لإعادة ترتيبها.
+- الدول التي تُؤخذ مدنها بالفعل من مستوى ثابت في GeoNames (انظر تبويب تعيين المدن) تُستبعد ما لم تفعّل خيار "تضمين الدول المحددة مسبقاً" أدناه.
+
+**مثال:** لمدينة لندن، المملكة المتحدة، يعيد GeoNames القيمة *AdminName2* = "Greater London"، وهي تُتجاهل لأن المدن تُؤخذ عادةً من *ToponymName*. لاستخدامها كمدينة، أضف قاعدة: *المصدر* = AdminName2، *إذا* = يساوي، *القيمة* = Greater London، *فإن* = المدينة، *يصبح* = AdminName2. أضف قاعدة ثانية بـ *فإن* = الموقع الفرعي و*يصبح* = ToponymName.
+
+لمزيد من المعلومات: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
+  </data>
+  <data name="lbl_CustomCityLogicExplanation" xml:space="preserve">
+    <value>**هذه ميزة متقدمة.** *AdminName1-4* و*ToponymName* هما الاسمان اللذان يعيدهما GeoNames لأي مكان. إذا لم يكن ذلك يعني لك شيئاً، فربما لا تحتاج إلى تغيير أي شيء هنا.
+
+لكل دولة، اختر اسم GeoNames الذي سيصبح **المدينة**؛ ثم يصبح الاسم المكاني **الموقع الفرعي**. الدولة المضبوطة على *غير محدد* تستخدم الاسم المكاني كمدينة، وهي النوع الوحيد الذي يمكنك إضافة قواعدك الخاصة إليه في تبويب القواعد المخصصة (ما لم تضمّ الأنواع الأخرى هناك).
+
+لمزيد من المعلومات: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
+  </data>
+  <data name="lbl_RegisterGeoNames" xml:space="preserve">
+    <value>تحتاج إلى حساب مجاني في [GeoNames](https://www.geonames.org/login) للبحث عن الأماكن انطلاقاً من الإحداثيات (الدولة والمدينة وغير ذلك). بعد التسجيل، فعّل **Free Web Services** للحساب من [صفحة الحساب](https://www.geonames.org/manageaccount)، ثم أدخل اسم المستخدم أدناه.</value>
+  </data>
+  <data name="lbl_RegisterArcGis" xml:space="preserve">
+    <value>تحتاج إلى مفتاح API من ArcGIS لاستخدام البحث على الخريطة. غيّرت ArcGIS طريقة التسجيل في يونيو 2024: [سجّل هنا](https://location.arcgis.com/sign-up/). سيُطلب منك عنوان URL للبوابة؛ أي عنوان يكفي.
+
+1. انتقل إلى **Developer credential creator**، ثم **New Item**، ثم **Developer Credentials**.
+2. اختر **API Key** (وليس OAuth).
+3. اضبط تاريخ الانتهاء على أبعد مدة مسموحة (سنة واحدة) واترك حقل **Referrers** فارغاً.
+4. في الصفحة التالية اختر **Geocoding (not stored)**، وتخطَّ **Item Access**، وأعطه أي عنوان.
+5. انقر على **Generate the API key and go to item details page. I am ready to copy and save the key.**
+6. احفظ المفتاح عند الطلب. إذا فاتك، فسيلزمك إنشاء مفتاح آخر.</value>
+  </data>
+  <data name="lbl_ConditionStartsWith" xml:space="preserve">
+    <value>تبدأ بـ</value>
+  </data>
+  <data name="lbl_ConditionEndsWith" xml:space="preserve">
+    <value>تنتهي بـ</value>
+  </data>
+  <data name="lbl_OutcomeNullEmpty" xml:space="preserve">
+    <value>لا شيء (فارغ)</value>
+  </data>
+  <data name="lbl_OutcomeCustom" xml:space="preserve">
+    <value>نص مخصص</value>
+  </data>
+  <data name="lbl_AllocationUndefined" xml:space="preserve">
+    <value>غير محدد</value>
+  </data>
+  <data name="gbx_SettingsMap" xml:space="preserve">
+    <value>الخريطة</value>
+  </data>
+  <data name="gbx_SettingsFiles" xml:space="preserve">
+    <value>قراءة الملفات وكتابتها</value>
+  </data>
+  <data name="gbx_SettingsDisplay" xml:space="preserve">
+    <value>اللغة والوحدات والمظهر</value>
+  </data>
+  <data name="gbx_SettingsUpdates" xml:space="preserve">
+    <value>التحديثات</value>
+  </data>
+  <data name="gbx_SettingsVideo" xml:space="preserve">
+    <value>الفيديو</value>
+  </data>
 </root>

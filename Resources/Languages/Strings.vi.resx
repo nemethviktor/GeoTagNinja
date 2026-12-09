@@ -2064,4 +2064,85 @@ Hiện các địa điểm được tìm trước qua GeoNames (dùng tên ngư�
   <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
     <value>Một số giá trị không hợp lệ (được đánh dấu màu đỏ). Hãy sửa hoặc xóa chúng trước.</value>
   </data>
+  <data name="lbl_Theme" xml:space="preserve">
+    <value>Giao diện</value>
+  </data>
+  <data name="btn_AddRule" xml:space="preserve">
+    <value>Thêm quy tắc</value>
+  </data>
+  <data name="btn_MoveUp" xml:space="preserve">
+    <value>Di chuyển lên</value>
+  </data>
+  <data name="btn_MoveDown" xml:space="preserve">
+    <value>Di chuyển xuống</value>
+  </data>
+  <data name="lbl_RulesAppliedOnOk" xml:space="preserve">
+    <value>Thay đổi quy tắc được áp dụng khi bạn nhấn OK; Cancel sẽ hủy chúng. Để áp dụng cho các tệp bạn đã tra cứu, nhấp chuột phải vào tệp và chọn Remove Cached Data.</value>
+  </data>
+  <data name="mbx_FrmSettings_QuestionDiscardChanges" xml:space="preserve">
+    <value>Đóng cài đặt mà không lưu thay đổi?</value>
+  </data>
+  <data name="lbl_CustomRulesExplanation" xml:space="preserve">
+    <value>**Đây là tính năng nâng cao.** *AdminName1-4* và *ToponymName* là các tên mà GeoNames trả về cho một địa điểm. Nếu bạn không hiểu những tên này, có lẽ bạn không nên thay đổi gì ở đây.
+
+- Mỗi quy tắc có nghĩa là: **nếu** giá trị của địa điểm (*What*) **là**, **chứa**, **bắt đầu bằng** hoặc **kết thúc bằng** một đoạn văn bản nào đó (*Value*) (*If*), **thì** Bang/Tỉnh, Thành phố hoặc Khu vực nhỏ (*Then*) **sẽ trở thành** một trong các giá trị GeoNames, không có gì, hoặc một văn bản tùy chỉnh (*Becomes*).
+- Mọi cột đều bắt buộc, trừ *Custom Outcome*, chỉ được dùng khi *Becomes* là "Custom text".
+- Khi so khớp, không phân biệt chữ hoa và chữ thường.
+- Quy tắc chạy từ trên xuống dưới, vì vậy với mỗi mục Bang/Tỉnh, Thành phố và Khu vực nhỏ, quy tắc khớp cuối cùng sẽ được áp dụng (quy tắc đầu tiên nếu "Stop processing rules" được chọn bên dưới). Dùng nút Move up và Move down để sắp xếp lại.
+- Các quốc gia mà thành phố đã được lấy từ một cấp GeoNames cố định (xem tab City Assignment) sẽ bị bỏ qua, trừ khi bạn chọn "Include predetermined countries" bên dưới.
+
+**Ví dụ:** với London, UK, GeoNames trả về *AdminName2* = "Greater London", giá trị này bị loại bỏ vì thành phố thường lấy từ *ToponymName*. Để dùng nó làm thành phố, thêm một quy tắc: *What* = AdminName2, *If* = Is, *Value* = Greater London, *Then* = City, *Becomes* = AdminName2. Thêm quy tắc thứ hai với *Then* = Sublocation và *Becomes* = ToponymName.
+
+Thông tin thêm: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
+  </data>
+  <data name="lbl_CustomCityLogicExplanation" xml:space="preserve">
+    <value>**Đây là tính năng nâng cao.** *AdminName1-4* và *ToponymName* là các tên mà GeoNames trả về cho một địa điểm. Nếu bạn không hiểu những tên này, có lẽ bạn không nên thay đổi gì ở đây.
+
+Với mỗi quốc gia, hãy chọn tên GeoNames nào sẽ là **Thành phố**; khi đó toponym sẽ trở thành **Khu vực nhỏ**. Quốc gia được đặt là *Undefined* sẽ dùng toponym làm thành phố, và đây là loại duy nhất mà bạn có thể đặt quy tắc riêng trên tab Custom Rules (trừ khi bạn thêm các loại khác ở đó).
+
+Thông tin thêm: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
+  </data>
+  <data name="lbl_RegisterGeoNames" xml:space="preserve">
+    <value>Bạn cần một tài khoản [GeoNames](https://www.geonames.org/login) miễn phí để tra cứu địa điểm từ tọa độ (quốc gia, thành phố, v.v.). Sau khi đăng ký, bật **Free Web Services** cho tài khoản trên [trang tài khoản](https://www.geonames.org/manageaccount), rồi nhập tên người dùng bên dưới.</value>
+  </data>
+  <data name="lbl_RegisterArcGis" xml:space="preserve">
+    <value>Bạn cần khóa API ArcGIS để sử dụng tìm kiếm trên bản đồ. ArcGIS đã thay đổi cách đăng ký vào tháng 6 năm 2024: [đăng ký tại đây](https://location.arcgis.com/sign-up/). Bạn sẽ được hỏi URL của portal; nhập gì cũng được.
+
+1. Vào **Developer credential creator**, rồi **New Item**, rồi **Developer Credentials**.
+2. Chọn **API Key** (không phải OAuth).
+3. Đặt thời hạn hết hạn xa nhất có thể (một năm) và để trống **Referrers**.
+4. Ở trang tiếp theo, chọn **Geocoding (not stored)**, bỏ qua **Item Access**, và đặt tiêu đề tùy ý.
+5. Nhấp **Generate the API key and go to item details page. I am ready to copy and save the key.**
+6. Lưu khóa khi được yêu cầu. Nếu bỏ lỡ, bạn sẽ phải tạo khóa khác.</value>
+  </data>
+  <data name="lbl_ConditionStartsWith" xml:space="preserve">
+    <value>Bắt đầu bằng</value>
+  </data>
+  <data name="lbl_ConditionEndsWith" xml:space="preserve">
+    <value>Kết thúc bằng</value>
+  </data>
+  <data name="lbl_OutcomeNullEmpty" xml:space="preserve">
+    <value>Không có gì (trống)</value>
+  </data>
+  <data name="lbl_OutcomeCustom" xml:space="preserve">
+    <value>Văn bản tùy chỉnh</value>
+  </data>
+  <data name="lbl_AllocationUndefined" xml:space="preserve">
+    <value>Chưa xác định</value>
+  </data>
+  <data name="gbx_SettingsMap" xml:space="preserve">
+    <value>Bản đồ</value>
+  </data>
+  <data name="gbx_SettingsFiles" xml:space="preserve">
+    <value>Đọc và ghi tệp</value>
+  </data>
+  <data name="gbx_SettingsDisplay" xml:space="preserve">
+    <value>Ngôn ngữ, đơn vị và giao diện</value>
+  </data>
+  <data name="gbx_SettingsUpdates" xml:space="preserve">
+    <value>Cập nhật</value>
+  </data>
+  <data name="gbx_SettingsVideo" xml:space="preserve">
+    <value>Video</value>
+  </data>
 </root>

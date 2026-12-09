@@ -2064,4 +2064,85 @@ ArcGIS は 2024 年 6 月に登録手続きを変更しました。[こちら](h
   <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
     <value>無効な値があります（赤色で表示）。先に修正するか削除してください。</value>
   </data>
+  <data name="lbl_Theme" xml:space="preserve">
+    <value>テーマ</value>
+  </data>
+  <data name="btn_AddRule" xml:space="preserve">
+    <value>ルールを追加</value>
+  </data>
+  <data name="btn_MoveUp" xml:space="preserve">
+    <value>上へ移動</value>
+  </data>
+  <data name="btn_MoveDown" xml:space="preserve">
+    <value>下へ移動</value>
+  </data>
+  <data name="lbl_RulesAppliedOnOk" xml:space="preserve">
+    <value>ルールの変更は OK をクリックすると適用され、キャンセルすると破棄されます。すでに検索済みのファイルに適用するには、ファイルを右クリックして「キャッシュデータを削除」を選んでください。</value>
+  </data>
+  <data name="mbx_FrmSettings_QuestionDiscardChanges" xml:space="preserve">
+    <value>変更を保存せずに設定を閉じますか？</value>
+  </data>
+  <data name="lbl_CustomRulesExplanation" xml:space="preserve">
+    <value>**これは上級者向けの機能です。** *AdminName1-4* と *ToponymName* は、GeoNames が場所について返す名称です。意味がわからない場合は、ここで何も変更しないほうがよいでしょう。
+
+- 各ルールの意味: 場所の値（*条件対象*）が、あるテキスト（*値*）に **一致する**、**含む**、**で始まる**、または **で終わる** 場合は **なら**、都道府県、市区町村、または細区分（*結果の対象*）を、GeoNames の値のいずれか、空、またはカスタムテキスト（*設定値*）に **設定します**。
+- *カスタム結果* を除くすべての列は必須です。*カスタム結果* は *設定値* が「カスタムテキスト」の場合にのみ使われます。
+- 照合では大文字と小文字を区別しません。
+- ルールは上から順に実行されるため、都道府県、市区町村、細区分のそれぞれについて、最後に一致したルールが優先されます（下の「ルールの処理を停止」にチェックを入れた場合は、最初に一致したルール）。並べ替えには「上へ移動」と「下へ移動」ボタンを使ってください。
+- 市区町村がすでに GeoNames の固定レベルから取得される国（「市区町村の割り当て」タブを参照）は、下の「事前定義された国を含める」にチェックを入れない限り対象外です。
+
+**例:** 英国のロンドンの場合、GeoNames は *AdminName2* = 「Greater London」を返しますが、市区町村は通常 *ToponymName* から取るため、これは破棄されます。これを市区町村として使うには、ルールを追加します: *条件対象* = AdminName2、*条件* = 一致する、*値* = Greater London、*結果の対象* = 市区町村、*設定値* = AdminName2。さらに、*結果の対象* = 細区分、*設定値* = ToponymName の 2 つ目のルールを追加します。
+
+詳しい背景: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255)</value>
+  </data>
+  <data name="lbl_CustomCityLogicExplanation" xml:space="preserve">
+    <value>**これは上級者向けの機能です。** *AdminName1-4* と *ToponymName* は、GeoNames が場所について返す名称です。意味がわからない場合は、ここで何も変更しないほうがよいでしょう。
+
+国ごとに、どの GeoNames の名称を **市区町村** にするかを選びます。すると ToponymName が **細区分** になります。*未定義* に設定された国は、ToponymName を市区町村として使います。この設定の国だけが「カスタムルール」タブで独自のルールを設定できます（他の種類もそこに含めた場合を除く）。
+
+詳しい背景: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255)</value>
+  </data>
+  <data name="lbl_RegisterGeoNames" xml:space="preserve">
+    <value>座標（国、市区町村など）から場所を検索するには、無料の [GeoNames](https://www.geonames.org/login) アカウントが必要です。登録後、[アカウントページ](https://www.geonames.org/manageaccount) でアカウントの **Free Web Services** を有効にし、下にユーザー名を入力してください。</value>
+  </data>
+  <data name="lbl_RegisterArcGis" xml:space="preserve">
+    <value>地図検索を使うには ArcGIS API キーが必要です。ArcGIS は 2024 年 6 月に登録方法を変更しました: [こちらから登録](https://location.arcgis.com/sign-up/)。ポータルの URL を求められますが、何を入力しても構いません。
+
+1. **Developer credential creator**、**New Item**、**Developer Credentials** の順に進みます。
+2. **API Key** を選びます（OAuth ではありません）。
+3. 有効期限は許される限り先（1 年）に設定し、**Referrers** は空欄のままにします。
+4. 次のページで **Geocoding (not stored)** を選び、**Item Access** は飛ばして、任意のタイトルを付けます。
+5. **Generate the API key and go to item details page. I am ready to copy and save the key.** をクリックします。
+6. 表示されたらキーを保存してください。保存し忘れた場合は、もう一度生成する必要があります。</value>
+  </data>
+  <data name="lbl_ConditionStartsWith" xml:space="preserve">
+    <value>で始まる</value>
+  </data>
+  <data name="lbl_ConditionEndsWith" xml:space="preserve">
+    <value>で終わる</value>
+  </data>
+  <data name="lbl_OutcomeNullEmpty" xml:space="preserve">
+    <value>なし（空）</value>
+  </data>
+  <data name="lbl_OutcomeCustom" xml:space="preserve">
+    <value>カスタムテキスト</value>
+  </data>
+  <data name="lbl_AllocationUndefined" xml:space="preserve">
+    <value>未定義</value>
+  </data>
+  <data name="gbx_SettingsMap" xml:space="preserve">
+    <value>マップ</value>
+  </data>
+  <data name="gbx_SettingsFiles" xml:space="preserve">
+    <value>ファイルの読み取りと書き込み</value>
+  </data>
+  <data name="gbx_SettingsDisplay" xml:space="preserve">
+    <value>言語・単位・外観</value>
+  </data>
+  <data name="gbx_SettingsUpdates" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="gbx_SettingsVideo" xml:space="preserve">
+    <value>動画</value>
+  </data>
 </root>

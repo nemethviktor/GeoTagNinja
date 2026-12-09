@@ -2064,4 +2064,85 @@ Aby z niego korzystać, otwórz Ustawienia, wybierz go na liście Język i uruch
   <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
     <value>Niektóre wartości są nieprawidłowe (oznaczone na czerwono). Najpierw je popraw lub wyczyść.</value>
   </data>
+  <data name="lbl_Theme" xml:space="preserve">
+    <value>Motyw</value>
+  </data>
+  <data name="btn_AddRule" xml:space="preserve">
+    <value>Dodaj regułę</value>
+  </data>
+  <data name="btn_MoveUp" xml:space="preserve">
+    <value>Przesuń w górę</value>
+  </data>
+  <data name="btn_MoveDown" xml:space="preserve">
+    <value>Przesuń w dół</value>
+  </data>
+  <data name="lbl_RulesAppliedOnOk" xml:space="preserve">
+    <value>Zmiany reguł są stosowane po kliknięciu OK; Anuluj je odrzuca. Aby zastosować je do plików, które już wyszukano, kliknij pliki prawym przyciskiem myszy i wybierz „Usuń dane z pamięci podręcznej”.</value>
+  </data>
+  <data name="mbx_FrmSettings_QuestionDiscardChanges" xml:space="preserve">
+    <value>Zamknąć ustawienia bez zapisywania zmian?</value>
+  </data>
+  <data name="lbl_CustomRulesExplanation" xml:space="preserve">
+    <value>**To zaawansowana funkcja.** *AdminName1-4* i *ToponymName* to nazwy, które GeoNames zwraca dla miejsca. Jeśli nic dla Ciebie nie znaczą, prawdopodobnie nie warto tu nic zmieniać.
+
+- Każda reguła mówi: **jeśli** wartość miejsca (*Co*) **jest**, **zawiera**, **zaczyna się od** lub **kończy się na** podanym tekstem (*Wartość*), **to** Województwo, Miasto lub Podlokalizacja (*Wtedy*) **staje się** jedną z wartości GeoNames, niczym lub własnym tekstem (*Staje się*).
+- Wszystkie kolumny są wymagane, oprócz *Własny wynik*, który jest używany tylko wtedy, gdy *Staje się* ma wartość „Własny tekst”.
+- Dopasowanie nie uwzględnia wielkości liter.
+- Reguły działają od góry do dołu, więc dla każdego z Województwa, Miasta i Podlokalizacji wygrywa ostatnia pasująca reguła (a pierwsza, jeśli zaznaczono „Zatrzymaj przetwarzanie reguł” poniżej). Kolejność zmienia się przyciskami Przesuń w górę i Przesuń w dół.
+- Kraje, których miasta pochodzą już ze stałego poziomu GeoNames (zobacz zakładkę Przypisanie miast), są pomijane, chyba że zaznaczysz poniżej „Uwzględnij kraje z góry określone”.
+
+**Przykład:** dla Londynu, Wielka Brytania, GeoNames zwraca *AdminName2* = „Greater London”, co jest odrzucane, bo miasta zwykle pochodzą z *ToponymName*. Aby użyć tego jako miasta, dodaj regułę: *Co* = AdminName2, *Jeśli* = Jest, *Wartość* = Greater London, *Wtedy* = Miasto, *Staje się* = AdminName2. Dodaj drugą regułę z *Wtedy* = Podlokalizacja i *Staje się* = ToponymName.
+
+Więcej informacji: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
+  </data>
+  <data name="lbl_CustomCityLogicExplanation" xml:space="preserve">
+    <value>**To zaawansowana funkcja.** *AdminName1-4* i *ToponymName* to nazwy, które GeoNames zwraca dla miejsca. Jeśli nic dla Ciebie nie znaczą, prawdopodobnie nie warto tu nic zmieniać.
+
+Dla każdego kraju wybierz, która nazwa GeoNames stanie się **Miastem**; toponim stanie się wtedy **Podlokalizacją**. Kraj ustawiony na *Nieokreślony* używa toponimu jako miasta i jest jedynym typem, dla którego możesz podać własne reguły w zakładce Własne reguły (chyba że dołączysz tam także pozostałe).
+
+Więcej informacji: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
+  </data>
+  <data name="lbl_RegisterGeoNames" xml:space="preserve">
+    <value>Aby wyszukiwać miejsca na podstawie współrzędnych (kraj, miasto itd.), potrzebujesz darmowego konta [GeoNames](https://www.geonames.org/login). Po rejestracji włącz **Free Web Services** dla konta na jego [stronie konta](https://www.geonames.org/manageaccount), a następnie wpisz poniżej nazwę użytkownika.</value>
+  </data>
+  <data name="lbl_RegisterArcGis" xml:space="preserve">
+    <value>Aby korzystać z wyszukiwania na mapie, potrzebujesz klucza API ArcGIS. ArcGIS zmienił rejestrację w czerwcu 2024: [zarejestruj się tutaj](https://location.arcgis.com/sign-up/). Zostaniesz poproszony o adres URL portalu; może być dowolny.
+
+1. Przejdź do **Developer credential creator**, potem **New Item**, potem **Developer Credentials**.
+2. Wybierz **API Key** (nie OAuth).
+3. Ustaw wygaśnięcie tak daleko, jak to możliwe (rok), a pole **Referrers** zostaw puste.
+4. Na następnej stronie wybierz **Geocoding (not stored)**, pomiń **Item Access** i podaj dowolny tytuł.
+5. Kliknij **Generate the API key and go to item details page. I am ready to copy and save the key.**
+6. Gdy pojawi się pytanie, zapisz klucz. Jeśli go przegapisz, trzeba będzie wygenerować kolejny.</value>
+  </data>
+  <data name="lbl_ConditionStartsWith" xml:space="preserve">
+    <value>Zaczyna się od</value>
+  </data>
+  <data name="lbl_ConditionEndsWith" xml:space="preserve">
+    <value>Kończy się na</value>
+  </data>
+  <data name="lbl_OutcomeNullEmpty" xml:space="preserve">
+    <value>Nic (puste)</value>
+  </data>
+  <data name="lbl_OutcomeCustom" xml:space="preserve">
+    <value>Własny tekst</value>
+  </data>
+  <data name="lbl_AllocationUndefined" xml:space="preserve">
+    <value>Nieokreślony</value>
+  </data>
+  <data name="gbx_SettingsMap" xml:space="preserve">
+    <value>Mapa</value>
+  </data>
+  <data name="gbx_SettingsFiles" xml:space="preserve">
+    <value>Odczyt i zapis plików</value>
+  </data>
+  <data name="gbx_SettingsDisplay" xml:space="preserve">
+    <value>Język, jednostki i wygląd</value>
+  </data>
+  <data name="gbx_SettingsUpdates" xml:space="preserve">
+    <value>Aktualizacje</value>
+  </data>
+  <data name="gbx_SettingsVideo" xml:space="preserve">
+    <value>Wideo</value>
+  </data>
 </root>

@@ -2065,4 +2065,85 @@ Um sie zu verwenden, öffnen Sie die Einstellungen, wählen Sie sie in der Liste
   <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
     <value>Einige Werte sind ungültig (rot markiert). Korrigieren oder leeren Sie sie zuerst.</value>
   </data>
+  <data name="lbl_Theme" xml:space="preserve">
+    <value>Design</value>
+  </data>
+  <data name="btn_AddRule" xml:space="preserve">
+    <value>Regel hinzufügen</value>
+  </data>
+  <data name="btn_MoveUp" xml:space="preserve">
+    <value>Nach oben</value>
+  </data>
+  <data name="btn_MoveDown" xml:space="preserve">
+    <value>Nach unten</value>
+  </data>
+  <data name="lbl_RulesAppliedOnOk" xml:space="preserve">
+    <value>Änderungen an den Regeln werden übernommen, wenn Sie auf OK klicken; Abbrechen verwirft sie. Um sie auf bereits abgefragte Dateien anzuwenden, klicken Sie die Dateien mit der rechten Maustaste an und wählen Zwischengespeicherte Daten entfernen.</value>
+  </data>
+  <data name="mbx_FrmSettings_QuestionDiscardChanges" xml:space="preserve">
+    <value>Die Einstellungen ohne Speichern der Änderungen schließen?</value>
+  </data>
+  <data name="lbl_CustomRulesExplanation" xml:space="preserve">
+    <value>**Dies ist eine erweiterte Funktion.** *AdminName1-4* und *ToponymName* sind die Namen, die GeoNames für einen Ort zurückgibt. Wenn Ihnen das nichts sagt, sollten Sie hier wahrscheinlich nichts ändern.
+
+- Jede Regel besagt: **Wenn** ein Wert des Orts (*Was*) **ist**, **enthält**, **beginnt mit** oder **endet mit** einem Text (*Wert*), **dann** wird Bundesland, Stadt oder Teilort (*Dann*) **zu** einem der GeoNames-Werte, zu nichts oder zu einem eigenen Text (*Wird*).
+- Jede Spalte ist erforderlich, außer *Eigenes Ergebnis*, das nur verwendet wird, wenn *Wird* gleich "Eigener Text" ist.
+- Die Groß- und Kleinschreibung wird beim Abgleich ignoriert.
+- Die Regeln werden von oben nach unten ausgeführt. Für jedes von Bundesland, Stadt und Teilort gewinnt daher die letzte passende Regel (bei aktiviertem "Regelverarbeitung beenden" unten die erste). Verwenden Sie die Schaltflächen Nach oben und Nach unten, um die Reihenfolge zu ändern.
+- Länder, deren Städte bereits aus einer festen GeoNames-Ebene übernommen werden (siehe Reiter Stadtzuordnung), bleiben außen vor, sofern Sie unten nicht "Vordefinierte Länder einbeziehen" aktivieren.
+
+**Beispiel:** Für London, UK, liefert GeoNames *AdminName2* = "Greater London". Dieser Wert wird verworfen, weil Städte normalerweise aus *ToponymName* stammen. Um ihn als Stadt zu verwenden, fügen Sie eine Regel hinzu: *Was* = AdminName2, *Wenn* = ist, *Wert* = Greater London, *Dann* = Stadt, *Wird* = AdminName2. Fügen Sie eine zweite Regel mit *Dann* = Teilort und *Wird* = ToponymName hinzu.
+
+Mehr Hintergrund: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
+  </data>
+  <data name="lbl_CustomCityLogicExplanation" xml:space="preserve">
+    <value>**Dies ist eine erweiterte Funktion.** *AdminName1-4* und *ToponymName* sind die Namen, die GeoNames für einen Ort zurückgibt. Wenn Ihnen das nichts sagt, sollten Sie hier wahrscheinlich nichts ändern.
+
+Wählen Sie für jedes Land aus, welcher GeoNames-Name zur **Stadt** wird. Das Toponym wird dann zum **Teilort**. Ein Land, das auf *Nicht festgelegt* gesetzt ist, verwendet das Toponym als Stadt. Nur für diese Länder können Sie auf dem Reiter Eigene Regeln eigene Regeln festlegen (sofern Sie dort nicht auch die anderen einbeziehen).
+
+Mehr Hintergrund: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
+  </data>
+  <data name="lbl_RegisterGeoNames" xml:space="preserve">
+    <value>Sie benötigen ein kostenloses [GeoNames](https://www.geonames.org/login)-Konto, um Orte anhand von Koordinaten nachzuschlagen (Land, Stadt usw.). Nach der Anmeldung aktivieren Sie **Free Web Services** für das Konto auf der [Kontoseite](https://www.geonames.org/manageaccount) und geben dann unten den Benutzernamen ein.</value>
+  </data>
+  <data name="lbl_RegisterArcGis" xml:space="preserve">
+    <value>Sie benötigen einen ArcGIS-API-Schlüssel, um die Kartensuche zu verwenden. ArcGIS hat seine Registrierung im Juni 2024 geändert: [hier anmelden](https://location.arcgis.com/sign-up/). Sie werden nach einer Portal-URL gefragt; irgendeine ist ausreichend.
+
+1. Gehen Sie zu **Developer credential creator**, dann zu **New Item**, dann zu **Developer Credentials**.
+2. Wählen Sie **API Key** (nicht OAuth).
+3. Legen Sie das Ablaufdatum so weit wie erlaubt fest (ein Jahr) und lassen Sie **Referrers** leer.
+4. Wählen Sie auf der nächsten Seite **Geocoding (not stored)**, überspringen Sie **Item Access** und geben Sie einen beliebigen Titel ein.
+5. Klicken Sie auf **Generate the API key and go to item details page. I am ready to copy and save the key.**
+6. Speichern Sie den Schlüssel, wenn Sie dazu aufgefordert werden. Wenn Sie ihn verpassen, müssen Sie einen neuen erzeugen.</value>
+  </data>
+  <data name="lbl_ConditionStartsWith" xml:space="preserve">
+    <value>Beginnt mit</value>
+  </data>
+  <data name="lbl_ConditionEndsWith" xml:space="preserve">
+    <value>Endet mit</value>
+  </data>
+  <data name="lbl_OutcomeNullEmpty" xml:space="preserve">
+    <value>Nichts (leer)</value>
+  </data>
+  <data name="lbl_OutcomeCustom" xml:space="preserve">
+    <value>Eigener Text</value>
+  </data>
+  <data name="lbl_AllocationUndefined" xml:space="preserve">
+    <value>Nicht festgelegt</value>
+  </data>
+  <data name="gbx_SettingsMap" xml:space="preserve">
+    <value>Karte</value>
+  </data>
+  <data name="gbx_SettingsFiles" xml:space="preserve">
+    <value>Dateien lesen und schreiben</value>
+  </data>
+  <data name="gbx_SettingsDisplay" xml:space="preserve">
+    <value>Sprache, Einheiten und Darstellung</value>
+  </data>
+  <data name="gbx_SettingsUpdates" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="gbx_SettingsVideo" xml:space="preserve">
+    <value>Video</value>
+  </data>
 </root>

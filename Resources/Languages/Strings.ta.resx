@@ -2123,4 +2123,85 @@
   <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
     <value>சில மதிப்புகள் செல்லாதவை (சிவப்பு நிறத்தில் குறிக்கப்பட்டுள்ளன). முதலில் அவற்றைச் சரிசெய்யவும் அல்லது அழிக்கவும்.</value>
   </data>
+  <data name="lbl_Theme" xml:space="preserve">
+    <value>தீம்</value>
+  </data>
+  <data name="btn_AddRule" xml:space="preserve">
+    <value>விதியைச் சேர்</value>
+  </data>
+  <data name="btn_MoveUp" xml:space="preserve">
+    <value>மேலே நகர்த்து</value>
+  </data>
+  <data name="btn_MoveDown" xml:space="preserve">
+    <value>கீழே நகர்த்து</value>
+  </data>
+  <data name="lbl_RulesAppliedOnOk" xml:space="preserve">
+    <value>விதிகளில் செய்யும் மாற்றங்கள் நீங்கள் OK என்பதைக் கிளிக் செய்யும்போது பயன்படுத்தப்படும்; Cancel அவற்றை நிராகரிக்கும். ஏற்கனவே தேடிய கோப்புகளுக்கு அவற்றைப் பயன்படுத்த, கோப்புகளின் மீது வலது கிளிக் செய்து Remove Cached Data என்பதைத் தேர்ந்தெடுக்கவும்.</value>
+  </data>
+  <data name="mbx_FrmSettings_QuestionDiscardChanges" xml:space="preserve">
+    <value>உங்கள் மாற்றங்களைச் சேமிக்காமல் அமைப்புகளை மூடவா?</value>
+  </data>
+  <data name="lbl_CustomRulesExplanation" xml:space="preserve">
+    <value>**இது ஒரு மேம்பட்ட அம்சம்.** *AdminName1-4* மற்றும் *ToponymName* என்பவை ஓர் இடத்திற்காக GeoNames வழங்கும் பெயர்கள். இவை உங்களுக்குப் புரியவில்லை என்றால், இங்கு எதையும் மாற்ற வேண்டியதில்லை.
+
+- ஒவ்வொரு விதியும் கூறுவது: இடத்தின் மதிப்பு (*What*) ஒரு உரையுடன் **சமமாக**, **கொண்டிருந்தால்**, **தொடங்கினால்** அல்லது **முடிந்தால்** (*If*) (*Value*), **அப்போது** மாநிலம், நகரம் அல்லது துணை இடம் (*Then*) GeoNames மதிப்புகளில் ஒன்றாக, எதுவுமின்றி அல்லது தனிப்பயன் உரையாக (*Becomes*) **மாறும்**.
+- *Custom Outcome* தவிர ஒவ்வொரு நெடுவரிசையும் கட்டாயம்; அது *Becomes* "Custom text" ஆக இருக்கும்போது மட்டுமே பயன்படுத்தப்படும்.
+- பொருத்தும்போது பெரிய மற்றும் சிறிய எழுத்துகள் வேறுபடுத்தப்படாது.
+- விதிகள் மேலிருந்து கீழாக இயங்கும்; எனவே மாநிலம், நகரம், துணை இடம் ஒவ்வொன்றுக்கும் கடைசியாகப் பொருந்தும் விதியே வெல்லும் (கீழே "Stop processing rules" தேர்ந்தெடுக்கப்பட்டிருந்தால் முதல் பொருந்தும் விதி). விதிகளை மறுவரிசைப்படுத்த Move up, Move down பொத்தான்களைப் பயன்படுத்தவும்.
+- நகரங்கள் ஏற்கனவே ஒரு நிலையான GeoNames நிலையிலிருந்து எடுக்கப்படும் நாடுகள் (City Assignment தாவலைப் பார்க்கவும்) கீழே "Include predetermined countries" தேர்ந்தெடுக்கப்படாவிட்டால் விலக்கப்படும்.
+
+**எடுத்துக்காட்டு:** லண்டன், UK-க்கு GeoNames *AdminName2* = "Greater London" வழங்குகிறது; நகரங்கள் பொதுவாக *ToponymName*-இலிருந்து வருவதால் அது நிராகரிக்கப்படும். அதை நகரமாகப் பயன்படுத்த ஒரு விதியைச் சேர்க்கவும்: *What* = AdminName2, *If* = Is, *Value* = Greater London, *Then* = City, *Becomes* = AdminName2. *Then* = Sublocation மற்றும் *Becomes* = ToponymName கொண்ட இரண்டாவது விதியைச் சேர்க்கவும்.
+
+கூடுதல் பின்னணி: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
+  </data>
+  <data name="lbl_CustomCityLogicExplanation" xml:space="preserve">
+    <value>**இது ஒரு மேம்பட்ட அம்சம்.** *AdminName1-4* மற்றும் *ToponymName* என்பவை ஓர் இடத்திற்காக GeoNames வழங்கும் பெயர்கள். இவை உங்களுக்குப் புரியவில்லை என்றால், இங்கு எதையும் மாற்ற வேண்டியதில்லை.
+
+ஒவ்வொரு நாட்டிற்கும், எந்த GeoNames பெயர் **நகரமாக** இருக்க வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்; பின்னர் toponym **துணை இடமாக** மாறும். *Undefined* என அமைக்கப்பட்ட நாடு toponym-ஐ நகரமாகப் பயன்படுத்தும்; Custom Rules தாவலில் நீங்கள் உங்கள் சொந்த விதிகளைச் சேர்க்கக்கூடிய ஒரே வகை இதுதான் (அங்கே மற்றவற்றைச் சேர்த்தாலன்றி).
+
+கூடுதல் பின்னணி: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
+  </data>
+  <data name="lbl_RegisterGeoNames" xml:space="preserve">
+    <value>ஆயத்தொலைவுகளிலிருந்து இடங்களைத் (நாடு, நகரம் போன்றவை) தேட இலவச [GeoNames](https://www.geonames.org/login) கணக்கு தேவை. பதிவு செய்த பிறகு, அதன் [கணக்குப் பக்கத்தில்](https://www.geonames.org/manageaccount) கணக்கிற்கு **Free Web Services** ஐ இயக்கவும், பின்னர் கீழே பயனர்பெயரை உள்ளிடவும்.</value>
+  </data>
+  <data name="lbl_RegisterArcGis" xml:space="preserve">
+    <value>வரைபடத் தேடலைப் பயன்படுத்த ArcGIS API விசை தேவை. ArcGIS ஜூன் 2024-இல் தனது பதிவு முறையை மாற்றியது: [இங்கே பதிவு செய்யவும்](https://location.arcgis.com/sign-up/). போர்ட்டல் URL கேட்கப்படும்; எதுவாக இருந்தாலும் பரவாயில்லை.
+
+1. **Developer credential creator**-க்குச் செல்லவும், பின்னர் **New Item**, பின்னர் **Developer Credentials**.
+2. **API Key** ஐத் தேர்ந்தெடுக்கவும் (OAuth அல்ல).
+3. காலாவதி தேதியை அனுமதிக்கப்பட்ட அளவுக்கு முன்னால் (ஒரு ஆண்டு) அமைத்து, **Referrers** ஐ வெறுமையாக விடவும்.
+4. அடுத்த பக்கத்தில் **Geocoding (not stored)** ஐத் தேர்ந்தெடுக்கவும், **Item Access** ஐத் தவிர்க்கவும், எந்தத் தலைப்பும் கொடுக்கவும்.
+5. **Generate the API key and go to item details page. I am ready to copy and save the key.** என்பதைக் கிளிக் செய்யவும்.
+6. கேட்கப்படும்போது விசையைச் சேமிக்கவும். தவறவிட்டால், இன்னொன்றை உருவாக்க வேண்டும்.</value>
+  </data>
+  <data name="lbl_ConditionStartsWith" xml:space="preserve">
+    <value>தொடங்கும்</value>
+  </data>
+  <data name="lbl_ConditionEndsWith" xml:space="preserve">
+    <value>முடியும்</value>
+  </data>
+  <data name="lbl_OutcomeNullEmpty" xml:space="preserve">
+    <value>எதுவுமில்லை (வெறுமை)</value>
+  </data>
+  <data name="lbl_OutcomeCustom" xml:space="preserve">
+    <value>தனிப்பயன் உரை</value>
+  </data>
+  <data name="lbl_AllocationUndefined" xml:space="preserve">
+    <value>வரையறுக்கப்படாதது</value>
+  </data>
+  <data name="gbx_SettingsMap" xml:space="preserve">
+    <value>வரைபடம்</value>
+  </data>
+  <data name="gbx_SettingsFiles" xml:space="preserve">
+    <value>கோப்புகளைப் படித்தல் மற்றும் எழுதுதல்</value>
+  </data>
+  <data name="gbx_SettingsDisplay" xml:space="preserve">
+    <value>மொழி, அலகுகள் மற்றும் தோற்றம்</value>
+  </data>
+  <data name="gbx_SettingsUpdates" xml:space="preserve">
+    <value>புதுப்பிப்புகள்</value>
+  </data>
+  <data name="gbx_SettingsVideo" xml:space="preserve">
+    <value>வீடியோ</value>
+  </data>
 </root>

@@ -2064,4 +2064,85 @@ ArcGIS ਨੇ ਜੂਨ 2024 ਤੋਂ ਆਪਣੀ ਰਜਿਸਟ੍ਰੇਸ�
   <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
     <value>ਕੁਝ ਮੁੱਲ ਵੈਧ ਨਹੀਂ ਹਨ (ਲਾਲ ਰੰਗ ਵਿੱਚ ਨਿਸ਼ਾਨਬੱਧ)। ਪਹਿਲਾਂ ਉਹਨਾਂ ਨੂੰ ਠੀਕ ਕਰੋ ਜਾਂ ਖਾਲੀ ਕਰੋ।</value>
   </data>
+  <data name="lbl_Theme" xml:space="preserve">
+    <value>ਥੀਮ</value>
+  </data>
+  <data name="btn_AddRule" xml:space="preserve">
+    <value>ਨਿਯਮ ਸ਼ਾਮਲ ਕਰੋ</value>
+  </data>
+  <data name="btn_MoveUp" xml:space="preserve">
+    <value>ਉੱਪਰ ਲਿਜਾਓ</value>
+  </data>
+  <data name="btn_MoveDown" xml:space="preserve">
+    <value>ਹੇਠਾਂ ਲਿਜਾਓ</value>
+  </data>
+  <data name="lbl_RulesAppliedOnOk" xml:space="preserve">
+    <value>ਨਿਯਮਾਂ ਵਿੱਚ ਤਬਦੀਲੀਆਂ OK ਦਬਾਉਣ 'ਤੇ ਲਾਗੂ ਹੁੰਦੀਆਂ ਹਨ; Cancel ਉਹਨਾਂ ਨੂੰ ਰੱਦ ਕਰ ਦਿੰਦਾ ਹੈ। ਜਿਹੜੀਆਂ ਫ਼ਾਈਲਾਂ ਤੁਸੀਂ ਪਹਿਲਾਂ ਹੀ ਲੱਭ ਚੁੱਕੇ ਹੋ, ਉਹਨਾਂ 'ਤੇ ਲਾਗੂ ਕਰਨ ਲਈ ਫ਼ਾਈਲਾਂ 'ਤੇ ਸੱਜਾ-ਕਲਿੱਕ ਕਰੋ ਅਤੇ “ਕੈਸ਼ ਕੀਤਾ ਡੇਟਾ ਹਟਾਓ” ਚੁਣੋ।</value>
+  </data>
+  <data name="mbx_FrmSettings_QuestionDiscardChanges" xml:space="preserve">
+    <value>ਤੁਹਾਡੇ ਬਦਲਾਅ ਸੰਭਾਲੇ ਬਿਨਾਂ ਸੈਟਿੰਗਾਂ ਬੰਦ ਕਰਨੀਆਂ ਹਨ?</value>
+  </data>
+  <data name="lbl_CustomRulesExplanation" xml:space="preserve">
+    <value>**ਇਹ ਇੱਕ ਉੱਨਤ ਫ਼ੀਚਰ ਹੈ।** *AdminName1-4* ਅਤੇ *ToponymName* ਉਹ ਨਾਮ ਹਨ ਜੋ GeoNames ਕਿਸੇ ਥਾਂ ਲਈ ਵਾਪਸ ਕਰਦਾ ਹੈ। ਜੇ ਇਹ ਤੁਹਾਡੇ ਲਈ ਕੁਝ ਨਹੀਂ ਦਰਸਾਉਂਦੇ, ਤਾਂ ਸ਼ਾਇਦ ਤੁਸੀਂ ਇੱਥੇ ਕੁਝ ਨਾ ਬਦਲਣਾ ਚਾਹੋਗੇ।
+
+- ਹਰ ਨਿਯਮ ਇਹ ਕਹਿੰਦਾ ਹੈ: ਜੇ ਥਾਂ ਦਾ ਕੋਈ ਮੁੱਲ (*ਕੀ*) ਕੁਝ ਟੈਕਸਟ ਨਾਲ **ਮਿਲਦਾ ਹੈ**, **ਰੱਖਦਾ ਹੈ**, **ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ** ਜਾਂ **ਨਾਲ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ** (*ਮੁੱਲ*), **ਤਾਂ** ਰਾਜ, ਸ਼ਹਿਰ ਜਾਂ ਸਬ-ਲੋਕੇਸ਼ਨ (*ਫਿਰ*) GeoNames ਦੇ ਕਿਸੇ ਮੁੱਲ, ਕੁਝ ਵੀ ਨਹੀਂ, ਜਾਂ ਕਸਟਮ ਟੈਕਸਟ (*ਬਣਦਾ ਹੈ*) ਵਿੱਚੋਂ ਇੱਕ **ਬਣ ਜਾਂਦਾ ਹੈ**।
+- *ਕਸਟਮ ਨਤੀਜਾ* ਨੂੰ ਛੱਡ ਕੇ ਹਰ ਕਾਲਮ ਲਾਜ਼ਮੀ ਹੈ। *ਕਸਟਮ ਨਤੀਜਾ* ਸਿਰਫ਼ ਉਦੋਂ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ ਜਦੋਂ *ਬਣਦਾ ਹੈ* “ਕਸਟਮ ਟੈਕਸਟ” ਹੋਵੇ।
+- ਮਿਲਾਨ ਵੱਡੇ-ਛੋਟੇ ਅੱਖਰਾਂ ਨੂੰ ਨਜ਼ਰਅੰਦਾਜ਼ ਕਰਦਾ ਹੈ।
+- ਨਿਯਮ ਉੱਪਰੋਂ ਹੇਠਾਂ ਚੱਲਦੇ ਹਨ, ਇਸ ਲਈ ਰਾਜ, ਸ਼ਹਿਰ ਅਤੇ ਸਬ-ਲੋਕੇਸ਼ਨ ਹਰੇਕ ਲਈ ਆਖ਼ਰੀ ਮਿਲਦਾ ਨਿਯਮ ਜਿੱਤਦਾ ਹੈ (ਜੇ ਹੇਠਾਂ “ਨਿਯਮਾਂ ਦੀ ਪ੍ਰਕਿਰਿਆ ਬੰਦ ਕਰੋ” ਟਿੱਕ ਕੀਤਾ ਹੋਵੇ ਤਾਂ ਪਹਿਲਾ)। ਕ੍ਰਮ ਬਦਲਣ ਲਈ ਉੱਪਰ ਲਿਜਾਓ ਅਤੇ ਹੇਠਾਂ ਲਿਜਾਓ ਬਟਨ ਵਰਤੋ।
+- ਉਹ ਦੇਸ਼ ਜਿਨ੍ਹਾਂ ਦੇ ਸ਼ਹਿਰ ਪਹਿਲਾਂ ਹੀ GeoNames ਦੇ ਕਿਸੇ ਤੈਅ ਪੱਧਰ ਤੋਂ ਲਏ ਜਾਂਦੇ ਹਨ (ਸ਼ਹਿਰ ਅਸਾਈਨਮੈਂਟ ਟੈਬ ਵੇਖੋ), ਉਹ ਹੇਠਾਂ “ਪੂਰਵ-ਨਿਰਧਾਰਿਤ ਦੇਸ਼ ਸ਼ਾਮਲ ਕਰੋ” ਟਿੱਕ ਕਰਨ ਤੋਂ ਬਿਨਾਂ ਬਾਹਰ ਰੱਖੇ ਜਾਂਦੇ ਹਨ।
+
+**ਉਦਾਹਰਨ:** ਲੰਡਨ, UK ਲਈ GeoNames *AdminName2* = “Greater London” ਵਾਪਸ ਕਰਦਾ ਹੈ, ਜੋ ਛੱਡ ਦਿੱਤਾ ਜਾਂਦਾ ਹੈ ਕਿਉਂਕਿ ਸ਼ਹਿਰ ਆਮ ਤੌਰ 'ਤੇ *ToponymName* ਤੋਂ ਆਉਂਦਾ ਹੈ। ਇਸਨੂੰ ਸ਼ਹਿਰ ਵਜੋਂ ਵਰਤਣ ਲਈ ਇੱਕ ਨਿਯਮ ਜੋੜੋ: *ਕੀ* = AdminName2, *ਜੇ* = ਹੈ, *ਮੁੱਲ* = Greater London, *ਫਿਰ* = ਸ਼ਹਿਰ, *ਬਣਦਾ ਹੈ* = AdminName2। ਦੂਜਾ ਨਿਯਮ ਜੋੜੋ ਜਿਸ ਵਿੱਚ *ਫਿਰ* = ਸਬ-ਲੋਕੇਸ਼ਨ ਅਤੇ *ਬਣਦਾ ਹੈ* = ToponymName ਹੋਵੇ।
+
+ਹੋਰ ਜਾਣਕਾਰੀ: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
+  </data>
+  <data name="lbl_CustomCityLogicExplanation" xml:space="preserve">
+    <value>**ਇਹ ਇੱਕ ਉੱਨਤ ਫ਼ੀਚਰ ਹੈ।** *AdminName1-4* ਅਤੇ *ToponymName* ਉਹ ਨਾਮ ਹਨ ਜੋ GeoNames ਕਿਸੇ ਥਾਂ ਲਈ ਵਾਪਸ ਕਰਦਾ ਹੈ। ਜੇ ਇਹ ਤੁਹਾਡੇ ਲਈ ਕੁਝ ਨਹੀਂ ਦਰਸਾਉਂਦੇ, ਤਾਂ ਸ਼ਾਇਦ ਤੁਸੀਂ ਇੱਥੇ ਕੁਝ ਨਾ ਬਦਲਣਾ ਚਾਹੋਗੇ।
+
+ਹਰ ਦੇਸ਼ ਲਈ ਚੁਣੋ ਕਿ ਕਿਹੜਾ GeoNames ਨਾਮ **ਸ਼ਹਿਰ** ਬਣੇਗਾ; ਫਿਰ toponym **ਸਬ-ਲੋਕੇਸ਼ਨ** ਬਣ ਜਾਂਦਾ ਹੈ। *ਅਪਰਿਭਾਸ਼ਿਤ* 'ਤੇ ਸੈੱਟ ਕੀਤਾ ਦੇਸ਼ toponym ਨੂੰ ਸ਼ਹਿਰ ਵਜੋਂ ਵਰਤਦਾ ਹੈ, ਅਤੇ ਇਹ ਉਹ ਇਕੱਲੀ ਕਿਸਮ ਹੈ ਜਿਸ ਲਈ ਤੁਸੀਂ ਕਸਟਮ ਨਿਯਮ ਟੈਬ 'ਤੇ ਆਪਣੇ ਨਿਯਮ ਦੇ ਸਕਦੇ ਹੋ (ਜਦ ਤੱਕ ਤੁਸੀਂ ਉੱਥੇ ਬਾਕੀ ਕਿਸਮਾਂ ਵੀ ਸ਼ਾਮਲ ਨਾ ਕਰੋ)।
+
+ਹੋਰ ਜਾਣਕਾਰੀ: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
+  </data>
+  <data name="lbl_RegisterGeoNames" xml:space="preserve">
+    <value>ਨਿਰਦੇਸ਼ਾਂਕਾਂ ਤੋਂ ਥਾਵਾਂ ਲੱਭਣ ਲਈ (ਦੇਸ਼, ਸ਼ਹਿਰ ਆਦਿ) ਤੁਹਾਨੂੰ ਇੱਕ ਮੁਫ਼ਤ [GeoNames](https://www.geonames.org/login) ਖਾਤੇ ਦੀ ਲੋੜ ਹੈ। ਸਾਈਨ ਅੱਪ ਕਰਨ ਮਗਰੋਂ, ਇਸਦੇ [ਖਾਤਾ ਪੰਨੇ](https://www.geonames.org/manageaccount) 'ਤੇ ਖਾਤੇ ਲਈ **Free Web Services** ਚਾਲੂ ਕਰੋ, ਫਿਰ ਹੇਠਾਂ ਯੂਜ਼ਰਨੇਮ ਦਿਓ।</value>
+  </data>
+  <data name="lbl_RegisterArcGis" xml:space="preserve">
+    <value>ਨਕਸ਼ੇ ਦੀ ਖੋਜ ਵਰਤਣ ਲਈ ਤੁਹਾਨੂੰ ArcGIS API ਕੀ ਦੀ ਲੋੜ ਹੈ। ArcGIS ਨੇ ਜੂਨ 2024 ਵਿੱਚ ਆਪਣੀ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਬਦਲੀ: [ਇੱਥੇ ਸਾਈਨ ਅੱਪ ਕਰੋ](https://location.arcgis.com/sign-up/)। ਤੁਹਾਡੇ ਤੋਂ portal URL ਮੰਗਿਆ ਜਾਵੇਗਾ; ਕੁਝ ਵੀ ਚੱਲੇਗਾ।
+
+1. **Developer credential creator**, ਫਿਰ **New Item**, ਫਿਰ **Developer Credentials** 'ਤੇ ਜਾਓ।
+2. **API Key** ਚੁਣੋ (OAuth ਨਹੀਂ)।
+3. ਮਿਆਦ ਖ਼ਤਮ ਹੋਣ ਦੀ ਤਾਰੀਖ਼ ਜਿੰਨੀ ਅੱਗੇ ਹੋ ਸਕੇ (ਇੱਕ ਸਾਲ) ਸੈੱਟ ਕਰੋ ਅਤੇ **Referrers** ਖਾਲੀ ਛੱਡੋ।
+4. ਅਗਲੇ ਪੰਨੇ 'ਤੇ **Geocoding (not stored)** ਚੁਣੋ, **Item Access** ਛੱਡ ਦਿਓ, ਅਤੇ ਕੋਈ ਵੀ ਸਿਰਲੇਖ ਦਿਓ।
+5. **Generate the API key and go to item details page. I am ready to copy and save the key.** 'ਤੇ ਕਲਿੱਕ ਕਰੋ।
+6. ਪੁੱਛੇ ਜਾਣ 'ਤੇ ਕੀ ਸੰਭਾਲੋ। ਜੇ ਇਹ ਖੁੰਝ ਜਾਵੇ, ਤਾਂ ਦੂਜੀ ਬਣਾਉਣੀ ਪਵੇਗੀ।</value>
+  </data>
+  <data name="lbl_ConditionStartsWith" xml:space="preserve">
+    <value>ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ</value>
+  </data>
+  <data name="lbl_ConditionEndsWith" xml:space="preserve">
+    <value>ਨਾਲ ਖ਼ਤਮ ਹੁੰਦਾ ਹੈ</value>
+  </data>
+  <data name="lbl_OutcomeNullEmpty" xml:space="preserve">
+    <value>ਕੁਝ ਨਹੀਂ (ਖ਼ਾਲੀ)</value>
+  </data>
+  <data name="lbl_OutcomeCustom" xml:space="preserve">
+    <value>ਕਸਟਮ ਟੈਕਸਟ</value>
+  </data>
+  <data name="lbl_AllocationUndefined" xml:space="preserve">
+    <value>ਅਪਰਿਭਾਸ਼ਿਤ</value>
+  </data>
+  <data name="gbx_SettingsMap" xml:space="preserve">
+    <value>ਨਕਸ਼ਾ</value>
+  </data>
+  <data name="gbx_SettingsFiles" xml:space="preserve">
+    <value>ਫ਼ਾਈਲਾਂ ਪੜ੍ਹਨਾ ਅਤੇ ਲਿਖਣਾ</value>
+  </data>
+  <data name="gbx_SettingsDisplay" xml:space="preserve">
+    <value>ਭਾਸ਼ਾ, ਇਕਾਈਆਂ ਅਤੇ ਦਿੱਖ</value>
+  </data>
+  <data name="gbx_SettingsUpdates" xml:space="preserve">
+    <value>ਅੱਪਡੇਟ</value>
+  </data>
+  <data name="gbx_SettingsVideo" xml:space="preserve">
+    <value>ਵੀਡੀਓ</value>
+  </data>
 </root>
