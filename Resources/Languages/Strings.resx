@@ -2676,23 +2676,11 @@ To use it, open Settings, pick it in the Language list and restart the app. The 
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>Video</value>
   </data>
-  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
-    <value>Apply position to selected</value>
-  </data>
-  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
-    <value>Stages the picked map position on the selected files. Save to write it.</value>
-  </data>
-  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
-    <value>Click the map (or drag the marker) to pick a position first.</value>
-  </data>
   <data name="mbx_MapUnavailable" xml:space="preserve">
     <value>The map could not be started ({0}). It needs the Microsoft Edge WebView2 runtime.</value>
   </data>
   <data name="btn_FolderGo" xml:space="preserve">
     <value>Go</value>
-  </data>
-  <data name="lbl_ClickMapToPick" xml:space="preserve">
-    <value>Click the map to pick a position</value>
   </data>
   <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
     <value>Delete the favourite '{0}'?</value>
@@ -2765,5 +2753,17 @@ More background: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNi
   </data>
   <data name="lbl_AllocationUndefined" xml:space="preserve">
     <value>Undefined</value>
+  </data>
+  <data name="lbl_EnterPositionFirst" xml:space="preserve">
+    <value>Enter a latitude (-90 to 90) and a longitude first, or click the map.</value>
+  </data>
+  <data name="ckb_ExifChangedOnly" xml:space="preserve">
+    <value>Changed only</value>
+  </data>
+  <data name="lbl_ExifNothingSelected" xml:space="preserve">
+    <value>Select a file to see its Exif values.</value>
+  </data>
+  <data name="lbl_ExifSeveralSelected" xml:space="preserve">
+    <value>(the first of {0} selected files)</value>
   </data>
 </root>

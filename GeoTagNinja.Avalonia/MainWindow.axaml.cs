@@ -5,6 +5,7 @@ using GeoTagNinja.Helpers;
 using Avalonia.Data;
 using Avalonia.Threading;
 using Avalonia.Input;
+using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
 using GeoTagNinja.Avalonia.Services;
@@ -13,6 +14,7 @@ using GeoTagNinja.Avalonia.ViewModels;
 using GeoTagNinja.Avalonia.Views;
 using GeoTagNinja.Helpers.Data;
 using GeoTagNinja.Helpers.Exif;
+using GeoTagNinja.Helpers.Geo;
 using GeoTagNinja.Helpers.UI;
 using GeoTagNinja.Model;
 using System;
@@ -99,6 +101,7 @@ public partial class MainWindow : Window
     private void ConnectMap()
     {
         MapHost.CoreReady += MapWebViewSetup.Configure;
+        _viewModel.Map.PositionPicked += OnMapPositionPicked;
         MapHost.WebMessageReceived += _viewModel.Map.OnWebMessage;
         MapHost.NavigationCompleted += _viewModel.Map.OnPageLoaded;
         MapHost.InitialisationFailed += _viewModel.Map.OnUnavailable;
@@ -373,22 +376,31 @@ public partial class MainWindow : Window
         ThumbnailsMenuItem.Header = Menu(key: "tmi_View_Thumbnails", fallback: "Thumbnails");
         ThemeMenu.Header = Caption(key: "lbl_Theme", fallback: "Theme", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Label);
         GoButton.Content = Caption(key: "btn_FolderGo", fallback: "Go", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Button);
-        ApplyPositionButton.Content = Caption(key: "btn_ApplyPositionToSelected", fallback: "Apply position to selected", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Button);
-        ToolTip.SetTip(element: ApplyPositionButton, value: Caption(key: "ttp_ApplyPositionToSelected", fallback: "Stages the picked map position on the selected files. Save to write it.", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Label));
+        LatitudeLabel.Text = Mnemonics.Strip(caption: Caption(key: "lbl_lat", fallback: "Latitude", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Label));
+        LongitudeLabel.Text = Mnemonics.Strip(caption: Caption(key: "lbl_lng", fallback: "Longitude", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Label));
+        FavouritesLabel.Text = Mnemonics.Strip(caption: Caption(key: "lbl_Favourites", fallback: "Favourites", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Label));
+        foreach ((Button button, string key, string fallback, string tip) in new[]
+                 {
+                     (ShowOnMapButton, "btn_NavigateMapGo", "Show on Map", "ttp_NavigateMapGo"),
+                     (ApplyPositionButton, "btn_loctToFile", "Save to File(s)", "ttp_loctToFile"),
+                     (ApplyDestinationButton, "btn_loctToFileDestination", "Save to Destination", "ttp_loctToFileDestination"),
+                     (SaveFavouriteButton, "btn_SaveFavourite", "Save Photo", "ttp_SaveFavourite"),
+                     (LoadFavouriteButton, "btn_LoadFavourite", "Apply to Photos", "ttp_LoadFavourite"),
+                     (ManageFavouritesButton, "btn_ManageFavourites", "Manage...", "ttp_ManageFavourites")
+                 })
+        {
+            button.Content = Mnemonics.Strip(caption: Caption(key: key, fallback: fallback, type: HelperControlAndMessageBoxHandling.FakeControlTypes.Button)).Replace(oldValue: "_", newValue: "__");
+            ToolTip.SetTip(element: button, value: Caption(key: tip, fallback: "", type: HelperControlAndMessageBoxHandling.FakeControlTypes.ToolTip));
+        }
         UpButton.Content = Menu(key: "tsb_OneFolderUp", fallback: "Up");
 
         FavouritesMenuItem.Header = Menu(key: "tmi_Settings_Favourites", fallback: "Manage Favourites");
         ImportFavouritesMenuItem.Header = Menu(key: "tmi_File_ImportFavouritesFromGeoSetter", fallback: "Import favourites from GeoSetter");
-        SaveFavouriteButton.Content = Menu(key: "btn_SaveFavourite", fallback: "Save");
-        LoadFavouriteButton.Content = Menu(key: "btn_LoadFavourite", fallback: "Load");
-        ManageFavouritesButton.Content = Menu(key: "btn_ManageFavourites", fallback: "Manage");
-        ToolTip.SetTip(element: SaveFavouriteButton, value: Caption(key: "ttp_SaveFavourite", fallback: "", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Label));
-        ToolTip.SetTip(element: LoadFavouriteButton, value: Caption(key: "ttp_LoadFavourite", fallback: "", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Label));
-        ToolTip.SetTip(element: ManageFavouritesButton, value: Caption(key: "ttp_ManageFavourites", fallback: "", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Label));
 
         _viewModel.LoadToolbarCaptions();
         _viewModel.FolderTree.LoadCaptions();
-        _viewModel.Map.LoadCaptions();
+        _viewModel.Exif.LoadCaptions();
+        ApplyExifColumnHeaders();
         LoadCopyPasteCaptions();
         foreach ((string key, DataGridColumn column) in _columnsByKey)
         {
@@ -1055,17 +1067,98 @@ public partial class MainWindow : Window
     ///     "Apply position": stages the position last picked on the map on the selected files. Like the WinForms app it
     ///     asks whether to look up the place names too, and, for files where none is found, whether to blank the old ones.
     /// </summary>
-    private async void OnApplyPositionClick(object sender,
-                                            RoutedEventArgs e)
+    /// <summary>The Map / Exif tab strip: shows one panel and hides the other (the native map window is kept, never rebuilt).</summary>
+    private void OnRightTabChanged(object sender,
+                                   SelectionChangedEventArgs e)
     {
-        if (_viewModel.Map.LastPicked is not { } picked)
+        if (MapPanel == null || ExifPanel == null)
         {
-            _viewModel.StatusText = Caption(key: "lbl_PickMapPositionFirst", fallback: "Click the map (or drag the marker) to pick a position first.", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Label);
             return;
         }
 
-        string lat = FormattableString.Invariant(formattable: $"{picked.lat}");
-        string lng = FormattableString.Invariant(formattable: $"{picked.lng}");
+        bool exif = RightTabs.SelectedIndex == 1;
+        MapPanel.IsVisible = !exif;
+        ExifPanel.IsVisible = exif;
+    }
+
+    /// <summary>The grid's column headers are plain strings: set from the language (and again when it changes).</summary>
+    private void ApplyExifColumnHeaders()
+    {
+        ExifGrid.Columns[index: 0].Header = _viewModel.Exif.TagCaption;
+        ExifGrid.Columns[index: 1].Header = _viewModel.Exif.OriginalCaption;
+        ExifGrid.Columns[index: 2].Header = _viewModel.Exif.ModifiedCaption;
+    }
+
+    /// <summary>Ctrl+C in the Exif list copies the selected lines (all of them when none is selected), tab-separated.</summary>
+    private async void OnExifGridKeyDown(object sender,
+                                         KeyEventArgs e)
+    {
+        if (e.Key != Key.C || !e.KeyModifiers.HasFlag(flag: KeyModifiers.Control))
+        {
+            return;
+        }
+
+        e.Handled = true;
+        IEnumerable<ExifRowViewModel> rows = ExifGrid.SelectedItems.Count > 0
+            ? ExifGrid.SelectedItems.OfType<ExifRowViewModel>()
+            : _viewModel.Exif.Rows;
+        string text = ExifRows.ToClipboardText(rows: rows.Select(selector: r => new ExifRow(Tag: r.Tag, Original: r.Original, Modified: r.Modified, Changed: r.Changed)));
+        if (text.Length > 0 && Clipboard != null)
+        {
+            await ClipboardExtensions.SetTextAsync(clipboard: Clipboard, text: text);
+        }
+    }
+
+    /// <summary>The position in the boxes, or false after telling the user there is none (instead of 0,0, as WinForms used).</summary>
+    private bool TryGetBoxedPosition(out string latitude,
+                                     out string longitude)
+    {
+        latitude = longitude = null;
+        if (!_viewModel.Map.TryGetPosition(latitude: out double lat, longitude: out double lng))
+        {
+            _viewModel.StatusText = Caption(key: "lbl_EnterPositionFirst", fallback: "Enter a latitude (-90 to 90) and a longitude first, or click the map.", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Label);
+            return false;
+        }
+
+        latitude = MapPosition.Format(value: lat);
+        longitude = MapPosition.Format(value: lng);
+        return true;
+    }
+
+    private void OnShowOnMapClick(object sender,
+                                  RoutedEventArgs e)
+    {
+        if (!_viewModel.Map.ShowTyped())
+        {
+            _viewModel.StatusText = Caption(key: "lbl_EnterPositionFirst", fallback: "Enter a latitude (-90 to 90) and a longitude first, or click the map.", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Label);
+        }
+    }
+
+    /// <summary>Enter in either position box does "Show on Map" (WinForms only did it in the longitude box).</summary>
+    private void OnPositionBoxKeyDown(object sender,
+                                      KeyEventArgs e)
+    {
+        if (e.Key is Key.Enter or Key.Return)
+        {
+            // after the box has taken what was typed
+            Dispatcher.UIThread.Post(action: () => OnShowOnMapClick(sender: sender, e: e), priority: DispatcherPriority.Input);
+        }
+    }
+
+    private async void OnApplyPositionClick(object sender,
+                                            RoutedEventArgs e)
+    {
+        await SavePositionToFilesAsync();
+    }
+
+    /// <summary>"Save to File(s)": stages the position in the boxes on the selected files, asking about place names.</summary>
+    private async Task SavePositionToFilesAsync()
+    {
+        if (!TryGetBoxedPosition(latitude: out string lat, longitude: out string lng))
+        {
+            return;
+        }
+
         bool lookUp = UiServices.ShowMessageBoxWithResult(
             message: HelperControlAndMessageBoxHandling.ReturnControlText(
                 controlName: "lbl_QuestionAddToponomy",
@@ -1085,6 +1178,43 @@ public partial class MainWindow : Window
         {
             _viewModel.ClearPlaceNames(files: noPlace);
         }
+    }
+
+    private async void OnApplyDestinationClick(object sender,
+                                               RoutedEventArgs e)
+    {
+        if (TryGetBoxedPosition(latitude: out string lat, longitude: out string lng))
+        {
+            await _viewModel.ApplyDestinationToSelectionAsync(latitude: lat, longitude: lng);
+        }
+    }
+
+    /// <summary>
+    ///     The user clicked the map or dropped the marker. A click only fills the boxes (done by the view model); a
+    ///     dropped marker asks whether to put the position on the selected files. The question is posted to the UI
+    ///     thread so it does not block the browser's own message handler, as WinForms' modal box did.
+    /// </summary>
+    private void OnMapPositionPicked(double latitude,
+                                     double longitude,
+                                     bool isDragged)
+    {
+        if (!isDragged || !_viewModel.HasSelectedFiles)
+        {
+            return;
+        }
+
+        Dispatcher.UIThread.Post(action: async () =>
+        {
+            if (UiServices.ShowMessageBoxWithResult(
+                    message: HelperControlAndMessageBoxHandling.ReturnControlText(
+                        controlName: "mbx_FrmMainApp_QuestionAddDraggedDataPointToFiles",
+                        fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.MessageBox),
+                    icon: UiMessageIcon.Question,
+                    buttons: UiMessageButtons.YesNo) == UiDialogResult.Yes)
+            {
+                await SavePositionToFilesAsync();
+            }
+        });
     }
 
     /// <summary>The wait box, while one is open.</summary>
@@ -1134,6 +1264,7 @@ public partial class MainWindow : Window
         if (await _viewModel.CanLeaveFolderAsync(appClosing: true))
         {
             SaveColumnLayout();
+            _viewModel.Map.SaveLastPosition();
             _closeConfirmed = true;
             Close();
         }
@@ -1361,6 +1492,7 @@ public partial class MainWindow : Window
         // can't be built must not stop the folder from opening.
         try
         {
+            _viewModel.Map.RestoreLastPosition();
             MapHost.NavigateToString(html: _viewModel.Map.BuildPage());
         }
         catch (Exception ex)

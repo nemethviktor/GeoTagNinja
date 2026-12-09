@@ -2145,28 +2145,28 @@ Thông tin thêm: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagN
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>Video</value>
   </data>
-  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
-    <value>Áp dụng vị trí cho các mục đã chọn</value>
-  </data>
-  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
-    <value>Chuẩn bị vị trí đã chọn trên bản đồ cho các tệp đã chọn. Lưu để ghi.</value>
-  </data>
-  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
-    <value>Trước tiên hãy nhấp vào bản đồ (hoặc kéo ghim) để chọn vị trí.</value>
-  </data>
   <data name="mbx_MapUnavailable" xml:space="preserve">
     <value>Không thể khởi động bản đồ ({0}). Cần có thời gian chạy Microsoft Edge WebView2.</value>
   </data>
   <data name="btn_FolderGo" xml:space="preserve">
     <value>Mở</value>
   </data>
-  <data name="lbl_ClickMapToPick" xml:space="preserve">
-    <value>Nhấp vào bản đồ để chọn vị trí</value>
-  </data>
   <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
     <value>Xóa mục yêu thích '{0}'?</value>
   </data>
   <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
     <value>{0} mục không có tên hoặc không có vị trí hợp lệ và đã bị bỏ qua.</value>
+  </data>
+  <data name="lbl_EnterPositionFirst" xml:space="preserve">
+    <value>Trước tiên hãy nhập vĩ độ (từ -90 đến 90) và kinh độ, hoặc nhấp vào bản đồ.</value>
+  </data>
+  <data name="ckb_ExifChangedOnly" xml:space="preserve">
+    <value>Chỉ những mục đã thay đổi</value>
+  </data>
+  <data name="lbl_ExifNothingSelected" xml:space="preserve">
+    <value>Chọn một tệp để xem giá trị Exif của tệp đó.</value>
+  </data>
+  <data name="lbl_ExifSeveralSelected" xml:space="preserve">
+    <value>(tệp đầu tiên trong số {0} tệp đã chọn)</value>
   </data>
 </root>

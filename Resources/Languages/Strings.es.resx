@@ -2145,28 +2145,28 @@ Más información: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTag
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>Vídeo</value>
   </data>
-  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
-    <value>Aplicar posición a la selección</value>
-  </data>
-  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
-    <value>Prepara la posición elegida en el mapa para los archivos seleccionados. Guarde para escribirla.</value>
-  </data>
-  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
-    <value>Haga clic en el mapa (o arrastre el marcador) para elegir primero una posición.</value>
-  </data>
   <data name="mbx_MapUnavailable" xml:space="preserve">
     <value>No se pudo iniciar el mapa ({0}). Necesita el entorno de ejecución Microsoft Edge WebView2.</value>
   </data>
   <data name="btn_FolderGo" xml:space="preserve">
     <value>Ir</value>
   </data>
-  <data name="lbl_ClickMapToPick" xml:space="preserve">
-    <value>Haga clic en el mapa para elegir una posición</value>
-  </data>
   <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
     <value>¿Eliminar el favorito '{0}'?</value>
   </data>
   <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
     <value>{0} entradas no tenían nombre o una posición utilizable y se omitieron.</value>
+  </data>
+  <data name="lbl_EnterPositionFirst" xml:space="preserve">
+    <value>Introduzca primero una latitud (-90 a 90) y una longitud, o haga clic en el mapa.</value>
+  </data>
+  <data name="ckb_ExifChangedOnly" xml:space="preserve">
+    <value>Solo modificados</value>
+  </data>
+  <data name="lbl_ExifNothingSelected" xml:space="preserve">
+    <value>Seleccione un archivo para ver sus valores Exif.</value>
+  </data>
+  <data name="lbl_ExifSeveralSelected" xml:space="preserve">
+    <value>(el primero de {0} archivos seleccionados)</value>
   </data>
 </root>

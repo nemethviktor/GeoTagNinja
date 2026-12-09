@@ -2145,28 +2145,28 @@
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>Видео</value>
   </data>
-  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
-    <value>Применить положение к выбранным</value>
-  </data>
-  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
-    <value>Подготавливает выбранное на карте положение для выбранных файлов. Нажмите «Сохранить», чтобы записать его.</value>
-  </data>
-  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
-    <value>Сначала щёлкните по карте (или перетащите маркер), чтобы выбрать положение.</value>
-  </data>
   <data name="mbx_MapUnavailable" xml:space="preserve">
     <value>Не удалось запустить карту ({0}). Требуется среда выполнения Microsoft Edge WebView2.</value>
   </data>
   <data name="btn_FolderGo" xml:space="preserve">
     <value>Перейти</value>
   </data>
-  <data name="lbl_ClickMapToPick" xml:space="preserve">
-    <value>Щёлкните карту, чтобы выбрать положение</value>
-  </data>
   <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
     <value>Удалить избранное '{0}'?</value>
   </data>
   <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
     <value>У {0} записей не было имени или пригодной позиции, они пропущены.</value>
+  </data>
+  <data name="lbl_EnterPositionFirst" xml:space="preserve">
+    <value>Сначала введите широту (от -90 до 90) и долготу или щёлкните по карте.</value>
+  </data>
+  <data name="ckb_ExifChangedOnly" xml:space="preserve">
+    <value>Только изменённые</value>
+  </data>
+  <data name="lbl_ExifNothingSelected" xml:space="preserve">
+    <value>Выберите файл, чтобы увидеть его значения Exif.</value>
+  </data>
+  <data name="lbl_ExifSeveralSelected" xml:space="preserve">
+    <value>(первый из {0} выбранных файлов)</value>
   </data>
 </root>

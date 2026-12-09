@@ -79,6 +79,9 @@ public sealed partial class MainViewModel : ObservableObject
     /// <summary>The map pane (shows the selected files' positions).</summary>
     public MapViewModel Map { get; } = new();
 
+    /// <summary>The Exif tab beside the map.</summary>
+    public ExifViewModel Exif { get; } = new();
+
     /// <summary>The folder tree at the left (drives, folders, favourites).</summary>
     public FolderTreeViewModel FolderTree { get; } = new();
 
@@ -358,14 +361,58 @@ public sealed partial class MainViewModel : ObservableObject
     /// <param name="longitude">Longitude as invariant text.</param>
     /// <param name="lookUpPlace">Whether to also fill country, state, city and so on from the position.</param>
     /// <returns>The files for which the lookup found no place (empty when no lookup was asked for); their old place names are kept.</returns>
-    public async Task<IReadOnlyList<DirectoryElement>> ApplyPositionToSelectionAsync(string latitude,
-                                                                                      string longitude,
-                                                                                      bool lookUpPlace)
+    public Task<IReadOnlyList<DirectoryElement>> ApplyPositionToSelectionAsync(string latitude,
+                                                                                string longitude,
+                                                                                bool lookUpPlace)
+    {
+        return StagePositionAsync(
+            attributes:
+            [
+                (SourcesAndAttributes.ElementAttribute.GPSLatitude, latitude),
+                (SourcesAndAttributes.ElementAttribute.GPSLongitude, longitude),
+                (SourcesAndAttributes.ElementAttribute.Coordinates, $"{latitude};{longitude}")
+            ],
+            latitude: latitude, longitude: longitude, lookUpPlace: lookUpPlace);
+    }
+
+    /// <summary>
+    ///     "Save to Destination": stages the position as the files' <em>destination</em> (where the subject was heading,
+    ///     GPSDestLatitude, GPSDestLongitude and DestCoordinates) on every selected file. No place lookup: a destination
+    ///     has no place fields.
+    /// </summary>
+    public async Task ApplyDestinationToSelectionAsync(string latitude,
+                                                       string longitude)
+    {
+        _ = await StagePositionAsync(
+            attributes:
+            [
+                (SourcesAndAttributes.ElementAttribute.GPSDestLatitude, latitude),
+                (SourcesAndAttributes.ElementAttribute.GPSDestLongitude, longitude),
+                (SourcesAndAttributes.ElementAttribute.DestCoordinates, $"{latitude};{longitude}")
+            ],
+            latitude: latitude, longitude: longitude, lookUpPlace: false);
+    }
+
+    /// <summary>True while a position is being staged, so a second click (or a drag prompt) cannot run it again at once.</summary>
+    private bool _stagingPosition;
+
+    /// <summary>The one routine behind "Save to File(s)" and "Save to Destination" (WinForms chose the branch by button name).</summary>
+    private async Task<IReadOnlyList<DirectoryElement>> StagePositionAsync(
+        (SourcesAndAttributes.ElementAttribute attribute, string value)[] attributes,
+        string latitude,
+        string longitude,
+        bool lookUpPlace)
     {
         List<DirectoryElement> files = GetSelectedElements()
                                       .Where(predicate: element => element.Type == DirectoryElement.ElementType.File)
                                       .ToList();
         List<DirectoryElement> notFound = [];
+        if (_stagingPosition || files.Count == 0)
+        {
+            return notFound;
+        }
+
+        _stagingPosition = true;
         FileLocking.FileListBeingUpdated = true;
         try
         {
@@ -377,12 +424,7 @@ public sealed partial class MainViewModel : ObservableObject
                     await Task.Delay(millisecondsDelay: 10);
                 }
 
-                foreach ((SourcesAndAttributes.ElementAttribute attribute, string value) in new[]
-                         {
-                             (SourcesAndAttributes.ElementAttribute.GPSLatitude, latitude),
-                             (SourcesAndAttributes.ElementAttribute.GPSLongitude, longitude),
-                             (SourcesAndAttributes.ElementAttribute.Coordinates, $"{latitude};{longitude}")
-                         })
+                foreach ((SourcesAndAttributes.ElementAttribute attribute, string value) in attributes)
                 {
                     file.SetAttributeValueAnyType(
                         attribute: attribute,
@@ -408,6 +450,7 @@ public sealed partial class MainViewModel : ObservableObject
         finally
         {
             FileLocking.FileListBeingUpdated = false;
+            _stagingPosition = false;
         }
 
         StatusText = $"Position applied to {files.Count} file(s); save to write it.";
@@ -609,7 +652,9 @@ public sealed partial class MainViewModel : ObservableObject
         SelectedRows = rows;
         OnPropertyChanged(propertyName: nameof(HasSelectedFiles));
         _ = UpdatePreviewAsync();
-        Map.ShowSelection(files: GetSelectedElements());
+        IReadOnlyList<DirectoryElement> selected = GetSelectedElements();
+        Map.ShowSelection(files: selected);
+        Exif.Show(selection: selected);
     }
 
     /// <summary>
@@ -651,6 +696,9 @@ public sealed partial class MainViewModel : ObservableObject
         {
             row.Refresh();
         }
+
+        // the Exif tab shows this file's values too
+        Exif.Refresh(element: directoryElement);
     }
 
     private static string Message(string key,

@@ -1,11 +1,14 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using GeoTagNinja.Helpers;
+using GeoTagNinja.Helpers.Data;
+using GeoTagNinja.Helpers.Geo;
 using GeoTagNinja.Helpers.Map;
 using GeoTagNinja.Helpers.UI;
 using GeoTagNinja.Model;
 using NLog;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using static GeoTagNinja.Model.SourcesAndAttributes;
 
@@ -32,9 +35,17 @@ public sealed partial class MapViewModel : ObservableObject
     /// <summary>The positions last sent to the map, so selecting the same files again does nothing.</summary>
     private List<(double lat, double lng)> _lastShown = [];
 
-    /// <summary>The position the user last clicked or dragged to on the map, as text, or a hint before there is one.</summary>
+    /// <summary>
+    ///     The position shown in the boxes under the map. It follows a click or drag on the map, the selected file, a
+    ///     chosen favourite and "Show on Map"; what is typed here is what "Save to File(s)" stages. Held as numbers, never
+    ///     as text, so no culture can misread them.
+    /// </summary>
     [ObservableProperty]
-    private string _pickedText = "Click the map to pick a position";
+    private decimal? _latitude;
+
+    /// <summary>The longitude that goes with <see cref="Latitude" />.</summary>
+    [ObservableProperty]
+    private decimal? _longitude;
 
     /// <summary>False when the browser could not start; the pane then shows <see cref="UnavailableMessage" /> instead.</summary>
     [ObservableProperty]
@@ -43,6 +54,12 @@ public sealed partial class MapViewModel : ObservableObject
     /// <summary>Why the map is not shown (for example a missing WebView2 runtime).</summary>
     [ObservableProperty]
     private string _unavailableMessage = string.Empty;
+
+    /// <summary>
+    ///     Raised (latitude, longitude, finished drag) when the user clicks the map or drops the marker. The view decides
+    ///     what to do; a dropped marker asks whether to put the position on the selected files.
+    /// </summary>
+    public event Action<double, double, bool> PositionPicked;
 
     /// <summary>Raised when the view should run this JavaScript in the map page.</summary>
     public event Action<string> ScriptRequested;
@@ -72,13 +89,82 @@ public sealed partial class MapViewModel : ObservableObject
         }
     }
 
-    /// <summary>Reads the hint under the map in the current app language (until a position has been picked).</summary>
-    internal void LoadCaptions()
+    private const string SettingsTab = "generic";
+
+    /// <summary>
+    ///     Puts the position the app last showed into the boxes (and so the map's starting view): the saved one, or
+    ///     NASA's headquarters on a first run, as WinForms did. The stored text is invariant; WinForms read it with the
+    ///     PC's culture and, on a comma-decimal PC, silently fell back to the default.
+    /// </summary>
+    internal void RestoreLastPosition()
     {
-        if (LastPicked == null)
+        double? lat = ReadSetting(settingId: "lastLat");
+        double? lng = ReadSetting(settingId: "lastLng");
+        if (!MapPosition.IsUsable(latitude: lat, longitude: lng))
         {
-            PickedText = EditFieldViewModel.LocalisedOr(controlName: "lbl_ClickMapToPick", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Label, fallback: "Click the map to pick a position");
+            lat = MapPosition.DefaultLatitude;
+            lng = MapPosition.DefaultLongitude;
         }
+
+        HelperVariables.LastLat = lat;
+        HelperVariables.LastLng = lng;
+        Latitude = (decimal)lat.Value;
+        Longitude = (decimal)lng.Value;
+
+        static double? ReadSetting(string settingId)
+        {
+            string text = ApplicationSettings.DataReadSQLiteSettings(dataTable: HelperVariables.DtHelperDataApplicationSettings,
+                settingTabPage: SettingsTab, settingId: settingId);
+            return double.TryParse(s: text, style: NumberStyles.Float, provider: CultureInfo.InvariantCulture, result: out double value) ? value : null;
+        }
+    }
+
+    /// <summary>Remembers the position in the boxes for the next start (called as the window closes).</summary>
+    internal void SaveLastPosition()
+    {
+        if (TryGetPosition(latitude: out double lat, longitude: out double lng))
+        {
+            MenuSettings.Write(settingId: "lastLat", value: MapPosition.Format(value: lat), settingTabPage: SettingsTab);
+            MenuSettings.Write(settingId: "lastLng", value: MapPosition.Format(value: lng), settingTabPage: SettingsTab);
+        }
+    }
+
+    /// <summary>The position in the boxes, if both are filled in and the latitude is a real one.</summary>
+    internal bool TryGetPosition(out double latitude,
+                                 out double longitude)
+    {
+        latitude = 0;
+        longitude = 0;
+        if (Latitude == null || Longitude == null || !MapPosition.IsValidLatitude(latitude: (double)Latitude.Value))
+        {
+            return false;
+        }
+
+        latitude = (double)Latitude.Value;
+        longitude = MapPosition.WrapLongitude(longitude: (double)Longitude.Value);
+        return true;
+    }
+
+    /// <summary>
+    ///     "Show on Map": moves the map to the position in the boxes. Returns false (and does nothing) when they hold no
+    ///     usable position, so the caller can say so instead of jumping to 0,0 as WinForms did.
+    /// </summary>
+    internal bool ShowTyped()
+    {
+        if (!TryGetPosition(latitude: out double lat, longitude: out double lng))
+        {
+            return false;
+        }
+
+        ShowPosition(latitude: lat, longitude: lng);
+        return true;
+    }
+
+    private void SetBoxes(double latitude,
+                          double longitude)
+    {
+        Latitude = (decimal)latitude;
+        Longitude = (decimal)longitude;
     }
 
     /// <summary>The browser could not start: the map pane is replaced by a message.</summary>
@@ -97,7 +183,8 @@ public sealed partial class MapViewModel : ObservableObject
             if (picked != null)
             {
                 LastPicked = picked;
-                PickedText = FormattableString.Invariant(formattable: $"{picked.Value.lat};{picked.Value.lng}");
+                SetBoxes(latitude: picked.Value.lat, longitude: picked.Value.lng);
+                PositionPicked?.Invoke(arg1: picked.Value.lat, arg2: picked.Value.lng, arg3: picked.Value.isDragged);
             }
         }
         catch (Exception ex)
@@ -124,6 +211,11 @@ public sealed partial class MapViewModel : ObservableObject
         }
 
         _lastShown = coordinates;
+        if (coordinates.Count > 0)
+        {
+            SetBoxes(latitude: coordinates[index: 0].lat, longitude: coordinates[index: 0].lng);
+        }
+
         bool recenter = coordinates.Count > 0 && _state.ShouldRecenter(coordinates: coordinates);
         string script = MapScripts.ShowMarkers(
             coordinates: coordinates,
@@ -143,7 +235,7 @@ public sealed partial class MapViewModel : ObservableObject
         List<(double lat, double lng)> coordinates = [(latitude, longitude)];
         _lastShown = coordinates;
         LastPicked = (latitude, longitude, false);
-        PickedText = FormattableString.Invariant(formattable: $"{latitude};{longitude}");
+        SetBoxes(latitude: latitude, longitude: longitude);
         Send(script: MapScripts.ShowMarkers(coordinates: coordinates, recenter: true,
             retainedZoom: HelperVariables.UserSettingRetainMapZoom ? _state.RetainedZoom : null));
     }

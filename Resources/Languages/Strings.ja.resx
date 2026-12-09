@@ -2145,28 +2145,28 @@ ArcGIS は 2024 年 6 月に登録手続きを変更しました。[こちら](h
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>動画</value>
   </data>
-  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
-    <value>選択したファイルに位置を適用</value>
-  </data>
-  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
-    <value>選んだ地図上の位置を選択したファイルに仮に設定します。書き込むには保存してください。</value>
-  </data>
-  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
-    <value>まず地図をクリックするか（マーカーをドラッグして）位置を選択してください。</value>
-  </data>
   <data name="mbx_MapUnavailable" xml:space="preserve">
     <value>地図を開始できませんでした（{0}）。Microsoft Edge WebView2 ランタイムが必要です。</value>
   </data>
   <data name="btn_FolderGo" xml:space="preserve">
     <value>移動</value>
   </data>
-  <data name="lbl_ClickMapToPick" xml:space="preserve">
-    <value>地図をクリックして位置を選択</value>
-  </data>
   <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
     <value>お気に入り '{0}' を削除しますか?</value>
   </data>
   <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
     <value>{0} 件は名前がないか使用可能な位置情報がないため、スキップされました。</value>
+  </data>
+  <data name="lbl_EnterPositionFirst" xml:space="preserve">
+    <value>まず緯度(-90～90)と経度を入力するか、地図をクリックしてください。</value>
+  </data>
+  <data name="ckb_ExifChangedOnly" xml:space="preserve">
+    <value>変更されたもののみ</value>
+  </data>
+  <data name="lbl_ExifNothingSelected" xml:space="preserve">
+    <value>Exif の値を表示するファイルを選択してください。</value>
+  </data>
+  <data name="lbl_ExifSeveralSelected" xml:space="preserve">
+    <value>(選択された {0} 件のファイルの最初のもの)</value>
   </data>
 </root>

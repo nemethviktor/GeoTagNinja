@@ -29,7 +29,8 @@ internal static class ExifRows
         Enum.GetValues(enumType: typeof(ElementAttribute))
             .Cast<ElementAttribute>()
             .Select(selector: attribute => (attribute, order: GetElementAttributesOrderID(attributeToFind: attribute)))
-            .Where(predicate: x => x.order > 0)
+            // the Folder column is a file-list column (the path), not a tag worth listing
+            .Where(predicate: x => x.order > 0 && x.attribute != ElementAttribute.Folder)
             .OrderBy(keySelector: x => x.order)
             .Select(selector: x => (x.attribute, GetElementAttributesName(attributeToFind: x.attribute)))
             .ToList());

@@ -2145,28 +2145,28 @@ ArcGIS ने जून 2024 पासून त्यांची नोंद�
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>व्हिडिओ</value>
   </data>
-  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
-    <value>निवडलेल्यांना स्थान लागू करा</value>
-  </data>
-  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
-    <value>निवडलेले नकाशा स्थान निवडलेल्या फाइल्सवर तात्पुरते लागू करते. लिहिण्यासाठी जतन करा.</value>
-  </data>
-  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
-    <value>आधी स्थान निवडण्यासाठी नकाशावर क्लिक करा (किंवा मार्कर ओढा).</value>
-  </data>
   <data name="mbx_MapUnavailable" xml:space="preserve">
     <value>नकाशा सुरू होऊ शकला नाही ({0}). त्यासाठी Microsoft Edge WebView2 रनटाइम आवश्यक आहे.</value>
   </data>
   <data name="btn_FolderGo" xml:space="preserve">
     <value>जा</value>
   </data>
-  <data name="lbl_ClickMapToPick" xml:space="preserve">
-    <value>नकाशावर क्लिक करून स्थान निवडा</value>
-  </data>
   <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
     <value>आवडते '{0}' हटवायचे का?</value>
   </data>
   <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
     <value>{0} नोंदींना नाव नव्हते किंवा वापरता येण्याजोगी स्थिती नव्हती, म्हणून त्या वगळल्या.</value>
+  </data>
+  <data name="lbl_EnterPositionFirst" xml:space="preserve">
+    <value>प्रथम अक्षांश (-90 ते 90) आणि रेखांश प्रविष्ट करा, किंवा नकाशावर क्लिक करा.</value>
+  </data>
+  <data name="ckb_ExifChangedOnly" xml:space="preserve">
+    <value>फक्त बदललेले</value>
+  </data>
+  <data name="lbl_ExifNothingSelected" xml:space="preserve">
+    <value>त्याची Exif मूल्ये पाहण्यासाठी एक फाइल निवडा.</value>
+  </data>
+  <data name="lbl_ExifSeveralSelected" xml:space="preserve">
+    <value>(निवडलेल्या {0} फाइलींपैकी पहिली)</value>
   </data>
 </root>

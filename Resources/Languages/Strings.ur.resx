@@ -2145,28 +2145,28 @@ ArcGIS نے جون 2024 سے اپنا رجسٹریشن کا عمل تبدیل ک
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>ویڈیو</value>
   </data>
-  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
-    <value>منتخب فائلوں پر مقام لاگو کریں</value>
-  </data>
-  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
-    <value>نقشے پر منتخب کردہ مقام کو منتخب فائلوں کے لیے تیار کرتا ہے۔ لکھنے کے لیے محفوظ کریں۔</value>
-  </data>
-  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
-    <value>پہلے مقام منتخب کرنے کے لیے نقشے پر کلک کریں (یا مارکر کو گھسیٹیں)۔</value>
-  </data>
   <data name="mbx_MapUnavailable" xml:space="preserve">
     <value>نقشہ شروع نہیں ہو سکا ({0})۔ اس کے لیے Microsoft Edge WebView2 رن ٹائم درکار ہے۔</value>
   </data>
   <data name="btn_FolderGo" xml:space="preserve">
     <value>جائیں</value>
   </data>
-  <data name="lbl_ClickMapToPick" xml:space="preserve">
-    <value>مقام منتخب کرنے کے لیے نقشے پر کلک کریں</value>
-  </data>
   <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
     <value>کیا پسندیدہ '{0}' حذف کریں؟</value>
   </data>
   <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
     <value>{0} اندراجات میں نام یا قابل استعمال مقام نہیں تھا، اس لیے انہیں چھوڑ دیا گیا۔</value>
+  </data>
+  <data name="lbl_EnterPositionFirst" xml:space="preserve">
+    <value>پہلے عرض بلد (-90 تا 90) اور طول بلد درج کریں، یا نقشے پر کلک کریں۔</value>
+  </data>
+  <data name="ckb_ExifChangedOnly" xml:space="preserve">
+    <value>صرف تبدیل شدہ</value>
+  </data>
+  <data name="lbl_ExifNothingSelected" xml:space="preserve">
+    <value>اس کی Exif قدریں دیکھنے کے لیے ایک فائل منتخب کریں۔</value>
+  </data>
+  <data name="lbl_ExifSeveralSelected" xml:space="preserve">
+    <value>(منتخب کی گئی {0} فائلوں میں سے پہلی)</value>
   </data>
 </root>

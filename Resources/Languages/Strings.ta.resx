@@ -2204,28 +2204,28 @@
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>வீடியோ</value>
   </data>
-  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
-    <value>தேர்ந்தவற்றுக்கு இடத்தைப் பயன்படுத்து</value>
-  </data>
-  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
-    <value>வரைபடத்தில் தேர்ந்த இடத்தைத் தேர்ந்த கோப்புகளுக்குத் தயார் செய்கிறது. எழுத சேமி.</value>
-  </data>
-  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
-    <value>முதலில் இடத்தைத் தேர்ந்தெடுக்க வரைபடத்தைக் கிளிக் செய்யவும் (அல்லது குறியீட்டை இழுக்கவும்).</value>
-  </data>
   <data name="mbx_MapUnavailable" xml:space="preserve">
     <value>வரைபடத்தைத் தொடங்க முடியவில்லை ({0}). இதற்கு Microsoft Edge WebView2 இயக்கநேரம் தேவை.</value>
   </data>
   <data name="btn_FolderGo" xml:space="preserve">
     <value>செல்</value>
   </data>
-  <data name="lbl_ClickMapToPick" xml:space="preserve">
-    <value>வரைபடத்தில் கிளிக் செய்து இடத்தைத் தேர்ந்தெடுக்கவும்</value>
-  </data>
   <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
     <value>பிடித்தது '{0}' ஐ நீக்க வேண்டுமா?</value>
   </data>
   <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
     <value>{0} உள்ளீடுகளுக்கு பெயர் இல்லை அல்லது பயன்படுத்தக்கூடிய இடம் இல்லை; அவை தவிர்க்கப்பட்டன.</value>
+  </data>
+  <data name="lbl_EnterPositionFirst" xml:space="preserve">
+    <value>முதலில் அட்சரேகை (-90 முதல் 90 வரை) மற்றும் தீர்க்கரேகையை உள்ளிடவும், அல்லது வரைபடத்தில் கிளிக் செய்யவும்.</value>
+  </data>
+  <data name="ckb_ExifChangedOnly" xml:space="preserve">
+    <value>மாற்றப்பட்டவை மட்டும்</value>
+  </data>
+  <data name="lbl_ExifNothingSelected" xml:space="preserve">
+    <value>அதன் Exif மதிப்புகளைக் காண ஒரு கோப்பைத் தேர்ந்தெடுக்கவும்.</value>
+  </data>
+  <data name="lbl_ExifSeveralSelected" xml:space="preserve">
+    <value>(தேர்ந்தெடுக்கப்பட்ட {0} கோப்புகளில் முதலாவது)</value>
   </data>
 </root>

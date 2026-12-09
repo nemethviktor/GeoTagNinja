@@ -2145,28 +2145,28 @@
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>الفيديو</value>
   </data>
-  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
-    <value>تطبيق الموقع على المحدد</value>
-  </data>
-  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
-    <value>يضع موقع الخريطة المختار على الملفات المحددة. احفظ لكتابته.</value>
-  </data>
-  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
-    <value>انقر على الخريطة (أو اسحب العلامة) لاختيار موقع أولاً.</value>
-  </data>
   <data name="mbx_MapUnavailable" xml:space="preserve">
     <value>تعذر تشغيل الخريطة ({0}). تحتاج إلى بيئة تشغيل Microsoft Edge WebView2.</value>
   </data>
   <data name="btn_FolderGo" xml:space="preserve">
     <value>انتقال</value>
   </data>
-  <data name="lbl_ClickMapToPick" xml:space="preserve">
-    <value>انقر على الخريطة لتحديد موقع</value>
-  </data>
   <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
     <value>هل تريد حذف المفضلة '{0}'؟</value>
   </data>
   <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
     <value>تم تخطي {0} من المدخلات لأنها لا تحتوي على اسم أو لا تحتوي على موقع صالح.</value>
+  </data>
+  <data name="lbl_EnterPositionFirst" xml:space="preserve">
+    <value>أدخل خط العرض (من -90 إلى 90) وخط الطول أولاً، أو انقر على الخريطة.</value>
+  </data>
+  <data name="ckb_ExifChangedOnly" xml:space="preserve">
+    <value>المتغيّرة فقط</value>
+  </data>
+  <data name="lbl_ExifNothingSelected" xml:space="preserve">
+    <value>حدد ملفاً لعرض قيم Exif الخاصة به.</value>
+  </data>
+  <data name="lbl_ExifSeveralSelected" xml:space="preserve">
+    <value>(الأول من {0} ملفات محددة)</value>
   </data>
 </root>

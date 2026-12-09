@@ -2145,28 +2145,28 @@ Altre informazioni: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTa
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>Video</value>
   </data>
-  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
-    <value>Applica posizione alla selezione</value>
-  </data>
-  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
-    <value>Prepara la posizione scelta sulla mappa per i file selezionati. Salva per scriverla.</value>
-  </data>
-  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
-    <value>Fai clic sulla mappa (o trascina il marcatore) per scegliere prima una posizione.</value>
-  </data>
   <data name="mbx_MapUnavailable" xml:space="preserve">
     <value>Impossibile avviare la mappa ({0}). È necessario il runtime Microsoft Edge WebView2.</value>
   </data>
   <data name="btn_FolderGo" xml:space="preserve">
     <value>Vai</value>
   </data>
-  <data name="lbl_ClickMapToPick" xml:space="preserve">
-    <value>Fai clic sulla mappa per scegliere una posizione</value>
-  </data>
   <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
     <value>Eliminare il preferito '{0}'?</value>
   </data>
   <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
     <value>{0} voci non avevano un nome o una posizione utilizzabile e sono state saltate.</value>
+  </data>
+  <data name="lbl_EnterPositionFirst" xml:space="preserve">
+    <value>Inserisci prima una latitudine (da -90 a 90) e una longitudine, oppure fai clic sulla mappa.</value>
+  </data>
+  <data name="ckb_ExifChangedOnly" xml:space="preserve">
+    <value>Solo modificati</value>
+  </data>
+  <data name="lbl_ExifNothingSelected" xml:space="preserve">
+    <value>Seleziona un file per vedere i suoi valori Exif.</value>
+  </data>
+  <data name="lbl_ExifSeveralSelected" xml:space="preserve">
+    <value>(il primo dei {0} file selezionati)</value>
   </data>
 </root>

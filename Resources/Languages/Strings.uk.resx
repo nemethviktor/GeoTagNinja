@@ -2145,28 +2145,28 @@ ArcGIS змінили процес реєстрації з червня 2024 р�
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>Відео</value>
   </data>
-  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
-    <value>Застосувати положення до вибраних</value>
-  </data>
-  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
-    <value>Готує обрану на мапі позицію для вибраних файлів. Натисніть «Зберегти», щоб записати її.</value>
-  </data>
-  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
-    <value>Спочатку клацніть мапу (або перетягніть маркер), щоб вибрати позицію.</value>
-  </data>
   <data name="mbx_MapUnavailable" xml:space="preserve">
     <value>Не вдалося запустити мапу ({0}). Потрібне середовище виконання Microsoft Edge WebView2.</value>
   </data>
   <data name="btn_FolderGo" xml:space="preserve">
     <value>Перейти</value>
   </data>
-  <data name="lbl_ClickMapToPick" xml:space="preserve">
-    <value>Клацніть карту, щоб вибрати положення</value>
-  </data>
   <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
     <value>Видалити обране '{0}'?</value>
   </data>
   <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
     <value>У {0} записів не було назви або придатної позиції, їх пропущено.</value>
+  </data>
+  <data name="lbl_EnterPositionFirst" xml:space="preserve">
+    <value>Спочатку введіть широту (від -90 до 90) і довготу або клацніть на карті.</value>
+  </data>
+  <data name="ckb_ExifChangedOnly" xml:space="preserve">
+    <value>Лише змінені</value>
+  </data>
+  <data name="lbl_ExifNothingSelected" xml:space="preserve">
+    <value>Виберіть файл, щоб побачити його значення Exif.</value>
+  </data>
+  <data name="lbl_ExifSeveralSelected" xml:space="preserve">
+    <value>(перший із {0} вибраних файлів)</value>
   </data>
 </root>

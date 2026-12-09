@@ -32,6 +32,21 @@
     <Style Selector="Border.tile.edited">
       <Setter Property="BorderBrush" Value="{DynamicResource Brush.Edited}" />
     </Style>
+    <!-- The Map / Exif tabs: small and flat like the rest of the window (the theme's tabs are touch-sized). -->
+    <Style Selector="TabStrip#RightTabs">
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="Margin" Value="4,2,4,0" />
+    </Style>
+    <Style Selector="TabStrip#RightTabs > TabStripItem">
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="Height" Value="24" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Padding" Value="12,0" />
+    </Style>
+    <Style Selector="TextBlock.changed">
+      <Setter Property="Foreground" Value="{DynamicResource Brush.Edited}" />
+    </Style>
     <Style Selector="DataGridRow.edited">
       <Setter Property="Background" Value="{DynamicResource Brush.EditedSubtle}" />
       <Setter Property="Foreground" Value="{DynamicResource Brush.Edited}" />
@@ -218,23 +233,37 @@
       <GridSplitter Grid.Column="1" ResizeDirection="Columns" Background="{DynamicResource Brush.Border}" />
 
       <!-- Right: the map. It is a native window, so nothing Avalonia draws can overlap it. -->
-      <Grid Grid.Column="2">
-        <DockPanel Background="{DynamicResource Brush.SurfaceAlt}">
-          <StackPanel DockPanel.Dock="Bottom" Spacing="4" Margin="8,4">
-          <!-- The favourite locations: pick one to go there, Save the selected photo's place under the name typed, Load a favourite onto the selected photos, or Manage them. -->
+      <Grid Grid.Column="2" RowDefinitions="Auto,*" x:DataType="vm:MainViewModel">
+        <!-- Two tabs, Map and Exif. Not a TabControl: that throws the hidden tab's content away, and the map is a native
+             browser window that would have to be rebuilt (and reload its page) on every switch. Both panels stay alive; one is hidden. -->
+        <TabStrip x:Name="RightTabs" Grid.Row="0" SelectedIndex="0" SelectionChanged="OnRightTabChanged">
+          <TabStripItem x:Name="MapTabItem" Content="{Binding Exif.MapTabCaption}" />
+          <TabStripItem x:Name="ExifTabItem" Content="{Binding Exif.ExifTabCaption}" />
+        </TabStrip>
+        <DockPanel x:Name="MapPanel" Grid.Row="1" Background="{DynamicResource Brush.SurfaceAlt}">
+          <StackPanel DockPanel.Dock="Bottom" Spacing="6" Margin="8,6">
+          <!-- The position: the boxes follow the map, the selected file and the favourites; type one and Show on Map, or put it on the selected files. -->
+          <WrapPanel Orientation="Horizontal">
+            <TextBlock x:Name="LatitudeLabel" Text="Latitude" VerticalAlignment="Center" Margin="0,0,6,0" />
+            <NumericUpDown x:Name="LatitudeBox" Width="130" Minimum="-90" Maximum="90" Increment="0.0001" FormatString="0.######"
+                           ShowButtonSpinner="False" Value="{Binding Map.Latitude, Mode=TwoWay}" Margin="0,0,10,0" KeyDown="OnPositionBoxKeyDown" />
+            <TextBlock x:Name="LongitudeLabel" Text="Longitude" VerticalAlignment="Center" Margin="0,0,6,0" />
+            <NumericUpDown x:Name="LongitudeBox" Width="130" Minimum="-180" Maximum="180" Increment="0.0001" FormatString="0.######"
+                           ShowButtonSpinner="False" Value="{Binding Map.Longitude, Mode=TwoWay}" Margin="0,0,10,0" KeyDown="OnPositionBoxKeyDown" />
+            <Button x:Name="ShowOnMapButton" Content="Show on Map" Margin="0,0,16,0" Click="OnShowOnMapClick" />
+            <Button x:Name="ApplyPositionButton" Content="Save to File(s)" Margin="0,0,6,0"
+                    IsEnabled="{Binding HasSelectedFiles}" Click="OnApplyPositionClick" />
+            <Button x:Name="ApplyDestinationButton" Content="Save to Destination"
+                    IsEnabled="{Binding HasSelectedFiles}" Click="OnApplyDestinationClick" />
+          </WrapPanel>
+          <!-- The favourite locations: pick one to go there, Save Photo makes one from the selected photo under the name typed, Apply to Photos puts a favourite on the selected photos, or Manage them. -->
           <DockPanel>
-            <Button x:Name="ManageFavouritesButton" DockPanel.Dock="Right" Content="Manage" Margin="6,0,0,0" Click="OnManageFavouritesClick" />
-            <Button x:Name="LoadFavouriteButton" DockPanel.Dock="Right" Content="Load" Margin="6,0,0,0" Click="OnLoadFavouriteClick" />
-            <Button x:Name="SaveFavouriteButton" DockPanel.Dock="Right" Content="Save" Margin="6,0,0,0" Click="OnSaveFavouriteClick" />
+            <TextBlock x:Name="FavouritesLabel" DockPanel.Dock="Left" Text="Favourites" VerticalAlignment="Center" Margin="0,0,6,0" />
+            <Button x:Name="ManageFavouritesButton" DockPanel.Dock="Right" Content="Manage..." Margin="6,0,0,0" Click="OnManageFavouritesClick" />
+            <Button x:Name="LoadFavouriteButton" DockPanel.Dock="Right" Content="Apply to Photos" Margin="6,0,0,0" Click="OnLoadFavouriteClick" />
+            <Button x:Name="SaveFavouriteButton" DockPanel.Dock="Right" Content="Save Photo" Margin="6,0,0,0" Click="OnSaveFavouriteClick" />
             <ComboBox x:Name="FavouritesCombo" IsEditable="True" ItemsSource="{Binding FavouriteNames}" Text="{Binding FavouriteText, Mode=TwoWay}"
                       HorizontalAlignment="Stretch" SelectionChanged="OnFavouritePicked" />
-          </DockPanel>
-          <DockPanel>
-            <Button x:Name="ApplyPositionButton" DockPanel.Dock="Right" Content="Apply position to selected"
-                    IsEnabled="{Binding HasSelectedFiles}" Click="OnApplyPositionClick"
-                    ToolTip.Tip="Stages the picked map position on the selected files. Save to write it." />
-            <TextBlock Text="{Binding Map.PickedText}" VerticalAlignment="Center"
-                       Foreground="{DynamicResource Brush.TextDisabled}" />
           </DockPanel>
           </StackPanel>
           <Panel>
@@ -243,6 +272,36 @@
                        HorizontalAlignment="Center" VerticalAlignment="Center"
                        Foreground="{DynamicResource Brush.TextDisabled}" />
           </Panel>
+        </DockPanel>
+        <!-- The Exif tab: the tags of the selected file, what the file holds beside what is waiting to be saved. -->
+        <DockPanel x:Name="ExifPanel" Grid.Row="1" IsVisible="False" Background="{DynamicResource Brush.SurfaceAlt}"
+                   DataContext="{Binding Exif}" x:DataType="vm:ExifViewModel">
+          <DockPanel DockPanel.Dock="Top" Margin="8,6">
+            <CheckBox DockPanel.Dock="Right" Content="{Binding ChangedOnlyCaption}" IsChecked="{Binding ChangedOnly, Mode=TwoWay}" />
+            <TextBlock Text="{Binding Header}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                       Foreground="{DynamicResource Brush.TextDisabled}" />
+          </DockPanel>
+          <DataGrid x:Name="ExifGrid" ItemsSource="{Binding Rows}" IsReadOnly="True" AutoGenerateColumns="False" CanUserSortColumns="False"
+                    SelectionMode="Extended" GridLinesVisibility="All" VerticalGridLinesBrush="#30808080" HorizontalScrollBarVisibility="Auto"
+                    KeyDown="OnExifGridKeyDown">
+            <DataGrid.Columns>
+              <DataGridTemplateColumn Header="Tag" Width="200">
+                <DataTemplate x:DataType="vm:ExifRowViewModel">
+                  <TextBlock Text="{Binding Tag}" Classes.changed="{Binding Changed}" Margin="6,0" VerticalAlignment="Center" />
+                </DataTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Header="Original" Width="*">
+                <DataTemplate x:DataType="vm:ExifRowViewModel">
+                  <TextBlock Text="{Binding Original}" Classes.changed="{Binding Changed}" Margin="6,0" VerticalAlignment="Center" />
+                </DataTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Header="Modified" Width="*">
+                <DataTemplate x:DataType="vm:ExifRowViewModel">
+                  <TextBlock Text="{Binding Modified}" Classes.changed="{Binding Changed}" Margin="6,0" VerticalAlignment="Center" />
+                </DataTemplate>
+              </DataGridTemplateColumn>
+            </DataGrid.Columns>
+          </DataGrid>
         </DockPanel>
       </Grid>
       </Grid>
