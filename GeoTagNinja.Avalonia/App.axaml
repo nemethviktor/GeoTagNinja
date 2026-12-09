@@ -8,9 +8,12 @@
       <ResourceDictionary.MergedDictionaries>
         <ResourceInclude Source="avares://GeoTagNinja.Avalonia/Themes/Semantic.axaml" />
       </ResourceDictionary.MergedDictionaries>
+      <!-- Body text 12 px (9 pt, as Visual Studio) instead of the theme's 14. -->
+      <x:Double x:Key="ControlContentThemeFontSize">12</x:Double>
     </ResourceDictionary>
   </Application.Resources>
   <Application.Styles>
     <sty:FluentAvaloniaTheme PreferSystemTheme="True" PreferUserAccentColor="True" />
+    <Style Selector="Window"><Setter Property="FontSize" Value="12" /></Style>
   </Application.Styles>
 </Application>

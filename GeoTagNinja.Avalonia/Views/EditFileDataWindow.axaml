@@ -11,7 +11,7 @@
     <Style Selector="TextBox.edited, NumericUpDown.edited, ComboBox.edited, CalendarDatePicker.edited"><Setter Property="FontWeight" Value="Bold" /></Style>
     <Style Selector="TextBox.invalid"><Setter Property="BorderBrush" Value="IndianRed" /><Setter Property="BorderThickness" Value="2" /></Style>
     <!-- The theme's tab headers default to 28 px, which is far too big for a dialog. -->
-    <Style Selector="TabItem"><Setter Property="FontSize" Value="15" /><Setter Property="MinHeight" Value="32" /></Style>
+    <Style Selector="TabItem"><Setter Property="FontSize" Value="13" /><Setter Property="MinHeight" Value="32" /></Style>
   </Window.Styles>
   <!-- Like the WinForms form: left, the files being edited (always shown) with the picture of the selected one under them;
        right, the tabs; bottom, the buttons. Fields use the control type the WinForms form had: text boxes, number boxes,

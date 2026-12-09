@@ -73,6 +73,31 @@ public sealed partial class MainViewModel : ObservableObject
     /// <summary>The folder tree at the left (drives, folders, favourites).</summary>
     public FolderTreeViewModel FolderTree { get; } = new();
 
+    /// <summary>
+    ///     Tooltips of the icon strip above the folder path (the WinForms "tsr_MainAppToolStrip"). Filled by
+    ///     <see cref="LoadToolbarCaptions" /> once the language strings are loaded.
+    /// </summary>
+    [ObservableProperty]
+    private ToolbarCaptions _toolbar = new();
+
+    /// <summary>Reads the toolbar tooltips from the same keys WinForms uses.</summary>
+    public void LoadToolbarCaptions()
+    {
+        static string Tip(string key) => HelperControlAndMessageBoxHandling.ReturnControlText(
+            controlName: key,
+            fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.ToolStripMenuItem);
+
+        Toolbar = new ToolbarCaptions
+        {
+            Save = Tip(key: "tsb_SaveFiles"),
+            Refresh = Tip(key: "tsb_Refresh_lvwFileList"),
+            Edit = Tip(key: "tsb_EditFile"),
+            Feedback = Tip(key: "tsb_FeedbackFeatureRequest"),
+            Bug = Tip(key: "tsb_BugReport"),
+            Donate = Tip(key: "tsb_Donate")
+        };
+    }
+
     public MainViewModel()
     {
         // A folder picked in the tree or the favourites menu opens like a typed path.
@@ -761,4 +786,15 @@ public sealed partial class MainViewModel : ObservableObject
     {
         return Rows.Count(predicate: row => !row.IsFolder);
     }
+}
+
+/// <summary>Tooltips for the main icon strip. One property per icon that has been ported so far.</summary>
+public sealed class ToolbarCaptions
+{
+    public string Save { get; init; } = string.Empty;
+    public string Refresh { get; init; } = string.Empty;
+    public string Edit { get; init; } = string.Empty;
+    public string Feedback { get; init; } = string.Empty;
+    public string Bug { get; init; } = string.Empty;
+    public string Donate { get; init; } = string.Empty;
 }

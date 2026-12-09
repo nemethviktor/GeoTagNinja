@@ -58,6 +58,35 @@
       </DockPanel>
     </Border>
 
+    <!-- The icon strip of the WinForms window, same icons, order and tooltip keys. An icon is added when its feature is
+         ported: still missing are Get toponomy for all, Remove location data, Import and Export GPX (they sit between
+         Edit file and the separator). -->
+    <Border DockPanel.Dock="Top" Background="{DynamicResource Brush.SurfaceAlt}"
+            BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,0,0,1" Padding="6,2">
+      <StackPanel Orientation="Horizontal" Spacing="2">
+          <Button Click="OnSaveAllClick" ToolTip.Tip="{Binding Toolbar.Save}" Padding="6,4" Background="Transparent">
+            <Image Source="avares://GeoTagNinja.Avalonia/Assets/Toolbar/SaveFiles.png" Width="16" Height="16" />
+          </Button>
+          <Button Click="OnRefreshClick" ToolTip.Tip="{Binding Toolbar.Refresh}" Padding="6,4" Background="Transparent">
+            <Image Source="avares://GeoTagNinja.Avalonia/Assets/Toolbar/Refresh_lvwFileList.png" Width="16" Height="16" />
+          </Button>
+          <Button Click="OnEditFileDataClick" ToolTip.Tip="{Binding Toolbar.Edit}" Padding="6,4" Background="Transparent">
+            <Image Source="avares://GeoTagNinja.Avalonia/Assets/Toolbar/EditFile.png" Width="16" Height="16" />
+          </Button>
+          <Border Width="1" Margin="4,4" Background="{DynamicResource Brush.Border}" />
+          <Button Click="OnFeedbackClick" ToolTip.Tip="{Binding Toolbar.Feedback}" Padding="6,4" Background="Transparent">
+            <Image Source="avares://GeoTagNinja.Avalonia/Assets/Toolbar/FeedbackFeatureRequest.png" Width="16" Height="16" />
+          </Button>
+          <Button Click="OnBugReportClick" ToolTip.Tip="{Binding Toolbar.Bug}" Padding="6,4" Background="Transparent">
+            <Image Source="avares://GeoTagNinja.Avalonia/Assets/Toolbar/BugReport.png" Width="16" Height="16" />
+          </Button>
+          <Border Width="1" Margin="4,4" Background="{DynamicResource Brush.Border}" />
+          <Button Click="OnDonateClick" ToolTip.Tip="{Binding Toolbar.Donate}" Padding="6,4" Background="Transparent">
+            <Image Source="avares://GeoTagNinja.Avalonia/Assets/Toolbar/Donate.png" Width="16" Height="16" />
+          </Button>
+      </StackPanel>
+    </Border>
+
     <Border DockPanel.Dock="Top" Background="{DynamicResource Brush.SurfaceAlt}"
             BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,0,0,1" Padding="8">
       <DockPanel LastChildFill="True">

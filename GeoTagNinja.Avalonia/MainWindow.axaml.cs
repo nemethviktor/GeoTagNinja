@@ -469,6 +469,30 @@ public partial class MainWindow : Window
         _ = _viewModel.SaveAsync(selectedOnly: true);
     }
 
+    private void OnFeedbackClick(object sender,
+                                 RoutedEventArgs e)
+    {
+        OpenUrl(url: "https://github.com/nemethviktor/GeoTagNinja/issues/new?template=feature_request.md");
+    }
+
+    private void OnBugReportClick(object sender,
+                                  RoutedEventArgs e)
+    {
+        OpenUrl(url: "https://github.com/nemethviktor/GeoTagNinja/issues/new?template=bug_report.md");
+    }
+
+    private void OnDonateClick(object sender,
+                               RoutedEventArgs e)
+    {
+        OpenUrl(url: "https://buymeacoffee.com/nemethv");
+    }
+
+    /// <summary>Opens a web page in the default browser.</summary>
+    private static void OpenUrl(string url)
+    {
+        _ = System.Diagnostics.Process.Start(startInfo: new System.Diagnostics.ProcessStartInfo(fileName: url) { UseShellExecute = true });
+    }
+
     private void OnSaveAllClick(object sender,
                                 RoutedEventArgs e)
     {
@@ -762,6 +786,7 @@ public partial class MainWindow : Window
         BuildColumns();
         BuildSortMenu();
         await _viewModel.FolderTree.InitialiseAsync();
+        _viewModel.LoadToolbarCaptions();
         ApplyFolderTreeWidth();
 
         // The page needs the settings (map colours, search language) that the start-up has just loaded. A map that
