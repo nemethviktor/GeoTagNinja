@@ -43,25 +43,25 @@
   </Window.Styles>
   <DockPanel>
     <Menu DockPanel.Dock="Top">
-      <MenuItem Header="_File" SubmenuOpened="OnFileMenuOpened">
+      <MenuItem x:Name="FileMenu" Header="_File" SubmenuOpened="OnFileMenuOpened">
         <MenuItem Header="_Open folder..." InputGesture="Ctrl+O" Click="OnOpenFolderClick" />
-        <MenuItem Header="_Refresh" InputGesture="F5" Click="OnRefreshClick" />
+        <MenuItem x:Name="RefreshMenuItem" Header="_Refresh" InputGesture="F5" Click="OnRefreshClick" />
         <MenuItem x:Name="FlatModeMenuItem" Header="Flat Mode (parse Subfolders)" ToggleType="CheckBox" Click="OnFlatModeClick" />
         <Separator />
-        <MenuItem Header="_Edit file data..." InputGesture="Ctrl+Enter" Click="OnEditFileDataClick" />
-        <MenuItem Header="Save _all" InputGesture="Ctrl+S" Click="OnSaveAllClick" />
-        <MenuItem Header="_Save selected" InputGesture="Ctrl+Shift+S" Click="OnSaveSelectedClick" />
+        <MenuItem x:Name="EditDataMenuItem" Header="_Edit file data..." InputGesture="Ctrl+Enter" Click="OnEditFileDataClick" />
+        <MenuItem x:Name="SaveAllMenuItem" Header="Save _all" InputGesture="Ctrl+S" Click="OnSaveAllClick" />
+        <MenuItem x:Name="SaveSelectedMenuItem" Header="_Save selected" InputGesture="Ctrl+Shift+S" Click="OnSaveSelectedClick" />
         <Separator />
         <MenuItem x:Name="CopyGeoMenuItem" Header="Copy All Geodata" InputGesture="Ctrl+Shift+C" Click="OnCopyGeoDataClick" />
         <MenuItem x:Name="PasteGeoMenuItem" Header="Paste Geodata" InputGesture="Ctrl+Shift+V" Click="OnPasteGeoDataClick" />
         <Separator />
-        <MenuItem Header="E_xit" InputGesture="Alt+F4" Click="OnExitClick" />
+        <MenuItem x:Name="ExitMenuItem" Header="E_xit" InputGesture="Alt+F4" Click="OnExitClick" />
       </MenuItem>
-      <MenuItem Header="_Settings">
+      <MenuItem x:Name="SettingsMenu" Header="_Settings">
         <MenuItem x:Name="SettingsMenuItem" Header="_Settings..." Click="OnSettingsClick" />
       </MenuItem>
-      <MenuItem Header="_View">
-        <MenuItem Header="Folder _tree" ToggleType="CheckBox" IsChecked="{Binding FolderTree.IsVisible, Mode=TwoWay}" InputGesture="Ctrl+B" />
+      <MenuItem x:Name="ViewMenu" Header="_View">
+        <MenuItem x:Name="FolderTreeMenuItem" Header="Folder _tree" ToggleType="CheckBox" IsChecked="{Binding FolderTree.IsVisible, Mode=TwoWay}" InputGesture="Ctrl+B" />
         <Separator />
         <MenuItem x:Name="DetailsMenuItem" Header="_Details" ToggleType="Radio" GroupName="ViewMode" IsChecked="True" Click="OnShowDetailsClick" />
         <MenuItem x:Name="ThumbnailsMenuItem" Header="Th_umbnails" ToggleType="Radio" GroupName="ViewMode" Click="OnShowThumbnailsClick" />
@@ -118,8 +118,8 @@
     <Border DockPanel.Dock="Top" Background="{DynamicResource Brush.SurfaceAlt}"
             BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,0,0,1" Padding="8">
       <DockPanel LastChildFill="True">
-        <Button DockPanel.Dock="Left" Content="Up" Margin="0,0,8,0" Click="OnUpClick" />
-        <Button DockPanel.Dock="Right" Content="Go" Margin="8,0,0,0" Click="OnGoClick" />
+        <Button x:Name="UpButton" DockPanel.Dock="Left" Content="Up" Margin="0,0,8,0" Click="OnUpClick" />
+        <Button x:Name="GoButton" DockPanel.Dock="Right" Content="Go" Margin="8,0,0,0" Click="OnGoClick" />
         <TextBox x:Name="FolderBox" Text="{Binding FolderPath, Mode=OneWay}" KeyDown="OnFolderBoxKeyDown" />
       </DockPanel>
     </Border>
@@ -218,7 +218,7 @@
       <Grid Grid.Column="2">
         <DockPanel Background="{DynamicResource Brush.SurfaceAlt}">
           <DockPanel DockPanel.Dock="Bottom" Margin="8,4">
-            <Button DockPanel.Dock="Right" Content="Apply position to selected"
+            <Button x:Name="ApplyPositionButton" DockPanel.Dock="Right" Content="Apply position to selected"
                     IsEnabled="{Binding HasSelectedFiles}" Click="OnApplyPositionClick"
                     ToolTip.Tip="Stages the picked map position on the selected files. Save to write it." />
             <TextBlock Text="{Binding Map.PickedText}" VerticalAlignment="Center"

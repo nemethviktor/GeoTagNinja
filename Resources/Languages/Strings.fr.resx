@@ -2204,4 +2204,22 @@ Pour en savoir plus : [GeoTagNinja issue 38](https://github.com/nemethviktor/Geo
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>Vidéo</value>
   </data>
+  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
+    <value>Appliquer la position à la sélection</value>
+  </data>
+  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
+    <value>Prépare la position choisie sur la carte pour les fichiers sélectionnés. Enregistrez pour l'écrire.</value>
+  </data>
+  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
+    <value>Cliquez sur la carte (ou faites glisser le marqueur) pour choisir d'abord une position.</value>
+  </data>
+  <data name="mbx_MapUnavailable" xml:space="preserve">
+    <value>La carte n'a pas pu démarrer ({0}). Elle nécessite le runtime Microsoft Edge WebView2.</value>
+  </data>
+  <data name="btn_FolderGo" xml:space="preserve">
+    <value>Aller</value>
+  </data>
+  <data name="lbl_ClickMapToPick" xml:space="preserve">
+    <value>Cliquez sur la carte pour choisir une position</value>
+  </data>
 </root>

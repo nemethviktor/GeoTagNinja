@@ -2145,4 +2145,22 @@
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>Видео</value>
   </data>
+  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
+    <value>Применить положение к выбранным</value>
+  </data>
+  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
+    <value>Подготавливает выбранное на карте положение для выбранных файлов. Нажмите «Сохранить», чтобы записать его.</value>
+  </data>
+  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
+    <value>Сначала щёлкните по карте (или перетащите маркер), чтобы выбрать положение.</value>
+  </data>
+  <data name="mbx_MapUnavailable" xml:space="preserve">
+    <value>Не удалось запустить карту ({0}). Требуется среда выполнения Microsoft Edge WebView2.</value>
+  </data>
+  <data name="btn_FolderGo" xml:space="preserve">
+    <value>Перейти</value>
+  </data>
+  <data name="lbl_ClickMapToPick" xml:space="preserve">
+    <value>Щёлкните карту, чтобы выбрать положение</value>
+  </data>
 </root>

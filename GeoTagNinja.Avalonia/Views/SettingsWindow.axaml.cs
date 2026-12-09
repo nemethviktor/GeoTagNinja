@@ -2,6 +2,7 @@
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
+using GeoTagNinja.Avalonia.Services;
 using GeoTagNinja.Avalonia.Themes;
 using GeoTagNinja.Avalonia.ViewModels;
 using GeoTagNinja.Helpers;
@@ -39,7 +40,7 @@ public partial class SettingsWindow : Window
         _themeService = themeService;
         viewModel.SetCurrentTheme(themeId: themeService.Current.Id);
         DataContext = viewModel;
-        Title = viewModel.Captions["FrmSettings"];
+        Title = Mnemonics.Strip(caption: viewModel.Captions["tmi_Settings_Settings"]);
         SetGridHeaders();
 
         viewModel.VideoTicked += (_,

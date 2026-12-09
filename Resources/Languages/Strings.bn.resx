@@ -2145,4 +2145,22 @@ ArcGIS ২০২৪ সালের জুন থেকে তাদের ন�
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>ভিডিও</value>
   </data>
+  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
+    <value>নির্বাচিতগুলিতে অবস্থান প্রয়োগ করুন</value>
+  </data>
+  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
+    <value>মানচিত্রে বেছে নেওয়া অবস্থান নির্বাচিত ফাইলগুলিতে প্রস্তুত করে। লিখতে সংরক্ষণ করুন।</value>
+  </data>
+  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
+    <value>প্রথমে একটি অবস্থান বেছে নিতে মানচিত্রে ক্লিক করুন (বা মার্কার টেনে আনুন)।</value>
+  </data>
+  <data name="mbx_MapUnavailable" xml:space="preserve">
+    <value>মানচিত্র চালু করা যায়নি ({0})। এর জন্য Microsoft Edge WebView2 রানটাইম প্রয়োজন।</value>
+  </data>
+  <data name="btn_FolderGo" xml:space="preserve">
+    <value>যান</value>
+  </data>
+  <data name="lbl_ClickMapToPick" xml:space="preserve">
+    <value>মানচিত্রে ক্লিক করে একটি অবস্থান বেছে নিন</value>
+  </data>
 </root>

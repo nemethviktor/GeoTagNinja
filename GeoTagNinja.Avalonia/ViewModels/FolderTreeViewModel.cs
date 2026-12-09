@@ -67,6 +67,13 @@ public sealed partial class FolderTreeViewModel : ObservableObject
     /// </summary>
     public async Task InitialiseAsync()
     {
+        LoadCaptions();
+        await LoadStoredChoicesAsync();
+    }
+
+    /// <summary>Reads the captions in the current app language (again after the language was changed).</summary>
+    public void LoadCaptions()
+    {
         Captions = new FolderTreeCaptions
         {
             Title = Text(controlName: "lbl_FolderTree_Title"),
@@ -78,7 +85,10 @@ public sealed partial class FolderTreeViewModel : ObservableObject
             Hide = Text(controlName: "tsb_FolderTree_Hide")
         };
         OnPropertyChanged(propertyName: nameof(Captions));
+    }
 
+    private async Task LoadStoredChoicesAsync()
+    {
         _bookmarks = FolderBookmarks.Parse(text: Read(settingId: BookmarksSettingId));
         if (int.TryParse(s: Read(settingId: WidthSettingId), style: NumberStyles.Integer, provider: CultureInfo.InvariantCulture, result: out int width) &&
             width >= 120)

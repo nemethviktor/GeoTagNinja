@@ -2145,4 +2145,22 @@ Maelezo zaidi: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinj
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>Video</value>
   </data>
+  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
+    <value>Tumia nafasi kwenye zilizochaguliwa</value>
+  </data>
+  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
+    <value>Huweka nafasi iliyochaguliwa kwenye ramani kwa faili zilizochaguliwa. Hifadhi ili kuiandika.</value>
+  </data>
+  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
+    <value>Bofya ramani (au buruta alama) kwanza ili uchague nafasi.</value>
+  </data>
+  <data name="mbx_MapUnavailable" xml:space="preserve">
+    <value>Ramani haikuweza kuanzishwa ({0}). Inahitaji mazingira ya utekelezaji ya Microsoft Edge WebView2.</value>
+  </data>
+  <data name="btn_FolderGo" xml:space="preserve">
+    <value>Nenda</value>
+  </data>
+  <data name="lbl_ClickMapToPick" xml:space="preserve">
+    <value>Bofya ramani ili kuchagua nafasi</value>
+  </data>
 </root>

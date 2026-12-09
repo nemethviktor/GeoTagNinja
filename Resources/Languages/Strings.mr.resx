@@ -2145,4 +2145,22 @@ ArcGIS ने जून 2024 पासून त्यांची नोंद�
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>व्हिडिओ</value>
   </data>
+  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
+    <value>निवडलेल्यांना स्थान लागू करा</value>
+  </data>
+  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
+    <value>निवडलेले नकाशा स्थान निवडलेल्या फाइल्सवर तात्पुरते लागू करते. लिहिण्यासाठी जतन करा.</value>
+  </data>
+  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
+    <value>आधी स्थान निवडण्यासाठी नकाशावर क्लिक करा (किंवा मार्कर ओढा).</value>
+  </data>
+  <data name="mbx_MapUnavailable" xml:space="preserve">
+    <value>नकाशा सुरू होऊ शकला नाही ({0}). त्यासाठी Microsoft Edge WebView2 रनटाइम आवश्यक आहे.</value>
+  </data>
+  <data name="btn_FolderGo" xml:space="preserve">
+    <value>जा</value>
+  </data>
+  <data name="lbl_ClickMapToPick" xml:space="preserve">
+    <value>नकाशावर क्लिक करून स्थान निवडा</value>
+  </data>
 </root>

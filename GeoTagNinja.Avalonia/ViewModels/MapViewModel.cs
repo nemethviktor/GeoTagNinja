@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using GeoTagNinja.Helpers;
 using GeoTagNinja.Helpers.Map;
+using GeoTagNinja.Helpers.UI;
 using GeoTagNinja.Model;
 using NLog;
 using System;
@@ -71,11 +72,20 @@ public sealed partial class MapViewModel : ObservableObject
         }
     }
 
+    /// <summary>Reads the hint under the map in the current app language (until a position has been picked).</summary>
+    internal void LoadCaptions()
+    {
+        if (LastPicked == null)
+        {
+            PickedText = EditFieldViewModel.LocalisedOr(controlName: "lbl_ClickMapToPick", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Label, fallback: "Click the map to pick a position");
+        }
+    }
+
     /// <summary>The browser could not start: the map pane is replaced by a message.</summary>
     internal void OnUnavailable(Exception exception)
     {
         IsAvailable = false;
-        UnavailableMessage = $"The map could not be started ({exception.Message}). It needs the Microsoft Edge WebView2 runtime.";
+        UnavailableMessage = string.Format(format: EditFieldViewModel.LocalisedOr(controlName: "mbx_MapUnavailable", type: HelperControlAndMessageBoxHandling.FakeControlTypes.MessageBox, fallback: "The map could not be started ({0}). It needs the Microsoft Edge WebView2 runtime."), arg0: exception.Message);
     }
 
     /// <summary>One message from the map page (a click, a marker drag, zoom, layer or viewport change).</summary>

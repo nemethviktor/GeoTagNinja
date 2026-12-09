@@ -347,6 +347,46 @@ public partial class MainWindow : Window
 
     /// <summary>View, Columns...: lets the user pick which columns the list shows (as WinForms' column dialog does).</summary>
     /// <summary>Settings > Settings: the dialog edits a copy and writes on OK (see <see cref="SettingsViewModel" />).</summary>
+    /// <summary>
+    ///     (Re)reads every caption of the window from the current app language: menus, toolbar tips, folder tree, column
+    ///     headers, sort menu. Called at start-up and after Settings changed the language. The right-click menus and the
+    ///     dialogs read their captions when they are built, so they follow without help.
+    /// </summary>
+    private void ApplyLanguage()
+    {
+        // WinForms captions carry '&amp;' access keys; Avalonia's use '_', so the keys are dropped and literal underscores doubled.
+        static string Menu(string key, string fallback) => Mnemonics.Strip(caption: Caption(key: key, fallback: fallback)).Replace(oldValue: "_", newValue: "__");
+
+        FileMenu.Header = Menu(key: "tmi_File", fallback: "File");
+        RefreshMenuItem.Header = Caption(key: "tsb_Refresh_lvwFileList", fallback: "Refresh").Replace(oldValue: "_", newValue: "__");
+        EditDataMenuItem.Header = Menu(key: "tmi_File_EditFiles", fallback: "Edit file data...");
+        SaveAllMenuItem.Header = Menu(key: "tmi_File_SaveAll", fallback: "Save all");
+        SaveSelectedMenuItem.Header = Menu(key: "tmi_File_SaveSelected", fallback: "Save selected");
+        ExitMenuItem.Header = Menu(key: "tmi_File_Quit", fallback: "Exit");
+        SettingsMenu.Header = Menu(key: "tmi_Settings", fallback: "Settings");
+        SettingsMenuItem.Header = Menu(key: "tmi_Settings_Settings", fallback: "Settings");
+        ViewMenu.Header = Menu(key: "tmi_View", fallback: "View");
+        FolderTreeMenuItem.Header = Menu(key: "tmi_View_FolderTree", fallback: "Folder tree");
+        DetailsMenuItem.Header = Menu(key: "tmi_View_Details", fallback: "Details");
+        ThumbnailsMenuItem.Header = Menu(key: "tmi_View_Thumbnails", fallback: "Thumbnails");
+        ThemeMenu.Header = Caption(key: "lbl_Theme", fallback: "Theme", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Label);
+        GoButton.Content = Caption(key: "btn_FolderGo", fallback: "Go", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Button);
+        ApplyPositionButton.Content = Caption(key: "btn_ApplyPositionToSelected", fallback: "Apply position to selected", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Button);
+        ToolTip.SetTip(element: ApplyPositionButton, value: Caption(key: "ttp_ApplyPositionToSelected", fallback: "Stages the picked map position on the selected files. Save to write it.", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Label));
+        UpButton.Content = Menu(key: "tsb_OneFolderUp", fallback: "Up");
+
+        _viewModel.LoadToolbarCaptions();
+        _viewModel.FolderTree.LoadCaptions();
+        _viewModel.Map.LoadCaptions();
+        LoadCopyPasteCaptions();
+        foreach ((string key, DataGridColumn column) in _columnsByKey)
+        {
+            column.Header = FileListColumnCatalogue.Caption(key: key);
+        }
+
+        BuildSortMenu();
+    }
+
     private async void OnSettingsClick(object sender,
                                        RoutedEventArgs e)
     {
@@ -354,6 +394,11 @@ public partial class MainWindow : Window
         bool saved = await new SettingsWindow(viewModel: settings, themeService: _themeService).ShowDialog<bool>(owner: this);
         if (saved)
         {
+            if (settings.LanguageChanged)
+            {
+                ApplyLanguage();
+            }
+
             _viewModel.StatusText = EditFieldViewModel.LocalisedOr(controlName: "Generic_Done", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Label, fallback: "Done.");
         }
     }
@@ -554,7 +599,11 @@ public partial class MainWindow : Window
         PasteGeoMenuItem.Header = Caption(key: "tmi_File_PasteGeoData", fallback: "Paste Geodata");
 
         FlatModeMenuItem.Header = Caption(key: "tmi_File_FlatMode", fallback: "Flat Mode (parse Subfolders)");
+    }
 
+    /// <summary>Hooks the list's and the tiles' right-click menus up (once; the menus themselves are built per click).</summary>
+    private void WireContextMenus()
+    {
         // The list's right-click menus are built when the right button goes down (they depend on what was clicked).
         FileGrid.AddHandler(routedEvent: PointerPressedEvent, handler: OnGridRightPressed, routes: RoutingStrategies.Tunnel, handledEventsToo: true);
         FileGrid.AddHandler(routedEvent: ContextRequestedEvent, handler: OnGridContextRequested, routes: RoutingStrategies.Tunnel);
@@ -889,7 +938,7 @@ public partial class MainWindow : Window
     {
         if (_viewModel.Map.LastPicked is not { } picked)
         {
-            _viewModel.StatusText = "Click the map (or drag the marker) to pick a position first.";
+            _viewModel.StatusText = Caption(key: "lbl_PickMapPositionFirst", fallback: "Click the map (or drag the marker) to pick a position first.", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Label);
             return;
         }
 
@@ -1181,8 +1230,8 @@ public partial class MainWindow : Window
         BuildColumns();
         BuildSortMenu();
         await _viewModel.FolderTree.InitialiseAsync();
-        _viewModel.LoadToolbarCaptions();
-        LoadCopyPasteCaptions();
+        ApplyLanguage();
+        WireContextMenus();
         ApplyFolderTreeWidth();
 
         // The page needs the settings (map colours, search language) that the start-up has just loaded. A map that

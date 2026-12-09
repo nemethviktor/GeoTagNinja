@@ -2145,4 +2145,22 @@ Latar belakang lainnya: [GeoTagNinja issue 38](https://github.com/nemethviktor/G
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>Video</value>
   </data>
+  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
+    <value>Terapkan posisi ke yang dipilih</value>
+  </data>
+  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
+    <value>Menyiapkan posisi peta yang dipilih untuk file yang dipilih. Simpan untuk menulisnya.</value>
+  </data>
+  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
+    <value>Klik peta (atau seret penanda) untuk memilih posisi terlebih dahulu.</value>
+  </data>
+  <data name="mbx_MapUnavailable" xml:space="preserve">
+    <value>Peta tidak dapat dimulai ({0}). Peta memerlukan runtime Microsoft Edge WebView2.</value>
+  </data>
+  <data name="btn_FolderGo" xml:space="preserve">
+    <value>Buka</value>
+  </data>
+  <data name="lbl_ClickMapToPick" xml:space="preserve">
+    <value>Klik peta untuk memilih posisi</value>
+  </data>
 </root>

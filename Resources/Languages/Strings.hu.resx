@@ -2145,4 +2145,22 @@ További háttér: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTag
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>Videó</value>
   </data>
+  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
+    <value>Pozíció alkalmazása a kijelöltekre</value>
+  </data>
+  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
+    <value>A térképen kiválasztott pozíciót előkészíti a kijelölt fájlokhoz. Az íráshoz mentsen.</value>
+  </data>
+  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
+    <value>Először kattintson a térképre (vagy húzza a jelölőt) a pozíció kiválasztásához.</value>
+  </data>
+  <data name="mbx_MapUnavailable" xml:space="preserve">
+    <value>A térkép nem indult el ({0}). Szüksége van a Microsoft Edge WebView2 futtatókörnyezetre.</value>
+  </data>
+  <data name="btn_FolderGo" xml:space="preserve">
+    <value>Ugrás</value>
+  </data>
+  <data name="lbl_ClickMapToPick" xml:space="preserve">
+    <value>Kattintson a térképre a helyzet kiválasztásához</value>
+  </data>
 </root>

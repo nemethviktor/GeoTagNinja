@@ -2146,4 +2146,22 @@ Mehr Hintergrund: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagN
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>Video</value>
   </data>
+  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
+    <value>Position auf Auswahl anwenden</value>
+  </data>
+  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
+    <value>Übernimmt die gewählte Kartenposition vorläufig für die ausgewählten Dateien. Zum Schreiben speichern.</value>
+  </data>
+  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
+    <value>Klicken Sie zuerst auf die Karte (oder ziehen Sie die Markierung), um eine Position zu wählen.</value>
+  </data>
+  <data name="mbx_MapUnavailable" xml:space="preserve">
+    <value>Die Karte konnte nicht gestartet werden ({0}). Dafür wird die Laufzeitumgebung Microsoft Edge WebView2 benötigt.</value>
+  </data>
+  <data name="btn_FolderGo" xml:space="preserve">
+    <value>Los</value>
+  </data>
+  <data name="lbl_ClickMapToPick" xml:space="preserve">
+    <value>Klicken Sie auf die Karte, um eine Position auszuwählen</value>
+  </data>
 </root>

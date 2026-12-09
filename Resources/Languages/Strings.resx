@@ -2676,6 +2676,24 @@ To use it, open Settings, pick it in the Language list and restart the app. The 
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>Video</value>
   </data>
+  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
+    <value>Apply position to selected</value>
+  </data>
+  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
+    <value>Stages the picked map position on the selected files. Save to write it.</value>
+  </data>
+  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
+    <value>Click the map (or drag the marker) to pick a position first.</value>
+  </data>
+  <data name="mbx_MapUnavailable" xml:space="preserve">
+    <value>The map could not be started ({0}). It needs the Microsoft Edge WebView2 runtime.</value>
+  </data>
+  <data name="btn_FolderGo" xml:space="preserve">
+    <value>Go</value>
+  </data>
+  <data name="lbl_ClickMapToPick" xml:space="preserve">
+    <value>Click the map to pick a position</value>
+  </data>
   <data name="lbl_Theme" xml:space="preserve">
     <value>Theme</value>
   </data>

@@ -2145,4 +2145,22 @@ ArcGIS ने जून 2024 से अपनी पंजीकरण प्र
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>वीडियो</value>
   </data>
+  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
+    <value>चयनित पर स्थिति लागू करें</value>
+  </data>
+  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
+    <value>चुनी गई मानचित्र स्थिति को चयनित फ़ाइलों पर तैयार करता है। लिखने के लिए सहेजें।</value>
+  </data>
+  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
+    <value>पहले स्थिति चुनने के लिए मानचित्र पर क्लिक करें (या मार्कर खींचें)।</value>
+  </data>
+  <data name="mbx_MapUnavailable" xml:space="preserve">
+    <value>मानचित्र शुरू नहीं हो सका ({0})। इसके लिए Microsoft Edge WebView2 रनटाइम आवश्यक है।</value>
+  </data>
+  <data name="btn_FolderGo" xml:space="preserve">
+    <value>जाएँ</value>
+  </data>
+  <data name="lbl_ClickMapToPick" xml:space="preserve">
+    <value>मानचित्र पर क्लिक करके स्थान चुनें</value>
+  </data>
 </root>

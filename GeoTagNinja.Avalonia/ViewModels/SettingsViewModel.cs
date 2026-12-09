@@ -138,7 +138,7 @@ public sealed class SettingsViewModel : ObservableObject
     // The key of every caption the dialog shows, with the English text used when a key has no entry.
     private static readonly (string Key, string Fallback)[] CaptionKeys =
     [
-        ("FrmSettings", "Settings"), ("tpg_Application", "Application"), ("tpg_GeoNames", "GeoNames"), ("tpg_FileOptions", "File Options"),
+        ("tmi_Settings_Settings", "Settings"), ("tpg_Application", "Application"), ("tpg_GeoNames", "GeoNames"), ("tpg_FileOptions", "File Options"),
         ("tpg_CustomCityLogic", "City Assignment"), ("tpg_CustomRules", "Custom Rules"),
         ("gbx_AppSettings", "Application"), ("gbx_Startup_Folder", "Startup folder"), ("gbx_MapColourMode", "Map colour mode"),
         ("gbx_GeoNamesSettings", "GeoNames"), ("gbx_GeoNamesLanguageSettings", "GeoNames language"),

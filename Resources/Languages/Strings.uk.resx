@@ -2145,4 +2145,22 @@ ArcGIS змінили процес реєстрації з червня 2024 р�
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>Відео</value>
   </data>
+  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
+    <value>Застосувати положення до вибраних</value>
+  </data>
+  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
+    <value>Готує обрану на мапі позицію для вибраних файлів. Натисніть «Зберегти», щоб записати її.</value>
+  </data>
+  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
+    <value>Спочатку клацніть мапу (або перетягніть маркер), щоб вибрати позицію.</value>
+  </data>
+  <data name="mbx_MapUnavailable" xml:space="preserve">
+    <value>Не вдалося запустити мапу ({0}). Потрібне середовище виконання Microsoft Edge WebView2.</value>
+  </data>
+  <data name="btn_FolderGo" xml:space="preserve">
+    <value>Перейти</value>
+  </data>
+  <data name="lbl_ClickMapToPick" xml:space="preserve">
+    <value>Клацніть карту, щоб вибрати положення</value>
+  </data>
 </root>

@@ -2145,4 +2145,22 @@ ArcGIS は 2024 年 6 月に登録手続きを変更しました。[こちら](h
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>動画</value>
   </data>
+  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
+    <value>選択したファイルに位置を適用</value>
+  </data>
+  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
+    <value>選んだ地図上の位置を選択したファイルに仮に設定します。書き込むには保存してください。</value>
+  </data>
+  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
+    <value>まず地図をクリックするか（マーカーをドラッグして）位置を選択してください。</value>
+  </data>
+  <data name="mbx_MapUnavailable" xml:space="preserve">
+    <value>地図を開始できませんでした（{0}）。Microsoft Edge WebView2 ランタイムが必要です。</value>
+  </data>
+  <data name="btn_FolderGo" xml:space="preserve">
+    <value>移動</value>
+  </data>
+  <data name="lbl_ClickMapToPick" xml:space="preserve">
+    <value>地図をクリックして位置を選択</value>
+  </data>
 </root>

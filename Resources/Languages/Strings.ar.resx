@@ -2145,4 +2145,22 @@
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>الفيديو</value>
   </data>
+  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
+    <value>تطبيق الموقع على المحدد</value>
+  </data>
+  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
+    <value>يضع موقع الخريطة المختار على الملفات المحددة. احفظ لكتابته.</value>
+  </data>
+  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
+    <value>انقر على الخريطة (أو اسحب العلامة) لاختيار موقع أولاً.</value>
+  </data>
+  <data name="mbx_MapUnavailable" xml:space="preserve">
+    <value>تعذر تشغيل الخريطة ({0}). تحتاج إلى بيئة تشغيل Microsoft Edge WebView2.</value>
+  </data>
+  <data name="btn_FolderGo" xml:space="preserve">
+    <value>انتقال</value>
+  </data>
+  <data name="lbl_ClickMapToPick" xml:space="preserve">
+    <value>انقر على الخريطة لتحديد موقع</value>
+  </data>
 </root>

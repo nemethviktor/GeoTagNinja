@@ -2145,4 +2145,22 @@ ArcGIS జూన్ 2024 నుండి వారి నమోదు ప్ర�
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>వీడియో</value>
   </data>
+  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
+    <value>ఎంచుకున్న వాటికి స్థానాన్ని వర్తింపజేయి</value>
+  </data>
+  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
+    <value>మ్యాప్‌లో ఎంచుకున్న స్థానాన్ని ఎంచుకున్న ఫైళ్లకు సిద్ధం చేస్తుంది. రాయడానికి సేవ్ చేయండి.</value>
+  </data>
+  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
+    <value>ముందుగా స్థానాన్ని ఎంచుకోవడానికి మ్యాప్‌పై క్లిక్ చేయండి (లేదా మార్కర్‌ను లాగండి).</value>
+  </data>
+  <data name="mbx_MapUnavailable" xml:space="preserve">
+    <value>మ్యాప్‌ను ప్రారంభించలేకపోయాం ({0}). దీనికి Microsoft Edge WebView2 రన్‌టైమ్ అవసరం.</value>
+  </data>
+  <data name="btn_FolderGo" xml:space="preserve">
+    <value>వెళ్లు</value>
+  </data>
+  <data name="lbl_ClickMapToPick" xml:space="preserve">
+    <value>స్థానాన్ని ఎంచుకోవడానికి మ్యాప్‌పై క్లిక్ చేయండి</value>
+  </data>
 </root>

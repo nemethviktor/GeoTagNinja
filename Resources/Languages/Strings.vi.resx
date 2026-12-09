@@ -2145,4 +2145,22 @@ Thông tin thêm: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagN
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>Video</value>
   </data>
+  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
+    <value>Áp dụng vị trí cho các mục đã chọn</value>
+  </data>
+  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
+    <value>Chuẩn bị vị trí đã chọn trên bản đồ cho các tệp đã chọn. Lưu để ghi.</value>
+  </data>
+  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
+    <value>Trước tiên hãy nhấp vào bản đồ (hoặc kéo ghim) để chọn vị trí.</value>
+  </data>
+  <data name="mbx_MapUnavailable" xml:space="preserve">
+    <value>Không thể khởi động bản đồ ({0}). Cần có thời gian chạy Microsoft Edge WebView2.</value>
+  </data>
+  <data name="btn_FolderGo" xml:space="preserve">
+    <value>Mở</value>
+  </data>
+  <data name="lbl_ClickMapToPick" xml:space="preserve">
+    <value>Nhấp vào bản đồ để chọn vị trí</value>
+  </data>
 </root>

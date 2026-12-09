@@ -2145,4 +2145,22 @@ ArcGIS از ژوئن ۲۰۲۴ روند ثبت‌نام خود را تغییر د
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>ویدیو</value>
   </data>
+  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
+    <value>اعمال موقعیت روی موارد انتخاب‌شده</value>
+  </data>
+  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
+    <value>موقعیت انتخاب‌شده روی نقشه را برای فایل‌های انتخاب‌شده آماده می‌کند. برای نوشتن، ذخیره کنید.</value>
+  </data>
+  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
+    <value>ابتدا روی نقشه کلیک کنید (یا نشانگر را بکشید) تا موقعیتی انتخاب شود.</value>
+  </data>
+  <data name="mbx_MapUnavailable" xml:space="preserve">
+    <value>نقشه نتوانست شروع شود ({0}). به زمان اجرای Microsoft Edge WebView2 نیاز دارد.</value>
+  </data>
+  <data name="btn_FolderGo" xml:space="preserve">
+    <value>برو</value>
+  </data>
+  <data name="lbl_ClickMapToPick" xml:space="preserve">
+    <value>برای انتخاب موقعیت، روی نقشه کلیک کنید</value>
+  </data>
 </root>

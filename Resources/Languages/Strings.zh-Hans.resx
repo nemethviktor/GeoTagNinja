@@ -2145,4 +2145,22 @@ ArcGIS 自 2024 年 6 月起更改了注册流程。请在[此处](https://locat
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>视频</value>
   </data>
+  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
+    <value>将位置应用到所选项</value>
+  </data>
+  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
+    <value>将在地图上选取的位置暂存到所选文件。点击“保存”以写入。</value>
+  </data>
+  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
+    <value>请先点击地图（或拖动标记）以选取位置。</value>
+  </data>
+  <data name="mbx_MapUnavailable" xml:space="preserve">
+    <value>无法启动地图（{0}）。它需要 Microsoft Edge WebView2 运行时。</value>
+  </data>
+  <data name="btn_FolderGo" xml:space="preserve">
+    <value>前往</value>
+  </data>
+  <data name="lbl_ClickMapToPick" xml:space="preserve">
+    <value>点击地图以选择位置</value>
+  </data>
 </root>

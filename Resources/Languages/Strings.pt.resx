@@ -2145,4 +2145,22 @@ Mais informações: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTa
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>Vídeo</value>
   </data>
+  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
+    <value>Aplicar posição aos selecionados</value>
+  </data>
+  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
+    <value>Prepara a posição escolhida no mapa para os arquivos selecionados. Salve para gravá-la.</value>
+  </data>
+  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
+    <value>Clique no mapa (ou arraste o marcador) para escolher uma posição primeiro.</value>
+  </data>
+  <data name="mbx_MapUnavailable" xml:space="preserve">
+    <value>Não foi possível iniciar o mapa ({0}). Ele precisa do runtime Microsoft Edge WebView2.</value>
+  </data>
+  <data name="btn_FolderGo" xml:space="preserve">
+    <value>Ir</value>
+  </data>
+  <data name="lbl_ClickMapToPick" xml:space="preserve">
+    <value>Clique no mapa para escolher uma posição</value>
+  </data>
 </root>

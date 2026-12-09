@@ -2145,4 +2145,22 @@ ArcGIS ਨੇ ਜੂਨ 2024 ਤੋਂ ਆਪਣੀ ਰਜਿਸਟ੍ਰੇਸ�
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>ਵੀਡੀਓ</value>
   </data>
+  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
+    <value>ਚੁਣੀਆਂ ਫ਼ਾਈਲਾਂ ਉੱਤੇ ਥਾਂ ਲਾਗੂ ਕਰੋ</value>
+  </data>
+  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
+    <value>ਚੁਣੀ ਹੋਈ ਨਕਸ਼ਾ ਥਾਂ ਨੂੰ ਚੁਣੀਆਂ ਫ਼ਾਈਲਾਂ ਲਈ ਤਿਆਰ ਕਰਦਾ ਹੈ। ਲਿਖਣ ਲਈ ਸੰਭਾਲੋ।</value>
+  </data>
+  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
+    <value>ਪਹਿਲਾਂ ਥਾਂ ਚੁਣਨ ਲਈ ਨਕਸ਼ੇ ਉੱਤੇ ਕਲਿੱਕ ਕਰੋ (ਜਾਂ ਮਾਰਕਰ ਨੂੰ ਖਿੱਚੋ)।</value>
+  </data>
+  <data name="mbx_MapUnavailable" xml:space="preserve">
+    <value>ਨਕਸ਼ਾ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਿਆ ({0})। ਇਸ ਲਈ Microsoft Edge WebView2 ਰਨਟਾਈਮ ਦੀ ਲੋੜ ਹੈ।</value>
+  </data>
+  <data name="btn_FolderGo" xml:space="preserve">
+    <value>ਜਾਓ</value>
+  </data>
+  <data name="lbl_ClickMapToPick" xml:space="preserve">
+    <value>ਸਥਾਨ ਚੁਣਨ ਲਈ ਨਕਸ਼ੇ 'ਤੇ ਕਲਿੱਕ ਕਰੋ</value>
+  </data>
 </root>

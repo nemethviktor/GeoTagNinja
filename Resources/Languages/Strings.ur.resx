@@ -2145,4 +2145,22 @@ ArcGIS نے جون 2024 سے اپنا رجسٹریشن کا عمل تبدیل ک
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>ویڈیو</value>
   </data>
+  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
+    <value>منتخب فائلوں پر مقام لاگو کریں</value>
+  </data>
+  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
+    <value>نقشے پر منتخب کردہ مقام کو منتخب فائلوں کے لیے تیار کرتا ہے۔ لکھنے کے لیے محفوظ کریں۔</value>
+  </data>
+  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
+    <value>پہلے مقام منتخب کرنے کے لیے نقشے پر کلک کریں (یا مارکر کو گھسیٹیں)۔</value>
+  </data>
+  <data name="mbx_MapUnavailable" xml:space="preserve">
+    <value>نقشہ شروع نہیں ہو سکا ({0})۔ اس کے لیے Microsoft Edge WebView2 رن ٹائم درکار ہے۔</value>
+  </data>
+  <data name="btn_FolderGo" xml:space="preserve">
+    <value>جائیں</value>
+  </data>
+  <data name="lbl_ClickMapToPick" xml:space="preserve">
+    <value>مقام منتخب کرنے کے لیے نقشے پر کلک کریں</value>
+  </data>
 </root>

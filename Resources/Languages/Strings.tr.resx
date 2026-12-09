@@ -2145,4 +2145,22 @@ Daha fazla bilgi: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagN
   <data name="gbx_SettingsVideo" xml:space="preserve">
     <value>Video</value>
   </data>
+  <data name="btn_ApplyPositionToSelected" xml:space="preserve">
+    <value>Konumu seçilenlere uygula</value>
+  </data>
+  <data name="ttp_ApplyPositionToSelected" xml:space="preserve">
+    <value>Haritada seçilen konumu seçili dosyalara hazırlar. Yazmak için Kaydet'e basın.</value>
+  </data>
+  <data name="lbl_PickMapPositionFirst" xml:space="preserve">
+    <value>Önce bir konum seçmek için haritaya tıklayın (ya da işaretçiyi sürükleyin).</value>
+  </data>
+  <data name="mbx_MapUnavailable" xml:space="preserve">
+    <value>Harita başlatılamadı ({0}). Microsoft Edge WebView2 çalışma zamanı gerekiyor.</value>
+  </data>
+  <data name="btn_FolderGo" xml:space="preserve">
+    <value>Git</value>
+  </data>
+  <data name="lbl_ClickMapToPick" xml:space="preserve">
+    <value>Konum seçmek için haritaya tıklayın</value>
+  </data>
 </root>
