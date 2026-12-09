@@ -157,7 +157,7 @@
       <TabItem Header="{Binding Captions[tpg_CustomCityLogic]}">
         <DockPanel Margin="12">
           <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,8">
-            <c:MarkdownBlock Markdown="{Binding Captions[lbl_CustomCityLogicExplanation]}" />
+            <ScrollViewer MaxHeight="170"><c:MarkdownBlock Markdown="{Binding Captions[lbl_CustomCityLogicExplanation]}" Margin="0,0,12,0" /></ScrollViewer>
             <TextBlock Text="{Binding Captions[lbl_RulesAppliedOnOk]}" TextWrapping="Wrap" FontWeight="SemiBold" />
           </StackPanel>
           <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0">
@@ -182,7 +182,7 @@
       <TabItem Header="{Binding Captions[tpg_CustomRules]}">
         <DockPanel Margin="12">
           <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,8">
-            <c:MarkdownBlock Markdown="{Binding Captions[lbl_CustomRulesExplanation]}" />
+            <ScrollViewer MaxHeight="170"><c:MarkdownBlock Markdown="{Binding Captions[lbl_CustomRulesExplanation]}" Margin="0,0,12,0" /></ScrollViewer>
             <TextBlock Text="{Binding Captions[lbl_RulesAppliedOnOk]}" TextWrapping="Wrap" FontWeight="SemiBold" />
           </StackPanel>
           <StackPanel DockPanel.Dock="Bottom" Spacing="6" Margin="0,8,0,0">
