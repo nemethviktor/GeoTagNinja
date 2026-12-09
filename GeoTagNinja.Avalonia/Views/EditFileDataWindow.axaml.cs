@@ -1,4 +1,6 @@
 ﻿using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
 using GeoTagNinja.Avalonia.ViewModels;
 using GeoTagNinja.Helpers.UI;
@@ -26,6 +28,8 @@ public partial class EditFileDataWindow : Window
         string title = HelperControlAndMessageBoxHandling.ReturnControlText(
             controlName: "FrmEditFileData", fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.Form);
         Title = string.IsNullOrWhiteSpace(value: title) ? "Edit file data" : title;
+        // Ctrl+V anywhere: a latitude/longitude pair on the clipboard fills both boxes (anything else pastes as usual).
+        AddHandler(routedEvent: KeyDownEvent, handler: OnWindowKeyDown, routes: RoutingStrategies.Tunnel);
         Closing += (_, _) =>
         {
             if (!_committed)
@@ -57,9 +61,47 @@ public partial class EditFileDataWindow : Window
         _viewModel.SelectNext();
     }
 
-    private async void OnGetPlaceClick(object sender,
-                                       RoutedEventArgs e)
+    private async void OnWindowKeyDown(object sender,
+                                       KeyEventArgs e)
     {
-        await _viewModel.GetPlaceFromWebAsync();
+        if (e.Key == Key.V && e.KeyModifiers == KeyModifiers.Control && Clipboard != null)
+        {
+            string text = await ClipboardExtensions.TryGetTextAsync(clipboard: Clipboard);
+            _ = _viewModel?.PasteCoordinates(clipboardText: text);
+        }
+    }
+
+    /// <summary>The selection of the file list changed: the view model needs all selected files (Remove geo data acts on them).</summary>
+    private void OnFilesSelectionChanged(object sender,
+                                         SelectionChangedEventArgs e)
+    {
+        if (sender is ListBox list && _viewModel != null)
+        {
+            _viewModel.SetSelectedIndices(indices: list.Selection.SelectedIndexes);
+        }
+    }
+
+    private void OnSexagesimalLostFocus(object sender,
+                                        RoutedEventArgs e)
+    {
+        (sender as Control)?.DataContext.AsField()?.CommitSexagesimal();
+    }
+
+    private void OnSexagesimalKeyDown(object sender,
+                                      KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter)
+        {
+            e.Handled = true;
+            (sender as Control)?.DataContext.AsField()?.CommitSexagesimal();
+        }
+    }
+}
+
+file static class EditFieldContext
+{
+    internal static EditFieldViewModel AsField(this object context)
+    {
+        return context as EditFieldViewModel;
     }
 }

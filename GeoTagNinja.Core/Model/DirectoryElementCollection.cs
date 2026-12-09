@@ -732,6 +732,7 @@ public class DirectoryElementCollection : List<DirectoryElement>
                 {
                     de.IsCloudOffline = true;
                     Log.Warn(message: $"Skipping metadata hydration for online-only file: {fileToRead}");
+                    de.MetadataReadAttempted = true;
                     // Optionally set default/stub attributes on 'de' to indicate offline status
                     Notify(element: de);
                     return;
@@ -750,6 +751,8 @@ public class DirectoryElementCollection : List<DirectoryElement>
                 List<KeyValuePair<string, string>> props = [];
 
                 tool.GetProperties(fileToRead, props);
+                de.MetadataReadAttempted = true;
+                Log.Trace(message: $"Metadata read: {props.Count} tags for {fileToRead}");
 
                 if (props.Count > 0 && !ct.IsCancellationRequested)
                 {

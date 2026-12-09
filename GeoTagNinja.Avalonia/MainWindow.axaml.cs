@@ -1,5 +1,7 @@
 ﻿using Avalonia.Controls;
 using Avalonia.Controls.Templates;
+using Avalonia.VisualTree;
+using GeoTagNinja.Helpers;
 using Avalonia.Data;
 using Avalonia.Threading;
 using Avalonia.Input;
@@ -25,6 +27,8 @@ namespace GeoTagNinja.Avalonia;
 /// </summary>
 public partial class MainWindow : Window
 {
+    private static readonly NLog.Logger Log = NLog.LogManager.GetCurrentClassLogger();
+
     private readonly MainViewModel _viewModel;
     private readonly ThemeService _themeService;
 
@@ -396,19 +400,63 @@ public partial class MainWindow : Window
     }
 
     /// <summary>
+    ///     A double-click (grid or tile): a folder opens, any file opens the "Edit file data" dialog, as in WinForms.
+    /// </summary>
+    private void OpenRowOrEdit(FileRowViewModel row)
+    {
+        Log.Trace(message: $"Double-click on '{row.Name}' (folder: {row.IsFolder}, selected: {row.IsSelected})");
+        if (row.IsFolder)
+        {
+            _ = _viewModel.OpenRowAsync(row: row);
+            return;
+        }
+
+        // The first click of the double-click normally selected the row; make sure of it (a tile may have been double-tapped before its selection).
+        if (!row.IsSelected)
+        {
+            _viewModel.SetSelectionFromCode(rows: [row]);
+        }
+
+        _ = OpenEditorAsync();
+    }
+
+    /// <summary>
     ///     Opens the "Edit file data" dialog on the selected files (only files whose metadata has been read; folders are
     ///     skipped). Does nothing but say why when there is nothing to edit.
     /// </summary>
     private async Task OpenEditorAsync()
     {
         List<DirectoryElement> files = _viewModel.GetSelectedElements()
-                                                 .Where(predicate: element => element.Type == DirectoryElement.ElementType.File &&
-                                                                              element.IsHydrated && !element.IsCloudOffline)
+                                                 .Where(predicate: element => element.Type == DirectoryElement.ElementType.File && !element.IsCloudOffline)
                                                  .ToList();
         if (files.Count == 0)
         {
-            _viewModel.StatusText = "Select one or more files (whose data has been read) to edit.";
+            _viewModel.StatusText = "Select one or more files to edit.";
             return;
+        }
+
+        // A file whose metadata has not been read yet (the folder is still being read) is read next, and the dialog
+        // opens as soon as it is there, rather than refusing or showing empty boxes that OK would write.
+        Log.Trace(message: $"Edit file data requested for {files.Count} file(s)");
+        List<DirectoryElement> unread = files.Where(predicate: element => !element.IsMetadataReadDone).ToList();
+        if (unread.Count > 0)
+        {
+            string before = _viewModel.StatusText;
+            _viewModel.StatusText = "Reading the data of the selected file(s) ...";
+            HelperVariables.DirectoryElements.PrioritiseHydration(elements: unread);
+            for (int waited = 0; unread.Any(predicate: element => !element.IsMetadataReadDone) && waited < 600; waited++)
+            {
+                await Task.Delay(millisecondsDelay: 100);
+            }
+
+            Log.Trace(message: $"Edit file data: waited {unread.Count} unread file(s), {unread.Count(predicate: element => !element.IsMetadataReadDone)} still unread");
+            _viewModel.StatusText = before;
+            files = files.Where(predicate: element => element.IsMetadataReadDone).ToList();
+            if (files.Count == 0)
+            {
+                _viewModel.StatusText = "The data of the selected file(s) could not be read.";
+                return;
+            }
         }
 
         EditFileDataWindow window = new(viewModel: new EditFileViewModel(main: _viewModel, files: files));
@@ -551,14 +599,14 @@ public partial class MainWindow : Window
     private void OnGridDoubleTapped(object sender,
                                     TappedEventArgs e)
     {
-        FileRowViewModel row = FileGrid.SelectedItem as FileRowViewModel;
-        if (row is { IsFolder: false })
+        // Only a double-click on a row counts (not on a header or scroll bar); the row is the one under the pointer.
+        DataGridRow rowControl = (e.Source as global::Avalonia.Visual)?.FindAncestorOfType<DataGridRow>(includeSelf: true);
+        if (rowControl?.DataContext is not FileRowViewModel row)
         {
-            _ = OpenEditorAsync(); // double-clicking a file edits it, as in WinForms
             return;
         }
 
-        _ = _viewModel.OpenRowAsync(row: row);
+        OpenRowOrEdit(row: row);
     }
 
     /// <summary>Keeps the view model's selection in step with the grid's.</summary>
@@ -689,7 +737,7 @@ public partial class MainWindow : Window
     {
         if (sender is Control { DataContext: FileRowViewModel row })
         {
-            _ = _viewModel.OpenRowAsync(row: row);
+            OpenRowOrEdit(row: row);
         }
     }
 

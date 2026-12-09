@@ -35,6 +35,16 @@ public class DirectoryElement
     // Returns true only if the ExifTool dictionary actually contains data (other than GUID, which is indeed an attribute)
     public bool IsHydrated => _Attributes != null && _Attributes.Count > 1;
 
+    /// <summary>
+    ///     True once the metadata read has dealt with this file, whether or not it found anything. A file with no metadata at
+    ///     all (a plain picture) never becomes <see cref="IsHydrated" />, so anything that must wait for "the read is done
+    ///     for this file" (opening the edit dialog) uses this instead.
+    /// </summary>
+    public bool IsMetadataReadDone => IsHydrated || MetadataReadAttempted;
+
+    /// <summary>Set by the metadata read after it asked ExifTool about this file (or skipped it on purpose).</summary>
+    internal bool MetadataReadAttempted { get; set; }
+
     private static readonly Logger Log = LogManager.GetCurrentClassLogger();
 
     /// <summary>

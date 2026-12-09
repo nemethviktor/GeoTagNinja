@@ -1,5 +1,7 @@
 ﻿using GeoTagNinja.Avalonia.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using GeoTagNinja.Helpers.Geo;
 using GeoTagNinja.Helpers.Exif;
 using GeoTagNinja.Helpers.UI;
 using GeoTagNinja.Model;
@@ -7,6 +9,7 @@ using GeoTagNinja.Helpers.Localisation;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Threading.Tasks;
 
 namespace GeoTagNinja.Avalonia.ViewModels;
 
@@ -45,6 +48,15 @@ public sealed partial class EditFieldViewModel : ObservableObject
     private bool _useDst;
 
     private bool _syncingNumber;
+    private bool _syncingExtras;
+
+    /// <summary>For a coordinate: the same value as degrees, minutes and seconds (typed into, it sets the decimal box).</summary>
+    [ObservableProperty]
+    private string _sexagesimalText = string.Empty;
+
+    /// <summary>For the image direction: the nearest of the sixteen compass points (-1 for none).</summary>
+    [ObservableProperty]
+    private int _compassIndex = -1;
 
     internal EditFieldViewModel(EditFileViewModel owner,
                                 EditFieldDefinition definition)
@@ -52,6 +64,16 @@ public sealed partial class EditFieldViewModel : ObservableObject
         _owner = owner;
         Definition = definition;
         Caption = CaptionFor(attribute: definition.Attribute);
+        string tipKey = definition.Attribute switch
+        {
+            SourcesAndAttributes.ElementAttribute.GPSLatitude => "ttp_GPSDataPaste",
+            SourcesAndAttributes.ElementAttribute.OffsetTime => "ttp_OffsetTime",
+            _ => string.Empty
+        };
+        if (tipKey.Length > 0)
+        {
+            InfoTip = LocalisedOr(controlName: tipKey, type: HelperControlAndMessageBoxHandling.FakeControlTypes.ToolTip, fallback: string.Empty);
+        }
         Choices = definition.Kind switch
         {
             EditFieldKind.Choice when definition.Attribute == SourcesAndAttributes.ElementAttribute.Country => Countries.GetCountries(),
@@ -63,6 +85,38 @@ public sealed partial class EditFieldViewModel : ObservableObject
 
     /// <summary>Caption of the "use DST" tick next to the time zone drop-down.</summary>
     public string UseDstCaption { get; } = LocalisedOr(controlName: "ckb_UseDST", type: HelperControlAndMessageBoxHandling.FakeControlTypes.CheckBox, fallback: "Use DST");
+
+    /// <summary>True for latitude and longitude (and the destination ones): they also have a degrees-minutes-seconds box.</summary>
+    public bool HasSexagesimal => IsLatitudeAxis || IsLongitudeAxis;
+
+    private bool IsLatitudeAxis => Definition.Attribute is SourcesAndAttributes.ElementAttribute.GPSLatitude or SourcesAndAttributes.ElementAttribute.GPSDestLatitude;
+
+    private bool IsLongitudeAxis => Definition.Attribute is SourcesAndAttributes.ElementAttribute.GPSLongitude or SourcesAndAttributes.ElementAttribute.GPSDestLongitude;
+
+    /// <summary>True for the image direction, which has a compass drop-down beside it.</summary>
+    public bool HasCompass => Definition.Attribute == SourcesAndAttributes.ElementAttribute.GPSImgDirection;
+
+    /// <summary>The compass points the drop-down offers.</summary>
+    public IReadOnlyList<string> CompassPoints => EditLocation.CompassPoints;
+
+    /// <summary>True for the altitude, which has a "Get from Web" button.</summary>
+    public bool HasWebAltitude => Definition.Attribute == SourcesAndAttributes.ElementAttribute.GPSAltitude;
+
+    /// <summary>Caption of the altitude's "Get from Web" button.</summary>
+    public string WebAltitudeCaption { get; } = LocalisedOr(controlName: "btn_GetAltitudeFromWeb", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Button, fallback: "Get from Web");
+
+    /// <summary>The explanation the WinForms form showed as a tooltip on an info icon (coordinates, time zone), or empty.</summary>
+    public string InfoTip { get; private set; } = string.Empty;
+
+    /// <summary>True when there is an <see cref="InfoTip" /> (the info icon shows).</summary>
+    public bool HasInfoTip => InfoTip.Length > 0;
+
+    /// <summary>"Get from Web" for the altitude: the elevation GeoNames has for the position in the boxes.</summary>
+    [RelayCommand]
+    private async Task GetAltitudeFromWebAsync()
+    {
+        await _owner.GetAltitudeFromWebAsync(altitudeField: this);
+    }
 
     /// <summary>The entries of the drop-down, for the choice and offset kinds.</summary>
     public IReadOnlyList<string> Choices { get; }
@@ -138,6 +192,7 @@ public sealed partial class EditFieldViewModel : ObservableObject
         _syncingNumber = true;
         NumberValue = decimal.TryParse(s: Text, style: NumberStyles.Float, provider: CultureInfo.InvariantCulture, result: out decimal number) ? number : null;
         _syncingNumber = false;
+        ShowExtrasFromNumber();
     }
 
     partial void OnNumberValueChanged(decimal? value)
@@ -146,6 +201,60 @@ public sealed partial class EditFieldViewModel : ObservableObject
         {
             Text = value == null ? string.Empty : value.Value.ToString(provider: CultureInfo.InvariantCulture);
         }
+
+        ShowExtrasFromNumber();
+    }
+
+    /// <summary>Updates the degrees-minutes-seconds box and the compass to match the number box.</summary>
+    private void ShowExtrasFromNumber()
+    {
+        if (_syncingExtras)
+        {
+            return;
+        }
+
+        _syncingExtras = true;
+        if (HasSexagesimal)
+        {
+            SexagesimalText = NumberValue == null ? string.Empty : Sexagesimal.Format(degrees: (double)NumberValue.Value, isLatitude: IsLatitudeAxis);
+        }
+
+        if (HasCompass)
+        {
+            CompassIndex = NumberValue == null ? -1 : EditLocation.CompassIndexFor(degrees: (double)NumberValue.Value);
+        }
+
+        _syncingExtras = false;
+    }
+
+    partial void OnCompassIndexChanged(int value)
+    {
+        if (!_syncingExtras && value >= 0)
+        {
+            NumberValue = (decimal)EditLocation.DegreesFor(compassIndex: value);
+        }
+    }
+
+    /// <summary>
+    ///     Takes what was typed into the degrees-minutes-seconds box and puts it into the number box (rounded to its decimal
+    ///     places and kept within its limits); anything unusable puts back what the number box says.
+    /// </summary>
+    internal void CommitSexagesimal()
+    {
+        if (!HasSexagesimal)
+        {
+            return;
+        }
+
+        if (!string.IsNullOrWhiteSpace(value: SexagesimalText) &&
+            Sexagesimal.TryParse(text: SexagesimalText, isLatitude: IsLatitudeAxis, degrees: out double degrees))
+        {
+            decimal value = Math.Round(d: (decimal)degrees, decimals: Definition.Decimals);
+            NumberValue = Math.Max(val1: MinValue, val2: Math.Min(val1: MaxValue, val2: value));
+        }
+
+        _syncingExtras = false;
+        ShowExtrasFromNumber();
     }
 
     partial void OnSelectedZoneChanged(string value)

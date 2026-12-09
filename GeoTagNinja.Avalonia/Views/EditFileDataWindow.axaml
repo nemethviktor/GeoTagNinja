@@ -4,7 +4,7 @@
         xmlns:g="using:System.Globalization"
         x:Class="GeoTagNinja.Avalonia.Views.EditFileDataWindow"
         x:DataType="vm:EditFileViewModel"
-        Width="900" Height="640" MinWidth="640" MinHeight="420"
+        Width="980" Height="800" MinWidth="760" MinHeight="520"
         WindowStartupLocation="CenterOwner" TransparencyLevelHint="Mica,AcrylicBlur,None" Background="Transparent">
   <Window.Styles>
     <!-- A changed (not yet written) value is bold; a value that is not accepted has a red border. -->
@@ -20,7 +20,6 @@
     <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,12,0,0">
       <TextBlock Text="{Binding Message}" VerticalAlignment="Center" Margin="0,0,12,0"
                  Foreground="{DynamicResource Brush.TextDisabled}" />
-      <Button x:Name="WebButton" Content="Get place from web" Click="OnGetPlaceClick" IsEnabled="{Binding !IsBusy}" />
       <Button x:Name="NextButton" Content="Apply and next" Click="OnNextClick" IsVisible="{Binding HasSeveralFiles}" IsEnabled="{Binding HasNext}" />
       <Button x:Name="OkButton" Content="OK" MinWidth="80" HorizontalContentAlignment="Center" Click="OnOkClick" IsDefault="True" />
       <Button x:Name="CancelButton" Content="Cancel" MinWidth="80" HorizontalContentAlignment="Center" Click="OnCancelClick" IsCancel="True" />
@@ -29,7 +28,8 @@
     <Grid DockPanel.Dock="Left" Width="240" Margin="0,0,12,0" RowDefinitions="*,Auto">
       <!-- The framed list of the files being edited (the WinForms form had it in a group box). -->
       <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="8" Padding="4">
-        <ListBox ItemsSource="{Binding FileNames}" SelectedIndex="{Binding SelectedFileIndex, Mode=TwoWay}" Background="Transparent" />
+        <ListBox ItemsSource="{Binding FileNames}" SelectedIndex="{Binding SelectedFileIndex, Mode=TwoWay}" SelectionMode="Multiple" Background="Transparent"
+                 SelectionChanged="OnFilesSelectionChanged" />
       </Border>
       <Border Grid.Row="1" Height="200" Margin="0,8,0,0" CornerRadius="8" ClipToBounds="True" Background="{DynamicResource Brush.SurfaceAlt}">
         <Panel>
@@ -57,23 +57,44 @@
                       <TextBox Grid.Column="1" IsVisible="{Binding IsText}" Text="{Binding Text, Mode=TwoWay}" Watermark="{Binding Hint}"
                                AcceptsReturn="{Binding IsMultiLine}" TextWrapping="Wrap" MinHeight="32"
                                Classes.edited="{Binding IsEdited}" Classes.invalid="{Binding IsInvalid}" />
-                      <NumericUpDown Grid.Column="1" IsVisible="{Binding IsNumber}" Value="{Binding NumberValue, Mode=TwoWay}"
-                                     Minimum="{Binding MinValue}" Maximum="{Binding MaxValue}" Increment="{Binding Step}"
-                                     FormatString="{Binding NumberFormat}" NumberFormat="{x:Static g:NumberFormatInfo.InvariantInfo}"
-                                     HorizontalAlignment="Left" Width="220" ParsingNumberStyle="Float"
-                                     Classes.edited="{Binding IsEdited}" />
+                      <StackPanel Grid.Column="1" IsVisible="{Binding IsNumber}" Orientation="Horizontal" Spacing="8">
+                        <NumericUpDown Value="{Binding NumberValue, Mode=TwoWay}"
+                                       Minimum="{Binding MinValue}" Maximum="{Binding MaxValue}" Increment="{Binding Step}"
+                                       FormatString="{Binding NumberFormat}" NumberFormat="{x:Static g:NumberFormatInfo.InvariantInfo}"
+                                       Width="170" ParsingNumberStyle="Float" Classes.edited="{Binding IsEdited}" />
+                        <!-- Coordinates: the same value as degrees, minutes, seconds (typed into, it sets the number box). -->
+                        <TextBox IsVisible="{Binding HasSexagesimal}" Text="{Binding SexagesimalText, Mode=TwoWay}" Width="170"
+                                 LostFocus="OnSexagesimalLostFocus" KeyDown="OnSexagesimalKeyDown" />
+                        <!-- Image direction: the nearest compass point. -->
+                        <ComboBox IsVisible="{Binding HasCompass}" ItemsSource="{Binding CompassPoints}" SelectedIndex="{Binding CompassIndex, Mode=TwoWay}" Width="120" />
+                        <Button IsVisible="{Binding HasWebAltitude}" Content="{Binding WebAltitudeCaption}" Command="{Binding GetAltitudeFromWebCommand}" />
+                        <TextBlock IsVisible="{Binding HasInfoTip}" Text="&#xE946;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="18"
+                                   VerticalAlignment="Center" ToolTip.Tip="{Binding InfoTip}" />
+                      </StackPanel>
                       <ComboBox Grid.Column="1" IsVisible="{Binding IsChoice}" IsEditable="True" Text="{Binding Text, Mode=TwoWay}"
                                 ItemsSource="{Binding Choices}" HorizontalAlignment="Stretch"
                                 Classes.edited="{Binding IsEdited}" />
                       <Grid Grid.Column="1" IsVisible="{Binding IsOffset}" ColumnDefinitions="*,Auto,110" ColumnSpacing="8">
                         <ComboBox ItemsSource="{Binding Choices}" SelectedItem="{Binding SelectedZone, Mode=TwoWay}" HorizontalAlignment="Stretch" />
                         <CheckBox Grid.Column="1" Content="{Binding UseDstCaption}" IsChecked="{Binding UseDst, Mode=TwoWay}" />
-                        <TextBox Grid.Column="2" Text="{Binding Text}" IsReadOnly="True" Classes.edited="{Binding IsEdited}" />
+                        <TextBox Grid.Column="2" Text="{Binding Text}" IsReadOnly="True" Classes.edited="{Binding IsEdited}" ToolTip.Tip="{Binding InfoTip}" />
                       </Grid>
                     </Grid>
                   </DataTemplate>
                 </ItemsControl.ItemTemplate>
               </ItemsControl>
+
+              <!-- Location tab: the toponomy buttons and Remove geo data, as in the WinForms form. -->
+              <Border IsVisible="{Binding IsLocationTab}" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,8,0,0">
+                <StackPanel Spacing="8">
+                  <TextBlock Text="{Binding ToponomyCaption}" FontWeight="SemiBold" />
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Content="{Binding GetFromWebCaption}" Command="{Binding Owner.GetPlaceFromWebCommand}" />
+                    <Button Content="{Binding GetAllFromWebCaption}" Command="{Binding Owner.GetAllFromWebCommand}" />
+                    <Button Content="{Binding RemoveGeoDataCaption}" Command="{Binding Owner.RemoveGeoDataCommand}" Margin="24,0,0,0" />
+                  </StackPanel>
+                </StackPanel>
+              </Border>
 
               <!-- The date/time tab: one group per date, like the two group boxes of the WinForms form. -->
               <ItemsControl ItemsSource="{Binding DateGroups}">

@@ -1,4 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using GeoTagNinja.Helpers;
 using Avalonia.Media.Imaging;
 using GeoTagNinja.Avalonia.Services;
 using GeoTagNinja.Helpers.Exif;
@@ -19,8 +21,12 @@ public sealed class EditTabViewModel
 {
     internal EditTabViewModel(string title,
                               IReadOnlyList<EditFieldViewModel> fields,
-                              IReadOnlyList<EditDateGroupViewModel> dateGroups)
+                              IReadOnlyList<EditDateGroupViewModel> dateGroups,
+                              EditFileViewModel owner = null,
+                              bool isLocationTab = false)
     {
+        Owner = owner;
+        IsLocationTab = isLocationTab;
         Title = title;
         Fields = fields;
         DateGroups = dateGroups;
@@ -31,6 +37,32 @@ public sealed class EditTabViewModel
 
     /// <summary>The fields on the tab.</summary>
     public IReadOnlyList<EditFieldViewModel> Fields { get; }
+
+    /// <summary>The dialog this tab belongs to (the Location tab's buttons are its commands).</summary>
+    public EditFileViewModel Owner { get; }
+
+    /// <summary>True for the Location tab, which has the Remove geo data and Get from web buttons.</summary>
+    public bool IsLocationTab { get; }
+
+    /// <summary>Caption of "Remove GPS and Location data".</summary>
+    public string RemoveGeoDataCaption { get; } = Localised(key: "btn_RemoveGeoData", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Button, fallback: "Remove GPS and Location data");
+
+    /// <summary>Caption of the toponomy group's title.</summary>
+    public string ToponomyCaption { get; } = Localised(key: "gbx_GetToponomy", type: HelperControlAndMessageBoxHandling.FakeControlTypes.GroupBox, fallback: "Get Toponomy data");
+
+    /// <summary>Caption of "Get from web" (this file).</summary>
+    public string GetFromWebCaption { get; } = Localised(key: "btn_getFromWeb_Toponomy", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Button, fallback: "Get from web");
+
+    /// <summary>Caption of "Get all from web" (every file).</summary>
+    public string GetAllFromWebCaption { get; } = Localised(key: "btn_getAllFromWeb_Toponomy", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Button, fallback: "Get all from web");
+
+    private static string Localised(string key,
+                                    HelperControlAndMessageBoxHandling.FakeControlTypes type,
+                                    string fallback)
+    {
+        string text = Mnemonics.Strip(caption: HelperControlAndMessageBoxHandling.ReturnControlText(controlName: key, fakeControlType: type));
+        return string.IsNullOrWhiteSpace(value: text) || text == key ? fallback : text;
+    }
 
     /// <summary>The date groups on the tab (only the date/time tab has them).</summary>
     public IReadOnlyList<EditDateGroupViewModel> DateGroups { get; }
@@ -84,7 +116,7 @@ public sealed partial class EditFileViewModel : ObservableObject
             _dateGroups.AddRange(collection: groups);
             string title = HelperControlAndMessageBoxHandling.ReturnControlText(
                 controlName: tab.Name, fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.TabPage);
-            tabs.Add(item: new EditTabViewModel(title: string.IsNullOrWhiteSpace(value: title) ? tab.Name : Mnemonics.Strip(caption: title), fields: fields, dateGroups: groups));
+            tabs.Add(item: new EditTabViewModel(title: string.IsNullOrWhiteSpace(value: title) ? tab.Name : Mnemonics.Strip(caption: title), fields: fields, dateGroups: groups, owner: this, isLocationTab: tab.Name == "tpg_Location"));
         }
 
         Tabs = tabs;
@@ -275,10 +307,12 @@ public sealed partial class EditFileViewModel : ObservableObject
     }
 
     /// <summary>
-    ///     "Get place from web": looks up the country, state, city and so on for the position in the boxes and puts them
-    ///     in the current file's pending edits (the lookup is the same one the main window's Apply position uses).
+    ///     "Get from web" (the toponomy group of the Location tab): looks up the country, state, city and so on for the
+    ///     position in the boxes and stages them on the current file (the lookup is the one the main window's Apply
+    ///     position uses).
     /// </summary>
-    public async Task GetPlaceFromWebAsync()
+    [RelayCommand]
+    private async Task GetPlaceFromWebAsync()
     {
         FieldValue(attribute: ElementAttribute.GPSLatitude, text: out string lat);
         FieldValue(attribute: ElementAttribute.GPSLongitude, text: out string lng);
@@ -292,16 +326,149 @@ public sealed partial class EditFileViewModel : ObservableObject
         IsBusy = true;
         try
         {
+            HelperVariables.OperationAPIReturnedOKResponse = true;
             bool found = await Task.Run(function: () => ToponomyStaging.StageFromPosition(
                 file: file, latitude: lat, longitude: lng,
                 version: DirectoryElement.AttributeVersion.Stage1EditFormIntraTabTransferQueue));
-            Message = found ? "Place names filled in from the position." : "No place found for this position.";
+            Message = ApiResultMessage(found: found);
             ShowFile(index: _session.Files.ToList().IndexOf(item: file));
         }
         finally
         {
             IsBusy = false;
         }
+    }
+
+    /// <summary>
+    ///     "Get all from web": the same for every file of the list, each from its own position (files without one are
+    ///     skipped), like the WinForms button.
+    /// </summary>
+    [RelayCommand]
+    private async Task GetAllFromWebAsync()
+    {
+        IsBusy = true;
+        try
+        {
+            HelperVariables.OperationAPIReturnedOKResponse = true;
+            DirectoryElement shown = _current;
+            int done = 0;
+            await Task.Run(action: () =>
+            {
+                foreach (DirectoryElement file in _session.Files)
+                {
+                    string lat = EditSession.GetText(file: file, attribute: ElementAttribute.GPSLatitude);
+                    string lng = EditSession.GetText(file: file, attribute: ElementAttribute.GPSLongitude);
+                    if (lat.Length > 0 && lng.Length > 0 &&
+                        ToponomyStaging.StageFromPosition(file: file, latitude: lat, longitude: lng,
+                            version: DirectoryElement.AttributeVersion.Stage1EditFormIntraTabTransferQueue))
+                    {
+                        done++;
+                    }
+                }
+            });
+            Message = ApiResultMessage(found: done > 0);
+            ShowFile(index: _session.Files.ToList().IndexOf(item: shown));
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
+    /// <summary>"Remove GPS and Location data": stages the removal on every selected file (the current one if none is selected).</summary>
+    [RelayCommand]
+    private async Task RemoveGeoDataAsync()
+    {
+        List<DirectoryElement> targets = _selectedIndices.Count > 0
+            ? _selectedIndices.Where(predicate: index => index >= 0 && index < _session.Files.Count).Select(selector: index => _session.Files[index]).ToList()
+            : [_current];
+
+        // The note about keywords that stay behind is a message box; it is shown from a worker so it cannot block the UI thread.
+        await Task.Run(action: () => EditLocation.WarnIfKeywordsRemain(files: targets));
+        foreach (DirectoryElement file in targets)
+        {
+            await EditLocation.RemoveGeoData(file: file);
+        }
+
+        ShowFile(index: _session.Files.ToList().IndexOf(item: _current));
+    }
+
+    /// <summary>The altitude's "Get from Web": the elevation of the position in the latitude and longitude boxes.</summary>
+    internal async Task GetAltitudeFromWebAsync(EditFieldViewModel altitudeField)
+    {
+        FieldValue(attribute: ElementAttribute.GPSLatitude, text: out string lat);
+        FieldValue(attribute: ElementAttribute.GPSLongitude, text: out string lng);
+        if (lat.Length == 0 || lng.Length == 0)
+        {
+            Message = Localised(key: "mbx_FrmEditFileData_InfoCoordinatesNeededForAltitude", fallback: "Enter a latitude and a longitude first.");
+            return;
+        }
+
+        IsBusy = true;
+        try
+        {
+            double? altitude = await Task.Run(function: () => EditLocation.AltitudeFromWeb(latitude: lat, longitude: lng));
+            if (altitude == null)
+            {
+                Message = Localised(key: "mbx_FrmEditFileData_WarningNoAltitudeFromWeb", fallback: "The web service has no altitude for this position.");
+                return;
+            }
+
+            altitudeField.NumberValue = Math.Max(val1: altitudeField.MinValue, val2: Math.Min(val1: altitudeField.MaxValue, val2: (decimal)altitude.Value));
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
+    /// <summary>
+    ///     Ctrl+V anywhere in the dialog: when the clipboard holds a latitude/longitude pair ("51.5, -0.12") it fills both
+    ///     boxes, as in WinForms. Anything else is left to the box that has the focus.
+    /// </summary>
+    /// <returns>True when the pair was used.</returns>
+    public bool PasteCoordinates(string clipboardText)
+    {
+        if (!EditLocation.TryParseCoordinatePair(text: clipboardText, latitude: out decimal lat, longitude: out decimal lng))
+        {
+            return false;
+        }
+
+        EditFieldViewModel latField = _allFields.FirstOrDefault(predicate: field => field.Definition.Attribute == ElementAttribute.GPSLatitude);
+        EditFieldViewModel lngField = _allFields.FirstOrDefault(predicate: field => field.Definition.Attribute == ElementAttribute.GPSLongitude);
+        if (latField == null || lngField == null)
+        {
+            return false;
+        }
+
+        latField.NumberValue = lat;
+        lngField.NumberValue = lng;
+        return true;
+    }
+
+    private readonly List<int> _selectedIndices = [];
+
+    /// <summary>The files selected in the list (it takes several, as in WinForms); Remove geo data acts on all of them.</summary>
+    public void SetSelectedIndices(IEnumerable<int> indices)
+    {
+        _selectedIndices.Clear();
+        _selectedIndices.AddRange(collection: indices);
+    }
+
+    private static string ApiResultMessage(bool found)
+    {
+        return HelperVariables.OperationAPIReturnedOKResponse
+            ? found
+                ? Localised(key: "mbx_FrmEditFileData_InfoDataUpdated", fallback: "Data Updated.")
+                : "No place found for this position."
+            : Localised(key: "mbx_FrmEditFileData_ErrorAPIError", fallback: "The app could not reach the web service.");
+    }
+
+    private static string Localised(string key,
+                                    string fallback)
+    {
+        string text = HelperControlAndMessageBoxHandling.ReturnControlText(controlName: key, fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.MessageBox);
+        return string.IsNullOrWhiteSpace(value: text) || text == key ? fallback : text;
     }
 
     /// <summary>The text currently in the box of an attribute ("" when the attribute has no box).</summary>
