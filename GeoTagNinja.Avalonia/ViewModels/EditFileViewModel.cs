@@ -29,6 +29,8 @@ public sealed class EditTabViewModel
         IsLocationTab = isLocationTab;
         Title = title;
         Fields = fields;
+        PlainFields = fields.Where(predicate: field => !field.IsList).ToList();
+        ListFields = fields.Where(predicate: field => field.IsList).ToList();
         DateGroups = dateGroups;
     }
 
@@ -37,6 +39,12 @@ public sealed class EditTabViewModel
 
     /// <summary>The fields on the tab.</summary>
     public IReadOnlyList<EditFieldViewModel> Fields { get; }
+
+    /// <summary>The fields that are not keyword-style lists (shown one under the other).</summary>
+    public IReadOnlyList<EditFieldViewModel> PlainFields { get; }
+
+    /// <summary>The keyword-style list fields (shown side by side under the others).</summary>
+    public IReadOnlyList<EditFieldViewModel> ListFields { get; }
 
     /// <summary>The dialog this tab belongs to (the Location tab's buttons are its commands).</summary>
     public EditFileViewModel Owner { get; }
@@ -490,6 +498,7 @@ public sealed partial class EditFileViewModel : ObservableObject
             return false;
         }
 
+        _session.RememberHistory(attributes: _allFields.Where(predicate: candidate => candidate.HasMenu).Select(selector: candidate => candidate.Definition.Attribute));
         foreach (DirectoryElement file in _session.Commit())
         {
             _main.RefreshRow(directoryElement: file);
@@ -497,6 +506,59 @@ public sealed partial class EditFileViewModel : ObservableObject
 
         return true;
     }
+
+    #region "..." menu of the free-text fields
+
+    /// <summary>The fields that have the "..." menu, in tab order.</summary>
+    internal IReadOnlyList<EditFieldViewModel> MenuFields => _allFields.Where(predicate: candidate => candidate.HasMenu).ToList();
+
+    /// <summary>The caption of a field in the menu: the field's own, with "Contact" in front on the Contact tab (where several read "City").</summary>
+    internal string MenuCaption(EditFieldViewModel field)
+    {
+        bool contact = field.Definition.Attribute is ElementAttribute.Byline or ElementAttribute.BylineTitle or ElementAttribute.CreatorAddress or
+            ElementAttribute.CreatorCity or ElementAttribute.CreatorPostalCode or ElementAttribute.CreatorRegion or ElementAttribute.CreatorCountry or
+            ElementAttribute.CreatorPhone or ElementAttribute.CreatorEmail or ElementAttribute.CreatorURL;
+        return contact
+            ? $"{EditFieldViewModel.LocalisedOr(controlName: "lbl_ContactPrefix", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Label, fallback: "Contact")} {field.Caption}"
+            : field.Caption;
+    }
+
+    /// <summary>What a field shows now as one piece of text (a list is its items joined by commas; blank is empty).</summary>
+    internal string ValueOf(EditFieldViewModel field)
+    {
+        string text = field.IsList ? string.Join(separator: ", ", values: field.Items) : field.Text;
+        return text == NullEquivalents.StringGeneric ? string.Empty : text.Trim();
+    }
+
+    /// <summary>
+    ///     Puts text into a field as if the user typed it, which stages it. A list gains the comma-, semicolon- or
+    ///     line-separated items it did not have; a single-line field takes the text on one line.
+    /// </summary>
+    internal void SetFieldValue(EditFieldViewModel field,
+                                string text)
+    {
+        if (field.IsList)
+        {
+            TagList updated = TagList.From(items: field.Items);
+            foreach (string item in text.Split(separator: [',', ';', '\r', '\n'], options: StringSplitOptions.RemoveEmptyEntries))
+            {
+                updated = updated.With(item: item.Trim());
+            }
+
+            field.StageItems(items: updated);
+            return;
+        }
+
+        field.Text = field.IsMultiLine ? text : text.Replace(oldValue: "\r\n", newValue: " ").Replace(oldValue: "\n", newValue: " ");
+    }
+
+    /// <summary>The field of an attribute (for "Copy Selection to Keywords"), or null.</summary>
+    internal EditFieldViewModel FieldOf(ElementAttribute attribute)
+    {
+        return _allFields.FirstOrDefault(predicate: field => field.Definition.Attribute == attribute);
+    }
+
+    #endregion
 
     /// <summary>Cancel: drops every pending edit.</summary>
     public void Cancel()

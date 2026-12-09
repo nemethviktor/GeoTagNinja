@@ -8,6 +8,9 @@ using GeoTagNinja.Model;
 using GeoTagNinja.Helpers.Localisation;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Linq;
+using GeoTagNinja.Helpers.Data;
 using System.Globalization;
 using System.Threading.Tasks;
 
@@ -74,6 +77,7 @@ public sealed partial class EditFieldViewModel : ObservableObject
         {
             InfoTip = LocalisedOr(controlName: tipKey, type: HelperControlAndMessageBoxHandling.FakeControlTypes.ToolTip, fallback: string.Empty);
         }
+        RefreshHistory();
         Choices = definition.Kind switch
         {
             EditFieldKind.Choice when definition.Attribute == SourcesAndAttributes.ElementAttribute.Country => Countries.GetCountries(),
@@ -130,8 +134,85 @@ public sealed partial class EditFieldViewModel : ObservableObject
     /// <summary>True for the time zone offset (ComboBox, DST tick and a read-only box).</summary>
     public bool IsOffset => Definition.Kind == EditFieldKind.Offset;
 
-    /// <summary>True for a plain text box (single or several lines, or a list).</summary>
-    public bool IsText => !IsNumber && !IsChoice && !IsOffset;
+    /// <summary>True for a plain text box (a single line without history, or several lines).</summary>
+    public bool IsText => Definition.Kind is EditFieldKind.Text or EditFieldKind.MultiLine && !HasHistory;
+
+    /// <summary>True for a keyword-style list: an entry box that adds on Enter, and the list below it.</summary>
+    public bool IsList => Definition.Kind == EditFieldKind.List;
+
+    /// <summary>True for the free-text fields that have the "..." menu (insert from, copy to, recent values).</summary>
+    public bool HasMenu => Definition.Kind is EditFieldKind.Text or EditFieldKind.MultiLine or EditFieldKind.List;
+
+    /// <summary>
+    ///     True for a single-line free-text field that offers what was typed there before: an editable drop-down, as in
+    ///     WinForms. The Location tab's own text fields (state, city, sublocation) stay plain text boxes with the menu.
+    /// </summary>
+    public bool HasHistory => Definition.Kind == EditFieldKind.Text &&
+                              Definition.Attribute is not (SourcesAndAttributes.ElementAttribute.State or SourcesAndAttributes.ElementAttribute.City or SourcesAndAttributes.ElementAttribute.Sublocation);
+
+    /// <summary>The values remembered for this field, most recently used first (history drop-down and list entry box).</summary>
+    [ObservableProperty]
+    private IReadOnlyList<string> _history = [];
+
+    /// <summary>Reads the remembered values again (after one was forgotten).</summary>
+    internal void RefreshHistory()
+    {
+        if (HasHistory || IsList)
+        {
+            History = FieldHistory.Read(attributeName: SourcesAndAttributes.GetElementAttributesName(attributeToFind: Definition.Attribute));
+        }
+    }
+
+    /// <summary>For a list field: the items shown.</summary>
+    public ObservableCollection<string> Items { get; } = [];
+
+    /// <summary>For a list field: what is typed in the entry box (added on Enter).</summary>
+    [ObservableProperty]
+    private string _entryText = string.Empty;
+
+    private bool _syncingList;
+
+    /// <summary>Adds what was typed in the entry box to the list (unless blank or already there) and stages the list.</summary>
+    internal void AddEntry(string text)
+    {
+        TagList current = TagList.From(items: Items);
+        TagList updated = current.With(item: text);
+        EntryText = string.Empty;
+        if (!updated.Equals(other: current))
+        {
+            StageItems(items: updated);
+        }
+    }
+
+    /// <summary>Removes the given items from the list and stages the list.</summary>
+    internal void RemoveItems(IEnumerable<string> toRemove)
+    {
+        TagList updated = TagList.From(items: Items);
+        foreach (string item in toRemove)
+        {
+            updated = updated.Without(item: item);
+        }
+
+        StageItems(items: updated);
+    }
+
+    /// <summary>Shows these items and stages them as the edit (the text is the items, one per line).</summary>
+    internal void StageItems(TagList items)
+    {
+        _syncingList = true;
+        ReplaceItems(items: items);
+        Text = items.IsEmpty ? string.Empty : string.Join(separator: "\n", values: items);
+        _syncingList = false;
+    }
+
+    private void ReplaceItems(TagList items)
+    {
+        Items.Clear();
+        foreach (string item in items)
+        {
+            Items.Add(item: item);
+        }
+    }
 
     /// <summary>Lowest value of a number box.</summary>
     public decimal MinValue => (decimal)(Definition.Min ?? -1000000);
@@ -149,6 +230,9 @@ public sealed partial class EditFieldViewModel : ObservableObject
 
     /// <summary>The label next to the box, in the app's language where the WinForms form had one.</summary>
     public string Caption { get; }
+
+    /// <summary>Minimum height of a text box: a few lines for a multi-line field.</summary>
+    public double BoxMinHeight => IsMultiLine ? 72 : 32;
 
     /// <summary>True for fields that take several lines.</summary>
     public bool IsMultiLine => Definition.Kind == EditFieldKind.MultiLine;
@@ -290,13 +374,19 @@ public sealed partial class EditFieldViewModel : ObservableObject
 
     partial void OnTextChanged(string value)
     {
+        // A list shows its items: when the text is set from outside (a file loaded) the items follow it.
+        if (IsList && !_syncingList)
+        {
+            ReplaceItems(items: TagList.Parse(text: value));
+        }
+
         if (!_suppressNotification)
         {
             _owner.FieldTyped(field: this);
         }
     }
 
-    private static string LocalisedOr(string controlName,
+    internal static string LocalisedOr(string controlName,
                                       HelperControlAndMessageBoxHandling.FakeControlTypes type,
                                       string fallback)
     {

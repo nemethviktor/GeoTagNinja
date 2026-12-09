@@ -197,6 +197,34 @@ internal sealed class EditSession
         return changed;
     }
 
+    /// <summary>
+    ///     Remembers what was entered into the free-text fields of the files about to be committed, so the field's
+    ///     drop-down and "Most Recently Used Items" menu can offer it again. Call it before <see cref="Commit" />.
+    ///     A list's items go in one by one; a multi-line text is kept whole.
+    /// </summary>
+    internal void RememberHistory(IEnumerable<ElementAttribute> attributes)
+    {
+        ElementAttribute[] fields = attributes.ToArray();
+        foreach (DirectoryElement file in Files)
+        {
+            foreach (ElementAttribute attribute in fields)
+            {
+                if (!file.HasSpecificAttributeWithVersion(attribute: attribute, version: Pending) ||
+                    file.IsMarkedForDeletion(attribute: attribute, version: Pending))
+                {
+                    continue;
+                }
+
+                string text = file.GetAttributeValueAsString(attribute: attribute, version: Pending, notFoundValue: string.Empty,
+                    context: ValueFormatContext.Display);
+                IEnumerable<string> values = GetElementAttributesType(attributeToFind: attribute) == typeof(TagList)
+                    ? TagList.Parse(text: text)
+                    : [text];
+                Data.FieldHistory.Remember(attributeName: GetElementAttributesName(attributeToFind: attribute), values: values);
+            }
+        }
+    }
+
     /// <summary>Cancel: throws away every pending edit of the session's files.</summary>
     internal void Cancel()
     {
