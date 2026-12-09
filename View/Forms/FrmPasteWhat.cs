@@ -525,7 +525,11 @@ public partial class FrmPasteWhat : Form
                     DirectoryElement dirElemFileToModify =
                         lvi.Tag as DirectoryElement;
 
-                    if (dirElemFileToModify != null)
+                    // folders are never pasted onto
+                    if (dirElemFileToModify is
+                        {
+                            Type: DirectoryElement.ElementType.File
+                        })
                     {
                         bool takenShiftCopyPasteRequired = false;
                         bool createShiftCopyPasteRequired = false;
@@ -575,7 +579,9 @@ public partial class FrmPasteWhat : Form
                                 dirElemVersion: DirectoryElement.AttributeVersion
                                                                 .Stage3ReadyToWrite);
                         }
-                        else if (createShiftCopyPasteRequired && !createAlreadyShifted)
+
+                        // not an "else if": with both dates pasted as shifts the Create date needs its own recomputed date too.
+                        if (createShiftCopyPasteRequired && !createAlreadyShifted)
                         {
                             createAlreadyShifted = CheckAdjustCreateTimeShiftActual(
                                 dirElemFileToModify: dirElemFileToModify,
@@ -653,6 +659,14 @@ public partial class FrmPasteWhat : Form
                                       (shiftedHours * 60 * 60) +
                                       (shiftedDays * 60 * 60 * 24);
 
+            // no date to shift (it used to count from "now"): leave the file's date alone.
+            if (!dirElemFileToModify.HasSpecificAttributeWithVersion(
+                    attribute: ElementAttribute.TakenDate,
+                    version: DirectoryElement.AttributeVersion.Original))
+            {
+                return false;
+            }
+
             DateTime originalTakenDateTime =
                 (DateTime)dirElemFileToModify.GetAttributeValue<DateTime>(
                     attribute: ElementAttribute.TakenDate,
@@ -704,6 +718,13 @@ public partial class FrmPasteWhat : Form
                                       (shiftedMinutes * 60) +
                                       (shiftedHours * 60 * 60) +
                                       (shiftedDays * 60 * 60 * 24);
+
+            if (!dirElemFileToModify.HasSpecificAttributeWithVersion(
+                    attribute: ElementAttribute.CreateDate,
+                    version: DirectoryElement.AttributeVersion.Original))
+            {
+                return false;
+            }
 
             DateTime originalCreateDateTime =
                 (DateTime)dirElemFileToModify.GetAttributeValue<DateTime>(
