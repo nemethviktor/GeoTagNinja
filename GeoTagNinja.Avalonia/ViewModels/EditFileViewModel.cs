@@ -1,11 +1,15 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using Avalonia.Media.Imaging;
+using GeoTagNinja.Avalonia.Services;
 using GeoTagNinja.Helpers.Exif;
 using GeoTagNinja.Helpers.UI;
 using GeoTagNinja.Model;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
+using SkiaSharp;
 using static GeoTagNinja.Model.SourcesAndAttributes;
 
 namespace GeoTagNinja.Avalonia.ViewModels;
@@ -14,10 +18,12 @@ namespace GeoTagNinja.Avalonia.ViewModels;
 public sealed class EditTabViewModel
 {
     internal EditTabViewModel(string title,
-                              IReadOnlyList<EditFieldViewModel> fields)
+                              IReadOnlyList<EditFieldViewModel> fields,
+                              IReadOnlyList<EditDateGroupViewModel> dateGroups)
     {
         Title = title;
         Fields = fields;
+        DateGroups = dateGroups;
     }
 
     /// <summary>The tab's caption.</summary>
@@ -25,6 +31,9 @@ public sealed class EditTabViewModel
 
     /// <summary>The fields on the tab.</summary>
     public IReadOnlyList<EditFieldViewModel> Fields { get; }
+
+    /// <summary>The date groups on the tab (only the date/time tab has them).</summary>
+    public IReadOnlyList<EditDateGroupViewModel> DateGroups { get; }
 }
 
 /// <summary>
@@ -37,6 +46,7 @@ public sealed partial class EditFileViewModel : ObservableObject
     private readonly EditSession _session;
     private readonly MainViewModel _main;
     private readonly List<EditFieldViewModel> _allFields = [];
+    private readonly List<EditDateGroupViewModel> _dateGroups = [];
     private bool _loading;
 
     /// <summary>The file whose values are shown.</summary>
@@ -64,11 +74,17 @@ public sealed partial class EditFileViewModel : ObservableObject
         List<EditTabViewModel> tabs = [];
         foreach (EditTabDefinition tab in EditFormLayout.Tabs)
         {
-            List<EditFieldViewModel> fields = tab.Fields.Select(selector: definition => new EditFieldViewModel(owner: this, definition: definition)).ToList();
+            // Date fields become date groups (picker, shift boxes, radio buttons); everything else is a plain field.
+            List<EditFieldViewModel> fields = tab.Fields.Where(predicate: definition => definition.Kind != EditFieldKind.DateTime)
+                                                 .Select(selector: definition => new EditFieldViewModel(owner: this, definition: definition)).ToList();
             _allFields.AddRange(collection: fields);
+            List<EditDateGroupViewModel> groups = tab.Fields.Where(predicate: definition => definition.Kind == EditFieldKind.DateTime)
+                                                     .Select(selector: definition => new EditDateGroupViewModel(owner: this,
+                                                         role: definition.Attribute == ElementAttribute.TakenDate ? EditDateRole.Taken : EditDateRole.Create)).ToList();
+            _dateGroups.AddRange(collection: groups);
             string title = HelperControlAndMessageBoxHandling.ReturnControlText(
                 controlName: tab.Name, fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.TabPage);
-            tabs.Add(item: new EditTabViewModel(title: string.IsNullOrWhiteSpace(value: title) ? tab.Name : title.Replace(oldValue: "&&", newValue: "&").Replace(oldValue: "&", newValue: ""), fields: fields));
+            tabs.Add(item: new EditTabViewModel(title: string.IsNullOrWhiteSpace(value: title) ? tab.Name : Mnemonics.Strip(caption: title), fields: fields, dateGroups: groups));
         }
 
         Tabs = tabs;
@@ -118,8 +134,95 @@ public sealed partial class EditFileViewModel : ObservableObject
                 isEdited: EditSession.IsEdited(file: _current, attribute: field.Definition.Attribute));
         }
 
+        foreach (EditDateGroupViewModel group in _dateGroups)
+        {
+            group.Load(file: _current);
+        }
+
+        foreach (EditDateGroupViewModel group in _dateGroups)
+        {
+            group.OtherGroupChanged();
+        }
+
         _loading = false;
         Message = string.Empty;
+        _ = ShowPreviewAsync(file: _current);
+    }
+
+    /// <summary>The file whose values are shown.</summary>
+    internal DirectoryElement CurrentFile => _current;
+
+    /// <summary>True when the current file has a Taken date (the Create group may then copy it).</summary>
+    internal bool TakenGroupHasValue => _current != null && EditDates.GetDate(file: _current, role: EditDateRole.Taken) != null;
+
+    /// <summary>The current file's Taken date, as the dialog shows it.</summary>
+    internal DateTime? TakenDate()
+    {
+        return _current == null ? null : EditDates.GetDate(file: _current, role: EditDateRole.Taken);
+    }
+
+    /// <summary>
+    ///     Shows the current file's dates again after one of them changed by something other than typing in its own
+    ///     group (an Insert, or the other group). The group that caused the change is left alone.
+    /// </summary>
+    internal void ReloadDates(EditDateGroupViewModel except = null)
+    {
+        foreach (EditDateGroupViewModel group in _dateGroups.Where(predicate: group => group != except))
+        {
+            group.Load(file: _current);
+        }
+
+        foreach (EditDateGroupViewModel group in _dateGroups)
+        {
+            group.OtherGroupChanged();
+        }
+    }
+
+    /// <summary>The picture of the file being edited (the preview under the file list), or null while loading or when there is none.</summary>
+    [ObservableProperty]
+    private Bitmap _previewImage;
+
+    /// <summary>Why there is no picture ("No preview available"), empty when there is one.</summary>
+    [ObservableProperty]
+    private string _previewMessage = string.Empty;
+
+    private CancellationTokenSource _previewCts;
+
+    /// <summary>Loads the preview of a file (embedded picture for RAW, the image itself otherwise) without blocking the dialog.</summary>
+    private async Task ShowPreviewAsync(DirectoryElement file)
+    {
+        _previewCts?.Cancel();
+        CancellationTokenSource cts = new();
+        _previewCts = cts;
+        Bitmap old = PreviewImage;
+        PreviewImage = null;
+        old?.Dispose();
+        PreviewMessage = string.Empty;
+        try
+        {
+            await Task.Delay(delay: TimeSpan.FromMilliseconds(value: 120), cancellationToken: cts.Token);
+            using SKBitmap loaded = await PreviewLoader.LoadAsync(directoryElement: file, ct: cts.Token);
+            if (cts.IsCancellationRequested)
+            {
+                return;
+            }
+
+            if (loaded == null)
+            {
+                PreviewMessage = "No preview available";
+                return;
+            }
+
+            PreviewImage = SkiaAvalonia.ToBitmap(source: loaded);
+        }
+        catch (OperationCanceledException)
+        {
+            // another file was picked
+        }
+        catch (Exception)
+        {
+            PreviewMessage = "No preview available";
+        }
     }
 
     /// <summary>Called by a field when the user typed: checks the text and stages it on the current file.</summary>
@@ -138,7 +241,37 @@ public sealed partial class EditFileViewModel : ObservableObject
         }
 
         _ = _session.SetText(file: _current, attribute: definition.Attribute, text: field.Text);
+        PairCountry(changed: field);
         field.IsEdited = EditSession.IsEdited(file: _current, attribute: definition.Attribute);
+    }
+
+    /// <summary>
+    ///     Keeps the country and its code in step (as the WinForms form does): picking one fills in the other, when the
+    ///     name or code is one it knows.
+    /// </summary>
+    private void PairCountry(EditFieldViewModel changed)
+    {
+        ElementAttribute attribute = changed.Definition.Attribute;
+        if (attribute != ElementAttribute.Country && attribute != ElementAttribute.CountryCode)
+        {
+            return;
+        }
+
+        bool fromCountry = attribute == ElementAttribute.Country;
+        EditFieldViewModel other = _allFields.FirstOrDefault(predicate: field => field.Definition.Attribute == (fromCountry ? ElementAttribute.CountryCode : ElementAttribute.Country));
+        if (other == null || string.IsNullOrWhiteSpace(value: changed.Text))
+        {
+            return;
+        }
+
+        string mapped = GeoTagNinja.Helpers.Data.LanguageTZ.DataReadDTCountryCodesNames(
+            queryWhat: fromCountry ? GeoTagNinja.Helpers.Data.LanguageMappingQueryOrReturnWhat.Country : GeoTagNinja.Helpers.Data.LanguageMappingQueryOrReturnWhat.ISO_3166_1A3,
+            inputVal: changed.Text,
+            returnWhat: fromCountry ? GeoTagNinja.Helpers.Data.LanguageMappingQueryOrReturnWhat.ISO_3166_1A3 : GeoTagNinja.Helpers.Data.LanguageMappingQueryOrReturnWhat.Country);
+        if (!string.IsNullOrWhiteSpace(value: mapped) && mapped != other.Text)
+        {
+            other.Text = mapped;
+        }
     }
 
     /// <summary>

@@ -19,7 +19,13 @@ internal enum EditFieldKind
     DateTime,
 
     /// <summary>A list of items separated by commas (keywords, categories).</summary>
-    List
+    List,
+
+    /// <summary>A drop-down list the user may also type into (country, country code).</summary>
+    Choice,
+
+    /// <summary>The time zone offset: a drop-down of zones, a "use DST" tick and the read-only offset it gives.</summary>
+    Offset
 }
 
 /// <summary>One field of the edit dialog: the attribute it edits and how.</summary>
@@ -27,10 +33,12 @@ internal enum EditFieldKind
 /// <param name="Kind">How the value is entered.</param>
 /// <param name="Min">Lowest accepted number, for <see cref="EditFieldKind.Number" />.</param>
 /// <param name="Max">Highest accepted number, for <see cref="EditFieldKind.Number" />.</param>
+/// <param name="Decimals">Decimal places the number box shows, for <see cref="EditFieldKind.Number" />.</param>
 internal sealed record EditFieldDefinition(ElementAttribute Attribute,
                                            EditFieldKind Kind = EditFieldKind.Text,
                                            double? Min = null,
-                                           double? Max = null);
+                                           double? Max = null,
+                                           int Decimals = 0);
 
 /// <summary>A tab of the edit dialog.</summary>
 /// <param name="Name">The WinForms tab-page name, which doubles as the key of its localised caption.</param>
@@ -49,15 +57,15 @@ internal static class EditFormLayout
     [
         new(Name: "tpg_Location",
         [
-            new(ElementAttribute.Country), new(ElementAttribute.CountryCode), new(ElementAttribute.State),
+            new(ElementAttribute.Country, EditFieldKind.Choice), new(ElementAttribute.CountryCode, EditFieldKind.Choice), new(ElementAttribute.State),
             new(ElementAttribute.City), new(ElementAttribute.Sublocation),
-            new(ElementAttribute.GPSLatitude, EditFieldKind.Number, Min: -90, Max: 90),
-            new(ElementAttribute.GPSLongitude, EditFieldKind.Number, Min: -180, Max: 180),
-            new(ElementAttribute.GPSAltitude, EditFieldKind.Number, Min: -65536, Max: 65536),
-            new(ElementAttribute.GPSImgDirection, EditFieldKind.Number, Min: 0, Max: 360),
-            new(ElementAttribute.GPSDestLatitude, EditFieldKind.Number, Min: -90, Max: 90),
-            new(ElementAttribute.GPSDestLongitude, EditFieldKind.Number, Min: -180, Max: 180),
-            new(ElementAttribute.OffsetTime)
+            new(ElementAttribute.GPSLatitude, EditFieldKind.Number, Min: -90, Max: 90, Decimals: 6),
+            new(ElementAttribute.GPSLongitude, EditFieldKind.Number, Min: -180, Max: 180, Decimals: 6),
+            new(ElementAttribute.GPSAltitude, EditFieldKind.Number, Min: -65536, Max: 65536, Decimals: 2),
+            new(ElementAttribute.GPSImgDirection, EditFieldKind.Number, Min: 0, Max: 360, Decimals: 2),
+            new(ElementAttribute.GPSDestLatitude, EditFieldKind.Number, Min: -90, Max: 90, Decimals: 6),
+            new(ElementAttribute.GPSDestLongitude, EditFieldKind.Number, Min: -180, Max: 180, Decimals: 6),
+            new(ElementAttribute.OffsetTime, EditFieldKind.Offset)
         ]),
         new(Name: "tpg_DateTime",
         [

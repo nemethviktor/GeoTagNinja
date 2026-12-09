@@ -1,4 +1,5 @@
-﻿using Avalonia.Controls;
+﻿using GeoTagNinja.Avalonia.Services;
+using Avalonia.Controls;
 using Avalonia.Interactivity;
 using GeoTagNinja.Helpers.UI;
 using System.Collections.Generic;
@@ -43,7 +44,7 @@ public partial class ColumnSelectionWindow : Window
                                HelperControlAndMessageBoxHandling.FakeControlTypes type)
     {
         string text = HelperControlAndMessageBoxHandling.ReturnControlText(controlName: name, fakeControlType: type);
-        return text.Replace(oldValue: "&&", newValue: "&").Replace(oldValue: "&", newValue: string.Empty);
+        return Mnemonics.Strip(caption: text);
     }
 
     private void OnAllChanged(object sender,
