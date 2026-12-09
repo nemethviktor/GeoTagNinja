@@ -15,8 +15,9 @@ public sealed class BulkObservableCollection<T> : ObservableCollection<T>
     /// <summary>Replaces the content with these items, raising a single Reset.</summary>
     public void ReplaceAll(IEnumerable<T> items)
     {
+        List<T> copy = [.. items]; // items may be a view over this collection
         Items.Clear();
-        foreach (T item in items)
+        foreach (T item in copy)
         {
             Items.Add(item: item);
         }

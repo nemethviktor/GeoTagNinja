@@ -727,7 +727,7 @@ public sealed partial class MainViewModel : ObservableObject
             _thumbnails.Queue(element: element);
         }
 
-        Rows.ReplaceAll(items: Rows.Concat(second: added));
+        Rows.ReplaceAll(items: Rows.Concat(second: added).ToList()); // materialised: ReplaceAll clears Rows first
     }
 
     /// <summary>Called from a worker thread when a file's metadata arrived: redraws its row with the next batch.</summary>
