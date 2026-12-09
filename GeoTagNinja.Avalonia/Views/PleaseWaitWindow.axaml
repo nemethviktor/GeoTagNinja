@@ -1,0 +1,17 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="GeoTagNinja.Avalonia.Views.PleaseWaitWindow"
+        SizeToContent="Height" Width="460" CanResize="False" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" Background="{DynamicResource Brush.Surface}">
+  <!-- The "folder is loading" box: what is happening, the file being scanned, and a Cancel button. Shown modally
+       over the main window while the folder is scanned (the counterpart of WinForms' FrmPleaseWaitBox). -->
+  <StackPanel Margin="20" Spacing="12">
+    <TextBlock x:Name="MessageText" TextWrapping="Wrap" Foreground="{DynamicResource Brush.Text}" />
+    <TextBlock x:Name="ProgressText" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"
+               Foreground="{DynamicResource Brush.TextDisabled}" />
+    <ProgressBar IsIndeterminate="True" />
+    <TextBlock x:Name="HintText" TextWrapping="Wrap" Foreground="{DynamicResource Brush.Text}" />
+    <Button x:Name="CancelButton" HorizontalAlignment="Right" MinWidth="80" HorizontalContentAlignment="Center"
+            Click="OnCancelClick" />
+  </StackPanel>
+</Window>

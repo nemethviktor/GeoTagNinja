@@ -6,6 +6,7 @@ using Avalonia.Platform.Storage;
 using GeoTagNinja.Avalonia.Services;
 using GeoTagNinja.Avalonia.Themes;
 using GeoTagNinja.Avalonia.ViewModels;
+using GeoTagNinja.Avalonia.Views;
 using GeoTagNinja.Helpers.UI;
 using GeoTagNinja.Model;
 using System;
@@ -53,6 +54,14 @@ public partial class MainWindow : Window
         _viewModel.ScrollToRequested += ScrollToFile;
         _viewModel.SelectionChangedFromCode += MirrorSelectionToGrid;
         ConnectMap();
+        _viewModel.PropertyChanged += (_,
+                                       e) =>
+        {
+            if (e.PropertyName == nameof(MainViewModel.IsScanning))
+            {
+                OnScanningChanged(isScanning: _viewModel.IsScanning);
+            }
+        };
         _viewModel.FolderTree.PropertyChanged += (_,
                                                  e) =>
         {
@@ -261,6 +270,30 @@ public partial class MainWindow : Window
                 buttons: UiMessageButtons.YesNo) == UiDialogResult.Yes)
         {
             _viewModel.ClearPlaceNames(files: noPlace);
+        }
+    }
+
+    /// <summary>The wait box, while one is open.</summary>
+    private PleaseWaitWindow _waitWindow;
+
+    /// <summary>
+    ///     Opens the "please wait" box while a folder is scanned, like WinForms. It only appears if the scan takes more
+    ///     than a moment, so small folders don't flash it. It is modal, so the window behind can't be used meanwhile.
+    /// </summary>
+    private async void OnScanningChanged(bool isScanning)
+    {
+        if (!isScanning)
+        {
+            _waitWindow?.Close();
+            _waitWindow = null;
+            return;
+        }
+
+        await Task.Delay(millisecondsDelay: 400);
+        if (_viewModel.IsScanning && _waitWindow == null)
+        {
+            _waitWindow = new PleaseWaitWindow(viewModel: _viewModel);
+            _ = _waitWindow.ShowDialog(owner: this);
         }
     }
 

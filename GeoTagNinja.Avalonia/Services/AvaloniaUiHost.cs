@@ -58,7 +58,8 @@ internal sealed class AvaloniaUiHost : IUiHost
 
     public void SetWaitStage(UiWaitStage stage)
     {
-        // No separate "please wait" box: the status bar already shows the progress text.
+        // The wait box words itself by the stage (it is shown while the view model is scanning).
+        UiThread.Post(action: () => _mainViewModel.IsParsing = stage == UiWaitStage.Parsing);
     }
 
     public void SetTaskbarProgress(UiTaskbarProgress state)

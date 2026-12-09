@@ -4,6 +4,7 @@ using GeoTagNinja.Avalonia.Services;
 using GeoTagNinja.Helpers;
 using GeoTagNinja.Helpers.Exif;
 using GeoTagNinja.Helpers.FileSystem;
+using GeoTagNinja.Helpers.UI;
 using GeoTagNinja.Model;
 using NLog;
 using SkiaSharp;
@@ -159,14 +160,29 @@ public sealed partial class MainViewModel : ObservableObject
 
         try
         {
-            // 1. Scan: rows appear as the files are found.
-            await HelperVariables.DirectoryElements.ParseFolderOrFileListToDEsAsync(
-                folderOrCollectionFileName: FolderPath,
-                updateProgressHandler: text => UiThread.Post(action: () => StatusText = text),
-                collectionModeEnabled: false,
-                processSubFolders: false,
-                cts: cts,
-                onElementFound: element => UiThread.Post(action: () => AddRow(element: element)));
+            // 1. Scan: rows appear as the files are found (the wait box shows meanwhile, with Cancel).
+            CancelRequested = false;
+            IsParsing = false;
+            IsScanning = true;
+            // The scan has its own token (linked to this load's), so Cancel on the wait box stops only the scan: the
+            // files found so far are still read, as in WinForms. Opening another folder cancels both.
+            using CancellationTokenSource scanCts = CancellationTokenSource.CreateLinkedTokenSource(token: cts.Token);
+            _scanCts = scanCts;
+            try
+            {
+                await HelperVariables.DirectoryElements.ParseFolderOrFileListToDEsAsync(
+                    folderOrCollectionFileName: FolderPath,
+                    updateProgressHandler: text => UiThread.Post(action: () => StatusText = text),
+                    collectionModeEnabled: false,
+                    processSubFolders: false,
+                    cts: scanCts,
+                    onElementFound: element => UiThread.Post(action: () => AddRow(element: element)));
+            }
+            finally
+            {
+                IsScanning = false;
+                _scanCts = null;
+            }
 
             if (cts.IsCancellationRequested)
             {
@@ -203,6 +219,28 @@ public sealed partial class MainViewModel : ObservableObject
                 IsBusy = false;
             }
         }
+    }
+
+    /// <summary>True while the folder is being scanned (the "please wait" box shows for this).</summary>
+    [ObservableProperty]
+    private bool _isScanning;
+
+    /// <summary>The scan's own cancellation (see <see cref="CancelLoad" />); null when no scan is running.</summary>
+    private CancellationTokenSource _scanCts;
+
+    /// <summary>True once Core reports the parsing stage (after scanning); the wait box words itself by it.</summary>
+    [ObservableProperty]
+    private bool _isParsing;
+
+    /// <summary>True once the user pressed Cancel on the wait box for the folder being loaded.</summary>
+    [ObservableProperty]
+    private bool _cancelRequested;
+
+    /// <summary>Stops the folder scan (what Cancel on the wait box does); files found so far are still read.</summary>
+    public void CancelLoad()
+    {
+        CancelRequested = true;
+        _scanCts?.Cancel();
     }
 
     /// <summary>
