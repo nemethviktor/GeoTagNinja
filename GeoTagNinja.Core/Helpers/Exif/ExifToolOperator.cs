@@ -388,6 +388,13 @@ internal static class ExifToolOperator
                                 version: DirectoryElement.AttributeVersion
                                                          .Stage3ReadyToWrite));
                     }
+                    else
+                    {
+                        // The tag was removed from the file: the old value must not keep showing in the list.
+                        dirElemToDrop.RemoveAttributeValue(
+                            attribute: attribute,
+                            version: DirectoryElement.AttributeVersion.Original);
+                    }
                 }
 
                 dirElemToDrop.RemoveAttributeValue(

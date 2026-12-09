@@ -83,7 +83,7 @@
                         <TextBlock IsVisible="{Binding HasInfoTip}" Text="&#xE946;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="18"
                                    VerticalAlignment="Center" ToolTip.Tip="{Binding InfoTip}" />
                       </StackPanel>
-                      <ComboBox Grid.Column="1" IsVisible="{Binding IsChoice}" IsEditable="True" Text="{Binding Text, Mode=TwoWay}"
+                      <ComboBox Grid.Column="1" IsVisible="{Binding IsChoice}" SelectedItem="{Binding ChoiceItem, Mode=TwoWay}"
                                 ItemsSource="{Binding Choices}" HorizontalAlignment="Stretch"
                                 Classes.edited="{Binding IsEdited}" />
                       <Grid Grid.Column="1" IsVisible="{Binding IsOffset}" ColumnDefinitions="*,Auto,110" ColumnSpacing="8">

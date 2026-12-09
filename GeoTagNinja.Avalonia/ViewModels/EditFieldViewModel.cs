@@ -141,7 +141,21 @@ public sealed partial class EditFieldViewModel : ObservableObject
     public bool IsList => Definition.Kind == EditFieldKind.List;
 
     /// <summary>True for the free-text fields that have the "..." menu (insert from, copy to, recent values).</summary>
-    public bool HasMenu => Definition.Kind is EditFieldKind.Text or EditFieldKind.MultiLine or EditFieldKind.List;
+    public bool HasMenu => Definition.Kind is EditFieldKind.Text or EditFieldKind.MultiLine or EditFieldKind.List ||
+                           Definition.Attribute == SourcesAndAttributes.ElementAttribute.Country;
+
+    /// <summary>
+    ///     True for the fields the "Insert from" and "Copy to" menus list as the other end. The country drop-down has the
+    ///     "..." button (as in WinForms) but is not one of them, and it keeps no history.
+    /// </summary>
+    public bool IsMenuTarget => HasMenu && !IsChoice;
+
+    /// <summary>The picked entry of a choice drop-down (country, country code); the blank entry clears the value.</summary>
+    public string ChoiceItem
+    {
+        get => Text ?? string.Empty;
+        set => Text = value ?? string.Empty;
+    }
 
     /// <summary>
     ///     True for a single-line free-text field that offers what was typed there before: an editable drop-down, as in
@@ -374,6 +388,7 @@ public sealed partial class EditFieldViewModel : ObservableObject
 
     partial void OnTextChanged(string value)
     {
+        OnPropertyChanged(propertyName: nameof(ChoiceItem));
         // A list shows its items: when the text is set from outside (a file loaded) the items follow it.
         if (IsList && !_syncingList)
         {

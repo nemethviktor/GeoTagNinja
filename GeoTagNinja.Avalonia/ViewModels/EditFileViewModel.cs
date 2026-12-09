@@ -175,6 +175,7 @@ public sealed partial class EditFileViewModel : ObservableObject
                 isEdited: EditSession.IsEdited(file: _current, attribute: field.Definition.Attribute));
         }
 
+        PairCountriesOnLoad();
         foreach (EditDateGroupViewModel group in _dateGroups)
         {
             group.Load(file: _current);
@@ -287,6 +288,39 @@ public sealed partial class EditFileViewModel : ObservableObject
     }
 
     /// <summary>
+    ///     When a file is shown: a country code with no country name fills in the name (the drop-downs only offer known
+    ///     names), and the blank sentinel "-" in either box clears both. Shown only: nothing is staged.
+    /// </summary>
+    private void PairCountriesOnLoad()
+    {
+        EditFieldViewModel country = FieldOf(attribute: ElementAttribute.Country);
+        EditFieldViewModel code = FieldOf(attribute: ElementAttribute.CountryCode);
+        if (country == null || code == null)
+        {
+            return;
+        }
+
+        if (country.Text == NullEquivalents.StringGeneric || code.Text == NullEquivalents.StringGeneric)
+        {
+            country.Load(text: string.Empty, isEdited: country.IsEdited);
+            code.Load(text: string.Empty, isEdited: code.IsEdited);
+            return;
+        }
+
+        if (country.Text.Length == 0 && code.Text.Length > 0)
+        {
+            string name = GeoTagNinja.Helpers.Data.LanguageTZ.DataReadDTCountryCodesNames(
+                queryWhat: GeoTagNinja.Helpers.Data.LanguageMappingQueryOrReturnWhat.ISO_3166_1A3,
+                inputVal: code.Text,
+                returnWhat: GeoTagNinja.Helpers.Data.LanguageMappingQueryOrReturnWhat.Country);
+            if (!string.IsNullOrWhiteSpace(value: name))
+            {
+                country.Load(text: name, isEdited: country.IsEdited);
+            }
+        }
+    }
+
+    /// <summary>
     ///     Keeps the country and its code in step (as the WinForms form does): picking one fills in the other, when the
     ///     name or code is one it knows.
     /// </summary>
@@ -300,8 +334,19 @@ public sealed partial class EditFileViewModel : ObservableObject
 
         bool fromCountry = attribute == ElementAttribute.Country;
         EditFieldViewModel other = _allFields.FirstOrDefault(predicate: field => field.Definition.Attribute == (fromCountry ? ElementAttribute.CountryCode : ElementAttribute.Country));
-        if (other == null || string.IsNullOrWhiteSpace(value: changed.Text))
+        if (other == null)
         {
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(value: changed.Text))
+        {
+            // Clearing one clears the other (WinForms did both ways).
+            if (other.Text.Length > 0)
+            {
+                other.Text = string.Empty;
+            }
+
             return;
         }
 
@@ -508,7 +553,7 @@ public sealed partial class EditFileViewModel : ObservableObject
             _ = _keywordSync.Sync(element: file);
         }
 
-        _session.RememberHistory(attributes: _allFields.Where(predicate: candidate => candidate.HasMenu).Select(selector: candidate => candidate.Definition.Attribute));
+        _session.RememberHistory(attributes: _allFields.Where(predicate: candidate => candidate.HasHistory || candidate.IsList).Select(selector: candidate => candidate.Definition.Attribute));
         foreach (DirectoryElement file in _session.Commit())
         {
             _main.RefreshRow(directoryElement: file);
@@ -596,7 +641,7 @@ public sealed partial class EditFileViewModel : ObservableObject
     #region "..." menu of the free-text fields
 
     /// <summary>The fields that have the "..." menu, in tab order.</summary>
-    internal IReadOnlyList<EditFieldViewModel> MenuFields => _allFields.Where(predicate: candidate => candidate.HasMenu).ToList();
+    internal IReadOnlyList<EditFieldViewModel> MenuFields => _allFields.Where(predicate: candidate => candidate.IsMenuTarget).ToList();
 
     /// <summary>The caption of a field in the menu: the field's own, with "Contact" in front on the Contact tab (where several read "City").</summary>
     internal string MenuCaption(EditFieldViewModel field)
