@@ -58,14 +58,15 @@ internal sealed class DirectoryElementComparer : IComparer<DirectoryElement>
         ElementAttribute attribute = _attribute.Value;
 
         // The position column shows latitude and longitude together: order by latitude, then longitude.
-        if (attribute == ElementAttribute.Coordinates)
+        if (attribute is ElementAttribute.Coordinates or ElementAttribute.DestCoordinates)
         {
-            int byLatitude = Nullable.Compare(n1: Newest<double>(element: x, attribute: ElementAttribute.GPSLatitude),
-                n2: Newest<double>(element: y, attribute: ElementAttribute.GPSLatitude));
+            bool destination = attribute == ElementAttribute.DestCoordinates;
+            ElementAttribute latitude = destination ? ElementAttribute.GPSDestLatitude : ElementAttribute.GPSLatitude;
+            ElementAttribute longitude = destination ? ElementAttribute.GPSDestLongitude : ElementAttribute.GPSLongitude;
+            int byLatitude = Nullable.Compare(n1: Newest<double>(element: x, attribute: latitude), n2: Newest<double>(element: y, attribute: latitude));
             return byLatitude != 0
                 ? byLatitude
-                : Nullable.Compare(n1: Newest<double>(element: x, attribute: ElementAttribute.GPSLongitude),
-                    n2: Newest<double>(element: y, attribute: ElementAttribute.GPSLongitude));
+                : Nullable.Compare(n1: Newest<double>(element: x, attribute: longitude), n2: Newest<double>(element: y, attribute: longitude));
         }
 
         Type type = GetElementAttributesType(attributeToFind: attribute);

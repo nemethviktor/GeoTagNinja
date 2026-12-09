@@ -1,4 +1,6 @@
 ﻿using Avalonia.Controls;
+using Avalonia.Controls.Templates;
+using Avalonia.Data;
 using Avalonia.Threading;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -7,6 +9,7 @@ using GeoTagNinja.Avalonia.Services;
 using GeoTagNinja.Avalonia.Themes;
 using GeoTagNinja.Avalonia.ViewModels;
 using GeoTagNinja.Avalonia.Views;
+using GeoTagNinja.Helpers.Data;
 using GeoTagNinja.Helpers.UI;
 using GeoTagNinja.Model;
 using System;
@@ -51,7 +54,6 @@ public partial class MainWindow : Window
         InitializeComponent();
         DataContext = viewModel;
         BuildThemeMenu();
-        BuildSortMenu();
         _viewModel.SortChanged += ShowSortInHeaders;
         _viewModel.ScrollToRequested += ScrollToFile;
         _viewModel.SelectionChangedFromCode += MirrorSelectionToGrid;
@@ -228,12 +230,109 @@ public partial class MainWindow : Window
         _ = _viewModel.RefreshAsync();
     }
 
-    /// <summary>The columns the list can be sorted by: caption and sort key (a row property name).</summary>
-    private static readonly (string Caption, string Key)[] SortColumns =
-    [
-        ("File name", MainViewModel.NameSortKey), ("Coordinates", "Coordinates"), ("Taken", "TakenDate"),
-        ("City", "City"), ("Country", "Country"), ("Make", "Make"), ("Model", "Model")
-    ];
+    /// <summary>The grid's columns by key, as built from the user's layout.</summary>
+    private readonly Dictionary<string, DataGridColumn> _columnsByKey = [];
+
+    /// <summary>Widths the user had set for columns that are hidden now, so showing them again restores the width.</summary>
+    private readonly Dictionary<string, int> _hiddenWidths = [];
+
+    /// <summary>
+    ///     Builds the grid's columns from <see cref="FileListColumnCatalogue" />: every column WinForms has, in the order
+    ///     and width the user saved (the settings are shared with the WinForms app); width 0 means hidden. Cells bind to the
+    ///     row's indexer, so one definition serves every column.
+    /// </summary>
+    private void BuildColumns()
+    {
+        FileGrid.Columns.Clear();
+        _columnsByKey.Clear();
+        foreach (FileListColumnPlacement placement in FileListColumnCatalogue.ReadLayout())
+        {
+            string key = placement.Key;
+            DataGridColumn column = key == FileListColumnCatalogue.FileName
+                ? new DataGridTemplateColumn { CellTemplate = new FuncDataTemplate<FileRowViewModel>(build: (row, _) => NameCell(row: row), supportsRecycling: false) }
+                : new DataGridTextColumn { Binding = new Binding(path: $"[{key}]") };
+            column.Header = FileListColumnCatalogue.Caption(key: key);
+            column.SortMemberPath = key;
+            column.Width = new DataGridLength(value: placement.Width > 0 ? placement.Width : 100);
+            column.IsVisible = placement.Width > 0;
+            if (placement.Width <= 0)
+            {
+                _hiddenWidths[key] = 100;
+            }
+
+            FileGrid.Columns.Add(column);
+            _columnsByKey[key] = column;
+        }
+
+        ShowSortInHeaders();
+    }
+
+    /// <summary>The name cell: the shell icon of the file type, then the name.</summary>
+    private static Control NameCell(FileRowViewModel row)
+    {
+        StackPanel panel = new() { Orientation = global::Avalonia.Layout.Orientation.Horizontal, Spacing = 6, Margin = new global::Avalonia.Thickness(left: 6, top: 0, right: 0, bottom: 0), VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Center };
+        panel.Children.Add(new Image { Source = row.Icon, Width = 16, Height = 16 });
+        panel.Children.Add(new TextBlock { Text = row.Name, VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Center });
+        return panel;
+    }
+
+    /// <summary>Saves the column order and widths (width 0 for hidden ones) to the shared settings.</summary>
+    private void SaveColumnLayout()
+    {
+        if (_columnsByKey.Count == 0)
+        {
+            return;
+        }
+
+        try
+        {
+            FileListColumnCatalogue.WriteLayout(layout: _columnsByKey
+                .OrderBy(keySelector: pair => pair.Value.DisplayIndex)
+                .Select(selector: (pair, index) => new FileListColumnPlacement(
+                    Key: pair.Key,
+                    Index: index,
+                    Width: pair.Value.IsVisible ? Math.Max(val1: 20, val2: (int)pair.Value.ActualWidth) : 0))
+                .ToList());
+        }
+        catch (Exception ex)
+        {
+            NLog.LogManager.GetCurrentClassLogger().Warn(exception: ex, message: "Could not save the column layout");
+        }
+    }
+
+    /// <summary>View, Columns...: lets the user pick which columns the list shows (as WinForms' column dialog does).</summary>
+    private async void OnChooseColumnsClick(object sender,
+                                            RoutedEventArgs e)
+    {
+        List<(string Key, string Caption, bool Visible)> entries = _columnsByKey
+            .OrderBy(keySelector: pair => pair.Value.DisplayIndex)
+            .Select(selector: pair => (pair.Key, FileListColumnCatalogue.Caption(key: pair.Key), pair.Value.IsVisible))
+            .ToList();
+        ColumnSelectionWindow dialog = new(entries: entries);
+        await dialog.ShowDialog(owner: this);
+        if (dialog.Result == null)
+        {
+            return;
+        }
+
+        foreach ((string key, bool visible) in dialog.Result)
+        {
+            DataGridColumn column = _columnsByKey[key];
+            if (column.IsVisible && !visible)
+            {
+                _hiddenWidths[key] = Math.Max(val1: 40, val2: (int)column.ActualWidth);
+            }
+            else if (!column.IsVisible && visible)
+            {
+                column.Width = new DataGridLength(value: _hiddenWidths.GetValueOrDefault(key: key, defaultValue: 100));
+            }
+
+            column.IsVisible = visible;
+        }
+
+        SaveColumnLayout();
+        BuildSortMenu();
+    }
 
     /// <summary>
     ///     Clicking a column header: sort through the view model (typed values, folders on top) instead of the grid's own
@@ -253,17 +352,12 @@ public partial class MainWindow : Window
     /// <summary>Marks the sorted column's header with an arrow (the grid's own arrow is off, as we sort ourselves).</summary>
     private void ShowSortInHeaders()
     {
-        foreach (DataGridColumn column in FileGrid.Columns)
+        foreach ((string key, DataGridColumn column) in _columnsByKey)
         {
-            (string Caption, string Key) entry = SortColumns.FirstOrDefault(predicate: c => c.Key == column.SortMemberPath);
-            if (entry.Caption == null)
-            {
-                continue;
-            }
-
-            column.Header = column.SortMemberPath == _viewModel.SortKey
-                ? $"{entry.Caption} {(_viewModel.SortAscending ? "▲" : "▼")}"
-                : entry.Caption;
+            string caption = FileListColumnCatalogue.Caption(key: key);
+            column.Header = key == _viewModel.SortKey
+                ? $"{caption} {(_viewModel.SortAscending ? "▲" : "▼")}"
+                : caption;
         }
 
         foreach (MenuItem item in SortMenu.Items.OfType<MenuItem>().Where(predicate: m => m.Tag is string))
@@ -272,13 +366,16 @@ public partial class MainWindow : Window
         }
     }
 
-    /// <summary>View, Sort by: pick a column (for the tile view, which has no headers) and the direction.</summary>
+    /// <summary>View, Sort by: pick one of the shown columns (for the tile view, which has no headers) and the direction.</summary>
     private void BuildSortMenu()
     {
-        foreach ((string caption, string key) in SortColumns)
+        SortMenu.Items.Clear();
+        foreach ((string key, DataGridColumn column) in _columnsByKey.Where(predicate: pair => pair.Value.IsVisible)
+                                                                         .OrderBy(keySelector: pair => pair.Value.DisplayIndex))
         {
-            MenuItem item = new() { Header = caption, Tag = key, ToggleType = MenuItemToggleType.Radio, GroupName = "SortKey" };
-            item.Click += (_, _) => _viewModel.SortBy(key: key, ascending: _viewModel.SortAscending);
+            MenuItem item = new() { Header = FileListColumnCatalogue.Caption(key: key).Replace(oldValue: "_", newValue: "__"), Tag = key, ToggleType = MenuItemToggleType.Radio, GroupName = "SortKey" };
+            string sortKey = key;
+            item.Click += (_, _) => _viewModel.SortBy(key: sortKey, ascending: _viewModel.SortAscending);
             SortMenu.Items.Add(item);
         }
 
@@ -412,6 +509,7 @@ public partial class MainWindow : Window
     {
         if (await _viewModel.CanLeaveFolderAsync(appClosing: true))
         {
+            SaveColumnLayout();
             _closeConfirmed = true;
             Close();
         }
@@ -612,7 +710,9 @@ public partial class MainWindow : Window
             return;
         }
 
-        // The folder tree needs the settings database (favourites, width, shown or hidden).
+        // The columns need the saved layout, the folder tree the favourites and width: both come from the settings database.
+        BuildColumns();
+        BuildSortMenu();
         await _viewModel.FolderTree.InitialiseAsync();
         ApplyFolderTreeWidth();
 

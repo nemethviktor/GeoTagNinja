@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using GeoTagNinja.Avalonia.Services;
 using GeoTagNinja.Helpers;
 using GeoTagNinja.Helpers.Exif;
+using GeoTagNinja.Helpers.Data;
 using GeoTagNinja.Helpers.FileSystem;
 using GeoTagNinja.Helpers.UI;
 using GeoTagNinja.Model;
@@ -614,7 +615,7 @@ public sealed partial class MainViewModel : ObservableObject
     }
 
     /// <summary>The sort key of the name column (a file's name rather than an attribute).</summary>
-    internal const string NameSortKey = "Name";
+    internal const string NameSortKey = FileListColumnCatalogue.FileName;
 
     /// <summary>The column the list is sorted by: a row property name ("Name", "Coordinates", "TakenDate", "City" ...).</summary>
     public string SortKey { get; private set; } = NameSortKey;
@@ -647,19 +648,10 @@ public sealed partial class MainViewModel : ObservableObject
         SortChanged?.Invoke();
     }
 
-    /// <summary>The model attribute behind a sort key; null means the file name.</summary>
+    /// <summary>The model attribute behind a sort key (a column key); null means the file name.</summary>
     private static ElementAttribute? AttributeFor(string key)
     {
-        return key switch
-        {
-            "Coordinates" => ElementAttribute.Coordinates,
-            "TakenDate" => ElementAttribute.TakenDate,
-            "City" => ElementAttribute.City,
-            "Country" => ElementAttribute.Country,
-            "Make" => ElementAttribute.Make,
-            "Model" => ElementAttribute.Model,
-            _ => null
-        };
+        return Enum.TryParse(value: key, result: out ElementAttribute attribute) ? attribute : null;
     }
 
     /// <summary>

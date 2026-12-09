@@ -37,6 +37,7 @@
         <MenuItem x:Name="ThumbnailsMenuItem" Header="Th_umbnails" ToggleType="Radio" GroupName="ViewMode" Click="OnShowThumbnailsClick" />
         <Separator />
         <!-- Filled in from ThemeService.Themes by the code-behind, so a new theme appears here without XAML changes. -->
+        <MenuItem Header="_Columns..." Click="OnChooseColumnsClick" />
         <MenuItem x:Name="SortMenu" Header="_Sort by" />
         <MenuItem x:Name="ThemeMenu" Header="_Theme" />
       </MenuItem>
@@ -104,22 +105,6 @@
                       IsReadOnly="True" IsVisible="{Binding !ThumbnailsVisible}" CanUserSortColumns="True" CanUserResizeColumns="True" CanUserReorderColumns="True"
                       SelectionMode="Extended" GridLinesVisibility="Horizontal" Sorting="OnGridSorting"
                       DoubleTapped="OnGridDoubleTapped" SelectionChanged="OnGridSelectionChanged">
-              <DataGrid.Columns>
-                <DataGridTemplateColumn Header="File name" Width="240" SortMemberPath="Name">
-                  <DataTemplate x:DataType="vm:FileRowViewModel">
-                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" Margin="6,0">
-                      <Image Source="{Binding Icon}" Width="16" Height="16" />
-                      <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
-                    </StackPanel>
-                  </DataTemplate>
-                </DataGridTemplateColumn>
-                <DataGridTextColumn Header="Coordinates" SortMemberPath="Coordinates" Binding="{Binding Coordinates}" Width="190" />
-                <DataGridTextColumn Header="Taken" SortMemberPath="TakenDate" Binding="{Binding TakenDate}" Width="150" />
-                <DataGridTextColumn Header="City" SortMemberPath="City" Binding="{Binding City}" Width="130" />
-                <DataGridTextColumn Header="Country" SortMemberPath="Country" Binding="{Binding Country}" Width="170" />
-                <DataGridTextColumn Header="Make" SortMemberPath="Make" Binding="{Binding Make}" Width="150" />
-                <DataGridTextColumn Header="Model" SortMemberPath="Model" Binding="{Binding Model}" Width="*" />
-              </DataGrid.Columns>
             </DataGrid>
 
         <!-- Thumbnail tiles: ItemsRepeater only creates the tiles that are on screen. Selection is handled in the

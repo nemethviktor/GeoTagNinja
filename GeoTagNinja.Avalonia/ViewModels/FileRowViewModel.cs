@@ -109,7 +109,14 @@ public sealed class FileRowViewModel : ObservableObject
     public void Refresh()
     {
         OnPropertyChanged(propertyName: string.Empty);
+        OnPropertyChanged(propertyName: "Item[]"); // the grid's cells bind through the indexer
     }
+
+    /// <summary>
+    ///     The text of the cell of a column (<see cref="FileListColumnCatalogue" /> keys: the attribute name, or "FileName").
+    ///     The details grid builds its columns from the user's layout, so it binds to this instead of to fixed properties.
+    /// </summary>
+    public string this[string key] => key == FileListColumnCatalogue.FileName ? Name : FileListColumnCatalogue.CellText(element: Element, key: key);
 
     /// <summary>
     ///     Shows the thumbnail from Core's cache, when it is there (it is cheap: a small JPEG). Does nothing for folders
