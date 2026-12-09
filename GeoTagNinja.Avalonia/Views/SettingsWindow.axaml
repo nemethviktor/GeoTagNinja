@@ -1,0 +1,256 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:GeoTagNinja.Avalonia.ViewModels"
+        xmlns:c="using:GeoTagNinja.Avalonia.Controls"
+        x:Class="GeoTagNinja.Avalonia.Views.SettingsWindow"
+        x:DataType="vm:SettingsViewModel"
+        Width="900" Height="680" MinWidth="760" MinHeight="520"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        TransparencyLevelHint="Mica,AcrylicBlur,None" Background="Transparent">
+  <!-- The Settings dialog. Every control edits a copy (see SettingsViewModel); only OK writes. Captions come from the
+       view model's Captions dictionary (the WinForms resource keys), so a translation needs no XAML change. -->
+  <Window.Styles>
+    <!-- the theme's tab headers are large; the dialog has five of them -->
+    <Style Selector="TabItem">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="MinHeight" Value="24" />
+    </Style>
+  </Window.Styles>
+  <DockPanel Margin="12">
+    <Grid DockPanel.Dock="Bottom" ColumnDefinitions="Auto,Auto,*,Auto,Auto" Margin="0,10,0,0">
+      <Button Grid.Column="0" Content="{Binding Captions[btn_ExportSettings]}" Click="OnExportClick" Margin="0,0,8,0" />
+      <Button Grid.Column="1" Content="{Binding Captions[btn_ImportSettings]}" Click="OnImportClick" />
+      <Button Grid.Column="3" Content="{Binding Captions[Generic_OK]}" MinWidth="80" HorizontalContentAlignment="Center" IsDefault="True" Click="OnOkClick" Margin="0,0,8,0" />
+      <Button Grid.Column="4" Content="{Binding Captions[Generic_Cancel]}" MinWidth="80" HorizontalContentAlignment="Center" IsCancel="True" Click="OnCancelClick" />
+    </Grid>
+
+    <TabControl x:Name="Tabs">
+      <!-- Application -->
+      <TabItem Header="{Binding Captions[tpg_Application]}">
+        <ScrollViewer>
+          <StackPanel Margin="12" Spacing="14">
+            <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="6" Padding="12">
+              <StackPanel Spacing="6">
+                <TextBlock Text="{Binding Captions[gbx_AppSettings]}" FontWeight="SemiBold" />
+                <CheckBox Content="{Binding Captions[ckb_AlwaysRecenterMap]}" IsChecked="{Binding AlwaysRecenterMap}" />
+                <CheckBox Content="{Binding Captions[ckb_RetainMapZoom]}" IsChecked="{Binding RetainMapZoom}" />
+                <CheckBox Content="{Binding Captions[ckb_ResetMapToZero]}" IsChecked="{Binding ResetMapToZero}" />
+                <CheckBox Content="{Binding Captions[ckb_UseImperialNotMetric]}" IsChecked="{Binding UseImperial}" />
+                <CheckBox Content="{Binding Captions[ckb_RemoveGeoDataRemovesTimeOffset]}" IsChecked="{Binding RemoveGeoDataRemovesTimeOffset}" />
+                <CheckBox Content="{Binding Captions[ckb_DoNotDownloadAltitude]}" IsChecked="{Binding DoNotDownloadAltitude}" />
+                <CheckBox Content="{Binding Captions[ckb_PreserveFileModifiedDate]}" IsChecked="{Binding PreserveFileModifiedDate}" />
+                <CheckBox Content="{Binding Captions[ckb_SyncGeoKeywords]}" IsChecked="{Binding SyncGeoKeywords}" />
+                <CheckBox Content="{Binding Captions[ckb_CheckForUpdates]}" IsChecked="{Binding CheckForUpdates}" IsEnabled="{Binding CanChangeUpdateCheck}" />
+                <CheckBox Content="{Binding Captions[ckb_UpdateCheckPreRelease]}" IsChecked="{Binding UpdateCheckPreRelease}" />
+                <CheckBox Content="{Binding Captions[ckb_ShowChangelogAfterUpdate]}" IsChecked="{Binding ShowChangelogAfterUpdate}" />
+                <CheckBox x:Name="VideoBox" Content="{Binding Captions[ckb_EnableVideoFiles]}" IsChecked="{Binding EnableVideoFiles}" />
+                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" Margin="0,6,0,0">
+                  <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Captions[lbl_Language]}" VerticalAlignment="Center" Margin="0,0,10,6" />
+                  <ComboBox Grid.Row="0" Grid.Column="1" ItemsSource="{Binding Languages}" SelectedValueBinding="{Binding Value}"
+                            SelectedValue="{Binding LanguageCode}" MinWidth="260" Margin="0,0,0,6" />
+                  <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding Captions[lbl_Theme]}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                  <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding Themes}" SelectedValueBinding="{Binding Value}"
+                            SelectedValue="{Binding ThemeId}" MinWidth="260" />
+                </Grid>
+                <TextBlock Text="{Binding Captions[lbl_FfmpegPath]}" Margin="0,6,0,0" />
+                <DockPanel>
+                  <Button DockPanel.Dock="Right" Content="{Binding Captions[btn_FfmpegBrowse]}" Click="OnBrowseFfmpegClick" Margin="6,0,0,0" />
+                  <TextBox x:Name="FfmpegBox" Text="{Binding FfmpegPath}" />
+                </DockPanel>
+              </StackPanel>
+            </Border>
+
+            <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="6" Padding="12">
+              <StackPanel Spacing="6">
+                <TextBlock Text="{Binding Captions[gbx_Startup_Folder]}" FontWeight="SemiBold" />
+                <RadioButton GroupName="Startup" Content="{Binding Captions[rbt_SetStartup_Folder]}" IsChecked="{Binding StartupUsesFolder}" />
+                <DockPanel Margin="28,0,0,0" IsEnabled="{Binding StartupUsesFolder}">
+                  <Button DockPanel.Dock="Right" Content="..." Click="OnBrowseStartupFolderClick" Margin="6,0,0,0" />
+                  <TextBox Text="{Binding StartupFolder}" IsReadOnly="True" />
+                </DockPanel>
+                <RadioButton GroupName="Startup" Content="{Binding Captions[rbt_UseLastUsedFolder]}" IsChecked="{Binding StartupUsesLastFolder}" />
+              </StackPanel>
+            </Border>
+
+            <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="6" Padding="12">
+              <StackPanel Spacing="6">
+                <TextBlock Text="{Binding Captions[gbx_MapColourMode]}" FontWeight="SemiBold" />
+                <RadioButton GroupName="MapColour" Content="{Binding Captions[rbt_MapColourModeNormal]}" IsChecked="{Binding MapColourNormal}" />
+                <RadioButton GroupName="MapColour" Content="{Binding Captions[rbt_MapColourModeDarkInverse]}" IsChecked="{Binding MapColourDarkInverse}" />
+                <RadioButton GroupName="MapColour" Content="{Binding Captions[rbt_MapColourModeDarkPale]}" IsChecked="{Binding MapColourDarkPale}" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+
+      <!-- GeoNames -->
+      <TabItem Header="{Binding Captions[tpg_GeoNames]}">
+        <ScrollViewer>
+          <StackPanel Margin="12" Spacing="14">
+            <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="6" Padding="12">
+              <StackPanel Spacing="6">
+                <TextBlock Text="{Binding Captions[gbx_GeoNamesSettings]}" FontWeight="SemiBold" />
+                <c:MarkdownBlock Markdown="{Binding Captions[lbl_RegisterGeoNames]}" />
+                <c:MarkdownBlock Markdown="{Binding Captions[lbl_RegisterArcGis]}" />
+                <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto,Auto" Margin="0,10,0,0">
+                  <TextBlock Grid.Row="0" Text="{Binding Captions[lbl_GeoNames_UserName]}" VerticalAlignment="Center" Margin="0,0,10,6" />
+                  <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding GeoNamesUserName}" PasswordChar="{Binding UserNameMask}" Margin="0,0,10,6" />
+                  <CheckBox Grid.Row="0" Grid.Column="2" Content="{Binding Captions[Generic_ShowUserName]}" IsChecked="{Binding ShowUserName}" />
+                  <TextBlock Grid.Row="1" Text="{Binding Captions[lbl_GeoNames_Pwd]}" VerticalAlignment="Center" Margin="0,0,10,6" />
+                  <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding GeoNamesPassword}" PasswordChar="{Binding PasswordMask}" Margin="0,0,10,6" />
+                  <CheckBox Grid.Row="1" Grid.Column="2" Content="{Binding Captions[Generic_ShowPassword]}" IsChecked="{Binding ShowPassword}" />
+                  <TextBlock Grid.Row="2" Text="{Binding Captions[lbl_ARCGIS_APIKey]}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                  <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding ArcGisKey}" PasswordChar="{Binding ArcGisMask}" Margin="0,0,10,0" />
+                  <CheckBox Grid.Row="2" Grid.Column="2" Content="{Binding Captions[Generic_ShowPassword]}" IsChecked="{Binding ShowArcGisKey}" />
+                </Grid>
+                <CheckBox Content="{Binding Captions[ckb_PopulatedPlacesOnly]}" IsChecked="{Binding PopulatedPlacesOnly}" Margin="0,8,0,0" />
+                <DockPanel>
+                  <CheckBox DockPanel.Dock="Left" Content="{Binding Captions[ckb_ReplaceBlankToponyms]}" IsChecked="{Binding ReplaceBlankToponyms}" Margin="0,0,10,0" />
+                  <TextBox Text="{Binding ReplaceBlankToponymsText}" IsEnabled="{Binding ReplaceBlankTextEnabled}" />
+                </DockPanel>
+                <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,6,0,0">
+                  <TextBlock Text="{Binding Captions[lbl_ChoiceRadius]}" VerticalAlignment="Center" />
+                  <NumericUpDown Value="{Binding ChoiceRadius}" Minimum="1" Maximum="100" Increment="1" FormatString="0" MinWidth="110" />
+                  <TextBlock Text="{Binding RadiusInMiles}" VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                  <TextBlock Text="{Binding Captions[lbl_ChoiceOfferCount]}" VerticalAlignment="Center" />
+                  <NumericUpDown Value="{Binding ChoiceOfferCount}" Minimum="1" Maximum="10" Increment="1" FormatString="0" MinWidth="110" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+
+            <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="6" Padding="12">
+              <StackPanel Spacing="6">
+                <TextBlock Text="{Binding Captions[gbx_GeoNamesLanguageSettings]}" FontWeight="SemiBold" />
+                <RadioButton GroupName="ApiLanguage" Content="{Binding Captions[rbt_UseGeoNamesLocalLanguage]}" IsChecked="{Binding UseLocalApiLanguage}" />
+                <RadioButton GroupName="ApiLanguage" Content="{Binding Captions[rbt_TryUseGeoNamesLanguage]}" IsChecked="{Binding TryApiLanguage}" />
+                <ComboBox Margin="28,0,0,0" MinWidth="260" ItemsSource="{Binding ApiLanguages}" SelectedValueBinding="{Binding Value}"
+                          SelectedValue="{Binding ApiLanguageCode}" IsEnabled="{Binding ApiLanguageEnabled}" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+
+      <!-- File options -->
+      <TabItem Header="{Binding Captions[tpg_FileOptions]}">
+        <Grid ColumnDefinitions="260,*" Margin="12">
+          <ListBox Grid.Column="0" ItemsSource="{Binding VisibleExtensions}" SelectedItem="{Binding SelectedExtensionEntry}" Margin="0,0,12,0">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="x:String">
+                <TextBlock Text="{Binding}" />
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <StackPanel Grid.Column="1" Spacing="8">
+            <CheckBox Content="{Binding Captions[ckb_ProcessOriginalFile]}" IsChecked="{Binding ProcessOriginalFile}" />
+            <CheckBox Content="{Binding Captions[ckb_ResetFileDateToCreated]}" IsChecked="{Binding ResetFileDateToCreated}" IsEnabled="{Binding ResetFileDateEnabled}" Margin="28,0,0,0" />
+            <CheckBox Content="{Binding Captions[ckb_AddXMPSideCar]}" IsChecked="{Binding AddXmpSidecar}" />
+            <CheckBox Content="{Binding Captions[ckb_OverwriteOriginal]}" IsChecked="{Binding OverwriteOriginal}" />
+          </StackPanel>
+        </Grid>
+      </TabItem>
+
+      <!-- City assignment -->
+      <TabItem Header="{Binding Captions[tpg_CustomCityLogic]}">
+        <DockPanel Margin="12">
+          <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,8">
+            <c:MarkdownBlock Markdown="{Binding Captions[lbl_CustomCityLogicExplanation]}" />
+            <TextBlock Text="{Binding Captions[lbl_RulesAppliedOnOk]}" TextWrapping="Wrap" FontWeight="SemiBold" />
+          </StackPanel>
+          <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0">
+            <Button Content="{Binding Captions[btn_ResetToDefaults]}" Click="OnResetCityLogicClick" />
+          </StackPanel>
+          <DataGrid x:Name="CityGrid" ItemsSource="{Binding CityRows}" AutoGenerateColumns="False" CanUserSortColumns="False" GridLinesVisibility="All">
+            <DataGrid.Columns>
+              <DataGridTextColumn Binding="{Binding CountryName}" IsReadOnly="True" Width="*" />
+              <DataGridTemplateColumn Width="*">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate x:DataType="vm:CityRowViewModel">
+                    <ComboBox ItemsSource="{Binding $parent[Window].((vm:SettingsViewModel)DataContext).Allocations}" SelectedValueBinding="{Binding Value}" SelectedValue="{Binding Allocation}" HorizontalAlignment="Stretch" />
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+            </DataGrid.Columns>
+          </DataGrid>
+        </DockPanel>
+      </TabItem>
+
+      <!-- Custom rules -->
+      <TabItem Header="{Binding Captions[tpg_CustomRules]}">
+        <DockPanel Margin="12">
+          <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,8">
+            <c:MarkdownBlock Markdown="{Binding Captions[lbl_CustomRulesExplanation]}" />
+            <TextBlock Text="{Binding Captions[lbl_RulesAppliedOnOk]}" TextWrapping="Wrap" FontWeight="SemiBold" />
+          </StackPanel>
+          <StackPanel DockPanel.Dock="Bottom" Spacing="6" Margin="0,8,0,0">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button Content="{Binding Captions[btn_AddRule]}" Click="OnAddRuleClick" />
+              <Button Content="{Binding Captions[Generic_Delete]}" Click="OnDeleteRuleClick" />
+              <Button Content="{Binding Captions[btn_MoveUp]}" Click="OnMoveRuleUpClick" />
+              <Button Content="{Binding Captions[btn_MoveDown]}" Click="OnMoveRuleDownClick" />
+            </StackPanel>
+            <CheckBox Content="{Binding Captions[ckb_IncludePredeterminedCountries]}" IsChecked="{Binding IncludePredeterminedCountries}" />
+            <CheckBox Content="{Binding Captions[ckb_StopProcessingRules]}" IsChecked="{Binding StopProcessingRules}" />
+          </StackPanel>
+          <DataGrid x:Name="RulesGrid" ItemsSource="{Binding RuleRows}" AutoGenerateColumns="False" CanUserSortColumns="False" GridLinesVisibility="All">
+            <DataGrid.Columns>
+              <DataGridTemplateColumn Width="2*">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate x:DataType="vm:RuleRowViewModel">
+                    <ComboBox ItemsSource="{Binding $parent[Window].((vm:SettingsViewModel)DataContext).RuleCountries}"
+                              SelectedValueBinding="{Binding Value}" SelectedValue="{Binding CountryCode}" HorizontalAlignment="Stretch" />
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Width="*">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate x:DataType="vm:RuleRowViewModel">
+                    <ComboBox ItemsSource="{Binding $parent[Window].((vm:SettingsViewModel)DataContext).DataPointNames}" SelectedItem="{Binding DataPointName}" HorizontalAlignment="Stretch" />
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Width="*">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate x:DataType="vm:RuleRowViewModel">
+                    <ComboBox ItemsSource="{Binding $parent[Window].((vm:SettingsViewModel)DataContext).Conditions}" SelectedValueBinding="{Binding Value}" SelectedValue="{Binding ConditionType}" HorizontalAlignment="Stretch" />
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Width="1.5*">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate x:DataType="vm:RuleRowViewModel">
+                    <TextBox Text="{Binding ConditionValue}" />
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Width="*">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate x:DataType="vm:RuleRowViewModel">
+                    <ComboBox ItemsSource="{Binding $parent[Window].((vm:SettingsViewModel)DataContext).Targets}" SelectedValueBinding="{Binding Value}" SelectedValue="{Binding TargetName}" HorizontalAlignment="Stretch" />
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Width="*">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate x:DataType="vm:RuleRowViewModel">
+                    <ComboBox ItemsSource="{Binding $parent[Window].((vm:SettingsViewModel)DataContext).Outcomes}" SelectedValueBinding="{Binding Value}" SelectedValue="{Binding Outcome}" HorizontalAlignment="Stretch" />
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Width="1.5*">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate x:DataType="vm:RuleRowViewModel">
+                    <TextBox Text="{Binding OutcomeCustom}" IsEnabled="{Binding CustomEnabled}" />
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+            </DataGrid.Columns>
+          </DataGrid>
+        </DockPanel>
+      </TabItem>
+    </TabControl>
+  </DockPanel>
+</Window>

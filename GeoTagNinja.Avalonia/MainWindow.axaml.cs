@@ -346,6 +346,18 @@ public partial class MainWindow : Window
     }
 
     /// <summary>View, Columns...: lets the user pick which columns the list shows (as WinForms' column dialog does).</summary>
+    /// <summary>Settings > Settings: the dialog edits a copy and writes on OK (see <see cref="SettingsViewModel" />).</summary>
+    private async void OnSettingsClick(object sender,
+                                       RoutedEventArgs e)
+    {
+        SettingsViewModel settings = new();
+        bool saved = await new SettingsWindow(viewModel: settings, themeService: _themeService).ShowDialog<bool>(owner: this);
+        if (saved)
+        {
+            _viewModel.StatusText = EditFieldViewModel.LocalisedOr(controlName: "Generic_Done", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Label, fallback: "Done.");
+        }
+    }
+
     private async void OnChooseColumnsClick(object sender,
                                             RoutedEventArgs e)
     {

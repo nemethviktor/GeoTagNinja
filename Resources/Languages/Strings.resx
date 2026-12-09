@@ -2661,4 +2661,70 @@ To use it, open Settings, pick it in the Language list and restart the app. The 
   <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
     <value>Some values are not valid (marked red). Correct or clear them first.</value>
   </data>
+  <data name="lbl_Theme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="btn_AddRule" xml:space="preserve">
+    <value>Add rule</value>
+  </data>
+  <data name="btn_MoveUp" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="btn_MoveDown" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="lbl_RulesAppliedOnOk" xml:space="preserve">
+    <value>Changes to the rules are applied when you click OK; Cancel discards them. To apply them to files you have already looked up, right-click the files and choose Remove Cached Data.</value>
+  </data>
+  <data name="mbx_FrmSettings_QuestionDiscardChanges" xml:space="preserve">
+    <value>Close the settings without saving your changes?</value>
+  </data>
+  <data name="lbl_CustomRulesExplanation" xml:space="preserve">
+    <value>**This is an advanced feature.** *AdminName1-4* and *ToponymName* are the names GeoNames returns for a place. If that means nothing to you, you probably do not want to change anything here.
+
+- Each rule says: **if** a value of the place (*What*) **is**, **contains**, **starts with** or **ends with** some text (*Value*), **then** State, City or Sublocation (*Then*) **becomes** one of the GeoNames values, nothing, or a custom text (*Becomes*).
+- Every column is required, except *Custom Outcome*, which is only used when *Becomes* is "Custom".
+- Matching ignores upper and lower case.
+- Rules run from top to bottom, so for each of State, City and Sublocation the last matching rule wins (the first one, if "Stop processing rules" is ticked below). Use the Move up and Move down buttons to reorder them.
+- Countries whose cities are already taken from a fixed GeoNames level (see the City Assignment tab) are left out unless you tick "Include predetermined countries" below.
+
+**Example:** for London, UK, GeoNames returns *AdminName2* = "Greater London", which is discarded because cities normally come from *ToponymName*. To use it as the city, add a rule: *What* = AdminName2, *If* = Is, *Value* = Greater London, *Then* = City, *Becomes* = AdminName2. Add a second rule with *Then* = Sublocation and *Becomes* = ToponymName.
+
+More background: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
+  </data>
+  <data name="lbl_CustomCityLogicExplanation" xml:space="preserve">
+    <value>**This is an advanced feature.** *AdminName1-4* and *ToponymName* are the names GeoNames returns for a place. If that means nothing to you, you probably do not want to change anything here.
+
+For each country, choose which GeoNames name becomes the **City**; the toponym then becomes the **Sublocation**. A country set to *Undefined* uses the toponym as the city, and is the only kind you can give your own rules on the Custom Rules tab (unless you include the others there).
+
+More background: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
+  </data>
+  <data name="lbl_RegisterGeoNames" xml:space="preserve">
+    <value>You need a free [GeoNames](https://www.geonames.org/login) account to look up places from coordinates (country, city and so on). After signing up, enable **Free Web Services** for the account on its [account page](https://www.geonames.org/manageaccount), then enter the username below.</value>
+  </data>
+  <data name="lbl_RegisterArcGis" xml:space="preserve">
+    <value>You need an ArcGIS API key to use the map search. ArcGIS changed its registration in June 2024: [sign up here](https://location.arcgis.com/sign-up/). You will be asked for a portal URL; anything will do.
+
+1. Go to **Developer credential creator**, then **New Item**, then **Developer Credentials**.
+2. Pick **API Key** (not OAuth).
+3. Set the expiry as far ahead as allowed (one year) and leave **Referrers** blank.
+4. On the next page choose **Geocoding (not stored)**, skip **Item Access**, and give it any title.
+5. Click **Generate the API key and go to item details page. I am ready to copy and save the key.**
+6. Save the key when prompted. If you miss it, you will have to generate another one.</value>
+  </data>
+  <data name="lbl_ConditionStartsWith" xml:space="preserve">
+    <value>Starts with</value>
+  </data>
+  <data name="lbl_ConditionEndsWith" xml:space="preserve">
+    <value>Ends with</value>
+  </data>
+  <data name="lbl_OutcomeNullEmpty" xml:space="preserve">
+    <value>Nothing (empty)</value>
+  </data>
+  <data name="lbl_OutcomeCustom" xml:space="preserve">
+    <value>Custom text</value>
+  </data>
+  <data name="lbl_AllocationUndefined" xml:space="preserve">
+    <value>Undefined</value>
+  </data>
 </root>

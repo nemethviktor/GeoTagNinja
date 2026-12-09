@@ -10,6 +10,7 @@ using NLog;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace GeoTagNinja.Avalonia.Services;
@@ -32,8 +33,16 @@ internal sealed class AvaloniaUiHost : IUiHost
     }
 
     /// <summary>The window message boxes are shown over, or null before the main window exists.</summary>
-    private static Window OwnerWindow =>
-        (Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.MainWindow;
+    // The window in front if there is one (a message from inside the Settings dialog must be shown over that dialog, not
+    // over the main window it has disabled), otherwise the main window.
+    private static Window OwnerWindow
+    {
+        get
+        {
+            IClassicDesktopStyleApplicationLifetime desktop = Application.Current?.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime;
+            return desktop?.Windows.FirstOrDefault(predicate: w => w.IsActive && w.IsVisible) ?? desktop?.MainWindow;
+        }
+    }
 
     public UiDialogResult ShowMessage(string message,
                                       string caption,

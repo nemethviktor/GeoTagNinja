@@ -260,9 +260,14 @@ internal static class HelperVariables
     /// <returns>Path name of the Roaming/Users subfolder</returns>
     private static string GetRoamingFolderString()
     {
-        string userDataFolderPath = Path.Combine(
-            path1: GetFolderPath(folder: SpecialFolder.ApplicationData),
-            path2: "GeoTagNinja");
+        // GEOTAGNINJA_DATA_DIR points the app at another settings/user-data folder (for testing against a scratch
+        // database, or a portable set-up); normally the roaming profile's GeoTagNinja folder.
+        string overridePath = Environment.GetEnvironmentVariable(variable: "GEOTAGNINJA_DATA_DIR");
+        string userDataFolderPath = string.IsNullOrWhiteSpace(value: overridePath)
+            ? Path.Combine(
+                path1: GetFolderPath(folder: SpecialFolder.ApplicationData),
+                path2: "GeoTagNinja")
+            : overridePath;
 
         if (!Directory.Exists(path: userDataFolderPath))
         {
