@@ -86,7 +86,8 @@ Open `Manage Favourites` from `Settings` > `Favourites` or from the `Manage...` 
 - Edits are staged: `Accept` / `Discard` apply to the favourite you are on. Nothing is saved until `OK`; `Cancel` throws all changes away.
 - **Radius, Auto Assign and Snap Images to Favourite Position**: when a photo that already has coordinates is read and lies inside the radius of an `Auto Assign` favourite (the nearest wins), that favourite's country, state, city and sublocation are staged on the photo, and with `Snap` its coordinates and altitude too. They are staged like any other edit, so you review and save as usual. Photos that already have pending edits are left alone.
 - `Get from Web` fills country, state, city, sublocation and time zone from GeoNames for the favourite's position.
-- Favourites exported by GeoSetter can be imported from the `File` menu.
+- **Under the map**: the favourites drop-down moves the map to a favourite. `Save` makes a favourite from the selected photo (an existing one with the same name, in any letter case, keeps its radius, keywords and other settings), `Load` puts the chosen favourite's position and place on the selected photos as pending edits, and `Manage...` opens the dialog. A folder, or a photo without a position, cannot be saved as a favourite.
+- Favourites exported by GeoSetter can be imported from the `File` menu (`geosetter_settings.zip` or `favorites.xml`). Names are kept as written, entries without a name or a usable position are skipped and counted in the message, and keywords already on a favourite of the same name are kept.
 
 ## Importing and exporting tracks {#gpx}
 
