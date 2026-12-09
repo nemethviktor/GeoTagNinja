@@ -92,6 +92,8 @@ public sealed partial class MainViewModel : ObservableObject
             Save = Tip(key: "tsb_SaveFiles"),
             Refresh = Tip(key: "tsb_Refresh_lvwFileList"),
             Edit = Tip(key: "tsb_EditFile"),
+            GetAllFromWeb = Tip(key: "tsb_GetAllFromWeb"),
+            RemoveGeoData = Tip(key: "tsb_RemoveGeoData"),
             Feedback = Tip(key: "tsb_FeedbackFeatureRequest"),
             Bug = Tip(key: "tsb_BugReport"),
             Donate = Tip(key: "tsb_Donate")
@@ -384,6 +386,95 @@ public sealed partial class MainViewModel : ObservableObject
 
         StatusText = $"Position applied to {files.Count} file(s); save to write it.";
         return notFound;
+    }
+
+    /// <summary>
+    ///     Toolbar "Get toponomy and altitude for all selected files": each file's own position is looked up on GeoNames
+    ///     and the place names and altitude are staged for writing (files without a position are skipped).
+    /// </summary>
+    /// <returns>How many files got data.</returns>
+    public async Task<int> GetToponomyForSelectionAsync()
+    {
+        List<DirectoryElement> files = GetSelectedElements()
+                                      .Where(predicate: element => element.Type == DirectoryElement.ElementType.File)
+                                      .ToList();
+        HelperVariables.OperationAPIReturnedOKResponse = true;
+        int done = 0;
+        IsBusy = true;
+        FileLocking.FileListBeingUpdated = true;
+        try
+        {
+            foreach (DirectoryElement file in files)
+            {
+                while (FileLocking.GenericLockCheckLockFile(fileNameWithoutPath: file.ItemNameWithoutPath))
+                {
+                    await Task.Delay(millisecondsDelay: 10);
+                }
+
+                string lat = EditSession.GetText(file: file, attribute: ElementAttribute.GPSLatitude);
+                string lng = EditSession.GetText(file: file, attribute: ElementAttribute.GPSLongitude);
+                if (lat.Length == 0 || lng.Length == 0)
+                {
+                    continue;
+                }
+
+                if (await Task.Run(function: () => ToponomyStaging.StageFromPosition(file: file, latitude: lat, longitude: lng)))
+                {
+                    done++;
+                    RefreshRow(directoryElement: file);
+                }
+            }
+        }
+        finally
+        {
+            FileLocking.FileListBeingUpdated = false;
+            IsBusy = false;
+        }
+
+        StatusText = HelperVariables.OperationAPIReturnedOKResponse
+            ? $"Toponomy and altitude found for {done} of {files.Count} file(s); save to write it."
+            : "The app could not reach the web service (GeoNames).";
+        return done;
+    }
+
+    /// <summary>
+    ///     Toolbar "Remove all location data": stages removal of the position and place names on every selected file.
+    ///     Like the other edits it is only written on save.
+    /// </summary>
+    public async Task RemoveLocationDataFromSelectionAsync()
+    {
+        List<DirectoryElement> files = GetSelectedElements()
+                                      .Where(predicate: element => element.Type == DirectoryElement.ElementType.File)
+                                      .ToList();
+        if (files.Count == 0)
+        {
+            return;
+        }
+
+        // The note about keywords that stay behind is a message box, so it is shown from a worker, off the UI thread.
+        await Task.Run(action: () => EditLocation.WarnIfKeywordsRemain(files: files));
+        FileLocking.FileListBeingUpdated = true;
+        try
+        {
+            foreach (DirectoryElement file in files)
+            {
+                while (FileLocking.GenericLockCheckLockFile(fileNameWithoutPath: file.ItemNameWithoutPath))
+                {
+                    await Task.Delay(millisecondsDelay: 10);
+                }
+
+                await DataPointInteractions.ExifRemoveLocationData(
+                    dirElemFileToModify: file,
+                    attributeVersion: DirectoryElement.AttributeVersion.Stage3ReadyToWrite);
+                RefreshRow(directoryElement: file);
+            }
+        }
+        finally
+        {
+            FileLocking.FileListBeingUpdated = false;
+        }
+
+        StatusText = $"Location data removed from {files.Count} file(s); save to write it.";
     }
 
     /// <summary>Stages blank place names (country, state, city, sublocation) on these files and redraws them.</summary>
@@ -794,6 +885,8 @@ public sealed class ToolbarCaptions
     public string Save { get; init; } = string.Empty;
     public string Refresh { get; init; } = string.Empty;
     public string Edit { get; init; } = string.Empty;
+    public string GetAllFromWeb { get; init; } = string.Empty;
+    public string RemoveGeoData { get; init; } = string.Empty;
     public string Feedback { get; init; } = string.Empty;
     public string Bug { get; init; } = string.Empty;
     public string Donate { get; init; } = string.Empty;

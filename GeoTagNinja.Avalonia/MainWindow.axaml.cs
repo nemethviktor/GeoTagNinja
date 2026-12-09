@@ -469,6 +469,18 @@ public partial class MainWindow : Window
         _ = _viewModel.SaveAsync(selectedOnly: true);
     }
 
+    private async void OnGetAllFromWebClick(object sender,
+                                            RoutedEventArgs e)
+    {
+        _ = await _viewModel.GetToponomyForSelectionAsync();
+    }
+
+    private async void OnRemoveGeoDataClick(object sender,
+                                            RoutedEventArgs e)
+    {
+        await _viewModel.RemoveLocationDataFromSelectionAsync();
+    }
+
     private void OnFeedbackClick(object sender,
                                  RoutedEventArgs e)
     {
