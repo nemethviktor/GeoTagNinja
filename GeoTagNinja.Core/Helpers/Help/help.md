@@ -41,7 +41,7 @@ Everything here applies to all the photos you have selected.
 - **From the web**: `Get from Web` fills in country, country code, state, city, sublocation and altitude from GeoNames. It always uses the coordinates the photo has in the main list, not what you have typed into an edit form but not yet applied. Existing country details are not changed unless you press `Get from Web`.
 - **From a GPX or KML track**: see *Importing and exporting tracks*.
 - **From a favourite**: see *Favourites*.
-- **Copy and paste between photos**: `Ctrl+Shift+C` copies the selected photo's location data, `Ctrl+Shift+V` pastes it onto the selected photos (also in the `File` and right-click menus).
+- **Copy and paste between photos**: `Ctrl+Shift+C` copies the selected photo's location data, `Ctrl+Shift+V` pastes it onto the selected photos (also in the `File` and right-click menus). Copy needs exactly one photo selected; what was copied stays available when you open another folder. Paste opens `Paste What`, where the values the copied photo had edited (and its position) are ticked; the photo you copied from is skipped.
 - **Remove location data**: `Remove all location data` clears the location from the selected files. With the setting `Keep keywords in step with the location` on, the keywords for the old place are removed too.
 - **Open the position elsewhere**: the right-click menu can open the coordinates in Google, Bing, OpenStreetMap and other maps.
 - **Save**: `Ctrl+S`. Until then, edits are only staged.
