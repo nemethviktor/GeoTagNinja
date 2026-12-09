@@ -409,9 +409,10 @@ internal static class WriteSaveToFile
                                             }
                                             else if (exifToolAttribute.EndsWith(value: "GPSAltitude"))
                                             {
+                                                // a leading minus is below sea level (it used to be dropped, which wrote 0)
                                                 _ = double.TryParse(
                                                     s: updateExifVal,
-                                                    style: NumberStyles.AllowDecimalPoint,
+                                                    style: NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign,
                                                     provider: CultureInfo
                                                        .InvariantCulture,
                                                     result: out double tmpAltitude);
@@ -429,7 +430,7 @@ internal static class WriteSaveToFile
                                                 // add ref -- "ExifTool will also accept number when writing this tag, with negative numbers indicating below sea level"
                                                 UpdateArgsFile(
                                                     argfileToUpdate: ArgfileToUpdate.Both,
-                                                    whatText: $"-{exifToolAttribute}Ref={(tmpAltitude > 0
+                                                    whatText: $"-{exifToolAttribute}Ref={(tmpAltitude >= 0
                                                         ? "0"
                                                         : "-1")}", exifArgsForOriginalFile: ref exifArgsForOriginalFile,
                                                     exifArgsForSidecar: ref exifArgsForSidecar);
