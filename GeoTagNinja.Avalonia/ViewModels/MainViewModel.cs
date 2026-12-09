@@ -7,6 +7,7 @@ using GeoTagNinja.Helpers.FileSystem;
 using GeoTagNinja.Helpers.UI;
 using GeoTagNinja.Model;
 using NLog;
+using static GeoTagNinja.Model.SourcesAndAttributes;
 using SkiaSharp;
 using System;
 using System.Collections.Generic;
@@ -98,7 +99,7 @@ public sealed partial class MainViewModel : ObservableObject
     }
 
     /// <summary>The rows of the open folder, in the order the scan found them (the grid sorts them for display).</summary>
-    public ObservableCollection<FileRowViewModel> Rows { get; } = [];
+    public BulkObservableCollection<FileRowViewModel> Rows { get; } = [];
 
     /// <summary>The rows currently selected, whichever view the user selected them in.</summary>
     public IReadOnlyList<FileRowViewModel> SelectedRows { get; private set; } = [];
@@ -154,6 +155,12 @@ public sealed partial class MainViewModel : ObservableObject
 
         Rows.Clear();
         _rowsByElement.Clear();
+        lock (_batchLock)
+        {
+            _newElements = []; // batches of the previous folder must not land in this one
+            _refreshElements = [];
+        }
+
         SetSelection(rows: []);
         RestartThumbnailsIfVisible();
         IsBusy = true;
@@ -176,7 +183,13 @@ public sealed partial class MainViewModel : ObservableObject
                     collectionModeEnabled: false,
                     processSubFolders: false,
                     cts: scanCts,
-                    onElementFound: element => UiThread.Post(action: () => AddRow(element: element)));
+                    onElementFound: element =>
+                    {
+                        if (!cts.IsCancellationRequested)
+                        {
+                            QueueNewRow(element: element);
+                        }
+                    });
             }
             finally
             {
@@ -189,17 +202,34 @@ public sealed partial class MainViewModel : ObservableObject
                 return;
             }
 
+            FlushNewRows();
             await UiThread.FlushAsync();
+            FlushNewRows();
             SortRows();
             StatusText = $"{CountFiles()} files - reading metadata ...";
 
             // 2. ExifTool read, one file at a time off the UI thread; each finished file refreshes its row.
             await HelperVariables.DirectoryElements.StartBackgroundMetadataRead(
-                onUpdated: element => UiThread.Post(action: () => RefreshRow(directoryElement: element)),
+                onUpdated: element =>
+                {
+                    if (!cts.IsCancellationRequested)
+                    {
+                        QueueRefresh(element: element);
+                    }
+                },
                 ct: cts.Token);
 
             if (!cts.IsCancellationRequested)
             {
+                // Values arrived after the rows were first ordered: order them again by what is known now (like
+                // WinForms' ResortAfterHydration), unless the list is by name, which metadata can't change.
+                await UiThread.FlushAsync();
+                FlushRefreshes();
+                if (SortKey != NameSortKey)
+                {
+                    SortRows();
+                }
+
                 StatusText = $"{CountFiles()} files";
             }
         }
@@ -532,15 +562,6 @@ public sealed partial class MainViewModel : ObservableObject
         });
     }
 
-    /// <summary>Adds the row for a newly found element and remembers it for later updates. UI thread only.</summary>
-    private void AddRow(DirectoryElement element)
-    {
-        FileRowViewModel row = new(element: element);
-        _rowsByElement[element] = row;
-        Rows.Add(item: row);
-        _thumbnails.Queue(element: element);
-    }
-
     /// <summary>
     ///     Shows the preview of the selected file: waits a moment (a newer selection cancels this one), loads it off the
     ///     UI thread through Core's <see cref="PreviewLoader" />, and puts it in <see cref="PreviewImage" />.
@@ -592,24 +613,154 @@ public sealed partial class MainViewModel : ObservableObject
         }
     }
 
+    /// <summary>The sort key of the name column (a file's name rather than an attribute).</summary>
+    internal const string NameSortKey = "Name";
+
+    /// <summary>The column the list is sorted by: a row property name ("Name", "Coordinates", "TakenDate", "City" ...).</summary>
+    public string SortKey { get; private set; } = NameSortKey;
+
+    /// <summary>True for ascending (A to Z, oldest first), false for descending.</summary>
+    public bool SortAscending { get; private set; } = true;
+
+    /// <summary>Raised after the sort column or direction changed (the view shows it in the column headers).</summary>
+    public event Action SortChanged;
+
     /// <summary>
-    ///     Puts the rows in the order a file manager shows them: "..", then drives and folders, then files, each group by
-    ///     name (case-insensitive). The scan delivers files in whatever order the disk gives them, which the thumbnail
-    ///     tiles would otherwise show as-is (the grid also sorts by clicking a header). Called when the scan is done.
+    ///     What clicking a column header does: sort by that column ascending, or flip the direction if the list already
+    ///     is sorted by it.
+    /// </summary>
+    public void SortBy(string key)
+    {
+        SortAscending = key != SortKey || !SortAscending;
+        SortKey = key;
+        SortRows();
+        SortChanged?.Invoke();
+    }
+
+    /// <summary>Sorts by a column in a given direction (the View, Sort by menu).</summary>
+    public void SortBy(string key,
+                       bool ascending)
+    {
+        SortKey = key;
+        SortAscending = ascending;
+        SortRows();
+        SortChanged?.Invoke();
+    }
+
+    /// <summary>The model attribute behind a sort key; null means the file name.</summary>
+    private static ElementAttribute? AttributeFor(string key)
+    {
+        return key switch
+        {
+            "Coordinates" => ElementAttribute.Coordinates,
+            "TakenDate" => ElementAttribute.TakenDate,
+            "City" => ElementAttribute.City,
+            "Country" => ElementAttribute.Country,
+            "Make" => ElementAttribute.Make,
+            "Model" => ElementAttribute.Model,
+            _ => null
+        };
+    }
+
+    /// <summary>
+    ///     Orders the rows by the current column with Core's <see cref="DirectoryElementComparer" /> (folders always on
+    ///     top) and swaps them in with one change notification, which keeps large folders quick. The selection is kept.
     /// </summary>
     private void SortRows()
     {
-        List<FileRowViewModel> sorted = Rows
-                                        .OrderBy(keySelector: row => row.Element.Type == DirectoryElement.ElementType.ParentDirectory ? 0 : row.IsFolder ? 1 : 2)
-                                        .ThenBy(keySelector: row => row.Name, comparer: StringComparer.OrdinalIgnoreCase)
-                                        .ToList();
-        for (int target = 0; target < sorted.Count; target++)
+        DirectoryElementComparer comparer = new(attribute: AttributeFor(key: SortKey), ascending: SortAscending);
+        List<FileRowViewModel> sorted = Rows.OrderBy(keySelector: row => row.Element, comparer: comparer).ToList();
+        Rows.ReplaceAll(items: sorted);
+        SelectionChangedFromCode?.Invoke(); // the grid dropped its selection with the reset: mirror ours back
+    }
+
+    // ---- Batching for big folders -------------------------------------------------------------------------------
+    // Core reports found files and finished metadata reads one at a time from worker threads. Posting each to the UI
+    // thread (and each refresh raising a dozen property changes) swamps it on a folder of thousands, so both are
+    // collected and applied in batches roughly every 100 ms.
+
+    private readonly object _batchLock = new();
+    private List<DirectoryElement> _newElements = [];
+    private HashSet<DirectoryElement> _refreshElements = [];
+    private bool _newRowsScheduled;
+    private bool _refreshScheduled;
+
+    /// <summary>Called from a worker thread for each file found: adds its row with the next batch.</summary>
+    private void QueueNewRow(DirectoryElement element)
+    {
+        lock (_batchLock)
         {
-            int current = Rows.IndexOf(item: sorted[target]);
-            if (current != target)
+            _newElements.Add(item: element);
+            if (_newRowsScheduled)
             {
-                Rows.Move(oldIndex: current, newIndex: target);
+                return;
             }
+
+            _newRowsScheduled = true;
+        }
+
+        _ = Task.Delay(millisecondsDelay: 100).ContinueWith(continuationAction: _ => UiThread.Post(action: FlushNewRows));
+    }
+
+    /// <summary>Adds the rows of every element found since the last batch (UI thread).</summary>
+    private void FlushNewRows()
+    {
+        List<DirectoryElement> batch;
+        lock (_batchLock)
+        {
+            batch = _newElements;
+            _newElements = [];
+            _newRowsScheduled = false;
+        }
+
+        if (batch.Count == 0)
+        {
+            return;
+        }
+
+        List<FileRowViewModel> added = [];
+        foreach (DirectoryElement element in batch)
+        {
+            FileRowViewModel row = new(element: element);
+            _rowsByElement[element] = row;
+            added.Add(item: row);
+            _thumbnails.Queue(element: element);
+        }
+
+        Rows.ReplaceAll(items: Rows.Concat(second: added));
+    }
+
+    /// <summary>Called from a worker thread when a file's metadata arrived: redraws its row with the next batch.</summary>
+    private void QueueRefresh(DirectoryElement element)
+    {
+        lock (_batchLock)
+        {
+            _refreshElements.Add(item: element);
+            if (_refreshScheduled)
+            {
+                return;
+            }
+
+            _refreshScheduled = true;
+        }
+
+        _ = Task.Delay(millisecondsDelay: 100).ContinueWith(continuationAction: _ => UiThread.Post(action: FlushRefreshes));
+    }
+
+    /// <summary>Redraws the rows of every element whose metadata arrived since the last batch (UI thread).</summary>
+    private void FlushRefreshes()
+    {
+        HashSet<DirectoryElement> batch;
+        lock (_batchLock)
+        {
+            batch = _refreshElements;
+            _refreshElements = [];
+            _refreshScheduled = false;
+        }
+
+        foreach (DirectoryElement element in batch)
+        {
+            RefreshRow(directoryElement: element);
         }
     }
 

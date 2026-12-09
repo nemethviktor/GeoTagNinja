@@ -51,6 +51,8 @@ public partial class MainWindow : Window
         InitializeComponent();
         DataContext = viewModel;
         BuildThemeMenu();
+        BuildSortMenu();
+        _viewModel.SortChanged += ShowSortInHeaders;
         _viewModel.ScrollToRequested += ScrollToFile;
         _viewModel.SelectionChangedFromCode += MirrorSelectionToGrid;
         ConnectMap();
@@ -223,6 +225,70 @@ public partial class MainWindow : Window
                                 RoutedEventArgs e)
     {
         _ = _viewModel.RefreshAsync();
+    }
+
+    /// <summary>The columns the list can be sorted by: caption and sort key (a row property name).</summary>
+    private static readonly (string Caption, string Key)[] SortColumns =
+    [
+        ("File name", MainViewModel.NameSortKey), ("Coordinates", "Coordinates"), ("Taken", "TakenDate"),
+        ("City", "City"), ("Country", "Country"), ("Make", "Make"), ("Model", "Model")
+    ];
+
+    /// <summary>
+    ///     Clicking a column header: sort through the view model (typed values, folders on top) instead of the grid's own
+    ///     text sort, which would put dates and numbers in the wrong order.
+    /// </summary>
+    private void OnGridSorting(object sender,
+                               DataGridColumnEventArgs e)
+    {
+        e.Handled = true;
+        string key = e.Column.SortMemberPath;
+        if (!string.IsNullOrEmpty(value: key))
+        {
+            _viewModel.SortBy(key: key);
+        }
+    }
+
+    /// <summary>Marks the sorted column's header with an arrow (the grid's own arrow is off, as we sort ourselves).</summary>
+    private void ShowSortInHeaders()
+    {
+        foreach (DataGridColumn column in FileGrid.Columns)
+        {
+            (string Caption, string Key) entry = SortColumns.FirstOrDefault(predicate: c => c.Key == column.SortMemberPath);
+            if (entry.Caption == null)
+            {
+                continue;
+            }
+
+            column.Header = column.SortMemberPath == _viewModel.SortKey
+                ? $"{entry.Caption} {(_viewModel.SortAscending ? "▲" : "▼")}"
+                : entry.Caption;
+        }
+
+        foreach (MenuItem item in SortMenu.Items.OfType<MenuItem>().Where(predicate: m => m.Tag is string))
+        {
+            item.IsChecked = (string)item.Tag == _viewModel.SortKey;
+        }
+    }
+
+    /// <summary>View, Sort by: pick a column (for the tile view, which has no headers) and the direction.</summary>
+    private void BuildSortMenu()
+    {
+        foreach ((string caption, string key) in SortColumns)
+        {
+            MenuItem item = new() { Header = caption, Tag = key, ToggleType = MenuItemToggleType.Radio, GroupName = "SortKey" };
+            item.Click += (_, _) => _viewModel.SortBy(key: key, ascending: _viewModel.SortAscending);
+            SortMenu.Items.Add(item);
+        }
+
+        SortMenu.Items.Add(new Separator());
+        MenuItem ascending = new() { Header = "_Ascending" };
+        ascending.Click += (_, _) => _viewModel.SortBy(key: _viewModel.SortKey, ascending: true);
+        MenuItem descending = new() { Header = "_Descending" };
+        descending.Click += (_, _) => _viewModel.SortBy(key: _viewModel.SortKey, ascending: false);
+        SortMenu.Items.Add(ascending);
+        SortMenu.Items.Add(descending);
+        ShowSortInHeaders();
     }
 
     private void OnSaveSelectedClick(object sender,
