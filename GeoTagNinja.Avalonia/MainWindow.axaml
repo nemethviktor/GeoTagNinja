@@ -14,9 +14,15 @@
     <!-- Thumbnail tiles: a transparent tile that takes the accent colour when selected. -->
     <Style Selector="Border.tile">
       <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="Border.tile:pointerover">
+      <Setter Property="Background" Value="{DynamicResource Brush.Hover}" />
     </Style>
     <Style Selector="Border.tile.selected">
-      <Setter Property="Background" Value="{DynamicResource Brush.Accent}" />
+      <Setter Property="Background" Value="{DynamicResource Brush.SelectedSubtle}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Brush.Accent}" />
     </Style>
   </Window.Styles>
   <DockPanel>
@@ -118,11 +124,11 @@
             </ItemsRepeater.Layout>
             <ItemsRepeater.ItemTemplate>
               <DataTemplate x:DataType="vm:FileRowViewModel">
-                <Border Classes="tile" Classes.selected="{Binding IsSelected}" CornerRadius="4" Padding="6"
+                <Border Classes="tile" Classes.selected="{Binding IsSelected}" CornerRadius="8" Padding="6"
                         PointerPressed="OnTilePointerPressed" DoubleTapped="OnTileDoubleTapped">
                   <StackPanel Spacing="4">
                     <Panel Height="128">
-                      <Image Source="{Binding Thumbnail}" Stretch="Uniform" />
+                      <Border CornerRadius="4" ClipToBounds="True"><Image Source="{Binding Thumbnail}" Stretch="Uniform" /></Border>
                       <!-- Folders and files whose thumbnail isn't ready yet show their kind as text. -->
                       <TextBlock Text="{Binding Kind}" IsVisible="{Binding Thumbnail, Converter={x:Static ObjectConverters.IsNull}}"
                                  HorizontalAlignment="Center" VerticalAlignment="Center"

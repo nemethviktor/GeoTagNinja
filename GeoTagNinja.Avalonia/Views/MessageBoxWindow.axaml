@@ -3,7 +3,7 @@
         x:Class="GeoTagNinja.Avalonia.Views.MessageBoxWindow"
         SizeToContent="WidthAndHeight" MinWidth="320" MaxWidth="640"
         WindowStartupLocation="CenterOwner" CanResize="False" ShowInTaskbar="False"
-        Background="{DynamicResource Brush.Surface}">
+        TransparencyLevelHint="Mica,AcrylicBlur,None" Background="Transparent">
   <!-- A plain message box: text above a right-aligned row of buttons, which MessageBoxWindow fills in. -->
   <StackPanel Margin="20" Spacing="20">
     <TextBlock x:Name="MessageText" TextWrapping="Wrap" Foreground="{DynamicResource Brush.Text}" />

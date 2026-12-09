@@ -2,7 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="GeoTagNinja.Avalonia.Views.PleaseWaitWindow"
         SizeToContent="Height" Width="460" CanResize="False" ShowInTaskbar="False"
-        WindowStartupLocation="CenterOwner" Background="{DynamicResource Brush.Surface}">
+        WindowStartupLocation="CenterOwner" TransparencyLevelHint="Mica,AcrylicBlur,None" Background="Transparent">
   <!-- The "folder is loading" box: what is happening, the file being scanned, and a Cancel button. Shown modally
        over the main window while the folder is scanned (the counterpart of WinForms' FrmPleaseWaitBox). -->
   <StackPanel Margin="20" Spacing="12">

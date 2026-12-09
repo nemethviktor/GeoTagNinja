@@ -4,11 +4,13 @@
         x:Class="GeoTagNinja.Avalonia.Views.EditFileDataWindow"
         x:DataType="vm:EditFileViewModel"
         Width="900" Height="640" MinWidth="640" MinHeight="420"
-        WindowStartupLocation="CenterOwner" Background="{DynamicResource Brush.Surface}">
+        WindowStartupLocation="CenterOwner" TransparencyLevelHint="Mica,AcrylicBlur,None" Background="Transparent">
   <Window.Styles>
     <!-- A changed (not yet written) value is bold; a value that is not accepted has a red border. -->
     <Style Selector="TextBox.edited"><Setter Property="FontWeight" Value="Bold" /></Style>
     <Style Selector="TextBox.invalid"><Setter Property="BorderBrush" Value="IndianRed" /><Setter Property="BorderThickness" Value="2" /></Style>
+    <!-- The theme's tab headers default to 28 px, which is far too big for a dialog. -->
+    <Style Selector="TabItem"><Setter Property="FontSize" Value="15" /><Setter Property="MinHeight" Value="32" /></Style>
   </Window.Styles>
   <!-- Left: the files being edited (only when there are several). Right: the tabs. Bottom: the buttons. -->
   <DockPanel Margin="12">

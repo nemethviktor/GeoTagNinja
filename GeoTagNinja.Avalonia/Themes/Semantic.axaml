@@ -10,6 +10,8 @@
       <SolidColorBrush x:Key="Brush.TextDisabled">#8A8A8A</SolidColorBrush>
       <SolidColorBrush x:Key="Brush.Border">#D0D0D0</SolidColorBrush>
       <SolidColorBrush x:Key="Brush.Accent">#0F6CBD</SolidColorBrush>
+      <SolidColorBrush x:Key="Brush.Hover">#0F000000</SolidColorBrush>
+      <SolidColorBrush x:Key="Brush.SelectedSubtle">#330F6CBD</SolidColorBrush>
     </ResourceDictionary>
     <ResourceDictionary x:Key="Dark">
       <SolidColorBrush x:Key="Brush.Surface">#202020</SolidColorBrush>
@@ -18,6 +20,8 @@
       <SolidColorBrush x:Key="Brush.TextDisabled">#8F8F8F</SolidColorBrush>
       <SolidColorBrush x:Key="Brush.Border">#4A4A4A</SolidColorBrush>
       <SolidColorBrush x:Key="Brush.Accent">#4CA3EB</SolidColorBrush>
+      <SolidColorBrush x:Key="Brush.Hover">#14FFFFFF</SolidColorBrush>
+      <SolidColorBrush x:Key="Brush.SelectedSubtle">#444CA3EB</SolidColorBrush>
     </ResourceDictionary>
   </ResourceDictionary.ThemeDictionaries>
 </ResourceDictionary>
