@@ -2163,4 +2163,10 @@ ArcGIS змінили процес реєстрації з червня 2024 р�
   <data name="lbl_ClickMapToPick" xml:space="preserve">
     <value>Клацніть карту, щоб вибрати положення</value>
   </data>
+  <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
+    <value>Видалити обране '{0}'?</value>
+  </data>
+  <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
+    <value>У {0} записів не було назви або придатної позиції, їх пропущено.</value>
+  </data>
 </root>

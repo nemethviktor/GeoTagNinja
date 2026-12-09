@@ -2163,4 +2163,10 @@
   <data name="lbl_ClickMapToPick" xml:space="preserve">
     <value>انقر على الخريطة لتحديد موقع</value>
   </data>
+  <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
+    <value>هل تريد حذف المفضلة '{0}'؟</value>
+  </data>
+  <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
+    <value>تم تخطي {0} من المدخلات لأنها لا تحتوي على اسم أو لا تحتوي على موقع صالح.</value>
+  </data>
 </root>

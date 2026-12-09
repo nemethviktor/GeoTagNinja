@@ -2163,4 +2163,10 @@ ArcGIS జూన్ 2024 నుండి వారి నమోదు ప్ర�
   <data name="lbl_ClickMapToPick" xml:space="preserve">
     <value>స్థానాన్ని ఎంచుకోవడానికి మ్యాప్‌పై క్లిక్ చేయండి</value>
   </data>
+  <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
+    <value>ఇష్టమైన '{0}' ని తొలగించాలా?</value>
+  </data>
+  <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
+    <value>{0} ఎంట్రీలకు పేరు లేదా ఉపయోగపడే స్థానం లేదు; వాటిని దాటవేశారు.</value>
+  </data>
 </root>

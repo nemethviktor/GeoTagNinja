@@ -2164,4 +2164,10 @@ Mehr Hintergrund: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagN
   <data name="lbl_ClickMapToPick" xml:space="preserve">
     <value>Klicken Sie auf die Karte, um eine Position auszuwählen</value>
   </data>
+  <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
+    <value>Den Favoriten '{0}' löschen?</value>
+  </data>
+  <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
+    <value>{0} Einträge hatten keinen Namen oder keine verwendbare Position und wurden übersprungen.</value>
+  </data>
 </root>

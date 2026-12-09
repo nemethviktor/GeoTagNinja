@@ -2163,4 +2163,10 @@ ArcGIS ਨੇ ਜੂਨ 2024 ਤੋਂ ਆਪਣੀ ਰਜਿਸਟ੍ਰੇਸ�
   <data name="lbl_ClickMapToPick" xml:space="preserve">
     <value>ਸਥਾਨ ਚੁਣਨ ਲਈ ਨਕਸ਼ੇ 'ਤੇ ਕਲਿੱਕ ਕਰੋ</value>
   </data>
+  <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
+    <value>ਕੀ ਪਸੰਦੀਦਾ '{0}' ਨੂੰ ਮਿਟਾਉਣਾ ਹੈ?</value>
+  </data>
+  <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
+    <value>{0} ਐਂਟਰੀਆਂ ਵਿੱਚ ਕੋਈ ਨਾਮ ਨਹੀਂ ਸੀ ਜਾਂ ਵਰਤੋਂ ਯੋਗ ਸਥਾਨ ਨਹੀਂ ਸੀ, ਇਸ ਲਈ ਛੱਡ ਦਿੱਤੀਆਂ ਗਈਆਂ।</value>
+  </data>
 </root>

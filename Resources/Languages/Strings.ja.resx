@@ -2163,4 +2163,10 @@ ArcGIS は 2024 年 6 月に登録手続きを変更しました。[こちら](h
   <data name="lbl_ClickMapToPick" xml:space="preserve">
     <value>地図をクリックして位置を選択</value>
   </data>
+  <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
+    <value>お気に入り '{0}' を削除しますか?</value>
+  </data>
+  <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
+    <value>{0} 件は名前がないか使用可能な位置情報がないため、スキップされました。</value>
+  </data>
 </root>

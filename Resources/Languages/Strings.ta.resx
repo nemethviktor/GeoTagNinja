@@ -2222,4 +2222,10 @@
   <data name="lbl_ClickMapToPick" xml:space="preserve">
     <value>வரைபடத்தில் கிளிக் செய்து இடத்தைத் தேர்ந்தெடுக்கவும்</value>
   </data>
+  <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
+    <value>பிடித்தது '{0}' ஐ நீக்க வேண்டுமா?</value>
+  </data>
+  <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
+    <value>{0} உள்ளீடுகளுக்கு பெயர் இல்லை அல்லது பயன்படுத்தக்கூடிய இடம் இல்லை; அவை தவிர்க்கப்பட்டன.</value>
+  </data>
 </root>

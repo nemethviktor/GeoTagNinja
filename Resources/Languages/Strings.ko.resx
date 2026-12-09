@@ -2163,4 +2163,10 @@ ArcGIS는 2024년 6월부터 등록 절차를 변경했습니다. [여기](https
   <data name="lbl_ClickMapToPick" xml:space="preserve">
     <value>지도를 클릭하여 위치를 선택하세요</value>
   </data>
+  <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
+    <value>즐겨찾기 '{0}'을(를) 삭제하시겠습니까?</value>
+  </data>
+  <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
+    <value>{0}개 항목은 이름이 없거나 사용할 수 있는 위치가 없어 건너뛰었습니다.</value>
+  </data>
 </root>

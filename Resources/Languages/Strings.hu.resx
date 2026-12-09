@@ -2163,4 +2163,10 @@ További háttér: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTag
   <data name="lbl_ClickMapToPick" xml:space="preserve">
     <value>Kattintson a térképre a helyzet kiválasztásához</value>
   </data>
+  <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
+    <value>Törli a(z) '{0}' kedvencet?</value>
+  </data>
+  <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
+    <value>{0} bejegyzésnek nem volt neve, vagy nem volt használható helyzete, ezeket kihagytuk.</value>
+  </data>
 </root>

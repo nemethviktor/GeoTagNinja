@@ -2163,4 +2163,10 @@ ArcGIS 自 2024 年 6 月起更改了注册流程。请在[此处](https://locat
   <data name="lbl_ClickMapToPick" xml:space="preserve">
     <value>点击地图以选择位置</value>
   </data>
+  <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
+    <value>确定删除收藏 '{0}' 吗？</value>
+  </data>
+  <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
+    <value>{0} 个条目没有名称或没有可用的位置，已跳过。</value>
+  </data>
 </root>

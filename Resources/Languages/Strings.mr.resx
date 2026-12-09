@@ -2163,4 +2163,10 @@ ArcGIS ने जून 2024 पासून त्यांची नोंद�
   <data name="lbl_ClickMapToPick" xml:space="preserve">
     <value>नकाशावर क्लिक करून स्थान निवडा</value>
   </data>
+  <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
+    <value>आवडते '{0}' हटवायचे का?</value>
+  </data>
+  <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
+    <value>{0} नोंदींना नाव नव्हते किंवा वापरता येण्याजोगी स्थिती नव्हती, म्हणून त्या वगळल्या.</value>
+  </data>
 </root>

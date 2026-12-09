@@ -2163,4 +2163,10 @@ Thông tin thêm: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagN
   <data name="lbl_ClickMapToPick" xml:space="preserve">
     <value>Nhấp vào bản đồ để chọn vị trí</value>
   </data>
+  <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
+    <value>Xóa mục yêu thích '{0}'?</value>
+  </data>
+  <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
+    <value>{0} mục không có tên hoặc không có vị trí hợp lệ và đã bị bỏ qua.</value>
+  </data>
 </root>

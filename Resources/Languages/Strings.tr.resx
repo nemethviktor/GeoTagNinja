@@ -2163,4 +2163,10 @@ Daha fazla bilgi: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagN
   <data name="lbl_ClickMapToPick" xml:space="preserve">
     <value>Konum seçmek için haritaya tıklayın</value>
   </data>
+  <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
+    <value>'{0}' favorisi silinsin mi?</value>
+  </data>
+  <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
+    <value>{0} girişte ad yoktu veya kullanılabilir konum yoktu; bunlar atlandı.</value>
+  </data>
 </root>

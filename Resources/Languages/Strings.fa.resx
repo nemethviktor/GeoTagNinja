@@ -2163,4 +2163,10 @@ ArcGIS از ژوئن ۲۰۲۴ روند ثبت‌نام خود را تغییر د
   <data name="lbl_ClickMapToPick" xml:space="preserve">
     <value>برای انتخاب موقعیت، روی نقشه کلیک کنید</value>
   </data>
+  <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
+    <value>آیا علاقه‌مندی '{0}' حذف شود؟</value>
+  </data>
+  <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
+    <value>{0} مورد نام یا موقعیت قابل استفاده نداشت و نادیده گرفته شد.</value>
+  </data>
 </root>

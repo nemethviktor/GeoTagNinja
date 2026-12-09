@@ -2163,4 +2163,10 @@
   <data name="lbl_ClickMapToPick" xml:space="preserve">
     <value>Щёлкните карту, чтобы выбрать положение</value>
   </data>
+  <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
+    <value>Удалить избранное '{0}'?</value>
+  </data>
+  <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
+    <value>У {0} записей не было имени или пригодной позиции, они пропущены.</value>
+  </data>
 </root>

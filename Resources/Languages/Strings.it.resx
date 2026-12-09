@@ -2163,4 +2163,10 @@ Altre informazioni: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTa
   <data name="lbl_ClickMapToPick" xml:space="preserve">
     <value>Fai clic sulla mappa per scegliere una posizione</value>
   </data>
+  <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
+    <value>Eliminare il preferito '{0}'?</value>
+  </data>
+  <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
+    <value>{0} voci non avevano un nome o una posizione utilizzabile e sono state saltate.</value>
+  </data>
 </root>

@@ -2163,4 +2163,10 @@ ArcGIS ২০২৪ সালের জুন থেকে তাদের ন�
   <data name="lbl_ClickMapToPick" xml:space="preserve">
     <value>মানচিত্রে ক্লিক করে একটি অবস্থান বেছে নিন</value>
   </data>
+  <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
+    <value>ফেভারিট '{0}' মুছে ফেলতে চান?</value>
+  </data>
+  <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
+    <value>{0} টি এন্ট্রির নাম ছিল না বা ব্যবহারযোগ্য অবস্থান ছিল না, তাই সেগুলো বাদ দেওয়া হয়েছে।</value>
+  </data>
 </root>

@@ -2163,4 +2163,10 @@ ArcGIS ने जून 2024 से अपनी पंजीकरण प्र
   <data name="lbl_ClickMapToPick" xml:space="preserve">
     <value>मानचित्र पर क्लिक करके स्थान चुनें</value>
   </data>
+  <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
+    <value>पसंदीदा '{0}' हटाएँ?</value>
+  </data>
+  <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
+    <value>{0} प्रविष्टियों में नाम नहीं था या उपयोग योग्य स्थिति नहीं थी, इसलिए उन्हें छोड़ दिया गया।</value>
+  </data>
 </root>

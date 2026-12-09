@@ -2163,4 +2163,10 @@ Maelezo zaidi: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinj
   <data name="lbl_ClickMapToPick" xml:space="preserve">
     <value>Bofya ramani ili kuchagua nafasi</value>
   </data>
+  <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
+    <value>Je, unataka kufuta kipendwa '{0}'?</value>
+  </data>
+  <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
+    <value>Maingizo {0} hayakuwa na jina au nafasi inayotumika, kwa hiyo yameruka.</value>
+  </data>
 </root>

@@ -2222,4 +2222,10 @@ Pour en savoir plus : [GeoTagNinja issue 38](https://github.com/nemethviktor/Geo
   <data name="lbl_ClickMapToPick" xml:space="preserve">
     <value>Cliquez sur la carte pour choisir une position</value>
   </data>
+  <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
+    <value>Supprimer le favori '{0}' ?</value>
+  </data>
+  <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
+    <value>{0} entrées n'avaient pas de nom ou de position utilisable et ont été ignorées.</value>
+  </data>
 </root>

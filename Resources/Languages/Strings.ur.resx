@@ -2163,4 +2163,10 @@ ArcGIS نے جون 2024 سے اپنا رجسٹریشن کا عمل تبدیل ک
   <data name="lbl_ClickMapToPick" xml:space="preserve">
     <value>مقام منتخب کرنے کے لیے نقشے پر کلک کریں</value>
   </data>
+  <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
+    <value>کیا پسندیدہ '{0}' حذف کریں؟</value>
+  </data>
+  <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
+    <value>{0} اندراجات میں نام یا قابل استعمال مقام نہیں تھا، اس لیے انہیں چھوڑ دیا گیا۔</value>
+  </data>
 </root>

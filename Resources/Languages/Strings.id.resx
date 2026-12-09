@@ -2163,4 +2163,10 @@ Latar belakang lainnya: [GeoTagNinja issue 38](https://github.com/nemethviktor/G
   <data name="lbl_ClickMapToPick" xml:space="preserve">
     <value>Klik peta untuk memilih posisi</value>
   </data>
+  <data name="mbx_FrmManageFavourites_QuestionDelete" xml:space="preserve">
+    <value>Hapus favorit '{0}'?</value>
+  </data>
+  <data name="mbx_FrmMainApp_InfoImportGeoSetterFavouritesSkipped" xml:space="preserve">
+    <value>{0} entri tidak memiliki nama atau posisi yang dapat digunakan dan dilewati.</value>
+  </data>
 </root>
