@@ -41,6 +41,15 @@ public sealed partial class MainViewModel : ObservableObject
     /// <summary>Row lookup by model element, so a metadata or thumbnail update finds its row without scanning the list.</summary>
     private readonly Dictionary<DirectoryElement, FileRowViewModel> _rowsByElement = [];
 
+    /// <summary>Every row of the open folder, in scan order; <see cref="Rows" /> holds the ones that pass the filters.</summary>
+    private readonly List<FileRowViewModel> _allRows = [];
+
+    /// <summary>The right-click Filter's filters, one per column at most; all must match.</summary>
+    private List<ColumnFilter> _filters = [];
+
+    /// <summary>The folder the list was opened with in flat mode (files show their path relative to it); null when not flat.</summary>
+    private string _flatRoot;
+
     private readonly ThumbnailService _thumbnails = new();
 
     /// <summary>The folder shown in the address bar (always with a trailing backslash once a folder is open).</summary>
@@ -150,7 +159,12 @@ public sealed partial class MainViewModel : ObservableObject
     ///     thumbnails are made alongside.
     /// </summary>
     /// <param name="folder">The folder to open. A path that doesn't exist is ignored with a status message.</param>
-    public async Task OpenFolderAsync(string folder)
+    /// <param name="askFlatMode">
+    ///     True (navigating, refreshing) asks first, while flat mode is on, whether to turn it off, as WinForms does; the
+    ///     File menu's Flat Mode item passes false because the user has just chosen.
+    /// </param>
+    public async Task OpenFolderAsync(string folder,
+                                      bool askFlatMode = true)
     {
         if (string.IsNullOrWhiteSpace(value: folder))
         {
@@ -163,10 +177,19 @@ public sealed partial class MainViewModel : ObservableObject
             return;
         }
 
+        bool turnFlatModeOff = askFlatMode && FlatMode &&
+                               UiServices.ShowMessageBoxWithResult(message: Message(key: "mbx_FrmMainApp_QuestionDisableFlatMode", fallback: "Flat mode is on. Do you want to turn it off?"),
+                                   icon: UiMessageIcon.Question, buttons: UiMessageButtons.YesNo) == UiDialogResult.Yes;
+
         // Edits that were never written: ask first (save, discard or stay), as the WinForms app does.
         if (!await CanLeaveFolderAsync(appClosing: false))
         {
             return;
+        }
+
+        if (turnFlatModeOff)
+        {
+            FlatMode = false;
         }
 
         // Leaving the previous folder: stop its work so it can't add rows to this one.
@@ -182,7 +205,10 @@ public sealed partial class MainViewModel : ObservableObject
         }
 
         Rows.Clear();
+        _allRows.Clear();
         _rowsByElement.Clear();
+        _filters = []; // a filter belongs to the folder it was set in
+        _flatRoot = FlatMode ? FolderPath : null;
         lock (_batchLock)
         {
             _newElements = []; // batches of the previous folder must not land in this one
@@ -209,7 +235,7 @@ public sealed partial class MainViewModel : ObservableObject
                     folderOrCollectionFileName: FolderPath,
                     updateProgressHandler: text => UiThread.Post(action: () => StatusText = text),
                     collectionModeEnabled: false,
-                    processSubFolders: false,
+                    processSubFolders: FlatMode,
                     cts: scanCts,
                     onElementFound: element =>
                     {
@@ -234,7 +260,7 @@ public sealed partial class MainViewModel : ObservableObject
             await UiThread.FlushAsync();
             FlushNewRows();
             SortRows();
-            StatusText = $"{CountFiles()} files - reading metadata ...";
+            StatusText = $"{CountFiles(all: true)} files - reading metadata ...";
 
             // 2. ExifTool read, one file at a time off the UI thread; each finished file refreshes its row.
             await HelperVariables.DirectoryElements.StartBackgroundMetadataRead(
@@ -258,7 +284,7 @@ public sealed partial class MainViewModel : ObservableObject
                     SortRows();
                 }
 
-                StatusText = $"{CountFiles()} files";
+                StatusText = FilesStatus();
             }
         }
         catch (OperationCanceledException)
@@ -839,8 +865,7 @@ public sealed partial class MainViewModel : ObservableObject
     /// </summary>
     private void SortRows()
     {
-        DirectoryElementComparer comparer = new(attribute: AttributeFor(key: SortKey), ascending: SortAscending);
-        List<FileRowViewModel> sorted = Rows.OrderBy(keySelector: row => row.Element, comparer: comparer).ToList();
+        List<FileRowViewModel> sorted = Sorted(rows: Rows);
         Rows.ReplaceAll(items: sorted);
         SelectionChangedFromCode?.Invoke(); // the grid dropped its selection with the reset: mirror ours back
     }
@@ -892,13 +917,14 @@ public sealed partial class MainViewModel : ObservableObject
         List<FileRowViewModel> added = [];
         foreach (DirectoryElement element in batch)
         {
-            FileRowViewModel row = new(element: element);
+            FileRowViewModel row = new(element: element, flatRoot: _flatRoot);
             _rowsByElement[element] = row;
+            _allRows.Add(item: row);
             added.Add(item: row);
             _thumbnails.Queue(element: element);
         }
 
-        Rows.ReplaceAll(items: Rows.Concat(second: added).ToList()); // materialised: ReplaceAll clears Rows first
+        Rows.ReplaceAll(items: Rows.Concat(second: FilterRows(rows: added)).ToList()); // materialised: ReplaceAll clears Rows first
     }
 
     /// <summary>Called from a worker thread when a file's metadata arrived: redraws its row with the next batch.</summary>
@@ -935,10 +961,178 @@ public sealed partial class MainViewModel : ObservableObject
         }
     }
 
-    /// <summary>How many real files (not folders) are listed.</summary>
-    private int CountFiles()
+    /// <summary>How many real files (not folders) are listed (all: ignoring the filters).</summary>
+    private int CountFiles(bool all = false)
     {
-        return Rows.Count(predicate: row => !row.IsFolder);
+        return (all ? (IEnumerable<FileRowViewModel>)_allRows : Rows).Count(predicate: row => !row.IsFolder);
+    }
+
+    /// <summary>The status line for a loaded folder: the file count, and "N of M files - filtered" while a filter is on.</summary>
+    private string FilesStatus()
+    {
+        return _filters.Count == 0 ? $"{CountFiles()} files" : $"{CountFiles()} of {CountFiles(all: true)} files - filtered";
+    }
+
+    /// <summary>The rows in the current sort (Core's comparer: folders on top; the name column sorts by the name shown).</summary>
+    private List<FileRowViewModel> Sorted(IEnumerable<FileRowViewModel> rows)
+    {
+        DirectoryElementComparer comparer = new(attribute: AttributeFor(key: SortKey), ascending: SortAscending,
+            nameOf: element => _rowsByElement.TryGetValue(key: element, value: out FileRowViewModel row) ? row.Name : element.DisplayName);
+        return rows.OrderBy(keySelector: row => row.Element, comparer: comparer).ToList();
+    }
+
+    /// <summary>The rows that pass the active filters (all of them when there is none).</summary>
+    private List<FileRowViewModel> FilterRows(IEnumerable<FileRowViewModel> rows)
+    {
+        if (_filters.Count == 0)
+        {
+            return rows.ToList();
+        }
+
+        HashSet<DirectoryElement> passing = [.. FileListFilter.Apply(elements: rows.Select(selector: row => row.Element), filters: _filters, nameOf: NameShown)];
+        return rows.Where(predicate: row => passing.Contains(item: row.Element)).ToList();
+    }
+
+    private string NameShown(DirectoryElement element)
+    {
+        return _rowsByElement.TryGetValue(key: element, value: out FileRowViewModel row) ? row.Name : element.DisplayName;
+    }
+
+    /// <summary>Flat mode: the list shows the files of all sub-folders too (the File menu's Flat Mode). Not saved between runs.</summary>
+    public bool FlatMode
+    {
+        get => HelperVariables.FlatMode;
+        set
+        {
+            if (HelperVariables.FlatMode != value)
+            {
+                HelperVariables.FlatMode = value;
+                OnPropertyChanged();
+            }
+        }
+    }
+
+    /// <summary>The filters now narrowing the list (see <see cref="ApplyFilter" />).</summary>
+    internal IReadOnlyList<ColumnFilter> ActiveFilters => _filters;
+
+    /// <summary>The text a column shows for a row, for the filter menu's "Is ..." item.</summary>
+    internal string CellText(FileRowViewModel row,
+                             string key)
+    {
+        return FileListFilter.TextOf(element: row.Element, key: key, nameOf: NameShown);
+    }
+
+    /// <summary>
+    ///     Narrows the list by a column filter (replacing the one that column had); the other columns' filters stay.
+    ///     Refused while the folder is still being read, as in WinForms, because the values aren't all there yet.
+    /// </summary>
+    internal bool ApplyFilter(ColumnFilter filter)
+    {
+        if (!CanFilter())
+        {
+            return false;
+        }
+
+        _filters = FileListFilter.With(current: _filters, added: filter);
+        RebuildRows();
+        return true;
+    }
+
+    /// <summary>Removes every filter (Filter, Clear All).</summary>
+    public bool ClearFilters()
+    {
+        if (_filters.Count == 0)
+        {
+            return true;
+        }
+
+        if (!CanFilter())
+        {
+            return false;
+        }
+
+        _filters = [];
+        RebuildRows();
+        return true;
+    }
+
+    private bool CanFilter()
+    {
+        if (IsScanning || HelperVariables.DirectoryElements.IsHydrating)
+        {
+            UiServices.ShowMessageBox(message: Message(key: "mbx_FrmMainApp_WarningDataParseStillInProgress", fallback: "Please wait until the data has been read."), icon: UiMessageIcon.Warning);
+            return false;
+        }
+
+        return true;
+    }
+
+    /// <summary>Shows the rows that pass the filters, sorted; rows that stay keep their selection.</summary>
+    private void RebuildRows()
+    {
+        List<FileRowViewModel> shown = Sorted(rows: FilterRows(rows: _allRows));
+        Rows.ReplaceAll(items: shown);
+        HashSet<FileRowViewModel> visible = [.. shown];
+        SetSelection(rows: SelectedRows.Where(predicate: visible.Contains).ToList());
+        SelectionChangedFromCode?.Invoke();
+        StatusText = FilesStatus();
+    }
+
+    /// <summary>Select all: every file (folders stay as they are not editable).</summary>
+    public void SelectAllFiles()
+    {
+        SetSelectionFromCode(rows: Rows.Where(predicate: row => !row.IsFolder).ToList());
+    }
+
+    /// <summary>Select none: clears the selection, folders included (WinForms left selected folders selected).</summary>
+    public void SelectNoFiles()
+    {
+        SetSelectionFromCode(rows: []);
+    }
+
+    /// <summary>Invert selection: the files that were not selected become selected, and the others not.</summary>
+    public void InvertSelection()
+    {
+        HashSet<FileRowViewModel> selected = [.. SelectedRows];
+        SetSelectionFromCode(rows: Rows.Where(predicate: row => !row.IsFolder && !selected.Contains(item: row)).ToList());
+    }
+
+    /// <summary>"Remove cached data": forgets the web lookups and checksums of the selected files and says whether anything was removed.</summary>
+    public void RemoveCachedData()
+    {
+        bool removed = CachedDataRemover.Remove(files: GetSelectedElements());
+        UiServices.ShowMessageBox(
+            message: removed
+                ? Message(key: "mbx_FrmMainApp_InfoCachedDataRemoved", fallback: "Cached data has been removed.")
+                : Message(key: "mbx_FrmMainApp_InfoCachedDataNotRemoved", fallback: "No cached data was found to remove."),
+            icon: UiMessageIcon.Information);
+    }
+
+    /// <summary>
+    ///     The web address for "Open coordinates in ..." for the one selected file, or null (after saying why) when not
+    ///     exactly one file is selected or it has no coordinates (WinForms opened an empty address in that case).
+    /// </summary>
+    internal string BuildCoordinateLink(CoordinateLink link)
+    {
+        List<DirectoryElement> files = GetSelectedElements().Where(predicate: element => element.Type == DirectoryElement.ElementType.File).ToList();
+        if (files.Count != 1)
+        {
+            UiServices.ShowMessageBox(message: Message(key: "mbx_FrmMainApp_WarningTooManyFilesSelected", fallback: "This will only work if you have one and only one file selected."), icon: UiMessageIcon.Warning);
+            return null;
+        }
+
+        string Newest(ElementAttribute attribute) => files[0].GetAttributeValueAsString(
+            attribute: attribute, version: files[0].GetMaxAttributeVersion(attribute: attribute), notFoundValue: string.Empty, context: ValueFormatContext.RoundTrip);
+
+        string latitude = Newest(attribute: ElementAttribute.GPSLatitude);
+        string longitude = Newest(attribute: ElementAttribute.GPSLongitude);
+        if (latitude.Length == 0 || longitude.Length == 0)
+        {
+            UiServices.ShowMessageBox(message: Message(key: "mbx_FrmManageFavourites_WarningNoCoordinates", fallback: "There are no coordinates to use."), icon: UiMessageIcon.Warning);
+            return null;
+        }
+
+        return CoordinateLinks.Build(link: link, latitude: latitude, longitude: longitude);
     }
 }
 

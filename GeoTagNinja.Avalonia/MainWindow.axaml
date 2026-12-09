@@ -43,9 +43,10 @@
   </Window.Styles>
   <DockPanel>
     <Menu DockPanel.Dock="Top">
-      <MenuItem Header="_File">
+      <MenuItem Header="_File" SubmenuOpened="OnFileMenuOpened">
         <MenuItem Header="_Open folder..." InputGesture="Ctrl+O" Click="OnOpenFolderClick" />
         <MenuItem Header="_Refresh" InputGesture="F5" Click="OnRefreshClick" />
+        <MenuItem x:Name="FlatModeMenuItem" Header="Flat Mode (parse Subfolders)" ToggleType="CheckBox" Click="OnFlatModeClick" />
         <Separator />
         <MenuItem Header="_Edit file data..." InputGesture="Ctrl+Enter" Click="OnEditFileDataClick" />
         <MenuItem Header="Save _all" InputGesture="Ctrl+S" Click="OnSaveAllClick" />
@@ -187,7 +188,7 @@
                                  HorizontalAlignment="Center" VerticalAlignment="Center"
                                  Foreground="{DynamicResource Brush.TextDisabled}" />
                     </Panel>
-                    <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" HorizontalAlignment="Center"
+                    <TextBlock Text="{Binding Name}" ToolTip.Tip="{Binding FullPath}" TextTrimming="CharacterEllipsis" HorizontalAlignment="Center"
                                Foreground="{DynamicResource Brush.Text}" />
                   </StackPanel>
                 </Border>

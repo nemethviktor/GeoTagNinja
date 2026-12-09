@@ -111,7 +111,7 @@ public sealed partial class EditFileViewModel : ObservableObject
     {
         _main = main;
         _session = new EditSession(files: files);
-        FileNames = files.Select(selector: file => file.ItemNameWithoutPath).ToList();
+        FileNames = files.Select(selector: file => HelperVariables.FlatMode ? file.FileNameWithPath : file.ItemNameWithoutPath).ToList(); // flat mode: equal names in different folders must be told apart
 
         List<EditTabViewModel> tabs = [];
         foreach (EditTabDefinition tab in EditFormLayout.Tabs)

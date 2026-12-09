@@ -18,17 +18,30 @@ public sealed class FileRowViewModel : ObservableObject
     private Bitmap _thumbnail;
     private bool _isSelected;
 
+    private readonly string _flatRoot;
+
     /// <param name="element">The model element this row shows.</param>
-    public FileRowViewModel(DirectoryElement element)
+    /// <param name="flatRoot">In flat mode the folder that was opened: files then show their path relative to it.</param>
+    public FileRowViewModel(DirectoryElement element,
+                            string flatRoot = null)
     {
         Element = element;
+        _flatRoot = flatRoot;
     }
 
     /// <summary>The model element behind the row.</summary>
     public DirectoryElement Element { get; }
 
-    /// <summary>The name shown in the first column: file or folder name, ".." or the drive.</summary>
-    public string Name => Element.DisplayName;
+    /// <summary>
+    ///     The name shown in the first column: file or folder name, ".." or the drive. In flat mode a file shows its path
+    ///     relative to the opened folder (WinForms showed the bare name, so equal names from different folders looked alike).
+    /// </summary>
+    public string Name => _flatRoot != null && Element.Type == DirectoryElement.ElementType.File
+        ? System.IO.Path.GetRelativePath(relativeTo: _flatRoot, path: Element.FileNameWithPath)
+        : Element.DisplayName;
+
+    /// <summary>The tooltip of the name: the full path of a file (null for folders and drives, which show no tooltip).</summary>
+    public string FullPath => Element.Type == DirectoryElement.ElementType.File ? Element.FileNameWithPath : null;
 
     /// <summary>The shell icon of the file type (or folder, drive) shown beside the name in the details grid.</summary>
     public Bitmap Icon => ShellIcons.For(element: Element);

@@ -22,13 +22,13 @@ Press `F1` at any time to open this Help. In `Edit File(s)`, `Manage Favourites`
 
 ## The main window {#main-window}
 
-- **Folder box and file list**: the current folder's files. `Enter` opens a folder, `Backspace` goes up one. Columns can be chosen from the list's right-click menu and filtered from the column headers.
+- **Folder box and file list**: the current folder's files. `Enter` opens a folder, `Backspace` goes up one. Columns can be chosen from the list's right-click menu, which also filters them (see *The list's right-click menu*).
 - **Folder tree** (`View` > `Folder tree`, `Ctrl+B`, or the × on its header): drives and folders at the left; click one to go there. It follows the folder box. The star in its header opens your **favourite folders**: pick one to jump to it, or add or remove the current folder (right-clicking a folder does the same). Not to be confused with the favourite locations.
 - **Details and Thumbnails** (`View` menu): switch at any time. Thumbnails can be resized with `Ctrl` + mouse wheel, `Ctrl` + `+` / `-`, the slider under the list, or `View` > `Thumbnail Size`. There are no column headers in the thumbnail view, so use `View` > `Sort By` there; filtering by column is for `Details` only. Drag a rectangle over empty space to select several pictures.
 - **Preview and metadata panel**: the selected photo's preview and its metadata.
 - **Map**: shows the selected photos. Drag the marker, or long-press a point, to apply a location to the selected photos. The map's search box tries GeoNames, then Photon, then Nominatim (street addresses come from the last two; Nominatim only when you press `Enter`). If a photo has an image direction, a line shows it when exactly one such photo is selected.
 - **Strip under the map**: the coordinates, what to do with them (`Show on Map`, `Save to File(s)`, `Save to Destination`, `Save Photo`, `Apply to Photos`) and `Favourites`.
-- **Flat Mode** (`File` menu): loads every subfolder of the current folder at once.
+- **Flat Mode** (`File` menu): loads every subfolder of the current folder at once; the name column then shows each file's path relative to the folder you opened (hover for the full path), and the Edit window lists full paths. While Flat Mode is on, going to another folder or refreshing first asks whether to turn it off (`Yes` turns it off, `No` stays flat). It is not remembered between runs.
 - **Loading**: big folders load in the background, with progress on the status bar and the taskbar button. `Esc` cancels.
 - **Dark Mode** and the choice of map layers are in `Settings`.
 
@@ -43,7 +43,18 @@ Everything here applies to all the photos you have selected.
 - **From a favourite**: see *Favourites*.
 - **Copy and paste between photos**: `Ctrl+Shift+C` copies the selected photo's location data, `Ctrl+Shift+V` pastes it onto the selected photos (also in the `File` and right-click menus). Copy needs exactly one photo selected; what was copied stays available when you open another folder. Paste opens `Paste What`, where the values the copied photo had edited (and its position) are ticked; the photo you copied from is skipped.
 - **Remove location data**: `Remove all location data` clears the location from the selected files. With the setting `Keep keywords in step with the location` on, the keywords for the old place are removed too.
-- **Open the position elsewhere**: the right-click menu can open the coordinates in Google, Bing, OpenStreetMap and other maps.
+- **Open the position elsewhere**: the right-click menu can open the coordinates in Google, Bing, OpenStreetMap and other maps (one photo selected; a photo with no position says so instead).
+
+**The list's right-click menu**
+
+Right-click a row (it is selected first if it was not) in the details list or the thumbnails:
+
+- `Filter: <column>` (details list only): `Is Empty`, `Is Not Empty`, `Is` / `Is Not` the value of the cell you clicked, and `Is...`, `Is Not...`, `Contains...`, `Doesn't Contain...`, which ask for a text. The comparison ignores case and surrounding spaces; folders always stay. Filters on different columns work together (a new filter on a column replaces that column's old one); `Clear All` removes them all. The status line then reads `N of M files - filtered`. Opening another folder clears the filters, and filtering waits until the folder has been read.
+- `Show or Hide Columns`.
+- `Remove Cached Data`: forgets the place lookups and checksums remembered for the selected photos, and says whether anything was found.
+- `Open Coordinates in API` / `in Browser/Maps`.
+- `Copy All Geodata` / `Paste All Geodata...`.
+- `Select All`, `Select None` (this also unselects folders) and `Invert Selection`.
 - **Save**: `Ctrl+S`. Until then, edits are only staged.
 
 Notes:

@@ -37,6 +37,9 @@ public class App : Application
             string folderArgument = desktop.Args?.FirstOrDefault();
             window.Opened += (_,
                               _) => _ = window.StartAsync(folderToLaunchIn: folderArgument);
+
+            // A second launch passes its folder here: bring the window to the front and open it.
+            SingleInstance.StartServer(onMessage: folder => UiThread.Post(action: () => window.BringToFrontAndOpen(folder: folder)));
         }
 
         base.OnFrameworkInitializationCompleted();

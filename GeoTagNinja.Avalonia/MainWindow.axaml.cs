@@ -313,6 +313,11 @@ public partial class MainWindow : Window
         StackPanel panel = new() { Orientation = global::Avalonia.Layout.Orientation.Horizontal, Spacing = 6, Margin = new global::Avalonia.Thickness(left: 6, top: 0, right: 0, bottom: 0), VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Center };
         panel.Children.Add(new Image { Source = row.Icon, Width = 16, Height = 16 });
         panel.Children.Add(new TextBlock { Text = row.Name, VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Center });
+        if (HelperVariables.FlatMode && row.FullPath != null)
+        {
+            ToolTip.SetTip(element: panel, value: row.FullPath); // flat mode shows a relative path: the full one on hover
+        }
+
         return panel;
     }
 
@@ -536,17 +541,246 @@ public partial class MainWindow : Window
         CopyGeoMenuItem.Header = Caption(key: "tmi_File_CopyGeoData", fallback: "Copy All Geodata");
         PasteGeoMenuItem.Header = Caption(key: "tmi_File_PasteGeoData", fallback: "Paste Geodata");
 
-        MenuItem copy = new() { Header = Caption(key: "cmi_CopyGeoData", fallback: "Copy All Geodata"), InputGesture = KeyGesture.Parse(gesture: "Ctrl+Shift+C") };
-        copy.Click += OnCopyGeoDataClick;
-        MenuItem paste = new() { Header = Caption(key: "cmi_PasteGeoData", fallback: "Paste Geodata"), InputGesture = KeyGesture.Parse(gesture: "Ctrl+Shift+V") };
-        paste.Click += OnPasteGeoDataClick;
-        FileGrid.ContextMenu = new ContextMenu { Items = { copy, paste } };
+        FlatModeMenuItem.Header = Caption(key: "tmi_File_FlatMode", fallback: "Flat Mode (parse Subfolders)");
 
-        MenuItem tileCopy = new() { Header = copy.Header, InputGesture = copy.InputGesture };
-        tileCopy.Click += OnCopyGeoDataClick;
-        MenuItem tilePaste = new() { Header = paste.Header, InputGesture = paste.InputGesture };
-        tilePaste.Click += OnPasteGeoDataClick;
-        TileScroller.ContextMenu = new ContextMenu { Items = { tileCopy, tilePaste } };
+        // The list's right-click menus are built when the right button goes down (they depend on what was clicked).
+        FileGrid.AddHandler(routedEvent: PointerPressedEvent, handler: OnGridRightPressed, routes: RoutingStrategies.Tunnel, handledEventsToo: true);
+        FileGrid.AddHandler(routedEvent: ContextRequestedEvent, handler: OnGridContextRequested, routes: RoutingStrategies.Tunnel);
+        TileScroller.AddHandler(routedEvent: ContextRequestedEvent, handler: OnTileContextRequested, routes: RoutingStrategies.Tunnel);
+    }
+
+
+    // ---- Flat mode and the file list's right-click menu ----------------------------------------------------------
+
+    /// <summary>The row and column under the pointer when the right-click menu was last asked for (null when none).</summary>
+    private FileRowViewModel _menuRow;
+    private string _menuColumnKey;
+
+    private static string Caption(string key,
+                                  string fallback,
+                                  HelperControlAndMessageBoxHandling.FakeControlTypes type = HelperControlAndMessageBoxHandling.FakeControlTypes.ToolStripMenuItem)
+    {
+        return EditFieldViewModel.LocalisedOr(controlName: key, type: type, fallback: fallback);
+    }
+
+    /// <summary>File menu opened: shows whether flat mode is on.</summary>
+    private void OnFileMenuOpened(object sender,
+                                  RoutedEventArgs e)
+    {
+        FlatModeMenuItem.IsChecked = _viewModel.FlatMode;
+    }
+
+    /// <summary>File, Flat Mode: flips it and re-reads the folder (no question: the user has just chosen).</summary>
+    private void OnFlatModeClick(object sender,
+                                 RoutedEventArgs e)
+    {
+        _viewModel.FlatMode = !_viewModel.FlatMode;
+        FlatModeMenuItem.IsChecked = _viewModel.FlatMode;
+        if (!string.IsNullOrEmpty(value: _viewModel.FolderPath))
+        {
+            _ = _viewModel.OpenFolderAsync(folder: _viewModel.FolderPath, askFlatMode: false);
+        }
+    }
+
+    /// <summary>
+    ///     Right button on the grid: remembers the row and column under the pointer, selects the row when it is not selected
+    ///     (as Windows lists do) and builds the menu for it.
+    /// </summary>
+    private void OnGridRightPressed(object sender,
+                                    PointerPressedEventArgs e)
+    {
+        if (!e.GetCurrentPoint(relativeTo: this).Properties.IsRightButtonPressed)
+        {
+            return;
+        }
+
+        _menuRow = null;
+        _menuColumnKey = null;
+        if (e.Source is global::Avalonia.Visual source)
+        {
+            if (source.FindAncestorOfType<DataGridRow>(includeSelf: true)?.DataContext is FileRowViewModel row)
+            {
+                _menuRow = row;
+                if (!row.IsSelected)
+                {
+                    _viewModel.SetSelectionFromCode(rows: [row]);
+                }
+            }
+
+            if (source.FindAncestorOfType<DataGridCell>(includeSelf: true) is { Parent: Panel cells } cell)
+            {
+                int index = cells.Children.OfType<DataGridCell>().ToList().IndexOf(item: cell);
+                List<string> keys = _columnsByKey.OrderBy(keySelector: pair => pair.Value.DisplayIndex).Select(selector: pair => pair.Key).ToList();
+                _menuColumnKey = index >= 0 && index < keys.Count ? keys[index] : null;
+            }
+        }
+
+    }
+
+    /// <summary>The grid asked for its context menu (right-click released, or the menu key): builds it for the cell last pressed and opens it.</summary>
+    private void OnGridContextRequested(object sender,
+                                        ContextRequestedEventArgs e)
+    {
+        BuildFileListMenu(includeFilter: _menuColumnKey != null).ShowAt(placementTarget: FileGrid, showAtPointer: true);
+        e.Handled = true;
+    }
+
+    /// <summary>The same menu without Filter for the tiles (WinForms: the thumbnail view has no columns to filter by).</summary>
+    private void OnTileContextRequested(object sender,
+                                        ContextRequestedEventArgs e)
+    {
+        BuildFileListMenu(includeFilter: false).ShowAt(placementTarget: TileScroller, showAtPointer: true);
+        e.Handled = true;
+    }
+
+    /// <summary>
+    ///     The file list's right-click menu as WinForms has it: Filter (details only), Show / hide columns, Remove cached
+    ///     data, Open coordinates in ..., Copy / Paste geo data, Select all / none / invert.
+    /// </summary>
+    private MenuFlyout BuildFileListMenu(bool includeFilter)
+    {
+        // A flyout, not a ContextMenu: in this window a ContextMenu opens but is never drawn.
+        MenuFlyout menu = new();
+        if (includeFilter && _menuColumnKey != null)
+        {
+            menu.Items.Add(BuildFilterMenu());
+            menu.Items.Add(new Separator());
+        }
+
+        MenuItem Item(string key,
+                      string fallback,
+                      EventHandler<RoutedEventArgs> click,
+                      string gesture = null)
+        {
+            MenuItem item = new() { Header = Caption(key: key, fallback: fallback) };
+            if (gesture != null)
+            {
+                item.InputGesture = KeyGesture.Parse(gesture: gesture);
+            }
+
+            item.Click += click;
+            return item;
+        }
+
+        menu.Items.Add(Item(key: "cmi_ShowHideCols", fallback: "Show / hide columns", click: OnChooseColumnsClick));
+        menu.Items.Add(new Separator());
+        menu.Items.Add(Item(key: "cmi_RemoveCachedData", fallback: "Remove cached data", click: (_, _) => _viewModel.RemoveCachedData()));
+        menu.Items.Add(Item(key: "cmi_OpenCoordsInAPI", fallback: "Open coordinates in API", click: (_, _) => OpenCoordinates(link: CoordinateLink.GeoNamesApi)));
+        MenuItem browser = new() { Header = Caption(key: "cmi_OpenCoordsInBrowser", fallback: "Open Coordinates in Browser/Maps") };
+        foreach ((string key, string fallback, CoordinateLink link) in new[]
+                 {
+                     ("cmi_OpenCoordsInBrowserBing", "Bing", CoordinateLink.Bing),
+                     ("cmi_OpenCoordsInBrowserGeoNamesMaps", "GeoNames (Maps)", CoordinateLink.GeoNamesMaps),
+                     ("cmi_OpenCoordsInBrowserGoogle", "Google Maps", CoordinateLink.Google),
+                     ("cmi_OpenCoordsInBrowserWeGoHere", "WeGo/Here", CoordinateLink.WeGoHere),
+                     ("cmi_OpenCoordsInBrowserOpenStreetMap", "OpenStreetMap", CoordinateLink.OpenStreetMap)
+                 })
+        {
+            CoordinateLink target = link;
+            browser.Items.Add(value: Item(key: key, fallback: fallback, click: (_, _) => OpenCoordinates(link: target)));
+        }
+
+        menu.Items.Add(browser);
+        menu.Items.Add(Item(key: "cmi_CopyGeoData", fallback: "Copy All Geodata", click: OnCopyGeoDataClick, gesture: "Ctrl+Shift+C"));
+        menu.Items.Add(Item(key: "cmi_PasteGeoData", fallback: "Paste Geodata", click: OnPasteGeoDataClick, gesture: "Ctrl+Shift+V"));
+        menu.Items.Add(new Separator());
+        menu.Items.Add(Item(key: "cmi_SelectAll", fallback: "Select All", click: (_, _) => _viewModel.SelectAllFiles(), gesture: "Ctrl+A"));
+        menu.Items.Add(Item(key: "cmi_SelectNone", fallback: "Select None", click: (_, _) => _viewModel.SelectNoFiles()));
+        menu.Items.Add(Item(key: "cmi_InvertSelection", fallback: "Invert Selection", click: (_, _) => _viewModel.InvertSelection()));
+        return menu;
+    }
+
+    /// <summary>
+    ///     "Filter: column": Is Empty / Is Not Empty, Is / Is Not the clicked cell's value, Is... / Is Not... / Contains... /
+    ///     Doesn't Contain... (asking for the text), Clear All. The filters of other columns stay (WinForms kept only the last).
+    /// </summary>
+    private MenuItem BuildFilterMenu()
+    {
+        const HelperControlAndMessageBoxHandling.FakeControlTypes generic = HelperControlAndMessageBoxHandling.FakeControlTypes.Generic;
+        string key = _menuColumnKey;
+        string clicked = _menuRow != null ? _viewModel.CellText(row: _menuRow, key: key) : string.Empty;
+        MenuItem filter = new() { Header = $"Filter: {FileListColumnCatalogue.Caption(key: key).Replace(oldValue: "_", newValue: "__")}" };
+
+        string OperatorText(FilterOperator op) => op switch
+        {
+            FilterOperator.IsEmpty => Caption(key: "Generic_IsEmpty", fallback: "Is Empty", type: generic),
+            FilterOperator.IsNotEmpty => Caption(key: "Generic_IsNotEmpty", fallback: "Is Not Empty", type: generic),
+            FilterOperator.Is => Caption(key: "Generic_Is", fallback: "Is", type: generic),
+            FilterOperator.IsNot => Caption(key: "Generic_IsNot", fallback: "Is Not", type: generic),
+            FilterOperator.Contains => Caption(key: "Generic_Contains", fallback: "Contains", type: generic),
+            _ => Caption(key: "Generic_DoesntContain", fallback: "Doesn't Contain", type: generic)
+        };
+
+        void Add(FilterOperator op,
+                 string value,
+                 bool ask)
+        {
+            string opText = OperatorText(op: op);
+            string header = ask ? $"{opText}..." : value.Length == 0 ? opText : $"{opText} \"{value}\"";
+            MenuItem item = new() { Header = header.Replace(oldValue: "_", newValue: "__") };
+            item.Click += async (_, _) =>
+            {
+                string text = value;
+                if (ask)
+                {
+                    text = await PromptWindow.AskAsync(owner: this, title: "Filter", prompt: $"{opText}:",
+                        ok: Caption(key: "Generic_OK", fallback: "OK", type: generic), cancel: Caption(key: "Generic_Cancel", fallback: "Cancel", type: generic));
+                    if (string.IsNullOrEmpty(value: text))
+                    {
+                        return;
+                    }
+                }
+
+                _ = _viewModel.ApplyFilter(filter: new ColumnFilter(Key: key, Operator: op, Value: text));
+            };
+            filter.Items.Add(value: item);
+        }
+
+        Add(op: FilterOperator.IsEmpty, value: string.Empty, ask: false);
+        Add(op: FilterOperator.IsNotEmpty, value: string.Empty, ask: false);
+        filter.Items.Add(value: new Separator());
+        if (!FileListFilter.IsBlank(text: clicked))
+        {
+            Add(op: FilterOperator.Is, value: clicked.Trim(), ask: false);
+            Add(op: FilterOperator.IsNot, value: clicked.Trim(), ask: false);
+            filter.Items.Add(value: new Separator());
+        }
+
+        foreach (FilterOperator op in new[] { FilterOperator.Is, FilterOperator.IsNot, FilterOperator.Contains, FilterOperator.DoesNotContain })
+        {
+            Add(op: op, value: null, ask: true);
+        }
+
+        filter.Items.Add(value: new Separator());
+        MenuItem clear = new() { Header = Caption(key: "Generic_ClearAll", fallback: "Clear All", type: generic) };
+        clear.Click += (_, _) => _viewModel.ClearFilters();
+        filter.Items.Add(value: clear);
+        return filter;
+    }
+
+    /// <summary>Opens the one selected file's coordinates in the API (GeoNames JSON) or a map site, after the checks.</summary>
+    private void OpenCoordinates(CoordinateLink link)
+    {
+        string url = _viewModel.BuildCoordinateLink(link: link);
+        if (url != null)
+        {
+            OpenUrl(url: url);
+        }
+    }
+
+    /// <summary>A second launch of the app: shows this window (restored and in front) and opens the folder it was given, if any.</summary>
+    internal void BringToFrontAndOpen(string folder)
+    {
+        if (WindowState == WindowState.Minimized)
+        {
+            WindowState = WindowState.Normal;
+        }
+
+        Activate();
+        if (!string.IsNullOrWhiteSpace(value: folder) && System.IO.Directory.Exists(path: folder))
+        {
+            _ = _viewModel.OpenFolderAsync(folder: folder);
+        }
     }
 
     private void OnCopyGeoDataClick(object sender,
@@ -858,8 +1092,23 @@ public partial class MainWindow : Window
     private void OnTilePointerPressed(object sender,
                                       PointerPressedEventArgs e)
     {
-        if (sender is not Control { DataContext: FileRowViewModel row } ||
-            !e.GetCurrentPoint(relativeTo: this).Properties.IsLeftButtonPressed)
+        if (sender is not Control { DataContext: FileRowViewModel row })
+        {
+            return;
+        }
+
+        if (e.GetCurrentPoint(relativeTo: this).Properties.IsRightButtonPressed)
+        {
+            // right-click: like Windows lists, a click on an unselected tile selects it alone; the menu is the shared one
+            if (!row.IsSelected)
+            {
+                _viewModel.SetSelectionFromCode(rows: [row]);
+            }
+
+            return;
+        }
+
+        if (!e.GetCurrentPoint(relativeTo: this).Properties.IsLeftButtonPressed)
         {
             return;
         }
