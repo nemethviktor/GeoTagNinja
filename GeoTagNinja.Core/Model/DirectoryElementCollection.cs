@@ -621,6 +621,12 @@ public class DirectoryElementCollection : List<DirectoryElement>
         }
     }
 
+    /// <summary>Most ExifTool processes a metadata read uses at once (see <see cref="RunHydrationInternal" />).</summary>
+    private static readonly int MaxHydrationWorkers = Math.Max(val1: 1, val2: Math.Min(val1: 6, val2: Environment.ProcessorCount / 2));
+
+    /// <summary>A folder gets one more ExifTool process for each this many files, so small folders stay on one.</summary>
+    private const int FilesPerHydrationWorker = 150;
+
     private DirectoryElement? TakeNextToHydrate(PriorityWorkList<DirectoryElement> remaining)
     {
         lock (_hydrationLock)
@@ -683,16 +689,29 @@ public class DirectoryElementCollection : List<DirectoryElement>
         }
 
         int completedCount = 0;
-        while (TakeNextToHydrate(remaining: remaining) is { } de)
-        {
-            if (ct.IsCancellationRequested)
-            {
-                return;
-            }
 
+        // The callbacks were only ever called one at a time (from this one loop), and the UI code behind them relies on
+        // that. With several workers they are still serialised, under this lock; they are quick (the slow part is
+        // ExifTool), so the lock costs nothing.
+        object callbackLock = new();
+
+        void Notify(DirectoryElement element)
+        {
+            lock (callbackLock)
+            {
+                onUpdated?.Invoke(element);
+            }
+        }
+
+        // One file's worth of work, on the ExifTool process of the calling worker.
+        void HydrateOne(DirectoryElement de, ExifTool tool)
+        {
             // Reports files finished so far (before this one), so the final 100% is never shown; the caller
             // clears the progress state when hydration ends.
-            onProgress?.Invoke(completedCount++, workList.Count);
+            lock (callbackLock)
+            {
+                onProgress?.Invoke(completedCount++, workList.Count);
+            }
 
             // We only skip if:
             // 1. It already HAS attributes (HasAttributes is true)
@@ -700,8 +719,8 @@ public class DirectoryElementCollection : List<DirectoryElement>
             if (de.IsHydrated && !de.IsDirty)
             {
                 // Still notify UI to show cached data
-                onUpdated?.Invoke(de);
-                continue;
+                Notify(element: de);
+                return;
             }
 
             try
@@ -714,8 +733,8 @@ public class DirectoryElementCollection : List<DirectoryElement>
                     de.IsCloudOffline = true;
                     Log.Warn(message: $"Skipping metadata hydration for online-only file: {fileToRead}");
                     // Optionally set default/stub attributes on 'de' to indicate offline status
-                    onUpdated?.Invoke(de);
-                    continue;
+                    Notify(element: de);
+                    return;
                 }
 
                 // A path beyond what this setup supports (see LongPathSupport: ExifTool 12.x or Windows without long paths) would only
@@ -723,23 +742,14 @@ public class DirectoryElementCollection : List<DirectoryElement>
                 if (fileToRead.Length > LongPathSupport.MaxPathLength)
                 {
                     Log.Warn(message: $"Skipping metadata read: the path has {fileToRead.Length} characters but only {LongPathSupport.MaxPathLength} are supported here (long paths need ExifTool 13+ and Windows long path support): {fileToRead}");
-                    onUpdated?.Invoke(de);
-                    continue;
+                    Notify(element: de);
+                    return;
                 }
 
                 de.IsCloudOffline = false;
                 List<KeyValuePair<string, string>> props = [];
 
-                // Run ExifTool
-                await Task.Run(() =>
-                {
-                    if (ct.IsCancellationRequested)
-                    {
-                        return;
-                    }
-
-                    ExifTool.GetProperties(fileToRead, props);
-                }, ct).ConfigureAwait(continueOnCapturedContext: false);
+                tool.GetProperties(fileToRead, props);
 
                 if (props.Count > 0 && !ct.IsCancellationRequested)
                 {
@@ -749,7 +759,7 @@ public class DirectoryElementCollection : List<DirectoryElement>
                     // Reset dirty flag so next refresh skips this file
                     de.IsDirty = false;
 
-                    onUpdated?.Invoke(de);
+                    Notify(element: de);
                 }
             }
             catch (Exception ex)
@@ -757,6 +767,47 @@ public class DirectoryElementCollection : List<DirectoryElement>
                 Log.Error(ex, "Hydration failed");
             }
         }
+
+        // ExifTool spends about 15 ms of CPU per file however it is fed (a batch per request is hardly quicker than one
+        // file at a time), but separate processes run in parallel: four of them read about four times as fast. So the
+        // read uses a small pool: the collection's own process plus extra ones started just for this read. Small
+        // folders don't pay the process start-up (about half a second each) for nothing.
+        int workerCount = Math.Max(val1: 1, val2: Math.Min(val1: MaxHydrationWorkers, val2: workList.Count / FilesPerHydrationWorker));
+        List<ExifTool> extraTools = [];
+        for (int i = 1; i < workerCount; i++)
+        {
+            try
+            {
+                extraTools.Add(item: new ExifTool());
+            }
+            catch (Exception ex)
+            {
+                Log.Warn(exception: ex, message: "Could not start an extra ExifTool process for the metadata read; carrying on with fewer");
+                break;
+            }
+        }
+
+        try
+        {
+            List<ExifTool> tools = [ExifTool, .. extraTools];
+            Task[] workers = tools.Select(selector: tool => Task.Run(action: () =>
+            {
+                while (!ct.IsCancellationRequested && TakeNextToHydrate(remaining: remaining) is { } de)
+                {
+                    HydrateOne(de: de, tool: tool);
+                }
+            })).ToArray();
+
+            await Task.WhenAll(tasks: workers).ConfigureAwait(continueOnCapturedContext: false);
+        }
+        finally
+        {
+            foreach (ExifTool extra in extraTools)
+            {
+                extra.Dispose();
+            }
+        }
+
         Log.Info("Metadata Hydration: Task Finished");
     }
 
