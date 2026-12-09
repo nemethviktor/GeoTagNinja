@@ -1,6 +1,7 @@
 ﻿
 using GeoTagNinja.Helpers.API;
 using GeoTagNinja.Helpers.Data;
+using GeoTagNinja.Helpers.Geo;
 using GeoTagNinja.Helpers.UI;
 using GeoTagNinja.Model;
 using System;
@@ -75,7 +76,6 @@ internal static class ReadExifData
         // read from SQL
         if (lstToponomySessionData.Count > 0)
         {
-            bool isPredeterminedCountry = false;
             // CountryCode etc does not need changing to hardcoded english or "clh_" style here.
             CountryCode = $"{lstToponomySessionData[index: 0][columnName: "CountryCode"]}";
             Country = LanguageTZ.DataReadDTCountryCodesNames(
@@ -94,249 +94,20 @@ internal static class ReadExifData
             string? AdminName4InSQL = $"{lstToponomySessionData[index: 0][columnName: "AdminName4"]}";
             string? ToponymNameInSQL = $"{lstToponomySessionData[index: 0][columnName: "ToponymName"]}";
 
-            // In a country where you know, which admin level the cities belong to (see arrays), use the adminNameX as city name.
-            // If the toponymName doesn't match the adminNameX, use the toponymName as sublocation name. toponymNames ...
-            // ... for populated places may be city names or names of some populated entity below city level, but they're never used for something above city level.
-            // In a country where city names are not assigned to a specific admin level, I'd use the toponymName as the city name and leave the sublocation name blank.
-
-            if (HelperVariables.LstCityNameIsAdminName1.Contains(item: CountryCode) ||
-                HelperVariables.LstCityNameIsAdminName2.Contains(item: CountryCode) ||
-                HelperVariables.LstCityNameIsAdminName3.Contains(item: CountryCode) ||
-                HelperVariables.LstCityNameIsAdminName4.Contains(item: CountryCode)
-               )
-            {
-                isPredeterminedCountry = true;
-
-                Sublocation = ToponymNameInSQL;
-
-                if (HelperVariables.LstCityNameIsAdminName1.Contains(item: CountryCode))
-                {
-                    City = AdminName1InSQL;
-                    State = "";
-                }
-                else if (HelperVariables.LstCityNameIsAdminName2.Contains(item: CountryCode))
-                {
-                    City = AdminName2InSQL;
-                }
-                else if (HelperVariables.LstCityNameIsAdminName3.Contains(item: CountryCode))
-                {
-                    City = AdminName3InSQL;
-                }
-                else if (HelperVariables.LstCityNameIsAdminName4.Contains(item: CountryCode))
-                {
-                    City = AdminName4InSQL;
-                }
-
-                if (City == Sublocation)
-                {
-                    Sublocation = "";
-                }
-
-                if (!HelperVariables.LstCityNameIsAdminName1.Contains(item: CountryCode))
-                {
-                    State = AdminName1InSQL;
-                }
-            }
-
-            if (!isPredeterminedCountry || includePredeterminedCountries)
-            {
-                bool customRuleChangedState = false;
-                bool customRuleChangedCity = false;
-                bool customRuleChangedSublocation = false;
-
-                EnumerableRowCollection<DataRow> drCustomRulesData =
-                    from DataRow dataRow in HelperVariables.DtCustomRules.AsEnumerable()
-                    where dataRow.Field<string>(columnName: "CountryCode") == CountryCode
-                    select dataRow;
-
-                if (drCustomRulesData.Any())
-                {
-                    foreach (DataRow dataRow in drCustomRulesData)
-                    {
-                        string DataPointName = $"{dataRow[columnName: "DataPointName"]}";
-
-                        string DataPointConditionType = $"{dataRow[columnName: "DataPointConditionType"]}";
-
-                        string DataPointValueInSQL = null;
-
-                        switch (DataPointName)
-                        {
-                            case "AdminName1":
-                                DataPointValueInSQL = AdminName1InSQL;
-                                break;
-                            case "AdminName2":
-                                DataPointValueInSQL = AdminName2InSQL;
-                                break;
-                            case "AdminName3":
-                                DataPointValueInSQL = AdminName3InSQL;
-                                break;
-                            case "AdminName4":
-                                DataPointValueInSQL = AdminName4InSQL;
-                                break;
-                            case "ToponymName":
-                                DataPointValueInSQL = ToponymNameInSQL;
-                                break;
-                        }
-
-                        // don't bother if null
-                        if (!string.IsNullOrEmpty(value: DataPointValueInSQL))
-                        {
-                            string? DataPointConditionValue = $"{dataRow[columnName: "DataPointConditionValue"]}";
-                            string? DataPointValueInSQLLC = DataPointValueInSQL.ToLower();
-                            string? DataPointConditionValueLC = DataPointConditionValue.ToLower();
-                            bool comparisonIsTrue = false;
-                            switch (DataPointConditionType)
-                            {
-                                case "Is":
-                                    if (DataPointValueInSQLLC == DataPointConditionValueLC)
-                                    {
-                                        comparisonIsTrue = true;
-                                    }
-
-                                    break;
-                                case "Contains":
-                                    if (DataPointValueInSQLLC.Contains(value: DataPointConditionValueLC))
-                                    {
-                                        comparisonIsTrue = true;
-                                    }
-
-                                    break;
-                                case "StartsWith":
-                                    if (DataPointValueInSQLLC.StartsWith(value: DataPointConditionValueLC))
-                                    {
-                                        comparisonIsTrue = true;
-                                    }
-
-                                    break;
-                                case "EndsWith":
-                                    if (DataPointValueInSQLLC.EndsWith(value: DataPointConditionValueLC))
-                                    {
-                                        comparisonIsTrue = true;
-                                    }
-
-                                    break;
-                            }
-
-                            // "Stop processing rules": once a rule has set a target (State, City or Sublocation) for
-                            // this country, later rules for that same target are skipped, so the first match wins.
-                            if (comparisonIsTrue &&
-                                !(stopProcessingRules &&
-                                  ($"{dataRow[columnName: "TargetPointName"]}" == "State" && customRuleChangedState ||
-                                   $"{dataRow[columnName: "TargetPointName"]}" == "City" && customRuleChangedCity ||
-                                   $"{dataRow[columnName: "TargetPointName"]}" == "Sublocation" &&
-                                   customRuleChangedSublocation)))
-                            {
-                                string? TargetPointName = $"{dataRow[columnName: "TargetPointName"]}";
-                                string? TargetPointOutcome = $"{dataRow[columnName: "TargetPointOutcome"]}";
-                                string? TargetPointOutcomeCustom = $"{dataRow[columnName: "TargetPointOutcomeCustom"]}";
-
-                                switch (TargetPointName)
-                                {
-                                    case "State":
-                                        switch (TargetPointOutcome)
-                                        {
-                                            case "AdminName1":
-                                                State = AdminName1InSQL;
-                                                break;
-                                            case "AdminName2":
-                                                State = AdminName2InSQL;
-                                                break;
-                                            case "AdminName3":
-                                                State = AdminName3InSQL;
-                                                break;
-                                            case "AdminName4":
-                                                State = AdminName4InSQL;
-                                                break;
-                                            case "ToponymName":
-                                                State = ToponymNameInSQL;
-                                                break;
-                                            case "Null (empty)":
-                                                State = "";
-                                                break;
-                                            case "Custom":
-                                                State = TargetPointOutcomeCustom;
-                                                break;
-                                        }
-
-                                        customRuleChangedState = true;
-                                        break;
-                                    case "City":
-                                        switch (TargetPointOutcome)
-                                        {
-                                            case "AdminName1":
-                                                City = AdminName1InSQL;
-                                                break;
-                                            case "AdminName2":
-                                                City = AdminName2InSQL;
-                                                break;
-                                            case "AdminName3":
-                                                City = AdminName3InSQL;
-                                                break;
-                                            case "AdminName4":
-                                                City = AdminName4InSQL;
-                                                break;
-                                            case "ToponymName":
-                                                City = ToponymNameInSQL;
-                                                break;
-                                            case "Null (empty)":
-                                                City = "";
-                                                break;
-                                            case "Custom":
-                                                City = TargetPointOutcomeCustom;
-                                                break;
-                                        }
-
-                                        customRuleChangedCity = true;
-                                        break;
-                                    case "Sublocation":
-                                        switch (TargetPointOutcome)
-                                        {
-                                            case "AdminName1":
-                                                Sublocation = AdminName1InSQL;
-                                                break;
-                                            case "AdminName2":
-                                                Sublocation = AdminName2InSQL;
-                                                break;
-                                            case "AdminName3":
-                                                Sublocation = AdminName3InSQL;
-                                                break;
-                                            case "AdminName4":
-                                                Sublocation = AdminName4InSQL;
-                                                break;
-                                            case "ToponymName":
-                                                Sublocation = ToponymNameInSQL;
-                                                break;
-                                            case "Null (empty)":
-                                                Sublocation = "";
-                                                break;
-                                            case "Custom":
-                                                Sublocation = TargetPointOutcomeCustom;
-                                                break;
-                                        }
-
-                                        customRuleChangedSublocation = true;
-                                        break;
-                                }
-                            }
-                        }
-                    }
-                }
-
-                if (!customRuleChangedState)
-                {
-                    State = AdminName1InSQL;
-                }
-
-                if (!customRuleChangedCity)
-                {
-                    City = ToponymNameInSQL;
-                }
-
-                if (!customRuleChangedSublocation)
-                {
-                    Sublocation = "";
-                }
-            }
+            ToponomyResult toponomy = ToponomyRules.Apply(
+                fields: new ToponomyFields(AdminName1: AdminName1InSQL,
+                                           AdminName2: AdminName2InSQL,
+                                           AdminName3: AdminName3InSQL,
+                                           AdminName4: AdminName4InSQL,
+                                           ToponymName: ToponymNameInSQL),
+                countryCode: CountryCode,
+                cityAdminLevel: ToponomyRules.CityAdminLevelOf(countryCode: CountryCode),
+                rules: ToponomyRules.FromTable(table: HelperVariables.DtCustomRules),
+                includePredeterminedCountries: includePredeterminedCountries,
+                stopProcessingRules: stopProcessingRules);
+            State = toponomy.State;
+            City = toponomy.City;
+            Sublocation = toponomy.Sublocation;
 
         #endregion
             DataRow drSQLToponomyRow = dtSQLToponomyData.NewRow();
@@ -363,7 +134,6 @@ internal static class ReadExifData
         // read from API
         else if (HelperVariables.OperationAPIReturnedOKResponse)
         {
-            bool isPredeterminedCountry = false;
 
             readJsonToponomy = GeoNamesToponomyExtractor.API_ExifGetGeoDataFromWebToponomy(
                 latitude: lat,
@@ -502,248 +272,20 @@ internal static class ReadExifData
                         string? AdminName4InAPI = readJsonToponomy.Geonames[index].AdminName4;
                         string? ToponymNameInAPI = readJsonToponomy.Geonames[index].ToponymName;
 
-                        // Comments are copied from above.
-                        // In a country where you know, which admin level the cities belong to (see arrays), use the adminNameX as city name.
-                        // If the toponymName doesn't match the adminNameX, use the toponymName as sublocation name. toponymNames ...
-                        // ... for populated places may be city names or names of some populated entity below city level, but they're never used for something above city level.
-                        // In a country where city names are not assigned to a specific admin level, I'd use the toponymName as the city name and leave the sublocation name blank.
-
-                        if (HelperVariables.LstCityNameIsAdminName1.Contains(item: CountryCode) ||
-                            HelperVariables.LstCityNameIsAdminName2.Contains(item: CountryCode) ||
-                            HelperVariables.LstCityNameIsAdminName3.Contains(item: CountryCode) ||
-                            HelperVariables.LstCityNameIsAdminName4.Contains(item: CountryCode)
-                           )
-                        {
-                            isPredeterminedCountry = true;
-
-                            Sublocation = readJsonToponomy.Geonames[index]
-                                                          .ToponymName;
-                            if (HelperVariables.LstCityNameIsAdminName1.Contains(item: CountryCode))
-                            {
-                                City = AdminName1InAPI;
-                                State = "";
-                            }
-                            else if (HelperVariables.LstCityNameIsAdminName2.Contains(item: CountryCode))
-                            {
-                                City = AdminName2InAPI;
-                            }
-                            else if (HelperVariables.LstCityNameIsAdminName3.Contains(item: CountryCode))
-                            {
-                                City = AdminName3InAPI;
-                            }
-                            else if (HelperVariables.LstCityNameIsAdminName4.Contains(item: CountryCode))
-                            {
-                                City = AdminName4InAPI;
-                            }
-
-                            if (City == Sublocation)
-                            {
-                                Sublocation = "";
-                            }
-
-                            if (!HelperVariables.LstCityNameIsAdminName1.Contains(item: CountryCode))
-                            {
-                                State = AdminName1InAPI;
-                            }
-                        }
-
-                        if (!isPredeterminedCountry || includePredeterminedCountries)
-                        {
-                            bool customRuleChangedState = false;
-                            bool customRuleChangedCity = false;
-                            bool customRuleChangedSublocation = false;
-
-                            EnumerableRowCollection<DataRow> drCustomRulesData =
-                                from DataRow dataRow in HelperVariables.DtCustomRules.AsEnumerable()
-                                where dataRow.Field<string>(columnName: "CountryCode") == CountryCode
-                                select dataRow;
-
-                            if (drCustomRulesData.Any())
-                            {
-                                foreach (DataRow dataRow in drCustomRulesData)
-                                {
-                                    string? DataPointName = $"{dataRow[columnName: "DataPointName"]}";
-
-                                    string? DataPointConditionType = $"{dataRow[columnName: "DataPointConditionType"]}";
-
-                                    string? DataPointValueInAPI = null;
-                                    switch (DataPointName)
-                                    {
-                                        case "AdminName1":
-                                            DataPointValueInAPI = AdminName1InAPI;
-                                            break;
-                                        case "AdminName2":
-                                            DataPointValueInAPI = AdminName2InAPI;
-                                            break;
-                                        case "AdminName3":
-                                            DataPointValueInAPI = AdminName3InAPI;
-                                            break;
-                                        case "AdminName4":
-                                            DataPointValueInAPI = AdminName4InAPI;
-                                            break;
-                                        case "ToponymName":
-                                            DataPointValueInAPI = ToponymNameInAPI;
-                                            break;
-                                    }
-
-                                    // don't bother if null
-                                    if (!string.IsNullOrEmpty(value: DataPointValueInAPI))
-                                    {
-                                        string? DataPointConditionValue = $"{dataRow[columnName: "DataPointConditionValue"]}";
-                                        string? DataPointValueInAPILC = DataPointValueInAPI?.ToLower();
-                                        string? DataPointConditionValueLC = DataPointConditionValue.ToLower();
-                                        bool comparisonIsTrue = false;
-                                        switch (DataPointConditionType)
-                                        {
-                                            case "Is":
-                                                if (DataPointValueInAPILC == DataPointConditionValueLC)
-                                                {
-                                                    comparisonIsTrue = true;
-                                                }
-
-                                                break;
-                                            case "Contains":
-                                                if (DataPointValueInAPILC.Contains(value: DataPointConditionValueLC))
-                                                {
-                                                    comparisonIsTrue = true;
-                                                }
-
-                                                break;
-                                            case "StartsWith":
-                                                if (DataPointValueInAPILC.StartsWith(value: DataPointConditionValueLC))
-                                                {
-                                                    comparisonIsTrue = true;
-                                                }
-
-                                                break;
-                                            case "EndsWith":
-                                                if (DataPointValueInAPILC.EndsWith(value: DataPointConditionValueLC))
-                                                {
-                                                    comparisonIsTrue = true;
-                                                }
-
-                                                break;
-                                        }
-
-                                        // "Stop processing rules": first match per target wins (see the identical check above).
-                                        if (comparisonIsTrue &&
-                                            !(stopProcessingRules &&
-                                              ($"{dataRow[columnName: "TargetPointName"]}" == "State" && customRuleChangedState ||
-                                               $"{dataRow[columnName: "TargetPointName"]}" == "City" && customRuleChangedCity ||
-                                               $"{dataRow[columnName: "TargetPointName"]}" == "Sublocation" &&
-                                               customRuleChangedSublocation)))
-                                        {
-                                            string? TargetPointName = $"{dataRow[columnName: "TargetPointName"]}";
-                                            string? TargetPointOutcome = $"{dataRow[columnName: "TargetPointOutcome"]}";
-                                            string? TargetPointOutcomeCustom = $"{dataRow[columnName: "TargetPointOutcomeCustom"]}";
-
-                                            switch (TargetPointName)
-                                            {
-                                                case "State":
-                                                    switch (TargetPointOutcome)
-                                                    {
-                                                        case "AdminName1":
-                                                            State = AdminName1InAPI;
-                                                            break;
-                                                        case "AdminName2":
-                                                            State = AdminName2InAPI;
-                                                            break;
-                                                        case "AdminName3":
-                                                            State = AdminName3InAPI;
-                                                            break;
-                                                        case "AdminName4":
-                                                            State = AdminName4InAPI;
-                                                            break;
-                                                        case "ToponymName":
-                                                            State = ToponymNameInAPI;
-                                                            break;
-                                                        case "Null (empty)":
-                                                            State = "";
-                                                            break;
-                                                        case "Custom":
-                                                            State = TargetPointOutcomeCustom;
-                                                            break;
-                                                    }
-
-                                                    customRuleChangedState = true;
-                                                    break;
-                                                case "City":
-                                                    switch (TargetPointOutcome)
-                                                    {
-                                                        case "AdminName1":
-                                                            City = AdminName1InAPI;
-                                                            break;
-                                                        case "AdminName2":
-                                                            City = AdminName2InAPI;
-                                                            break;
-                                                        case "AdminName3":
-                                                            City = AdminName3InAPI;
-                                                            break;
-                                                        case "AdminName4":
-                                                            City = AdminName4InAPI;
-                                                            break;
-                                                        case "ToponymName":
-                                                            City = ToponymNameInAPI;
-                                                            break;
-                                                        case "Null (empty)":
-                                                            City = "";
-                                                            break;
-                                                        case "Custom":
-                                                            City = TargetPointOutcomeCustom;
-                                                            break;
-                                                    }
-
-                                                    customRuleChangedCity = true;
-                                                    break;
-                                                case "Sublocation":
-                                                    switch (TargetPointOutcome)
-                                                    {
-                                                        case "AdminName1":
-                                                            Sublocation = AdminName1InAPI;
-                                                            break;
-                                                        case "AdminName2":
-                                                            Sublocation = AdminName2InAPI;
-                                                            break;
-                                                        case "AdminName3":
-                                                            Sublocation = AdminName3InAPI;
-                                                            break;
-                                                        case "AdminName4":
-                                                            Sublocation = AdminName4InAPI;
-                                                            break;
-                                                        case "ToponymName":
-                                                            Sublocation = ToponymNameInAPI;
-                                                            break;
-                                                        case "Null (empty)":
-                                                            Sublocation = "";
-                                                            break;
-                                                        case "Custom":
-                                                            Sublocation = TargetPointOutcomeCustom;
-                                                            break;
-                                                    }
-
-                                                    customRuleChangedSublocation = true;
-                                                    break;
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-
-                            if (!customRuleChangedState)
-                            {
-                                State = AdminName1InAPI;
-                            }
-
-                            if (!customRuleChangedCity)
-                            {
-                                City = ToponymNameInAPI;
-                            }
-
-                            if (!customRuleChangedSublocation)
-                            {
-                                Sublocation = "";
-                            }
-                        }
+                        ToponomyResult toponomy = ToponomyRules.Apply(
+                            fields: new ToponomyFields(AdminName1: AdminName1InAPI,
+                                                       AdminName2: AdminName2InAPI,
+                                                       AdminName3: AdminName3InAPI,
+                                                       AdminName4: AdminName4InAPI,
+                                                       ToponymName: ToponymNameInAPI),
+                            countryCode: CountryCode,
+                            cityAdminLevel: ToponomyRules.CityAdminLevelOf(countryCode: CountryCode),
+                            rules: ToponomyRules.FromTable(table: HelperVariables.DtCustomRules),
+                            includePredeterminedCountries: includePredeterminedCountries,
+                            stopProcessingRules: stopProcessingRules);
+                        State = toponomy.State;
+                        City = toponomy.City;
+                        Sublocation = toponomy.Sublocation;
 
                         // add to return-table to offer to user
 

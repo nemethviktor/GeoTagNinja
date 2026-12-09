@@ -61,6 +61,10 @@ internal static class AvaloniaStartup
     internal static async Task RunAsync()
     {
         Log.Info(message: "Avalonia start-up: begin");
+
+        // Settings written from here on (menus, the Settings dialog) must refresh the in-memory settings tables, as in
+        // the WinForms app's Program.Main; without this hook only a restart would show them to the code that reads them.
+        ApplicationSettings.ReloadSettingTables = () => _ = AppStartup.AppStartupReadSQLiteTables();
         await SessionDataTables.GenericCreateDataTables();
         await AppStartup.AppStartupCreateDatabaseFile();
         await AppStartup.AppStartupWriteDefaultSettings();

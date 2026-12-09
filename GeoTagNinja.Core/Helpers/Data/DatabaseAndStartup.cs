@@ -127,36 +127,12 @@ internal static class DatabaseAndStartup
                 string fileExtension = ext.Split('\t').FirstOrDefault();
                 string tmptmpCtrlName = $"{ext.Split('\t').FirstOrDefault()}_"; // 'tis ok as is
                 string tmpCtrlName = tmptmpCtrlName + controlName;
-                string tmpCtrlGroup = ext.Split('\t').Last().ToLower();
-                string controlDefaultValue = "false";
-
-                if (controlName == "ckb_AddXMPSideCar")
-                {
-                    controlDefaultValue = SupportedFileExtensions.FileExtensionsThatUseXMP()
-                                         .Contains(value: fileExtension)
-                        ? "true"
-                        : "false";
-                }
-                else if (controlName == "ckb_ProcessOriginalFile")
-                {
-                    controlDefaultValue = tmpCtrlGroup.Contains(value: "raw") ||
-                        tmpCtrlGroup.Contains(value: "tiff")
-                        ? "false"
-                        : "true";
-                }
-
-                else if (controlName == "ckb_ResetFileDateToCreated")
-                {
-                    controlDefaultValue = tmpCtrlGroup.Contains(value: "raw") ||
-                        tmpCtrlGroup.Contains(value: "tiff")
-                        ? "true"
-                        : "false";
-                }
-
-                else if (controlName == "ckb_OverwriteOriginal")
-                {
-                    controlDefaultValue = "true";
-                }
+                string tmpCtrlGroup = ext.Split('\t').Last();
+                string controlDefaultValue = SettingsSnapshot.FileOptionDefault(controlName: controlName,
+                                                                                extension: fileExtension,
+                                                                                group: tmpCtrlGroup)
+                    ? "true"
+                    : "false";
 
                 settingsToWriteTmp.Add(item: new AppSettingContainer
                 {

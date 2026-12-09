@@ -11,6 +11,24 @@ internal static class CustomCityAllocationRules
 {
     private static readonly Logger Log = LogManager.GetCurrentClassLogger();
 
+    private static readonly string[] DefaultCityNameIsAdminName1Arr = { "LIE", "SMR", "MNE", "MKD", "MLT", "SVN" };
+    private static readonly string[] DefaultCityNameIsAdminName2Arr = { "ALA", "BRA", "COL", "CUB", "CYP", "DNK", "FRO", "GTM", "HND", "HRV", "ISL", "LUX", "LVA", "NIC", "NLD", "NOR", "PRI", "PRT", "ROU", "SWE" };
+    private static readonly string[] DefaultCityNameIsAdminName3Arr = { "AUT", "CHE", "CHL", "CZE", "EST", "ESP", "FIN", "GRC", "ITA", "PAN", "PER", "POL", "SRB", "SVK", "USA", "ZAF" };
+    private static readonly string[] DefaultCityNameIsAdminName4Arr = { "BEL", "DEU", "FRA", "GUF", "GLP", "MTQ" };
+
+    /// <summary>
+    ///     The factory setting for a country: which GeoNames admin level its cities belong to
+    ///     ("AdminName1" to "AdminName4"), or "Undefined".
+    /// </summary>
+    internal static string DefaultAllocation(string countryCode)
+    {
+        return DefaultCityNameIsAdminName1Arr.Contains(value: countryCode) ? "AdminName1"
+            : DefaultCityNameIsAdminName2Arr.Contains(value: countryCode) ? "AdminName2"
+            : DefaultCityNameIsAdminName3Arr.Contains(value: countryCode) ? "AdminName3"
+            : DefaultCityNameIsAdminName4Arr.Contains(value: countryCode) ? "AdminName4"
+            : "Undefined";
+    }
+
     internal static DataTable DataReadSQLiteCustomCityAllocationLogic()
     {
         using SQLiteConnection SQLiteDB = new(connectionString:
@@ -48,11 +66,6 @@ internal static class CustomCityAllocationRules
     internal static void DataWriteSQLiteCustomCityAllocationLogicDefaults(bool resetToDefaults = false)
     {
         Log.Info(message: "Starting");
-        string[] defaultCityNameIsAdminName1Arr = { "LIE", "SMR", "MNE", "MKD", "MLT", "SVN" };
-        string[] defaultCityNameIsAdminName2Arr = { "ALA", "BRA", "COL", "CUB", "CYP", "DNK", "FRO", "GTM", "HND", "HRV", "ISL", "LUX", "LVA", "NIC", "NLD", "NOR", "PRI", "PRT", "ROU", "SWE" };
-        string[] defaultCityNameIsAdminName3Arr = { "AUT", "CHE", "CHL", "CZE", "EST", "ESP", "FIN", "GRC", "ITA", "PAN", "PER", "POL", "SRB", "SVK", "USA", "ZAF" };
-        string[] defaultCityNameIsAdminName4Arr = { "BEL", "DEU", "FRA", "GUF", "GLP", "MTQ" };
-
         using SQLiteConnection SQLiteDB = new(connectionString:
             $"Data Source={HelperVariables.SettingsDatabaseFilePath}");
         SQLiteDB.Open();
@@ -83,11 +96,7 @@ internal static class CustomCityAllocationRules
             {
                 if (!string.IsNullOrEmpty(value: countryCode))
                 {
-                    string countryCodeAllocation = defaultCityNameIsAdminName1Arr.Contains(value: countryCode)
-                        ? "AdminName1"
-                        : defaultCityNameIsAdminName2Arr.Contains(value: countryCode)
-                            ? "AdminName2" : defaultCityNameIsAdminName3Arr.Contains(value: countryCode)
-                            ? "AdminName3" : defaultCityNameIsAdminName4Arr.Contains(value: countryCode) ? "AdminName4" : "Undefined";
+                    string countryCodeAllocation = DefaultAllocation(countryCode: countryCode);
 
                     using SQLiteCommand insertCommand = new(
                         commandText: "INSERT INTO customCityAllocationLogic (CountryCode,TargetPointNameCustomCityLogic) VALUES (@countryCode, @allocation);",
