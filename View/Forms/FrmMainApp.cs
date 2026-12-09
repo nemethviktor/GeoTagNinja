@@ -4213,6 +4213,18 @@ context: ValueFormatContext.Display));
                 Favourite favourite = Helpers.Data.Favourites.FromDirectoryElement(
                     directoryElement: directoryElement, favouriteName: favouriteName);
 
+                // a folder, or a photo without a position, cannot be a favourite
+                if (favourite == null)
+                {
+                    Themer.ShowMessageBox(message:
+                        HelperControlAndMessageBoxHandling.ReturnControlText(
+                            controlName: "mbx_FrmManageFavourites_WarningNoCoordinates",
+                            fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.MessageBox),
+                        icon: MessageBoxIcon.Warning,
+                        buttons: MessageBoxButtons.OK);
+                    return;
+                }
+
                 // saving over an existing favourite refreshes its position and location names but keeps what the
                 // photo cannot tell us: radius, auto-assign, snap, time zone and keywords.
                 Favourite existingFavourite = GetFavouriteByName(favouriteName: favouriteName);
@@ -4371,6 +4383,7 @@ context: ValueFormatContext.Display));
                     fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.MessageBox),
                 icon: MessageBoxIcon.Information,
                 buttons: MessageBoxButtons.OK);
+            return;
         }
 
         double favLat = double.Parse(s: favouriteToLoad.GPSLatitude, provider: CultureInfo.InvariantCulture);
@@ -4718,11 +4731,12 @@ context: ValueFormatContext.Display));
                 _ = Directory.CreateDirectory(path: Path.Combine(path1: HelperVariables.UserDataFolderPath,
                     path2: "geosetter_export"));
                 using ZipArchive archive = ZipFile.OpenRead(archiveFileName: databaseFileToImport);
-                foreach (ZipArchiveEntry entry in archive.Entries)
-                {
-                    entry.ExtractToFile(destinationFileName: Path.Combine(path1: HelperVariables.UserDataFolderPath,
-                        path2: "geosetter_export", path3: entry.FullName));
-                }
+                // only favorites.xml, by a fixed name: extracting every entry under its stored name would let a
+                // crafted archive write outside this folder.
+                ZipArchiveEntry entry = archive.Entries.FirstOrDefault(predicate: candidate =>
+                    string.Equals(a: candidate.Name, b: "favorites.xml", comparisonType: StringComparison.OrdinalIgnoreCase));
+                entry?.ExtractToFile(destinationFileName: Path.Combine(path1: HelperVariables.UserDataFolderPath,
+                    path2: "geosetter_export", path3: "favorites.xml"), overwrite: true);
             }
 
             string fileNameToParse = File.Exists(path: Path.Combine(path1: HelperVariables.UserDataFolderPath,

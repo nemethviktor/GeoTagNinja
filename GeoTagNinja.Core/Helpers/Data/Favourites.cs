@@ -17,9 +17,13 @@ internal static class Favourites
 {
     private static readonly Logger Log = LogManager.GetCurrentClassLogger();
 
+    /// <summary>The favourite with this name (case does not matter: "paris" and "Paris" are one favourite), or null.</summary>
     internal static Favourite GetFavouriteByName(string favouriteName)
     {
-        return HelperVariables.Favourites.FirstOrDefault(predicate: f => f.FavouriteName == favouriteName);
+        return string.IsNullOrWhiteSpace(value: favouriteName)
+            ? null
+            : HelperVariables.Favourites.FirstOrDefault(predicate: f => string.Equals(a: f.FavouriteName,
+                b: favouriteName.Trim(), comparisonType: StringComparison.OrdinalIgnoreCase));
     }
 
     internal static void RemoveFavouriteByName(string favouriteName)
@@ -34,163 +38,209 @@ internal static class Favourites
 
     #region GeoSetter Favourites/Import
 
+    /// <summary>What importing GeoSetter's favourites did. The caller tells the user; Core shows nothing.</summary>
+    /// <param name="Imported">Favourites added or replaced.</param>
+    /// <param name="Skipped">Entries left out: no name, or no usable position.</param>
+    /// <param name="Error">The reason the file could not be read or the favourites not saved, or null.</param>
+    internal sealed class GeoSetterImportResult
+    {
+        internal GeoSetterImportResult(int Imported,
+                                       int Skipped,
+                                       string Error)
+        {
+            this.Imported = Imported;
+            this.Skipped = Skipped;
+            this.Error = Error;
+        }
+
+        internal int Imported { get; }
+        internal int Skipped { get; }
+        internal string Error { get; }
+    }
+
     /// <summary>
-    ///     Reads the gs favs (fake) xml file, converts to GTN-favs and saves.
+    ///     Imports GeoSetter's favourites and tells the user how it went (the WinForms front end of
+    ///     <see cref="ImportGeoSetterFavourites" />).
     /// </summary>
-    /// <param name="fileNameToParse"></param>
+    /// <param name="fileNameToParse">The <c>favorites.xml</c> path.</param>
     internal static void ParseGeoSetterFavouritesXmlToFavourite(string fileNameToParse)
     {
-        bool updateFavouritesInSQLiteAtTheEnd = true;
-        int itemsImported = 0;
-
-        HashSet<GeoSetterFavourite> geoSetterFavourites = [];
-        try
-        {
-            XDocument doc = XDocument.Parse(text: File.ReadAllText(path: fileNameToParse));
-            foreach (XElement item in doc.Descendants(name: "geosetterpositions").Elements())
-            {
-                string utf8_String = null;
-                try
-                {
-                    byte[] utf8_Bytes = Encoding.Default.GetBytes(s: (string)item.Attribute(name: "name"));
-                    utf8_String = Encoding.UTF8.GetString(bytes: utf8_Bytes);
-                }
-                catch
-                {
-                    // ignore because we'll ignore this element in a line or two
-                }
-
-                if (!string.IsNullOrWhiteSpace(value: utf8_String))
-                {
-                    GeoSetterFavourite geoSetterFavourite = new()
-                    {
-                        name = utf8_String,
-                        lat = double.TryParse(s: (string)item.Attribute(name: "lat"),
-                            style: NumberStyles.Any,
-                            provider: CultureInfo.InvariantCulture, result: out double lat)
-                            ? lat
-                            : 0,
-                        lng = double.TryParse(s: (string)item.Attribute(name: "lng"), style: NumberStyles.Any,
-                            provider: CultureInfo.InvariantCulture, result: out double lng)
-                            ? lng
-                            : 0,
-                        radius = int.TryParse(s: (string)item.Attribute(name: "radius"), style: NumberStyles.Any,
-                            provider: CultureInfo.InvariantCulture, result: out int radius)
-                            ? radius
-                            : 0,
-                        autoassign = int.TryParse(s: (string)item.Attribute(name: "autoassign"),
-                            style: NumberStyles.Any,
-                            provider: CultureInfo.InvariantCulture, result: out int autoassign)
-                            ? autoassign
-                            : 0,
-                        snap = int.TryParse(s: (string)item.Attribute(name: "snap"), style: NumberStyles.Any,
-                            provider: CultureInfo.InvariantCulture, result: out int snap)
-                            ? snap
-                            : 0,
-                        alt = int.TryParse(s: (string)item.Attribute(name: "alt"), style: NumberStyles.Any,
-                            provider: CultureInfo.InvariantCulture, result: out int alt)
-                            ? alt
-                            : 0,
-                        tz = (string)item.Attribute(name: "tz"),
-                        ctrycode = (string)item.Attribute(name: "ctrycode"),
-                        ctry = (string)item.Attribute(name: "ctry"),
-                        state = (string)item.Attribute(name: "state"),
-                        city = (string)item.Attribute(name: "city"),
-                        subloc = (string)item.Attribute(name: "subloc")
-                    };
-                    _ = geoSetterFavourites.Add(item: geoSetterFavourite);
-                }
-            }
-        }
-        catch (Exception ex)
+        GeoSetterImportResult result = ImportGeoSetterFavourites(fileNameToParse: fileNameToParse);
+        if (result.Error != null)
         {
             UiServices.ShowMessageBox(
                 message: HelperControlAndMessageBoxHandling.ReturnControlText(
                     controlName: "mbx_FrmMainApp_ErrorImportGeoSetterFavourites",
-                    fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.MessageBox
-                    ) +
-                    Environment.NewLine + $"{ex.Message}",
+                    fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.MessageBox) +
+                    Environment.NewLine + result.Error,
                 icon: UiMessageIcon.Error,
                 buttons: UiMessageButtons.OK);
-
-            updateFavouritesInSQLiteAtTheEnd = false;
+            return;
         }
 
-        if (geoSetterFavourites.Any())
+        if (result.Skipped > 0)
         {
-            foreach (GeoSetterFavourite geoSetterFavourite in geoSetterFavourites.TakeWhile(
-                         predicate: geoSetterFavourite => !string.IsNullOrWhiteSpace(value: geoSetterFavourite.name)))
-            {
-                try
-                {
-                    Favourite favourite = new()
-                    {
-                        FavouriteName = geoSetterFavourite.name,
-                        GPSLatitude = geoSetterFavourite.lat.ToString(provider: CultureInfo.InvariantCulture),
-                        GPSLatitudeRef = geoSetterFavourite.lat < 0.0 ? "South" : "North",
-                        GPSLongitude = geoSetterFavourite.lng.ToString(provider: CultureInfo.InvariantCulture),
-                        GPSLongitudeRef = geoSetterFavourite.lng < 0.0 ? "West" : "East",
-                        GPSAltitude =
-                            geoSetterFavourite.alt.ToString(
-                                provider: CultureInfo.InvariantCulture), // this is always in meters
-                        GPSAltitudeRef = geoSetterFavourite.alt > 0 ? "Above Sea Level" : "Below Sea Level",
-                        Coordinates =
-                            $"{geoSetterFavourite.lat.ToString(provider: CultureInfo.InvariantCulture)};{geoSetterFavourite.lng.ToString(provider: CultureInfo.InvariantCulture)}",
-                        City = geoSetterFavourite.city,
-                        CountryCode = geoSetterFavourite.ctrycode,
-                        Country = geoSetterFavourite.ctry,
-                        State = geoSetterFavourite.state,
-                        Sublocation = geoSetterFavourite.subloc,
-                        Radius = Math.Max(val1: 0, val2: geoSetterFavourite.radius),
-                        AutoAssign = geoSetterFavourite.autoassign != 0,
-                        Snap = geoSetterFavourite.snap != 0,
-                        TimeZoneId = geoSetterFavourite.tz ?? ""
-                    };
-
-                    Favourite existingFavouriteWithThisName =
-                        GetFavouriteByName(favouriteName: favourite.FavouriteName);
-                    if (existingFavouriteWithThisName != null)
-                    {
-                        RemoveFavouriteByName(
-                            favouriteName: existingFavouriteWithThisName.FavouriteName);
-                    }
-
-                    _ = HelperVariables.Favourites.Add(item: favourite);
-                    itemsImported++;
-                }
-                catch (Exception ex)
-                {
-                    UiServices.ShowMessageBox(
-                        message: HelperControlAndMessageBoxHandling.ReturnControlText(
-                            controlName: "mbx_FrmMainApp_ErrorImportGeoSetterFavourites",
-                            fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.MessageBox
-                            ) +
-                            Environment.NewLine + $"{ex.Message}",
-                        icon: UiMessageIcon.Error,
-                        buttons: UiMessageButtons.OK);
-
-                    updateFavouritesInSQLiteAtTheEnd = false;
-                }
-            }
-        }
-        else
-        {
-            updateFavouritesInSQLiteAtTheEnd = false;
+            Log.Info(message: $"{result.Skipped} GeoSetter favourites had no name or no usable position and were skipped.");
         }
 
-        if (updateFavouritesInSQLiteAtTheEnd)
+        if (result.Imported > 0)
         {
-            DataWriteSQLiteClearAndUpdateFavourites();
-            UiServices.ShowMessageBox(
-                message: HelperControlAndMessageBoxHandling.ReturnControlText(
-                    controlName: "mbx_FrmMainApp_InfoImportGeoSetterFavouritesDone",
-                    fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.MessageBox
-                    ) +
-                    Environment.NewLine + $"{itemsImported}",
-                icon: UiMessageIcon.Information,
-                buttons: UiMessageButtons.OK);
-
             UiServices.ReloadFavouritesDropDown();
+        }
+
+        UiServices.ShowMessageBox(
+            message: HelperControlAndMessageBoxHandling.ReturnControlText(
+                controlName: "mbx_FrmMainApp_InfoImportGeoSetterFavouritesDone",
+                fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.MessageBox) +
+                Environment.NewLine + result.Imported,
+            icon: UiMessageIcon.Information,
+            buttons: UiMessageButtons.OK);
+    }
+
+    /// <summary>
+    ///     Reads GeoSetter's favourites file (<c>favorites.xml</c>) and merges it into the favourites, then saves them.
+    /// </summary>
+    /// <remarks>
+    ///     A favourite with the same name (case aside) is replaced, but keeps its keywords: GeoSetter has none, so
+    ///     the import must not wipe the ones the user added here. Nothing is changed if the file cannot be read or the
+    ///     save fails.
+    /// </remarks>
+    /// <param name="fileNameToParse">The <c>favorites.xml</c> path.</param>
+    internal static GeoSetterImportResult ImportGeoSetterFavourites(string fileNameToParse)
+    {
+        List<Favourite> parsed;
+        int skipped;
+        try
+        {
+            // Load, not Parse(ReadAllText): the file's own encoding declaration decides how names are read.
+            parsed = ParseGeoSetterFavourites(doc: XDocument.Load(uri: fileNameToParse), skipped: out skipped);
+        }
+        catch (Exception ex)
+        {
+            Log.Error(message: "Could not read the GeoSetter favourites", argument: ex);
+            return new GeoSetterImportResult(Imported: 0, Skipped: 0, Error: ex.Message);
+        }
+
+        if (parsed.Count == 0)
+        {
+            return new GeoSetterImportResult(Imported: 0, Skipped: skipped, Error: null);
+        }
+
+        List<Favourite> previous = [.. HelperVariables.Favourites];
+        try
+        {
+            MergeImported(existing: HelperVariables.Favourites, imported: parsed);
+            DataWriteSQLiteClearAndUpdateFavourites();
+        }
+        catch (Exception ex)
+        {
+            // the write is a transaction, so the database is as it was: put the list back to match.
+            HelperVariables.Favourites.Clear();
+            foreach (Favourite favourite in previous)
+            {
+                _ = HelperVariables.Favourites.Add(item: favourite);
+            }
+
+            return new GeoSetterImportResult(Imported: 0, Skipped: skipped, Error: ex.Message);
+        }
+
+        return new GeoSetterImportResult(Imported: parsed.Count, Skipped: skipped, Error: null);
+    }
+
+    /// <summary>
+    ///     Turns GeoSetter's <c>geosetterpositions</c> elements into favourites. Pure: no files, no database.
+    /// </summary>
+    /// <param name="doc">The parsed favorites.xml.</param>
+    /// <param name="skipped">How many entries had no name or no usable latitude and longitude.</param>
+    internal static List<Favourite> ParseGeoSetterFavourites(XDocument doc,
+                                                             out int skipped)
+    {
+        List<Favourite> result = [];
+        skipped = 0;
+
+        foreach (XElement item in doc.Descendants(name: "geosetterpositions").Elements())
+        {
+            string name = ((string)item.Attribute(name: "name"))?.Trim();
+
+            // a missing or unreadable position is not 0,0 (the Gulf of Guinea): leave the entry out.
+            if (string.IsNullOrEmpty(value: name) ||
+                !TryDouble(text: (string)item.Attribute(name: "lat"), value: out double lat) ||
+                !TryDouble(text: (string)item.Attribute(name: "lng"), value: out double lng) ||
+                Math.Abs(value: lat) > 90 || Math.Abs(value: lng) > 180)
+            {
+                skipped++;
+                continue;
+            }
+
+            string latText = lat.ToString(format: "R", provider: CultureInfo.InvariantCulture);
+            string lngText = lng.ToString(format: "R", provider: CultureInfo.InvariantCulture);
+
+            // GeoSetter's altitude is always in metres, possibly with decimals. No altitude stays blank, not 0.
+            string altitude = "";
+            string altitudeRef = "";
+            if (TryDouble(text: (string)item.Attribute(name: "alt"), value: out double alt))
+            {
+                altitude = alt.ToString(format: "R", provider: CultureInfo.InvariantCulture);
+                altitudeRef = alt >= 0 ? "Above Sea Level" : "Below Sea Level"; // 0 is sea level, so "above"
+            }
+
+            result.Add(item: new Favourite
+            {
+                FavouriteName = name,
+                GPSLatitude = latText,
+                GPSLatitudeRef = lat < 0.0 ? "South" : "North",
+                GPSLongitude = lngText,
+                GPSLongitudeRef = lng < 0.0 ? "West" : "East",
+                GPSAltitude = altitude,
+                GPSAltitudeRef = altitudeRef,
+                Coordinates = $"{latText};{lngText}",
+                City = (string)item.Attribute(name: "city"),
+                CountryCode = (string)item.Attribute(name: "ctrycode"),
+                Country = (string)item.Attribute(name: "ctry"),
+                State = (string)item.Attribute(name: "state"),
+                Sublocation = (string)item.Attribute(name: "subloc"),
+                Radius = TryDouble(text: (string)item.Attribute(name: "radius"), value: out double radius)
+                    ? Math.Max(val1: 0, val2: (int)radius)
+                    : 0,
+                AutoAssign = TryDouble(text: (string)item.Attribute(name: "autoassign"), value: out double auto) && auto != 0,
+                Snap = TryDouble(text: (string)item.Attribute(name: "snap"), value: out double snap) && snap != 0,
+                TimeZoneId = (string)item.Attribute(name: "tz") ?? ""
+            });
+        }
+
+        return result;
+
+        static bool TryDouble(string text,
+                              out double value)
+        {
+            return double.TryParse(s: text, style: NumberStyles.Float, provider: CultureInfo.InvariantCulture,
+                       result: out value) &&
+                   !double.IsNaN(d: value) && !double.IsInfinity(d: value);
+        }
+    }
+
+    /// <summary>
+    ///     Adds the imported favourites to the set, each replacing the one with the same name (case aside) but keeping
+    ///     that one's keywords, which the import knows nothing about.
+    /// </summary>
+    internal static void MergeImported(HashSet<Favourite> existing,
+                                       IEnumerable<Favourite> imported)
+    {
+        foreach (Favourite favourite in imported)
+        {
+            Favourite same = existing.FirstOrDefault(predicate: f => string.Equals(a: f.FavouriteName,
+                b: favourite.FavouriteName, comparisonType: StringComparison.OrdinalIgnoreCase));
+            if (same != null)
+            {
+                if (favourite.Keywords.Count == 0)
+                {
+                    favourite.Keywords = [.. same.Keywords ?? []];
+                }
+
+                _ = existing.Remove(item: same);
+            }
+
+            _ = existing.Add(item: favourite);
         }
     }
 
@@ -255,10 +305,16 @@ internal static class Favourites
     /// </summary>
     /// <param name="directoryElement">The photo.</param>
     /// <param name="favouriteName">The name to give the favourite.</param>
+    /// <returns>The favourite, or null for a folder (or nothing) and for a photo with no usable position.</returns>
     internal static Favourite FromDirectoryElement(DirectoryElement directoryElement,
                                                    string favouriteName)
     {
-        return new Favourite
+        if (directoryElement is not { Type: DirectoryElement.ElementType.File })
+        {
+            return null;
+        }
+
+        Favourite favourite = new()
         {
             FavouriteName = favouriteName,
             GPSLatitude = AttributeText(de: directoryElement, attribute: SourcesAndAttributes.ElementAttribute.GPSLatitude),
@@ -274,6 +330,10 @@ internal static class Favourites
             State = AttributeText(de: directoryElement, attribute: SourcesAndAttributes.ElementAttribute.State),
             Sublocation = AttributeText(de: directoryElement, attribute: SourcesAndAttributes.ElementAttribute.Sublocation)
         };
+
+        return Geo.FavouriteMatcher.TryGetPosition(favourite: favourite, latitude: out _, longitude: out _)
+            ? favourite
+            : null;
     }
 
     /// <summary>
@@ -311,34 +371,6 @@ internal static class Favourites
             provider: CultureInfo.InvariantCulture, result: out int value)
             ? value
             : 0;
-    }
-
-    /// <summary>
-    ///     Updates the name (aka renames) a particular Favourite
-    /// </summary>
-    /// <param name="oldName">Existing name</param>
-    /// <param name="newName">New name to use</param>
-    internal static void DataRenameSQLiteFavourite(string oldName,
-                                                   string newName)
-    {
-        Log.Info(message: "Starting");
-
-        using SQLiteConnection SQLiteDB = new(connectionString:
-            $"Data Source={HelperVariables.SettingsDatabaseFilePath}");
-        SQLiteDB.Open();
-
-        string commandText = @"
-                                UPDATE Favourites
-                                SET favouriteName = @newName
-                                WHERE favouriteName = @oldName
-                                ;"
-            ;
-
-        SQLiteCommand SQLiteCommand = new(commandText: commandText, connection: SQLiteDB);
-        _ = SQLiteCommand.Parameters.AddWithValue(parameterName: "@oldName", value: oldName);
-        _ = SQLiteCommand.Parameters.AddWithValue(parameterName: "@newName", value: newName);
-
-        _ = SQLiteCommand.ExecuteNonQuery();
     }
 
     /// <summary>

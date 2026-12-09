@@ -465,7 +465,7 @@ public partial class FrmManageFavourites : Form
 
         Favourite favourite = Favourites.FromDirectoryElement(directoryElement: directoryElement,
             favouriteName: "");
-        if (!FavouriteMatcher.TryGetPosition(favourite: favourite, latitude: out _, longitude: out _))
+        if (favourite == null || !FavouriteMatcher.TryGetPosition(favourite: favourite, latitude: out _, longitude: out _))
         {
             ThemeHelper.ShowMessageBox(
                 message: MessageText(name: "mbx_FrmManageFavourites_WarningNoCoordinates",
