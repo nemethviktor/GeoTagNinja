@@ -9,6 +9,9 @@
 	- The map's place search now asks for results in the app's language (GeoNames, Nominatim, and Photon where it supports that language), so place names come back in, say, Hungarian. Ranking is unchanged.
 	- New setting `Check for updates (once a week)` in `Settings` (on by default, as before). Switched off, GeoTagNinja never goes online to look for a newer version of itself or of ExifTool. Groundwork (`UpdateCheckPolicy`, not switched on) for turning the checks off for good on Windows 7.
 - FIXED:
+	- `Remove cached data` (the file list's right-click menu) said data had been removed whenever the session had any cached places at all; it now says so only when it found something for the selected photos.
+	- `Open coordinates in ...` on a photo with no position opened a web page with empty coordinates; it now says there are no coordinates.
+	- `Select None` (right-click menu) left selected folders selected; it now clears everything.
 	- Paste (`Ctrl+Shift+V`) with `Paste What`: when both the Taken and the Create date were pasted as time shifts, only the Taken date was written (the Create date was skipped). A photo with no date of its own got "now" plus the shift as its date; it is left without one now. Selected folders are no longer pasted onto.
 	- A negative altitude (below sea level) was saved as a positive one, and an altitude of exactly 0 was marked as below sea level. The sign is kept now and 0 is "above".
 	- After you removed a tag (say the GPS position) and saved, the file list kept showing the old value until the folder was read again. It now clears at once.

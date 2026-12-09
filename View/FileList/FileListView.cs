@@ -814,12 +814,10 @@ public partial class FileListView : System.Windows.Forms.ListView
     /// actions that require no files to be selected.</remarks>
     public void SelectNoItems()
     {
+        // everything, folders too (this used to leave selected folders selected)
         foreach (ListViewItem lvi in Items)
         {
-            if (lvi.Tag is DirectoryElement directoryElement && directoryElement.Type == DirectoryElement.ElementType.File)
-            {
-                lvi.Selected = false;
-            }
+            lvi.Selected = false;
         }
 
         FileListViewMapNavigation.ListViewItemClickNavigate();

@@ -4495,9 +4495,8 @@ context: ValueFormatContext.Display));
                             dr[columnName: "lng"].ToString() == lng)
                         {
                             dr.Delete();
+                            dataHasBeenRemoved = true; // only a row that matched this file counts as removed data
                         }
-
-                        dataHasBeenRemoved = true;
                     }
 
                     DTToponomySessionData.AcceptChanges();
@@ -4612,6 +4611,19 @@ context: ValueFormatContext.Display));
             Themer.ShowMessageBox(message:
                 HelperControlAndMessageBoxHandling.ReturnControlText(
                     controlName: "mbx_FrmMainApp_WarningTooManyFilesSelected",
+                    fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.MessageBox),
+                icon: MessageBoxIcon.Warning,
+                buttons: MessageBoxButtons.OK);
+            return;
+        }
+
+        // a photo with no position would open an address with empty coordinates
+        if (string.IsNullOrWhiteSpace(value: GPSLatStr) || GPSLatStr == NullStringEquivalentGeneric ||
+            string.IsNullOrWhiteSpace(value: GPSLngStr) || GPSLngStr == NullStringEquivalentGeneric)
+        {
+            Themer.ShowMessageBox(message:
+                HelperControlAndMessageBoxHandling.ReturnControlText(
+                    controlName: "mbx_FrmManageFavourites_WarningNoCoordinates",
                     fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.MessageBox),
                 icon: MessageBoxIcon.Warning,
                 buttons: MessageBoxButtons.OK);
