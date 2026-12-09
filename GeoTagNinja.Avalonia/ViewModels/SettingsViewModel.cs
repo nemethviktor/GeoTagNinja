@@ -163,6 +163,8 @@ public sealed class SettingsViewModel : ObservableObject
         ("clh_DataPointName", "What"), ("clh_DataPointConditionType", "If"), ("clh_DataPointConditionValue", "Value"),
         ("clh_TargetPointName", "Then"), ("clh_TargetPointOutcome", "Becomes"), ("clh_TargetPointOutcomeCustom", "Custom Outcome"),
         ("clh_TargetPointNameCustomCityLogic", "Reads city from"),
+        ("gbx_SettingsMap", "Map"), ("gbx_SettingsFiles", "Reading and writing files"), ("gbx_SettingsDisplay", "Language, units and appearance"),
+        ("gbx_SettingsUpdates", "Updates"), ("gbx_SettingsVideo", "Video"),
         ("lbl_Theme", "Theme"), ("btn_AddRule", "Add rule"), ("btn_MoveUp", "Move up"), ("btn_MoveDown", "Move down"),
         ("lbl_RulesAppliedOnOk", "Changes to the rules are applied when you click OK; Cancel discards them. To apply them to files you have already looked up, right-click the files and choose Remove Cached Data.")
     ];

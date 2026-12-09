@@ -2661,6 +2661,21 @@ To use it, open Settings, pick it in the Language list and restart the app. The 
   <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
     <value>Some values are not valid (marked red). Correct or clear them first.</value>
   </data>
+  <data name="gbx_SettingsMap" xml:space="preserve">
+    <value>Map</value>
+  </data>
+  <data name="gbx_SettingsFiles" xml:space="preserve">
+    <value>Reading and writing files</value>
+  </data>
+  <data name="gbx_SettingsDisplay" xml:space="preserve">
+    <value>Language, units and appearance</value>
+  </data>
+  <data name="gbx_SettingsUpdates" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="gbx_SettingsVideo" xml:space="preserve">
+    <value>Video</value>
+  </data>
   <data name="lbl_Theme" xml:space="preserve">
     <value>Theme</value>
   </data>
@@ -2683,7 +2698,7 @@ To use it, open Settings, pick it in the Language list and restart the app. The 
     <value>**This is an advanced feature.** *AdminName1-4* and *ToponymName* are the names GeoNames returns for a place. If that means nothing to you, you probably do not want to change anything here.
 
 - Each rule says: **if** a value of the place (*What*) **is**, **contains**, **starts with** or **ends with** some text (*Value*), **then** State, City or Sublocation (*Then*) **becomes** one of the GeoNames values, nothing, or a custom text (*Becomes*).
-- Every column is required, except *Custom Outcome*, which is only used when *Becomes* is "Custom".
+- Every column is required, except *Custom Outcome*, which is only used when *Becomes* is "Custom text".
 - Matching ignores upper and lower case.
 - Rules run from top to bottom, so for each of State, City and Sublocation the last matching rule wins (the first one, if "Stop processing rules" is ticked below). Use the Move up and Move down buttons to reorder them.
 - Countries whose cities are already taken from a fixed GeoNames level (see the City Assignment tab) are left out unless you tick "Include predetermined countries" below.

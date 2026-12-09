@@ -31,20 +31,33 @@
           <StackPanel Margin="12" Spacing="14">
             <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="6" Padding="12">
               <StackPanel Spacing="6">
-                <TextBlock Text="{Binding Captions[gbx_AppSettings]}" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Captions[gbx_SettingsMap]}" FontWeight="SemiBold" />
                 <CheckBox Content="{Binding Captions[ckb_AlwaysRecenterMap]}" IsChecked="{Binding AlwaysRecenterMap}" />
                 <CheckBox Content="{Binding Captions[ckb_RetainMapZoom]}" IsChecked="{Binding RetainMapZoom}" />
                 <CheckBox Content="{Binding Captions[ckb_ResetMapToZero]}" IsChecked="{Binding ResetMapToZero}" />
-                <CheckBox Content="{Binding Captions[ckb_UseImperialNotMetric]}" IsChecked="{Binding UseImperial}" />
+                <TextBlock Text="{Binding Captions[gbx_MapColourMode]}" Margin="0,6,0,0" />
+                <StackPanel Margin="18,0,0,0" Spacing="2">
+                  <RadioButton GroupName="MapColour" Content="{Binding Captions[rbt_MapColourModeNormal]}" IsChecked="{Binding MapColourNormal}" />
+                  <RadioButton GroupName="MapColour" Content="{Binding Captions[rbt_MapColourModeDarkInverse]}" IsChecked="{Binding MapColourDarkInverse}" />
+                  <RadioButton GroupName="MapColour" Content="{Binding Captions[rbt_MapColourModeDarkPale]}" IsChecked="{Binding MapColourDarkPale}" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+
+            <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="6" Padding="12">
+              <StackPanel Spacing="6">
+                <TextBlock Text="{Binding Captions[gbx_SettingsFiles]}" FontWeight="SemiBold" />
                 <CheckBox Content="{Binding Captions[ckb_RemoveGeoDataRemovesTimeOffset]}" IsChecked="{Binding RemoveGeoDataRemovesTimeOffset}" />
-                <CheckBox Content="{Binding Captions[ckb_DoNotDownloadAltitude]}" IsChecked="{Binding DoNotDownloadAltitude}" />
                 <CheckBox Content="{Binding Captions[ckb_PreserveFileModifiedDate]}" IsChecked="{Binding PreserveFileModifiedDate}" />
                 <CheckBox Content="{Binding Captions[ckb_SyncGeoKeywords]}" IsChecked="{Binding SyncGeoKeywords}" />
-                <CheckBox Content="{Binding Captions[ckb_CheckForUpdates]}" IsChecked="{Binding CheckForUpdates}" IsEnabled="{Binding CanChangeUpdateCheck}" />
-                <CheckBox Content="{Binding Captions[ckb_UpdateCheckPreRelease]}" IsChecked="{Binding UpdateCheckPreRelease}" />
-                <CheckBox Content="{Binding Captions[ckb_ShowChangelogAfterUpdate]}" IsChecked="{Binding ShowChangelogAfterUpdate}" />
-                <CheckBox x:Name="VideoBox" Content="{Binding Captions[ckb_EnableVideoFiles]}" IsChecked="{Binding EnableVideoFiles}" />
-                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" Margin="0,6,0,0">
+                <CheckBox Content="{Binding Captions[ckb_DoNotDownloadAltitude]}" IsChecked="{Binding DoNotDownloadAltitude}" />
+              </StackPanel>
+            </Border>
+
+            <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="6" Padding="12">
+              <StackPanel Spacing="6">
+                <TextBlock Text="{Binding Captions[gbx_SettingsDisplay]}" FontWeight="SemiBold" />
+                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" Margin="0,0,0,2">
                   <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Captions[lbl_Language]}" VerticalAlignment="Center" Margin="0,0,10,6" />
                   <ComboBox Grid.Row="0" Grid.Column="1" ItemsSource="{Binding Languages}" SelectedValueBinding="{Binding Value}"
                             SelectedValue="{Binding LanguageCode}" MinWidth="260" Margin="0,0,0,6" />
@@ -52,11 +65,7 @@
                   <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding Themes}" SelectedValueBinding="{Binding Value}"
                             SelectedValue="{Binding ThemeId}" MinWidth="260" />
                 </Grid>
-                <TextBlock Text="{Binding Captions[lbl_FfmpegPath]}" Margin="0,6,0,0" />
-                <DockPanel>
-                  <Button DockPanel.Dock="Right" Content="{Binding Captions[btn_FfmpegBrowse]}" Click="OnBrowseFfmpegClick" Margin="6,0,0,0" />
-                  <TextBox x:Name="FfmpegBox" Text="{Binding FfmpegPath}" />
-                </DockPanel>
+                <CheckBox Content="{Binding Captions[ckb_UseImperialNotMetric]}" IsChecked="{Binding UseImperial}" />
               </StackPanel>
             </Border>
 
@@ -74,10 +83,22 @@
 
             <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="6" Padding="12">
               <StackPanel Spacing="6">
-                <TextBlock Text="{Binding Captions[gbx_MapColourMode]}" FontWeight="SemiBold" />
-                <RadioButton GroupName="MapColour" Content="{Binding Captions[rbt_MapColourModeNormal]}" IsChecked="{Binding MapColourNormal}" />
-                <RadioButton GroupName="MapColour" Content="{Binding Captions[rbt_MapColourModeDarkInverse]}" IsChecked="{Binding MapColourDarkInverse}" />
-                <RadioButton GroupName="MapColour" Content="{Binding Captions[rbt_MapColourModeDarkPale]}" IsChecked="{Binding MapColourDarkPale}" />
+                <TextBlock Text="{Binding Captions[gbx_SettingsUpdates]}" FontWeight="SemiBold" />
+                <CheckBox Content="{Binding Captions[ckb_CheckForUpdates]}" IsChecked="{Binding CheckForUpdates}" IsEnabled="{Binding CanChangeUpdateCheck}" />
+                <CheckBox Content="{Binding Captions[ckb_UpdateCheckPreRelease]}" IsChecked="{Binding UpdateCheckPreRelease}" />
+                <CheckBox Content="{Binding Captions[ckb_ShowChangelogAfterUpdate]}" IsChecked="{Binding ShowChangelogAfterUpdate}" />
+              </StackPanel>
+            </Border>
+
+            <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="6" Padding="12">
+              <StackPanel Spacing="6">
+                <TextBlock Text="{Binding Captions[gbx_SettingsVideo]}" FontWeight="SemiBold" />
+                <CheckBox x:Name="VideoBox" Content="{Binding Captions[ckb_EnableVideoFiles]}" IsChecked="{Binding EnableVideoFiles}" />
+                <TextBlock Text="{Binding Captions[lbl_FfmpegPath]}" Margin="0,6,0,0" />
+                <DockPanel>
+                  <Button DockPanel.Dock="Right" Content="{Binding Captions[btn_FfmpegBrowse]}" Click="OnBrowseFfmpegClick" Margin="6,0,0,0" />
+                  <TextBox x:Name="FfmpegBox" Text="{Binding FfmpegPath}" />
+                </DockPanel>
               </StackPanel>
             </Border>
           </StackPanel>
