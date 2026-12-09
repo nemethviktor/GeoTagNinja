@@ -506,7 +506,9 @@ public sealed partial class MainViewModel : ObservableObject
             : HelperVariables.DirectoryElements.FindDirtyElements();
         if (guids.Count == 0)
         {
-            StatusText = "Nothing to save.";
+            UiServices.ShowMessageBox(
+                message: EditFieldViewModel.LocalisedOr(controlName: "mbx_Helper_WarningNothingInWriteQueue", type: HelperControlAndMessageBoxHandling.FakeControlTypes.MessageBox, fallback: "There's nothing in your write-queue."),
+                icon: UiMessageIcon.Warning);
             return;
         }
 

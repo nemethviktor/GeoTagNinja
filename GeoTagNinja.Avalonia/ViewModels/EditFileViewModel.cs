@@ -4,6 +4,7 @@ using GeoTagNinja.Helpers;
 using Avalonia.Media.Imaging;
 using GeoTagNinja.Avalonia.Services;
 using GeoTagNinja.Helpers.Exif;
+using GeoTagNinja.Helpers.FileSystem;
 using GeoTagNinja.Helpers.UI;
 using GeoTagNinja.Model;
 using System;
@@ -144,8 +145,25 @@ public sealed partial class EditFileViewModel : ObservableObject
     /// <summary>True when the file shown is not the last one (enables "Apply and next").</summary>
     public bool HasNext => SelectedFileIndex < FileNames.Count - 1;
 
+    /// <summary>The index of the file that is shown (to go back to when the picked one has disappeared).</summary>
+    private int _shownIndex;
+
     partial void OnSelectedFileIndexChanged(int value)
     {
+        if (value >= 0 && value < _session.Files.Count && !System.IO.File.Exists(path: _session.Files[value].FileNameWithPath))
+        {
+            // Like WinForms: the dialog stays on the previous file and says why.
+            Message = Localised(key: "mbx_FrmEditFileData_WarningFileDisappeared", fallback: "Your files seem to have disappeared.");
+            UiServices.ShowMessageBox(message: Message, icon: UiMessageIcon.Warning);
+            if (_shownIndex != value)
+            {
+                SelectedFileIndex = _shownIndex;
+            }
+
+            return;
+        }
+
+        _shownIndex = value;
         ShowFile(index: value);
         OnPropertyChanged(propertyName: nameof(HasNext));
     }
@@ -557,6 +575,23 @@ public sealed partial class EditFileViewModel : ObservableObject
             return false;
         }
 
+        // The list is locked while the edits move to the write queue (a save or a re-read must not interleave).
+        FileLocking.FileListBeingUpdated = true;
+        try
+        {
+            CommitLocked();
+        }
+        finally
+        {
+            FileLocking.FileListBeingUpdated = false;
+        }
+
+        _main.RefreshMap(); // the pin follows the new position (WinForms re-ran the list navigation here)
+        return true;
+    }
+
+    private void CommitLocked()
+    {
         foreach (DirectoryElement file in _session.Files.Where(predicate: EditSession.HasPendingEdits))
         {
             _ = _keywordSync.Sync(element: file);
@@ -567,8 +602,6 @@ public sealed partial class EditFileViewModel : ObservableObject
         {
             _main.RefreshRow(directoryElement: file);
         }
-
-        return true;
     }
 
     /// <summary>

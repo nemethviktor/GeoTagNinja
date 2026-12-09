@@ -82,8 +82,8 @@ public partial class MainWindow : Window
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+B"), Command = new RelayAction(action: () => _viewModel.FolderTree.IsVisible = !_viewModel.FolderTree.IsVisible) });
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+O"), Command = new RelayAction(action: () => _ = PickFolderAsync()) });
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+Enter"), Command = new RelayAction(action: () => _ = OpenEditorAsync()) });
-        KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+S"), Command = new RelayAction(action: () => _ = _viewModel.SaveAsync(selectedOnly: true)) });
-        KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+Shift+S"), Command = new RelayAction(action: () => _ = _viewModel.SaveAsync(selectedOnly: false)) });
+        KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+S"), Command = new RelayAction(action: () => _ = _viewModel.SaveAsync(selectedOnly: false)) });
+        KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+Shift+S"), Command = new RelayAction(action: () => _ = _viewModel.SaveAsync(selectedOnly: true)) });
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "F5"), Command = new RelayAction(action: () => _ = _viewModel.RefreshAsync()) });
     }
 
@@ -459,12 +459,31 @@ public partial class MainWindow : Window
     /// </summary>
     private async Task OpenEditorAsync()
     {
-        List<DirectoryElement> files = _viewModel.GetSelectedElements()
-                                                 .Where(predicate: element => element.Type == DirectoryElement.ElementType.File && !element.IsCloudOffline)
-                                                 .ToList();
-        if (files.Count == 0)
+        List<DirectoryElement> selectedFiles = _viewModel.GetSelectedElements()
+                                                         .Where(predicate: element => element.Type == DirectoryElement.ElementType.File)
+                                                         .ToList();
+        if (selectedFiles.Count == 0)
         {
-            _viewModel.StatusText = "Select one or more files to edit.";
+            ShowOpenMessage(key: "mbx_FrmMainApp_WarningNoItemSelected", fallback: "No Item selected.", icon: UiMessageIcon.Warning);
+            return;
+        }
+
+        // Files that are online-only (cloud placeholders) can't be read: say so, and edit the rest.
+        List<DirectoryElement> files = selectedFiles.Where(predicate: element => !element.IsCloudOffline).ToList();
+        if (files.Count < selectedFiles.Count)
+        {
+            ShowOpenMessage(key: "mbx_FrmMainApp_ErrorNonHydratedItemsPresent",
+                fallback: "Your selection contains files that haven't been parsed and will not be loaded for editing.",
+                icon: files.Count == 0 ? UiMessageIcon.Error : UiMessageIcon.Warning);
+            if (files.Count == 0)
+            {
+                return;
+            }
+        }
+
+        if (files.Any(predicate: element => !System.IO.File.Exists(path: element.FileNameWithPath)))
+        {
+            ShowOpenMessage(key: "mbx_Helper_WarningFileDisappeared", fallback: "Your files seem to have disappeared.", icon: UiMessageIcon.Warning);
             return;
         }
 
@@ -487,13 +506,20 @@ public partial class MainWindow : Window
             files = files.Where(predicate: element => element.IsMetadataReadDone).ToList();
             if (files.Count == 0)
             {
-                _viewModel.StatusText = "The data of the selected file(s) could not be read.";
+                ShowOpenMessage(key: "mbx_FrmMainApp_ErrorNonHydratedItemsPresent",
+                    fallback: "Your selection contains files that haven't been parsed and will not be loaded for editing.", icon: UiMessageIcon.Error);
                 return;
             }
         }
 
         EditFileDataWindow window = new(viewModel: new EditFileViewModel(main: _viewModel, files: files));
         await window.ShowDialog(owner: this);
+    }
+
+    /// <summary>A localised message box for a problem found before the Edit dialog opens.</summary>
+    private static void ShowOpenMessage(string key, string fallback, UiMessageIcon icon)
+    {
+        UiServices.ShowMessageBox(message: EditFieldViewModel.LocalisedOr(controlName: key, type: HelperControlAndMessageBoxHandling.FakeControlTypes.MessageBox, fallback: fallback), icon: icon);
     }
 
     private void OnSaveSelectedClick(object sender,

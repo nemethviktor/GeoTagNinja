@@ -42,6 +42,14 @@ public partial class EditFileDataWindow : Window
         Title = string.IsNullOrWhiteSpace(value: title) ? "Edit file data" : title;
         // Ctrl+V anywhere: a latitude/longitude pair on the clipboard fills both boxes (anything else pastes as usual).
         AddHandler(routedEvent: KeyDownEvent, handler: OnWindowKeyDown, routes: RoutingStrategies.Tunnel);
+        // Wait cursor while a web lookup runs.
+        viewModel.PropertyChanged += (_, args) =>
+        {
+            if (args.PropertyName == nameof(EditFileViewModel.IsBusy))
+            {
+                Cursor = viewModel.IsBusy ? new global::Avalonia.Input.Cursor(cursorType: global::Avalonia.Input.StandardCursorType.Wait) : global::Avalonia.Input.Cursor.Default;
+            }
+        };
         Closing += (_, _) =>
         {
             if (!_committed)
@@ -73,9 +81,38 @@ public partial class EditFileDataWindow : Window
         _viewModel.SelectNext();
     }
 
+    /// <summary>
+    ///     Enter is OK, except where it means something else: in a number box, a date or time picker, an editable
+    ///     drop-down, a button, a list or a several-line text box it is for that control (WinForms switched its accept
+    ///     button off there).
+    /// </summary>
+    private void OkOnEnter(KeyEventArgs e)
+    {
+        if (e.Key != Key.Enter || e.KeyModifiers != KeyModifiers.None || e.Handled)
+        {
+            return;
+        }
+
+        if (TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is global::Avalonia.Visual visual &&
+            (visual.FindAncestorOfType<NumericUpDown>(includeSelf: true) != null ||
+             visual.FindAncestorOfType<CalendarDatePicker>(includeSelf: true) != null ||
+             visual.FindAncestorOfType<TimePicker>(includeSelf: true) != null ||
+             visual.FindAncestorOfType<ComboBox>(includeSelf: true) is { IsEditable: true } ||
+             visual.FindAncestorOfType<Button>(includeSelf: true) != null ||
+             visual.FindAncestorOfType<ListBox>(includeSelf: true) != null ||
+             visual.FindAncestorOfType<TextBox>(includeSelf: true) is { AcceptsReturn: true }))
+        {
+            return;
+        }
+
+        e.Handled = true;
+        OnOkClick(sender: this, e: new RoutedEventArgs());
+    }
+
     private async void OnWindowKeyDown(object sender,
                                        KeyEventArgs e)
     {
+        OkOnEnter(e: e);
         if (e.Key == Key.V && e.KeyModifiers == KeyModifiers.Control && Clipboard != null)
         {
             string text = await ClipboardExtensions.TryGetTextAsync(clipboard: Clipboard);

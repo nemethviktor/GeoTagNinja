@@ -48,8 +48,8 @@
         <MenuItem Header="_Refresh" InputGesture="F5" Click="OnRefreshClick" />
         <Separator />
         <MenuItem Header="_Edit file data..." InputGesture="Ctrl+Enter" Click="OnEditFileDataClick" />
-        <MenuItem Header="_Save selected" InputGesture="Ctrl+S" Click="OnSaveSelectedClick" />
-        <MenuItem Header="Save _all" InputGesture="Ctrl+Shift+S" Click="OnSaveAllClick" />
+        <MenuItem Header="Save _all" InputGesture="Ctrl+S" Click="OnSaveAllClick" />
+        <MenuItem Header="_Save selected" InputGesture="Ctrl+Shift+S" Click="OnSaveSelectedClick" />
         <Separator />
         <MenuItem Header="E_xit" InputGesture="Alt+F4" Click="OnExitClick" />
       </MenuItem>

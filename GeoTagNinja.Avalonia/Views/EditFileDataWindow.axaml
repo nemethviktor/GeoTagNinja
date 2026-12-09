@@ -21,7 +21,7 @@
       <TextBlock Text="{Binding Message}" VerticalAlignment="Center" Margin="0,0,12,0"
                  Foreground="{DynamicResource Brush.TextDisabled}" />
       <Button x:Name="NextButton" Content="Apply and next" Click="OnNextClick" IsVisible="{Binding HasSeveralFiles}" IsEnabled="{Binding HasNext}" />
-      <Button x:Name="OkButton" Content="OK" MinWidth="80" HorizontalContentAlignment="Center" Click="OnOkClick" IsDefault="True" />
+      <Button x:Name="OkButton" Content="OK" MinWidth="80" HorizontalContentAlignment="Center" Click="OnOkClick" />
       <Button x:Name="CancelButton" Content="Cancel" MinWidth="80" HorizontalContentAlignment="Center" Click="OnCancelClick" IsCancel="True" />
     </StackPanel>
 
