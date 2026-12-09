@@ -103,6 +103,19 @@ public partial class EditFileDataWindow : Window
         }
     }
 
+    /// <summary>
+    ///     Leaving a location field re-matches the place-name keywords to the new location (not on every keystroke, so a
+    ///     half-typed name is never taken for a keyword).
+    /// </summary>
+    private void OnTabLostFocus(object sender,
+                                RoutedEventArgs e)
+    {
+        if (e.Source is Control { DataContext: EditFieldViewModel field } && EditFileViewModel.IsLocationField(field: field))
+        {
+            _viewModel.SyncKeywords();
+        }
+    }
+
     /// <summary>Enter in a list's entry box adds the item to the list instead of pressing OK.</summary>
     private void OnListEntryKeyDown(object sender,
                                     KeyEventArgs e)

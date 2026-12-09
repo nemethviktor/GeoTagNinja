@@ -84,6 +84,7 @@ public sealed class EditTabViewModel
 public sealed partial class EditFileViewModel : ObservableObject
 {
     private readonly EditSession _session;
+    private readonly EditKeywordSync _keywordSync = new();
     private readonly MainViewModel _main;
     private readonly List<EditFieldViewModel> _allFields = [];
     private readonly List<EditDateGroupViewModel> _dateGroups = [];
@@ -339,6 +340,7 @@ public sealed partial class EditFileViewModel : ObservableObject
                 file: file, latitude: lat, longitude: lng,
                 version: DirectoryElement.AttributeVersion.Stage1EditFormIntraTabTransferQueue));
             Message = ApiResultMessage(found: found);
+            SyncKeywords();
             ShowFile(index: _session.Files.ToList().IndexOf(item: file));
         }
         finally
@@ -375,6 +377,7 @@ public sealed partial class EditFileViewModel : ObservableObject
                 }
             });
             Message = ApiResultMessage(found: done > 0);
+            SyncKeywords();
             ShowFile(index: _session.Files.ToList().IndexOf(item: shown));
         }
         finally
@@ -398,6 +401,7 @@ public sealed partial class EditFileViewModel : ObservableObject
             await EditLocation.RemoveGeoData(file: file);
         }
 
+        SyncKeywords();
         ShowFile(index: _session.Files.ToList().IndexOf(item: _current));
     }
 
@@ -451,6 +455,7 @@ public sealed partial class EditFileViewModel : ObservableObject
 
         latField.NumberValue = lat;
         lngField.NumberValue = lng;
+        SyncKeywords();
         return true;
     }
 
@@ -498,6 +503,11 @@ public sealed partial class EditFileViewModel : ObservableObject
             return false;
         }
 
+        foreach (DirectoryElement file in _session.Files.Where(predicate: EditSession.HasPendingEdits))
+        {
+            _ = _keywordSync.Sync(element: file);
+        }
+
         _session.RememberHistory(attributes: _allFields.Where(predicate: candidate => candidate.HasMenu).Select(selector: candidate => candidate.Definition.Attribute));
         foreach (DirectoryElement file in _session.Commit())
         {
@@ -505,6 +515,30 @@ public sealed partial class EditFileViewModel : ObservableObject
         }
 
         return true;
+    }
+
+    /// <summary>
+    ///     Called when the user leaves a location field (or a button changed the location): swaps the place-name keywords of
+    ///     the current file for ones matching the location now, and redraws the keyword list. Does nothing when the
+    ///     "sync geo keywords" setting is off.
+    /// </summary>
+    internal void SyncKeywords()
+    {
+        if (_current != null && _keywordSync.Sync(element: _current))
+        {
+            EditFieldViewModel keywords = FieldOf(attribute: ElementAttribute.IPTCKeywords);
+            bool wasLoading = _loading;
+            _loading = true;
+            keywords?.Load(text: EditSession.GetText(file: _current, attribute: ElementAttribute.IPTCKeywords),
+                isEdited: EditSession.IsEdited(file: _current, attribute: ElementAttribute.IPTCKeywords));
+            _loading = wasLoading;
+        }
+    }
+
+    /// <summary>True for the fields the keyword sync watches (see <see cref="EditKeywordSync.LocationAttributes" />).</summary>
+    internal static bool IsLocationField(EditFieldViewModel field)
+    {
+        return EditKeywordSync.LocationAttributes.Contains(item: field.Definition.Attribute);
     }
 
     #region "..." menu of the free-text fields
@@ -563,6 +597,7 @@ public sealed partial class EditFileViewModel : ObservableObject
     /// <summary>Cancel: drops every pending edit.</summary>
     public void Cancel()
     {
+        _keywordSync.Forget();
         _session.Cancel();
     }
 }

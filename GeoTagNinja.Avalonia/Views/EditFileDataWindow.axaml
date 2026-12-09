@@ -40,7 +40,7 @@
       </Border>
     </Grid>
 
-    <TabControl ItemsSource="{Binding Tabs}">
+    <TabControl ItemsSource="{Binding Tabs}" LostFocus="OnTabLostFocus">
       <TabControl.ItemTemplate>
         <DataTemplate x:DataType="vm:EditTabViewModel"><TextBlock Text="{Binding Title}" /></DataTemplate>
       </TabControl.ItemTemplate>
