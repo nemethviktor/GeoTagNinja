@@ -30,7 +30,7 @@ Press `F1` at any time to open this Help. In `Edit File(s)`, `Manage Favourites`
 - **Strip under the map**: the coordinates, what to do with them (`Show on Map`, `Save to File(s)`, `Save to Destination`, `Save Photo`, `Apply to Photos`) and `Favourites`.
 - **Flat Mode** (`File` menu): loads every subfolder of the current folder at once; the name column then shows each file's path relative to the folder you opened (hover for the full path), and the Edit window lists full paths. While Flat Mode is on, going to another folder or refreshing first asks whether to turn it off (`Yes` turns it off, `No` stays flat). It is not remembered between runs.
 - **Loading**: big folders load in the background, with progress on the status bar and the taskbar button. `Esc` cancels.
-- **Dark Mode** and the choice of map layers are in `Settings`.
+- The **theme** (Light, Dark and so on), the language and the map colour mode are in `Settings`.
 
 ## Tagging photos with a location {#tagging}
 
@@ -141,19 +141,24 @@ Open `Import/Export GPX` from the `File` menu, or use the two toolbar buttons: `
 
 ## Settings {#settings}
 
-Open `Settings` > `Settings`. A few worth knowing:
+Open `Settings` > `Settings...`. Nothing changes until you click `OK`; `Cancel` (or closing the window) throws every edit away, and asks first if there is something to lose. This goes for the rules tabs too: edit the table freely, and `OK` applies it all at once.
 
-- **GeoNames user name** is needed for place names and altitude.
-- **Process the original image** (per extension): write into RAW files as well as an XMP sidecar, or the sidecar only.
-- **Keep keywords in step with the location**: on by default; see *Tagging photos with a location*.
-- **Show video files (experimental)**: off by default. Switched on, MP4, MOV and similar clips are listed after you reopen the folder, with the location and date they carry (a phone clip's location, a GoPro's). A video's location can be saved (and removed), and so can its descriptive details (title, caption, keywords, place names, rating and so on, written as XMP, which not every player shows). Dates can't be saved to a video yet, so a date change is skipped on saving with a message, and the other files in the same save are written as usual. For a picture of each video in the thumbnail view and the preview pane, Windows' own thumbnail is used; to cover every codec (iPhone and many Android clips are HEVC) give **Path to ffmpeg** the location of ffmpeg (the file, or the folder holding it). The path is shown in red if nothing is there; if it is not a working ffmpeg, the Windows thumbnail is used instead, and a video with no picture at all shows a play symbol.
-- **Leave the modified date untouched** when saving, so the file keeps its date.
-- **Check for updates (once a week)**: on by default. Off, GeoTagNinja never looks online for a newer version of itself or of ExifTool.
-- **After an update, show what has changed**: on by default.
-- Dark Mode, the map layers and the language. Until you choose a language, GeoTagNinja uses your Windows display language if it has been translated well enough, otherwise English.
-- `Import` / `Export` back up your settings, custom rules, favourites, `Edit Data` templates and field history, and Batch Rename presets. Window layout is deliberately left out.
+**Application** is in groups:
 
-Custom rules let you change how place names are written for a country (for example, to shorten a long country name).
+- **Map**: `Always Re-centre map?`, `Retain map zoom level between clicks`, `Set Map to 0/0 if no GeoData`, and the map colour mode.
+- **Reading and writing files**: whether `Remove Geodata` also removes the time zone offset; `Do Not Change File's Modified Date When Saving` (the file keeps its date); `Keep keywords in step with the location` (on by default, see *Tagging photos with a location*); `Do Not Download Altitude Values from API`.
+- **Language, units and appearance**: the language, the **theme** (Light, Dark and so on) and imperial or metric altitude. A new theme and a new language apply as soon as you click `OK`: the main window switches language at once and windows opened afterwards use it. Until you choose a language, GeoTagNinja uses your Windows display language if it has been translated well enough, otherwise English. The imperial/metric choice needs a restart.
+- **Startup folder**: a folder you choose, or the one you used last.
+- **Updates**: `Check for updates (once a week)` (on by default; off, GeoTagNinja never looks online for a newer version of itself or of ExifTool), pre-release updates, and `After an update, show what has changed`.
+- **Video**: `Show video files (experimental)`: off by default. Switched on, MP4, MOV and similar clips are listed after you reopen the folder, with the location and date they carry (a phone clip's location, a GoPro's). A video's location can be saved (and removed), and so can its descriptive details (title, caption, keywords, place names, rating and so on, written as XMP, which not every player shows). Dates can't be saved to a video yet, so a date change is skipped on saving with a message, and the other files in the same save are written as usual. For a picture of each video in the thumbnail view and the preview pane, Windows' own thumbnail is used; to cover every codec (iPhone and many Android clips are HEVC) give **Path to ffmpeg** the location of ffmpeg (the file, or the folder holding it). The path is shown in red if nothing is there; if it is not a working ffmpeg, the Windows thumbnail is used instead, and a video with no picture at all shows a play symbol.
+
+**GeoNames Settings** holds your GeoNames user name and password (needed for place names and altitude; the sign-up steps are on the tab) and the ArcGIS key for the map search, each with a show/hide box, plus the search radius, how many places to offer, the language place names come back in, and what to do with blank place names.
+
+**File Options** chooses, per file extension, whether to write into the file itself as well as an XMP sidecar (`Process the original image`), and the related per-extension options. Video extensions only appear while video files are switched on.
+
+**Custom City Assignment Logic** says, per country, which GeoNames name becomes the city. **Custom Rules** are your own rules on top of that: *if* a GeoNames value of the place *is*, *contains*, *starts with* or *ends with* some text (case does not matter), *then* the state, city or sublocation *becomes* one of the GeoNames values, nothing, or a custom text. Rules run from top to bottom, so the last matching rule wins for each of state, city and sublocation (the first, if `Stop processing rules` is ticked); `Move up` and `Move down` reorder them. Countries whose city already comes from a fixed GeoNames level are left out unless `Include predetermined countries` is ticked. `OK` stays open and points at the row if a rule is incomplete. Both tabs apply only to places looked up afterwards: to redo files you have already looked up, right-click them and choose `Remove Cached Data`. `Reset to Defaults` restores the city assignment table (still only applied on `OK`).
+
+`Import` / `Export` back up your settings, custom rules, favourites, `Edit Data` templates and field history, and Batch Rename presets; you choose which groups. Window layout is deliberately left out. After an import the app asks you to restart.
 
 ## Troubleshooting {#troubleshooting}
 
