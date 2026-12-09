@@ -65,8 +65,8 @@ internal sealed class MapState
             return null;
         }
 
-        return (CoordinateParsing.GenericCorrectInvalidCoordinate(coordHalfPair: message.lat.Value),
-                CoordinateParsing.GenericCorrectInvalidCoordinate(coordHalfPair: message.lng.Value),
+        return (MapPosition.ClampLatitude(latitude: message.lat.Value),
+                MapPosition.WrapLongitude(longitude: message.lng.Value),
                 message.isDragged == true);
     }
 

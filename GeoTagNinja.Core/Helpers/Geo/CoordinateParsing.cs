@@ -98,16 +98,9 @@ internal static class CoordinateParsing
     /// <returns>Rounded to 6, corrected Lat or Long</returns>
     internal static double GenericCorrectInvalidCoordinate(double coordHalfPair)
     {
-        if (coordHalfPair < -180)
-        {
-            coordHalfPair = 180 - (Math.Abs(value: coordHalfPair) % 180);
-        }
-        else if (coordHalfPair > 180)
-        {
-            coordHalfPair = Math.Abs(value: coordHalfPair) % 180;
-        }
-
-        coordHalfPair = Math.Round(value: coordHalfPair, digits: 6);
-        return coordHalfPair;
+        // Kept for the WinForms caller, which cannot tell a latitude from a longitude here; the Avalonia map
+        // uses MapPosition.ClampLatitude / WrapLongitude, which can. This wraps like a longitude (the old rule turned
+        // 190 into 10 instead of -170).
+        return MapPosition.WrapLongitude(longitude: coordHalfPair);
     }
 }
