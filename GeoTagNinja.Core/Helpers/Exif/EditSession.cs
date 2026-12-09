@@ -137,7 +137,11 @@ internal sealed class EditSession
             return false;
         }
 
-        file.SetAttributeValueAnyType(attribute: attribute, value: text ?? string.Empty, version: Pending, isMarkedForDeletion: false);
+        // A cleared number box must remove the tag. Staged as an ordinary blank it would become the number 0 (the blank value
+        // of the type) and be written as 0, so it is marked for deletion instead, as the string fields are with "-".
+        Type type = GetElementAttributesType(attributeToFind: attribute);
+        bool clearsNumber = string.IsNullOrWhiteSpace(value: text) && (type == typeof(double) || type == typeof(int));
+        file.SetAttributeValueAnyType(attribute: attribute, value: text ?? string.Empty, version: Pending, isMarkedForDeletion: clearsNumber);
         return true;
     }
 
