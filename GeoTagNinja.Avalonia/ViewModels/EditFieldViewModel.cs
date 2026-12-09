@@ -397,7 +397,7 @@ public sealed partial class EditFieldViewModel : ObservableObject
     }
 
     /// <summary>The localised caption of an attribute (the WinForms label's), or its plain name when there is none.</summary>
-    private static string CaptionFor(SourcesAndAttributes.ElementAttribute attribute)
+    internal static string CaptionFor(SourcesAndAttributes.ElementAttribute attribute)
     {
         string name = attribute.ToString();
         foreach (string key in new[] { $"lbl_{name}", $"Generic_{name}" })

@@ -569,6 +569,22 @@ public sealed partial class EditFileViewModel : ObservableObject
         return EditFieldViewModel.LocalisedOr(controlName: key, type: HelperControlAndMessageBoxHandling.FakeControlTypes.Button, fallback: key).TrimEnd('.');
     }
 
+    /// <summary>Caption of the "Paste What" button (the WinForms "set current values for all images selected for editing").</summary>
+    internal string PasteWhatCaption { get; } = EditFieldViewModel.LocalisedOr(controlName: "btn_SetCurrentValues", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Button, fallback: "Set current values for all images selected for editing...");
+
+    /// <summary>The Paste What dialog's model for the current file.</summary>
+    internal PasteWhatViewModel NewPasteWhat()
+    {
+        return new PasteWhatViewModel(source: _current);
+    }
+
+    /// <summary>Pastes the ticked values of the current file onto the other files being edited, as pending edits.</summary>
+    internal void PasteWhat(PasteWhatViewModel choice)
+    {
+        EditPaste.Apply(source: _current, targets: _session.Files, attributes: choice.Ticked, taken: choice.TakenMode, create: choice.CreateMode);
+        Message = string.Empty;
+    }
+
     internal string LoadFromTemplateCaption { get; } = EditFieldViewModel.LocalisedOr(controlName: "btn_LoadFromTemplate", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Button, fallback: "Load from Template...");
 
     internal string LoadFromImageCaption { get; } = EditFieldViewModel.LocalisedOr(controlName: "btn_LoadFromImage", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Button, fallback: "Load from Image...");

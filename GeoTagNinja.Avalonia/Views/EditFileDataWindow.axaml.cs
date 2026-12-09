@@ -122,6 +122,22 @@ public partial class EditFileDataWindow : Window
         }
     }
 
+    /// <summary>"Paste What": picks values of the file shown to copy onto the other files being edited.</summary>
+    private async void OnPasteWhatClick(object sender,
+                                        RoutedEventArgs e)
+    {
+        if (_viewModel.CurrentFile == null)
+        {
+            return;
+        }
+
+        PasteWhatViewModel model = _viewModel.NewPasteWhat();
+        if (await new PasteWhatWindow(viewModel: model).ShowDialog<bool>(owner: this))
+        {
+            _viewModel.PasteWhat(choice: model);
+        }
+    }
+
     /// <summary>"Load from Template": picks a saved template and its groups, and puts them on the file shown.</summary>
     private async void OnLoadFromTemplateClick(object sender,
                                                RoutedEventArgs e)
