@@ -215,8 +215,9 @@ public partial class EditFileDataWindow : Window
         {
             values = await Task.Run(function: () => EditTemplateGroups.ReadFromImage(path: path));
         }
-        catch (System.Exception)
+        catch (System.Exception ex)
         {
+            NLog.LogManager.GetCurrentClassLogger().Error(exception: ex, message: $"Load from Image failed for '{path}'");
             values = [];
         }
 
@@ -254,7 +255,7 @@ public partial class EditFileDataWindow : Window
         if (!EditTemplates.Write(templateName: model.TemplateName.Trim(),
                 values: EditTemplateGroups.ToNamed(values: EditTemplateGroups.Chosen(values: values, groups: model.TickedGroups))))
         {
-            UiServices.ShowMessageBox(message: "The template could not be saved.", icon: UiMessageIcon.Error);
+            UiServices.ShowMessageBox(message: EditFieldViewModel.LocalisedOr(controlName: "mbx_FrmEditFileData_ErrorTemplateNotSaved", type: HelperControlAndMessageBoxHandling.FakeControlTypes.MessageBox, fallback: "The template could not be saved."), icon: UiMessageIcon.Error);
         }
     }
 

@@ -2655,4 +2655,10 @@ To use it, open Settings, pick it in the Language list and restart the app. The 
     <value>Apply</value>
     <comment>Location: button</comment>
   </data>
+  <data name="mbx_FrmEditFileData_InfoNoPlaceFound" xml:space="preserve">
+    <value>No place was found for this position.</value>
+  </data>
+  <data name="mbx_FrmEditFileData_WarningValuesNotValid" xml:space="preserve">
+    <value>Some values are not valid (marked red). Correct or clear them first.</value>
+  </data>
 </root>

@@ -133,6 +133,13 @@ public sealed partial class EditFileViewModel : ObservableObject
         ShowFile(index: 0);
     }
 
+    /// <summary>Captions of the bottom buttons (the WinForms form's).</summary>
+    public string OkCaption { get; } = EditFieldViewModel.LocalisedOr(controlName: "btn_Generic_OK", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Button, fallback: "OK");
+
+    public string CancelCaption { get; } = EditFieldViewModel.LocalisedOr(controlName: "btn_Generic_Cancel", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Button, fallback: "Cancel");
+
+    public string ApplyAndNextCaption { get; } = EditFieldViewModel.LocalisedOr(controlName: "btn_ApplyAndNext", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Button, fallback: "Apply && Move to Next").Replace(oldValue: "&&", newValue: "&");
+
     /// <summary>The names of the files being edited.</summary>
     public IReadOnlyList<string> FileNames { get; }
 
@@ -269,7 +276,7 @@ public sealed partial class EditFileViewModel : ObservableObject
 
             if (loaded == null)
             {
-                PreviewMessage = "No preview available";
+                PreviewMessage = Localised(key: "pbx_imagePreviewEmptyText", fallback: "No image to show");
                 return;
             }
 
@@ -281,7 +288,7 @@ public sealed partial class EditFileViewModel : ObservableObject
         }
         catch (Exception)
         {
-            PreviewMessage = "No preview available";
+            PreviewMessage = Localised(key: "pbx_imagePreviewEmptyText", fallback: "No image to show");
         }
     }
 
@@ -390,7 +397,7 @@ public sealed partial class EditFileViewModel : ObservableObject
         FieldValue(attribute: ElementAttribute.GPSLongitude, text: out string lng);
         if (lat.Length == 0 || lng.Length == 0)
         {
-            Message = "Enter a latitude and longitude first.";
+            Message = Localised(key: "mbx_FrmEditFileData_InfoCoordinatesNeededForAltitude", fallback: "Enter a latitude and a longitude first.");
             return;
         }
 
@@ -545,7 +552,7 @@ public sealed partial class EditFileViewModel : ObservableObject
         return HelperVariables.OperationAPIReturnedOKResponse
             ? found
                 ? Localised(key: "mbx_FrmEditFileData_InfoDataUpdated", fallback: "Data Updated.")
-                : "No place found for this position."
+                : Localised(key: "mbx_FrmEditFileData_InfoNoPlaceFound", fallback: "No place was found for this position.")
             : Localised(key: "mbx_FrmEditFileData_ErrorAPIError", fallback: "The app could not reach the web service.");
     }
 
@@ -571,7 +578,7 @@ public sealed partial class EditFileViewModel : ObservableObject
     {
         if (_allFields.Any(predicate: field => field.IsInvalid))
         {
-            Message = "Some values are not valid (red). Correct or clear them first.";
+            Message = Localised(key: "mbx_FrmEditFileData_WarningValuesNotValid", fallback: "Some values are not valid (marked red). Correct or clear them first.");
             return false;
         }
 

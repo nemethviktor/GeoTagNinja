@@ -57,6 +57,8 @@ Notes:
 Open it with the toolbar button, `File` > `Edit Files...` or `Ctrl+Enter`. It edits the selected photos.
 
 - **Tabs**: `Location` (coordinates also as degrees-minutes-seconds, altitude, image direction with a compass drop-down, destination latitude and longitude, country, state, city, sublocation, time zone, `Get from Web`), the date tabs, `Categories/Keywords`, `Source/Description` and `Contact`.
+- **Country and Country Code** are drop-downs of known entries; picking one fills in the other, and the blank entry clears both.
+- **Enter** is OK, except in a number box, a date or time picker, an editable drop-down or a several-line text box, where it belongs to that box. In the file list, a file with edits that are not saved yet is shown in red.
 - **The `...` buttons** beside the text fields offer `Insert from` and `Copy to` any other field, `Most Recently Used Items` (the last 20 values typed into that field) and `Forget a Remembered Item`.
 - **Keywords** are a real list: each keyword is written as its own entry, to `IPTC:Keywords` and `XMP-dc:Subject` together. As you change location fields the old place names in the list are replaced by the new ones; you can still correct them before saving.
 - **Templates**: `Load from Template...`, `Save as Template...` and `Load from Image...` move a chosen set of values between the photo, a saved template and another image. Dates and the time zone start unticked. Anything loaded is staged like a hand edit; you review and save as usual.
@@ -105,7 +107,7 @@ Open `Import/Export GPX` from the `File` menu, or use the two toolbar buttons: `
 **File list and thumbnails**
 
 - `Ctrl+A`: select all
-- `Ctrl+S`: save the files with pending edits
+- `Ctrl+S`: save all the files with pending edits; `Ctrl+Shift+S`: save only the selected files
 - `Ctrl+Enter`: edit the selected files
 - `Ctrl+Shift+C` / `Ctrl+Shift+V`: copy / paste location data
 - `Ctrl+Shift+R`: Batch Rename

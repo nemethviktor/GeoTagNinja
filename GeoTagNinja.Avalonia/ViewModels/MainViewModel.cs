@@ -718,7 +718,7 @@ public sealed partial class MainViewModel : ObservableObject
 
             if (loaded == null)
             {
-                PreviewMessage = "No preview available";
+                PreviewMessage = EditFieldViewModel.LocalisedOr(controlName: "pbx_imagePreviewEmptyText", type: HelperControlAndMessageBoxHandling.FakeControlTypes.PictureBox, fallback: "No image to show");
                 return;
             }
 
@@ -733,7 +733,7 @@ public sealed partial class MainViewModel : ObservableObject
             Log.Error(exception: ex, message: $"Preview failed for '{single.Element.FileNameWithPath}'");
             if (!cts.IsCancellationRequested)
             {
-                PreviewMessage = "No preview available";
+                PreviewMessage = EditFieldViewModel.LocalisedOr(controlName: "pbx_imagePreviewEmptyText", type: HelperControlAndMessageBoxHandling.FakeControlTypes.PictureBox, fallback: "No image to show");
             }
         }
     }

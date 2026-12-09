@@ -20,9 +20,9 @@
     <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,12,0,0">
       <TextBlock Text="{Binding Message}" VerticalAlignment="Center" Margin="0,0,12,0"
                  Foreground="{DynamicResource Brush.TextDisabled}" />
-      <Button x:Name="NextButton" Content="Apply and next" Click="OnNextClick" IsVisible="{Binding HasSeveralFiles}" IsEnabled="{Binding HasNext}" />
-      <Button x:Name="OkButton" Content="OK" MinWidth="80" HorizontalContentAlignment="Center" Click="OnOkClick" />
-      <Button x:Name="CancelButton" Content="Cancel" MinWidth="80" HorizontalContentAlignment="Center" Click="OnCancelClick" IsCancel="True" />
+      <Button x:Name="NextButton" Content="{Binding ApplyAndNextCaption}" Click="OnNextClick" IsVisible="{Binding HasSeveralFiles}" IsEnabled="{Binding HasNext}" />
+      <Button x:Name="OkButton" Content="{Binding OkCaption}" MinWidth="80" HorizontalContentAlignment="Center" Click="OnOkClick" />
+      <Button x:Name="CancelButton" Content="{Binding CancelCaption}" MinWidth="80" HorizontalContentAlignment="Center" Click="OnCancelClick" IsCancel="True" />
     </StackPanel>
 
     <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,8,0,0">
