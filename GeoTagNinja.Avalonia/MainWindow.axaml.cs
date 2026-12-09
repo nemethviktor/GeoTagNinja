@@ -1150,19 +1150,18 @@ public partial class MainWindow : Window
     }
 
     /// <summary>
-    ///     Starts the shared start-up (database, settings, ExifTool) once the window is on screen and then opens the
-    ///     first folder. Called by <see cref="App" /> after the window has been shown.
+    ///     The part of start-up that needs the window on screen, then the first folder. Called by <see cref="App" />
+    ///     once the shared start-up (database, settings, ExifTool; see <see cref="Startup.AvaloniaStartup.RunAsync" />)
+    ///     has run behind the splash screen and the window has been shown.
     /// </summary>
     /// <param name="folderToLaunchIn">The command-line folder, or null.</param>
-    internal async Task StartAsync(string folderToLaunchIn)
+    /// <param name="startupError">The exception the shared start-up ended with, or null.</param>
+    internal async Task StartAsync(string folderToLaunchIn,
+                                   Exception startupError = null)
     {
-        try
+        if (startupError != null)
         {
-            await Task.Run(function: Startup.AvaloniaStartup.RunAsync);
-        }
-        catch (Exception ex)
-        {
-            _viewModel.StatusText = $"Start-up failed: {ex.Message}";
+            _viewModel.StatusText = $"Start-up failed: {startupError.Message}";
             return;
         }
 

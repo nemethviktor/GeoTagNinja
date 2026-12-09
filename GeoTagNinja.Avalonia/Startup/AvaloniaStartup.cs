@@ -58,22 +58,28 @@ internal static class AvaloniaStartup
     ///     screen; here they are quick enough to run one after the other) and then starts the ExifTool process that
     ///     every read and write goes through.
     /// </summary>
-    internal static async Task RunAsync()
+    internal static async Task RunAsync(Action<int> progress = null)
     {
         Log.Info(message: "Avalonia start-up: begin");
 
         // Settings written from here on (menus, the Settings dialog) must refresh the in-memory settings tables, as in
         // the WinForms app's Program.Main; without this hook only a restart would show them to the code that reads them.
         ApplicationSettings.ReloadSettingTables = () => _ = AppStartup.AppStartupReadSQLiteTables();
+        void Step(int percent) => progress?.Invoke(obj: percent);
+        Step(percent: 5);
         await SessionDataTables.GenericCreateDataTables();
         await AppStartup.AppStartupCreateDatabaseFile();
         await AppStartup.AppStartupWriteDefaultSettings();
+        Step(percent: 25);
         await AppStartup.AppStartupReadSQLiteTables();
+        Step(percent: 40);
         await AppStartup.AppStartupReadAppLanguage();
         await AppStartup.AppStartupReadCustomCityLogic();
         await AppStartup.AppStartupReadAPILanguage();
         await AppStartup.AppStartupApplyDefaults(settingTabPage: "tpg_Application", actuallyRunningAtStartup: true);
+        Step(percent: 55);
         await LanguageTZ.DataReadCountryCodeDataFromWikipediaData();
+        Step(percent: 75);
 
         AppStartup.AppStartupLoadFavourites();
         AppStartup.AppStartupLoadCustomRules();
@@ -82,6 +88,7 @@ internal static class AvaloniaStartup
 
         // Core's folder reader and the later write code both reach ExifTool through this shared collection.
         HelperVariables.DirectoryElements.ExifTool = new ExifTool();
+        Step(percent: 90);
         Log.Info(message: "Avalonia start-up: done");
     }
 

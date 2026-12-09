@@ -44,6 +44,7 @@
        the WinForms app lays them out, so the same files are copied there. -->
   <ItemGroup>
     <AvaloniaResource Include="Assets\Toolbar\*.png" />
+    <AvaloniaResource Include="Assets\Splash.png" />
     <Content Include="..\Resources\exiftool.exe" Link="Resources\exiftool.exe" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\Resources\exiftool-*.zip" Link="Resources\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <!-- The map page and its arrow-head plug-in (read at run time by Core's MapPage). -->
