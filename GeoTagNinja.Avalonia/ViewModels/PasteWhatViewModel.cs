@@ -138,23 +138,35 @@ public sealed class PasteWhatViewModel
     /// <summary>What was ticked the last time (so "latest settings" can bring it back).</summary>
     private static readonly HashSet<SourcesAndAttributes.ElementAttribute> LastChecked = [];
 
-    internal PasteWhatViewModel(DirectoryElement source)
+    /// <summary>The dialog of the edit dialog: ticks what the file shown has edits for.</summary>
+    internal PasteWhatViewModel(DirectoryElement source) : this(ticked: EditPaste.EditedItems(source: source),
+        hasShift: role => EditPaste.HasShift(source: source, role: role))
     {
-        HashSet<SourcesAndAttributes.ElementAttribute> edited = EditPaste.EditedItems(source: source);
+    }
+
+    /// <summary>The dialog of the main window: ticks what the copied file had queued (and its position), see <see cref="CopyPool" />.</summary>
+    internal static PasteWhatViewModel ForCopyPool()
+    {
+        return new PasteWhatViewModel(ticked: CopyPool.ItemsToTick(), hasShift: role => CopyPool.HasShift(role: role));
+    }
+
+    private PasteWhatViewModel(HashSet<SourcesAndAttributes.ElementAttribute> ticked,
+                               Func<EditDateRole, bool> hasShift)
+    {
         List<PasteGroupViewModel> groups = [];
         foreach (PasteGroup group in EditPaste.Groups)
         {
             List<PasteItemViewModel> items = group.Items.Select(selector: item => new PasteItemViewModel(
                 item: item,
                 caption: ItemCaption(attribute: item.Attribute),
-                isChecked: edited.Contains(item: item.Attribute),
-                hasShift: role => EditPaste.HasShift(source: source, role: role))).ToList();
+                isChecked: ticked.Contains(item: item.Attribute),
+                hasShift: hasShift)).ToList();
             groups.Add(item: new PasteGroupViewModel(title: EditFieldViewModel.LocalisedOr(controlName: group.Key, type: HelperControlAndMessageBoxHandling.FakeControlTypes.GroupBox, fallback: group.English), items: items));
         }
 
         Groups = groups;
-        // a source with a time shift staged starts with its date set to paste the shift, as in WinForms
-        foreach (PasteItemViewModel item in AllItems.Where(predicate: item => item.DateRole != null && item.IsChecked && EditPaste.HasShift(source: source, role: item.DateRole.Value)))
+        // a source with a time shift starts with its date set to paste the shift, as in WinForms
+        foreach (PasteItemViewModel item in AllItems.Where(predicate: item => item.DateRole != null && item.IsChecked && hasShift(arg: item.DateRole.Value)))
         {
             item.IsShift = true;
         }

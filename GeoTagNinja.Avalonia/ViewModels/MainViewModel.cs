@@ -627,6 +627,61 @@ public sealed partial class MainViewModel : ObservableObject
         }
     }
 
+    private static string Message(string key,
+                                   string fallback)
+    {
+        return EditFieldViewModel.LocalisedOr(controlName: key, type: HelperControlAndMessageBoxHandling.FakeControlTypes.MessageBox, fallback: fallback);
+    }
+
+    /// <summary>
+    ///     "Copy geo data" (Ctrl+Shift+C): remembers the values of the one selected file in <see cref="CopyPool" />, to be
+    ///     pasted onto others (also in another folder). Says so when not exactly one file is selected.
+    /// </summary>
+    internal void CopyGeoData()
+    {
+        IReadOnlyList<DirectoryElement> selected = GetSelectedElements();
+        if (selected.Count != 1)
+        {
+            UiServices.ShowMessageBox(message: Message(key: "mbx_Helper_WarningTooManyFilesSelected", fallback: "This will only work if you have one and only one file selected."), icon: UiMessageIcon.Warning);
+            return;
+        }
+
+        if (!CopyPool.CopyFrom(source: selected[0]))
+        {
+            UiServices.ShowMessageBox(message: Message(key: "mbx_Helper_WarningTooManyFilesSelected", fallback: "This will only work if you have one and only one file selected."), icon: UiMessageIcon.Warning);
+        }
+    }
+
+    /// <summary>
+    ///     "Paste geo data" (Ctrl+Shift+V), after the Paste What dialog: puts the ticked values of the copy pool on the write
+    ///     queue of the selected files, one by one (a file the reader still holds is waited for), redrawing each row.
+    /// </summary>
+    internal async Task PasteGeoDataAsync(PasteWhatViewModel choice)
+    {
+        List<DirectoryElement> files = GetSelectedElements().Where(predicate: element => element.Type == DirectoryElement.ElementType.File).ToList();
+        HashSet<ElementAttribute> ticked = choice.Ticked;
+        for (int done = 0; done < files.Count; done++)
+        {
+            DirectoryElement file = files[done];
+            while (FileLocking.GenericLockCheckLockFile(fileNameWithoutPath: file.ItemNameWithoutPath))
+            {
+                await Task.Delay(millisecondsDelay: 10);
+            }
+
+            StatusText = $"Processing: {file.ItemNameWithoutPath}";
+            if (CopyPool.Paste(targets: [file], attributes: ticked, taken: choice.TakenMode, create: choice.CreateMode).Count > 0)
+            {
+                RefreshRow(directoryElement: file);
+            }
+
+            TaskbarProgress.SetValue(completed: done + 1, total: files.Count);
+        }
+
+        TaskbarProgress.SetState(state: UiTaskbarProgress.NoProgress);
+        StatusText = $"{CountFiles()} files";
+        RefreshMap();
+    }
+
     /// <summary>Shows the current selection on the map again (its positions may have changed). UI thread only.</summary>
     internal void RefreshMap()
     {

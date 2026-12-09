@@ -12,6 +12,7 @@ using GeoTagNinja.Avalonia.Themes;
 using GeoTagNinja.Avalonia.ViewModels;
 using GeoTagNinja.Avalonia.Views;
 using GeoTagNinja.Helpers.Data;
+using GeoTagNinja.Helpers.Exif;
 using GeoTagNinja.Helpers.UI;
 using GeoTagNinja.Model;
 using System;
@@ -84,6 +85,8 @@ public partial class MainWindow : Window
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+Enter"), Command = new RelayAction(action: () => _ = OpenEditorAsync()) });
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+S"), Command = new RelayAction(action: () => _ = _viewModel.SaveAsync(selectedOnly: false)) });
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+Shift+S"), Command = new RelayAction(action: () => _ = _viewModel.SaveAsync(selectedOnly: true)) });
+        KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+Shift+C"), Command = new RelayAction(action: () => _viewModel.CopyGeoData()) });
+        KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+Shift+V"), Command = new RelayAction(action: () => _ = PasteGeoDataAsync()) });
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "F5"), Command = new RelayAction(action: () => _ = _viewModel.RefreshAsync()) });
     }
 
@@ -522,6 +525,67 @@ public partial class MainWindow : Window
         UiServices.ShowMessageBox(message: EditFieldViewModel.LocalisedOr(controlName: key, type: HelperControlAndMessageBoxHandling.FakeControlTypes.MessageBox, fallback: fallback), icon: icon);
     }
 
+    /// <summary>
+    ///     Captions of Copy / Paste geo data: the File menu items and the right-click menu of the list and the tiles
+    ///     (WinForms: <c>tmi_File_CopyGeoData</c>, <c>cmi_CopyGeoData</c> and so on).
+    /// </summary>
+    private void LoadCopyPasteCaptions()
+    {
+        string Caption(string key, string fallback) => EditFieldViewModel.LocalisedOr(controlName: key, type: HelperControlAndMessageBoxHandling.FakeControlTypes.ToolStripMenuItem, fallback: fallback);
+
+        CopyGeoMenuItem.Header = Caption(key: "tmi_File_CopyGeoData", fallback: "Copy All Geodata");
+        PasteGeoMenuItem.Header = Caption(key: "tmi_File_PasteGeoData", fallback: "Paste Geodata");
+
+        MenuItem copy = new() { Header = Caption(key: "cmi_CopyGeoData", fallback: "Copy All Geodata"), InputGesture = KeyGesture.Parse(gesture: "Ctrl+Shift+C") };
+        copy.Click += OnCopyGeoDataClick;
+        MenuItem paste = new() { Header = Caption(key: "cmi_PasteGeoData", fallback: "Paste Geodata"), InputGesture = KeyGesture.Parse(gesture: "Ctrl+Shift+V") };
+        paste.Click += OnPasteGeoDataClick;
+        FileGrid.ContextMenu = new ContextMenu { Items = { copy, paste } };
+
+        MenuItem tileCopy = new() { Header = copy.Header, InputGesture = copy.InputGesture };
+        tileCopy.Click += OnCopyGeoDataClick;
+        MenuItem tilePaste = new() { Header = paste.Header, InputGesture = paste.InputGesture };
+        tilePaste.Click += OnPasteGeoDataClick;
+        TileScroller.ContextMenu = new ContextMenu { Items = { tileCopy, tilePaste } };
+    }
+
+    private void OnCopyGeoDataClick(object sender,
+                                    RoutedEventArgs e)
+    {
+        _viewModel.CopyGeoData();
+    }
+
+    private void OnPasteGeoDataClick(object sender,
+                                     RoutedEventArgs e)
+    {
+        _ = PasteGeoDataAsync();
+    }
+
+    /// <summary>
+    ///     "Paste geo data": the Paste What dialog over what was copied, then the paste onto the selected files. Says so when
+    ///     nothing has been copied or no file is selected.
+    /// </summary>
+    private async Task PasteGeoDataAsync()
+    {
+        if (CopyPool.IsEmpty)
+        {
+            ShowOpenMessage(key: "mbx_Helper_WarningNothingToPaste", fallback: "Nothing to Paste.", icon: UiMessageIcon.Warning);
+            return;
+        }
+
+        if (!_viewModel.GetSelectedElements().Any(predicate: element => element.Type == DirectoryElement.ElementType.File))
+        {
+            ShowOpenMessage(key: "mbx_FrmMainApp_WarningNoItemSelected", fallback: "No Item selected.", icon: UiMessageIcon.Warning);
+            return;
+        }
+
+        PasteWhatViewModel model = PasteWhatViewModel.ForCopyPool();
+        if (await new PasteWhatWindow(viewModel: model).ShowDialog<bool>(owner: this))
+        {
+            await _viewModel.PasteGeoDataAsync(choice: model);
+        }
+    }
+
     private void OnSaveSelectedClick(object sender,
                                      RoutedEventArgs e)
     {
@@ -858,6 +922,7 @@ public partial class MainWindow : Window
         BuildSortMenu();
         await _viewModel.FolderTree.InitialiseAsync();
         _viewModel.LoadToolbarCaptions();
+        LoadCopyPasteCaptions();
         ApplyFolderTreeWidth();
 
         // The page needs the settings (map colours, search language) that the start-up has just loaded. A map that

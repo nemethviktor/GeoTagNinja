@@ -51,6 +51,9 @@
         <MenuItem Header="Save _all" InputGesture="Ctrl+S" Click="OnSaveAllClick" />
         <MenuItem Header="_Save selected" InputGesture="Ctrl+Shift+S" Click="OnSaveSelectedClick" />
         <Separator />
+        <MenuItem x:Name="CopyGeoMenuItem" Header="Copy All Geodata" InputGesture="Ctrl+Shift+C" Click="OnCopyGeoDataClick" />
+        <MenuItem x:Name="PasteGeoMenuItem" Header="Paste Geodata" InputGesture="Ctrl+Shift+V" Click="OnPasteGeoDataClick" />
+        <Separator />
         <MenuItem Header="E_xit" InputGesture="Alt+F4" Click="OnExitClick" />
       </MenuItem>
       <MenuItem Header="_View">
