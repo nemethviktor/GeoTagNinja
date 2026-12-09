@@ -30,6 +30,9 @@ public sealed class FileRowViewModel : ObservableObject
     /// <summary>The name shown in the first column: file or folder name, ".." or the drive.</summary>
     public string Name => Element.DisplayName;
 
+    /// <summary>The shell icon of the file type (or folder, drive) shown beside the name in the details grid.</summary>
+    public Bitmap Icon => ShellIcons.For(element: Element);
+
     /// <summary>True for entries that can be opened as a folder (sub-folder, "..", drive).</summary>
     public bool IsFolder => Element.Type != DirectoryElement.ElementType.File;
 

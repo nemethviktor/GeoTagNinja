@@ -103,7 +103,14 @@
                       SelectionMode="Extended" GridLinesVisibility="Horizontal"
                       DoubleTapped="OnGridDoubleTapped" SelectionChanged="OnGridSelectionChanged">
               <DataGrid.Columns>
-                <DataGridTextColumn Header="File name" Binding="{Binding Name}" Width="240" />
+                <DataGridTemplateColumn Header="File name" Width="240" SortMemberPath="Name">
+                  <DataTemplate x:DataType="vm:FileRowViewModel">
+                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" Margin="6,0">
+                      <Image Source="{Binding Icon}" Width="16" Height="16" />
+                      <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+                    </StackPanel>
+                  </DataTemplate>
+                </DataGridTemplateColumn>
                 <DataGridTextColumn Header="Coordinates" Binding="{Binding Coordinates}" Width="190" />
                 <DataGridTextColumn Header="Taken" Binding="{Binding TakenDate}" Width="150" />
                 <DataGridTextColumn Header="City" Binding="{Binding City}" Width="130" />
