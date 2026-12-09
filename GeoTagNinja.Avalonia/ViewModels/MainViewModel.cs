@@ -428,7 +428,7 @@ public sealed partial class MainViewModel : ObservableObject
     }
 
     /// <summary>
-    ///     What a double-click on a row does: folders (and "..") open; files will open the editor once that exists.
+    ///     What a double-click on a row does: folders (and "..") open; files are edited by the window (Edit file data).
     /// </summary>
     public Task OpenRowAsync(FileRowViewModel row)
     {

@@ -1,0 +1,49 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:GeoTagNinja.Avalonia.ViewModels"
+        x:Class="GeoTagNinja.Avalonia.Views.EditFileDataWindow"
+        x:DataType="vm:EditFileViewModel"
+        Width="900" Height="640" MinWidth="640" MinHeight="420"
+        WindowStartupLocation="CenterOwner" Background="{DynamicResource Brush.Surface}">
+  <Window.Styles>
+    <!-- A changed (not yet written) value is bold; a value that is not accepted has a red border. -->
+    <Style Selector="TextBox.edited"><Setter Property="FontWeight" Value="Bold" /></Style>
+    <Style Selector="TextBox.invalid"><Setter Property="BorderBrush" Value="IndianRed" /><Setter Property="BorderThickness" Value="2" /></Style>
+  </Window.Styles>
+  <!-- Left: the files being edited (only when there are several). Right: the tabs. Bottom: the buttons. -->
+  <DockPanel Margin="12">
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,12,0,0">
+      <TextBlock Text="{Binding Message}" VerticalAlignment="Center" Margin="0,0,12,0"
+                 Foreground="{DynamicResource Brush.TextDisabled}" />
+      <Button x:Name="WebButton" Content="Get place from web" Click="OnGetPlaceClick" IsEnabled="{Binding !IsBusy}" />
+      <Button x:Name="NextButton" Content="Apply and next" Click="OnNextClick" IsVisible="{Binding HasSeveralFiles}" IsEnabled="{Binding HasNext}" />
+      <Button x:Name="OkButton" Content="OK" MinWidth="80" HorizontalContentAlignment="Center" Click="OnOkClick" IsDefault="True" />
+      <Button x:Name="CancelButton" Content="Cancel" MinWidth="80" HorizontalContentAlignment="Center" Click="OnCancelClick" IsCancel="True" />
+    </StackPanel>
+    <ListBox DockPanel.Dock="Left" Width="220" Margin="0,0,12,0" IsVisible="{Binding HasSeveralFiles}"
+             ItemsSource="{Binding FileNames}" SelectedIndex="{Binding SelectedFileIndex, Mode=TwoWay}" />
+    <TabControl ItemsSource="{Binding Tabs}">
+      <TabControl.ItemTemplate>
+        <DataTemplate x:DataType="vm:EditTabViewModel"><TextBlock Text="{Binding Title}" /></DataTemplate>
+      </TabControl.ItemTemplate>
+      <TabControl.ContentTemplate>
+        <DataTemplate x:DataType="vm:EditTabViewModel">
+          <ScrollViewer>
+            <ItemsControl ItemsSource="{Binding Fields}" Margin="8">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:EditFieldViewModel">
+                  <Grid ColumnDefinitions="190,*" Margin="0,3">
+                    <TextBlock Text="{Binding Caption}" VerticalAlignment="Top" Margin="0,8,8,0" TextWrapping="Wrap" />
+                    <TextBox Grid.Column="1" Text="{Binding Text, Mode=TwoWay}" Watermark="{Binding Hint}"
+                             AcceptsReturn="{Binding IsMultiLine}" TextWrapping="Wrap" MinHeight="32"
+                             Classes.edited="{Binding IsEdited}" Classes.invalid="{Binding IsInvalid}" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </DataTemplate>
+      </TabControl.ContentTemplate>
+    </TabControl>
+  </DockPanel>
+</Window>

@@ -74,6 +74,7 @@ public partial class MainWindow : Window
         };
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+B"), Command = new RelayAction(action: () => _viewModel.FolderTree.IsVisible = !_viewModel.FolderTree.IsVisible) });
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+O"), Command = new RelayAction(action: () => _ = PickFolderAsync()) });
+        KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+Enter"), Command = new RelayAction(action: () => _ = OpenEditorAsync()) });
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+S"), Command = new RelayAction(action: () => _ = _viewModel.SaveAsync(selectedOnly: true)) });
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+Shift+S"), Command = new RelayAction(action: () => _ = _viewModel.SaveAsync(selectedOnly: false)) });
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "F5"), Command = new RelayAction(action: () => _ = _viewModel.RefreshAsync()) });
@@ -291,6 +292,32 @@ public partial class MainWindow : Window
         ShowSortInHeaders();
     }
 
+    private void OnEditFileDataClick(object sender,
+                                     RoutedEventArgs e)
+    {
+        _ = OpenEditorAsync();
+    }
+
+    /// <summary>
+    ///     Opens the "Edit file data" dialog on the selected files (only files whose metadata has been read; folders are
+    ///     skipped). Does nothing but say why when there is nothing to edit.
+    /// </summary>
+    private async Task OpenEditorAsync()
+    {
+        List<DirectoryElement> files = _viewModel.GetSelectedElements()
+                                                 .Where(predicate: element => element.Type == DirectoryElement.ElementType.File &&
+                                                                              element.IsHydrated && !element.IsCloudOffline)
+                                                 .ToList();
+        if (files.Count == 0)
+        {
+            _viewModel.StatusText = "Select one or more files (whose data has been read) to edit.";
+            return;
+        }
+
+        EditFileDataWindow window = new(viewModel: new EditFileViewModel(main: _viewModel, files: files));
+        await window.ShowDialog(owner: this);
+    }
+
     private void OnSaveSelectedClick(object sender,
                                      RoutedEventArgs e)
     {
@@ -426,7 +453,14 @@ public partial class MainWindow : Window
     private void OnGridDoubleTapped(object sender,
                                     TappedEventArgs e)
     {
-        _ = _viewModel.OpenRowAsync(row: FileGrid.SelectedItem as FileRowViewModel);
+        FileRowViewModel row = FileGrid.SelectedItem as FileRowViewModel;
+        if (row is { IsFolder: false })
+        {
+            _ = OpenEditorAsync(); // double-clicking a file edits it, as in WinForms
+            return;
+        }
+
+        _ = _viewModel.OpenRowAsync(row: row);
     }
 
     /// <summary>Keeps the view model's selection in step with the grid's.</summary>

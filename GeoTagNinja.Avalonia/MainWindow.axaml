@@ -24,6 +24,7 @@
         <MenuItem Header="_Open folder..." InputGesture="Ctrl+O" Click="OnOpenFolderClick" />
         <MenuItem Header="_Refresh" InputGesture="F5" Click="OnRefreshClick" />
         <Separator />
+        <MenuItem Header="_Edit file data..." InputGesture="Ctrl+Enter" Click="OnEditFileDataClick" />
         <MenuItem Header="_Save selected" InputGesture="Ctrl+S" Click="OnSaveSelectedClick" />
         <MenuItem Header="Save _all" InputGesture="Ctrl+Shift+S" Click="OnSaveAllClick" />
         <Separator />

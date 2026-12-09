@@ -23,16 +23,18 @@ internal static class ToponomyStaging
     /// <param name="file">The file the position belongs to.</param>
     /// <param name="latitude">Latitude as invariant text (decimal point).</param>
     /// <param name="longitude">Longitude as invariant text (decimal point).</param>
+    /// <param name="version">Where to stage: the write queue (default), or the edit dialog's pending stage.</param>
     /// <returns>False when no place was found for the position (nothing is staged then).</returns>
     internal static bool StageFromPosition(DirectoryElement file,
                                            string latitude,
-                                           string longitude)
+                                           string longitude,
+                                           DirectoryElement.AttributeVersion version = DirectoryElement.AttributeVersion.Stage3ReadyToWrite)
     {
         // The lookup reads the file's current altitude from here (to keep it when the web has none). Numbers are
         // invariant text in every format context, so the display text is safe to hand over.
         HelperVariables.CurrentAltitudeAsString = file.GetAttributeValueAsString(
             attribute: ElementAttribute.GPSAltitude,
-            version: file.GetMaxAttributeVersion(attribute: ElementAttribute.GPSAltitude),
+            version: EditSession.ShownVersion(file: file, attribute: ElementAttribute.GPSAltitude),
             notFoundValue: null,
             context: ValueFormatContext.Display);
 
@@ -74,7 +76,7 @@ internal static class ToponomyStaging
         string timeZoneId = ColumnText(item: DefaultColumnNamesFromElementAttributesForFileEditing.timezoneId);
         DateTime createDate = file.GetAttributeValue<DateTime>(
             attribute: ElementAttribute.CreateDate,
-            version: file.GetMaxAttributeVersion(attribute: ElementAttribute.CreateDate),
+            version: EditSession.ShownVersion(file: file, attribute: ElementAttribute.CreateDate),
             notFoundValue: default) ?? default;
         string offset = UtcOffsetText(ianaTimeZone: timeZoneId, atTime: createDate);
         if (offset != null)
@@ -87,7 +89,7 @@ internal static class ToponomyStaging
             file.SetAttributeValueAnyType(
                 attribute: attribute,
                 value: value,
-                version: DirectoryElement.AttributeVersion.Stage3ReadyToWrite,
+                version: version,
                 isMarkedForDeletion: false);
         }
 
@@ -98,7 +100,8 @@ internal static class ToponomyStaging
     ///     Stages blank country, state, city and sublocation on the file (what the user chooses when no place was found
     ///     and they want the old place names gone).
     /// </summary>
-    internal static void StageBlankPlace(DirectoryElement file)
+    internal static void StageBlankPlace(DirectoryElement file,
+                                         DirectoryElement.AttributeVersion version = DirectoryElement.AttributeVersion.Stage3ReadyToWrite)
     {
         List<ElementAttribute> attributes = [ElementAttribute.CountryCode, ElementAttribute.Country];
         attributes.AddRange(collection: CustomRulesMetadata.ToponomyReplaces());
@@ -107,7 +110,7 @@ internal static class ToponomyStaging
             file.SetAttributeValueAnyType(
                 attribute: attribute,
                 value: null,
-                version: DirectoryElement.AttributeVersion.Stage3ReadyToWrite,
+                version: version,
                 isMarkedForDeletion: false);
         }
     }
