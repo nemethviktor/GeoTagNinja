@@ -15,5 +15,14 @@
   <Application.Styles>
     <sty:FluentAvaloniaTheme PreferSystemTheme="True" PreferUserAccentColor="True" />
     <Style Selector="Window"><Setter Property="FontSize" Value="12" /></Style>
+    <!-- Compact, Visual Studio-like metrics: the theme's controls are 32 px high by default. -->
+    <Style Selector="DataGridRow"><Setter Property="MinHeight" Value="22" /></Style>
+    <Style Selector="DataGridCell"><Setter Property="MinHeight" Value="22" /><Setter Property="FontSize" Value="12" /></Style>
+    <Style Selector="DataGridColumnHeader"><Setter Property="MinHeight" Value="24" /><Setter Property="FontSize" Value="12" /></Style>
+    <Style Selector="TreeViewItem"><Setter Property="MinHeight" Value="22" /><Setter Property="FontSize" Value="12" /></Style>
+    <Style Selector="MenuItem"><Setter Property="FontSize" Value="12" /></Style>
+    <Style Selector="Button"><Setter Property="MinHeight" Value="24" /><Setter Property="FontSize" Value="12" /></Style>
+    <Style Selector="TextBox"><Setter Property="MinHeight" Value="24" /><Setter Property="FontSize" Value="12" /></Style>
+    <Style Selector="ComboBox"><Setter Property="MinHeight" Value="24" /><Setter Property="FontSize" Value="12" /></Style>
   </Application.Styles>
 </Application>
