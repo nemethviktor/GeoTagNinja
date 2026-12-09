@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net48</TargetFramework>
+    <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
     <LangVersion>preview</LangVersion>
     <IsPackable>false</IsPackable>
     <PlatformTarget>x64</PlatformTarget>
@@ -19,9 +19,16 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\GeoTagNinja.csproj" />
     <!-- The pure logic under test (Model, Helpers/Geo and so on) now lives in Core. -->
     <ProjectReference Include="..\GeoTagNinja.Core\GeoTagNinja.Core.csproj" />
+  </ItemGroup>
+
+  <!-- These two fixtures test code that still lives in the WinForms project (FrmBatchRename, FileListView, ThumbnailLayout),
+       which this branch no longer builds (Core is net10 only, WinForms is net48). They stay valid and run on master; each
+       comes back here when its subject is ported to Core. -->
+  <ItemGroup>
+    <Compile Remove="BatchRenameTextTests.cs" />
+    <Compile Remove="ThumbnailLayoutTests.cs" />
   </ItemGroup>
 
   <!-- Release builds only succeed if the tests pass. Debug builds are left alone so the
