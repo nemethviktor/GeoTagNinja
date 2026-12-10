@@ -2187,4 +2187,97 @@ Haritanın arama kutusu aynı kullanıcı adını kullanır: önce GeoNames&apos
   <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
     <value>{0} yeniden adlandırılamadı: {1}</value>
   </data>
+  <data name="lbl_Status_Starting" xml:space="preserve">
+    <value>Başlatılıyor ...</value>
+  </data>
+  <data name="lbl_Status_FolderNotFound" xml:space="preserve">
+    <value>Klasör bulunamadı: {0}</value>
+  </data>
+  <data name="lbl_Status_ReadingMetadata" xml:space="preserve">
+    <value>{0} dosya - meta veriler okunuyor ...</value>
+  </data>
+  <data name="lbl_Status_CouldNotOpenFolder" xml:space="preserve">
+    <value>Klasör açılamadı: {0}</value>
+  </data>
+  <data name="lbl_Status_PositionApplied" xml:space="preserve">
+    <value>Konum {0} dosyaya uygulandı; yazmak için kaydedin.</value>
+  </data>
+  <data name="lbl_Status_ToponomyFound" xml:space="preserve">
+    <value>{1} dosyadan {0} için yer adları ve yükseklik bulundu; yazmak için kaydedin.</value>
+  </data>
+  <data name="lbl_Status_WebServiceUnreachable" xml:space="preserve">
+    <value>Uygulama web hizmetine (GeoNames) ulaşamadı.</value>
+  </data>
+  <data name="lbl_Status_LocationRemoved" xml:space="preserve">
+    <value>Konum verileri {0} dosyadan kaldırıldı; yazmak için kaydedin.</value>
+  </data>
+  <data name="lbl_Status_SavingFailed" xml:space="preserve">
+    <value>Kaydetme başarısız: {0}</value>
+  </data>
+  <data name="lbl_Status_Processing" xml:space="preserve">
+    <value>İşleniyor: {0}</value>
+  </data>
+  <data name="lbl_Status_FileCount" xml:space="preserve">
+    <value>{0} dosya</value>
+  </data>
+  <data name="lbl_Status_FilesFiltered" xml:space="preserve">
+    <value>{1} dosyadan {0} - filtrelendi</value>
+  </data>
+  <data name="lbl_Status_ReadingSelected" xml:space="preserve">
+    <value>Seçili dosyaların verileri okunuyor ...</value>
+  </data>
+  <data name="lbl_Status_StartupFailed" xml:space="preserve">
+    <value>Başlatma başarısız: {0}</value>
+  </data>
+  <data name="Generic_OpenFolder" xml:space="preserve">
+    <value>Klasör aç</value>
+  </data>
+  <data name="Generic_Filter" xml:space="preserve">
+    <value>Filtre</value>
+  </data>
+  <data name="Generic_Drive" xml:space="preserve">
+    <value>Sürücü</value>
+  </data>
+  <data name="Generic_Folder" xml:space="preserve">
+    <value>Klasör</value>
+  </data>
+  <data name="Generic_Retry" xml:space="preserve">
+    <value>Yeniden dene</value>
+  </data>
+  <data name="Generic_Abort" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="Generic_Ignore" xml:space="preserve">
+    <value>Yoksay</value>
+  </data>
+  <data name="Generic_Report" xml:space="preserve">
+    <value>Rapor</value>
+  </data>
+  <data name="Generic_ImportTrack" xml:space="preserve">
+    <value>Parça içe aktar</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_QuestionApplyPositions" xml:space="preserve">
+    <value>{0} konum bulundu. Uygulansın mı?</value>
+  </data>
+  <data name="lbl_Theme_system" xml:space="preserve">
+    <value>Windows'u izle</value>
+  </data>
+  <data name="lbl_Theme_light" xml:space="preserve">
+    <value>Açık</value>
+  </data>
+  <data name="lbl_Theme_dark" xml:space="preserve">
+    <value>Koyu</value>
+  </data>
+  <data name="lbl_TextSize_small" xml:space="preserve">
+    <value>Küçük</value>
+  </data>
+  <data name="lbl_TextSize_medium" xml:space="preserve">
+    <value>Orta</value>
+  </data>
+  <data name="lbl_TextSize_large" xml:space="preserve">
+    <value>Büyük</value>
+  </data>
+  <data name="lbl_TextSize_xlarge" xml:space="preserve">
+    <value>XL</value>
+  </data>
 </root>

@@ -2187,4 +2187,97 @@ Pole wyszukiwania na mapie używa tej samej nazwy użytkownika: najpierw pyta Ge
   <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
     <value>Nie można zmienić nazwy {0}: {1}</value>
   </data>
+  <data name="lbl_Status_Starting" xml:space="preserve">
+    <value>Uruchamianie ...</value>
+  </data>
+  <data name="lbl_Status_FolderNotFound" xml:space="preserve">
+    <value>Nie znaleziono folderu: {0}</value>
+  </data>
+  <data name="lbl_Status_ReadingMetadata" xml:space="preserve">
+    <value>{0} plików - odczytywanie metadanych ...</value>
+  </data>
+  <data name="lbl_Status_CouldNotOpenFolder" xml:space="preserve">
+    <value>Nie można otworzyć folderu: {0}</value>
+  </data>
+  <data name="lbl_Status_PositionApplied" xml:space="preserve">
+    <value>Zastosowano pozycję do {0} plik(ów); zapisz, aby ją zapisać.</value>
+  </data>
+  <data name="lbl_Status_ToponomyFound" xml:space="preserve">
+    <value>Znaleziono nazwy miejsc i wysokość dla {0} z {1} plik(ów); zapisz, aby je zapisać.</value>
+  </data>
+  <data name="lbl_Status_WebServiceUnreachable" xml:space="preserve">
+    <value>Aplikacja nie mogła połączyć się z usługą sieciową (GeoNames).</value>
+  </data>
+  <data name="lbl_Status_LocationRemoved" xml:space="preserve">
+    <value>Usunięto dane lokalizacji z {0} plik(ów); zapisz, aby zapisać zmiany.</value>
+  </data>
+  <data name="lbl_Status_SavingFailed" xml:space="preserve">
+    <value>Zapisywanie nie powiodło się: {0}</value>
+  </data>
+  <data name="lbl_Status_Processing" xml:space="preserve">
+    <value>Przetwarzanie: {0}</value>
+  </data>
+  <data name="lbl_Status_FileCount" xml:space="preserve">
+    <value>{0} plików</value>
+  </data>
+  <data name="lbl_Status_FilesFiltered" xml:space="preserve">
+    <value>{0} z {1} plików - przefiltrowano</value>
+  </data>
+  <data name="lbl_Status_ReadingSelected" xml:space="preserve">
+    <value>Odczytywanie danych wybranych plików ...</value>
+  </data>
+  <data name="lbl_Status_StartupFailed" xml:space="preserve">
+    <value>Uruchomienie nie powiodło się: {0}</value>
+  </data>
+  <data name="Generic_OpenFolder" xml:space="preserve">
+    <value>Otwórz folder</value>
+  </data>
+  <data name="Generic_Filter" xml:space="preserve">
+    <value>Filtr</value>
+  </data>
+  <data name="Generic_Drive" xml:space="preserve">
+    <value>Dysk</value>
+  </data>
+  <data name="Generic_Folder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="Generic_Retry" xml:space="preserve">
+    <value>Ponów</value>
+  </data>
+  <data name="Generic_Abort" xml:space="preserve">
+    <value>Przerwij</value>
+  </data>
+  <data name="Generic_Ignore" xml:space="preserve">
+    <value>Ignoruj</value>
+  </data>
+  <data name="Generic_Report" xml:space="preserve">
+    <value>Raport</value>
+  </data>
+  <data name="Generic_ImportTrack" xml:space="preserve">
+    <value>Importuj ścieżkę</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_QuestionApplyPositions" xml:space="preserve">
+    <value>Znaleziono {0} pozycji. Zastosować je?</value>
+  </data>
+  <data name="lbl_Theme_system" xml:space="preserve">
+    <value>Zgodnie z Windows</value>
+  </data>
+  <data name="lbl_Theme_light" xml:space="preserve">
+    <value>Jasny</value>
+  </data>
+  <data name="lbl_Theme_dark" xml:space="preserve">
+    <value>Ciemny</value>
+  </data>
+  <data name="lbl_TextSize_small" xml:space="preserve">
+    <value>Mały</value>
+  </data>
+  <data name="lbl_TextSize_medium" xml:space="preserve">
+    <value>Średni</value>
+  </data>
+  <data name="lbl_TextSize_large" xml:space="preserve">
+    <value>Duży</value>
+  </data>
+  <data name="lbl_TextSize_xlarge" xml:space="preserve">
+    <value>XL</value>
+  </data>
 </root>

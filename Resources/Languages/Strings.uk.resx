@@ -2187,4 +2187,97 @@ ArcGIS змінили процес реєстрації з червня 2024 р�
   <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
     <value>Не вдалося перейменувати {0}: {1}</value>
   </data>
+  <data name="lbl_Status_Starting" xml:space="preserve">
+    <value>Запуск ...</value>
+  </data>
+  <data name="lbl_Status_FolderNotFound" xml:space="preserve">
+    <value>Папку не знайдено: {0}</value>
+  </data>
+  <data name="lbl_Status_ReadingMetadata" xml:space="preserve">
+    <value>Файлів: {0} - читання метаданих ...</value>
+  </data>
+  <data name="lbl_Status_CouldNotOpenFolder" xml:space="preserve">
+    <value>Не вдалося відкрити папку: {0}</value>
+  </data>
+  <data name="lbl_Status_PositionApplied" xml:space="preserve">
+    <value>Позицію застосовано до файлів ({0}); збережіть, щоб записати.</value>
+  </data>
+  <data name="lbl_Status_ToponomyFound" xml:space="preserve">
+    <value>Топоніми та висоту знайдено для {0} з {1} файлів; збережіть, щоб записати.</value>
+  </data>
+  <data name="lbl_Status_WebServiceUnreachable" xml:space="preserve">
+    <value>Програмі не вдалося звернутися до веб-служби (GeoNames).</value>
+  </data>
+  <data name="lbl_Status_LocationRemoved" xml:space="preserve">
+    <value>Дані про місцезнаходження видалено з файлів ({0}); збережіть, щоб записати.</value>
+  </data>
+  <data name="lbl_Status_SavingFailed" xml:space="preserve">
+    <value>Не вдалося зберегти: {0}</value>
+  </data>
+  <data name="lbl_Status_Processing" xml:space="preserve">
+    <value>Обробка: {0}</value>
+  </data>
+  <data name="lbl_Status_FileCount" xml:space="preserve">
+    <value>Файлів: {0}</value>
+  </data>
+  <data name="lbl_Status_FilesFiltered" xml:space="preserve">
+    <value>{0} з {1} файлів - відфільтровано</value>
+  </data>
+  <data name="lbl_Status_ReadingSelected" xml:space="preserve">
+    <value>Читання даних вибраних файлів ...</value>
+  </data>
+  <data name="lbl_Status_StartupFailed" xml:space="preserve">
+    <value>Не вдалося запустити: {0}</value>
+  </data>
+  <data name="Generic_OpenFolder" xml:space="preserve">
+    <value>Відкрити папку</value>
+  </data>
+  <data name="Generic_Filter" xml:space="preserve">
+    <value>Фільтр</value>
+  </data>
+  <data name="Generic_Drive" xml:space="preserve">
+    <value>Диск</value>
+  </data>
+  <data name="Generic_Folder" xml:space="preserve">
+    <value>Папка</value>
+  </data>
+  <data name="Generic_Retry" xml:space="preserve">
+    <value>Повторити</value>
+  </data>
+  <data name="Generic_Abort" xml:space="preserve">
+    <value>Перервати</value>
+  </data>
+  <data name="Generic_Ignore" xml:space="preserve">
+    <value>Ігнорувати</value>
+  </data>
+  <data name="Generic_Report" xml:space="preserve">
+    <value>Звіт</value>
+  </data>
+  <data name="Generic_ImportTrack" xml:space="preserve">
+    <value>Імпорт треку</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_QuestionApplyPositions" xml:space="preserve">
+    <value>Знайдено позицій: {0}. Застосувати їх?</value>
+  </data>
+  <data name="lbl_Theme_system" xml:space="preserve">
+    <value>Як у Windows</value>
+  </data>
+  <data name="lbl_Theme_light" xml:space="preserve">
+    <value>Світла</value>
+  </data>
+  <data name="lbl_Theme_dark" xml:space="preserve">
+    <value>Темна</value>
+  </data>
+  <data name="lbl_TextSize_small" xml:space="preserve">
+    <value>Малий</value>
+  </data>
+  <data name="lbl_TextSize_medium" xml:space="preserve">
+    <value>Середній</value>
+  </data>
+  <data name="lbl_TextSize_large" xml:space="preserve">
+    <value>Великий</value>
+  </data>
+  <data name="lbl_TextSize_xlarge" xml:space="preserve">
+    <value>XL</value>
+  </data>
 </root>

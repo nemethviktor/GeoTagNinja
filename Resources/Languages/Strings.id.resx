@@ -2187,4 +2187,97 @@ Kotak pencarian peta menggunakan nama pengguna yang sama: pertama-tama meminta k
   <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
     <value>{0} tidak dapat diganti namanya: {1}</value>
   </data>
+  <data name="lbl_Status_Starting" xml:space="preserve">
+    <value>Memulai ...</value>
+  </data>
+  <data name="lbl_Status_FolderNotFound" xml:space="preserve">
+    <value>Folder tidak ditemukan: {0}</value>
+  </data>
+  <data name="lbl_Status_ReadingMetadata" xml:space="preserve">
+    <value>{0} file - membaca metadata ...</value>
+  </data>
+  <data name="lbl_Status_CouldNotOpenFolder" xml:space="preserve">
+    <value>Tidak dapat membuka folder: {0}</value>
+  </data>
+  <data name="lbl_Status_PositionApplied" xml:space="preserve">
+    <value>Posisi diterapkan ke {0} file; simpan untuk menulisnya.</value>
+  </data>
+  <data name="lbl_Status_ToponomyFound" xml:space="preserve">
+    <value>Nama tempat dan ketinggian ditemukan untuk {0} dari {1} file; simpan untuk menulisnya.</value>
+  </data>
+  <data name="lbl_Status_WebServiceUnreachable" xml:space="preserve">
+    <value>Aplikasi tidak dapat terhubung ke layanan web (GeoNames).</value>
+  </data>
+  <data name="lbl_Status_LocationRemoved" xml:space="preserve">
+    <value>Data lokasi dihapus dari {0} file; simpan untuk menulisnya.</value>
+  </data>
+  <data name="lbl_Status_SavingFailed" xml:space="preserve">
+    <value>Penyimpanan gagal: {0}</value>
+  </data>
+  <data name="lbl_Status_Processing" xml:space="preserve">
+    <value>Memproses: {0}</value>
+  </data>
+  <data name="lbl_Status_FileCount" xml:space="preserve">
+    <value>{0} file</value>
+  </data>
+  <data name="lbl_Status_FilesFiltered" xml:space="preserve">
+    <value>{0} dari {1} file - difilter</value>
+  </data>
+  <data name="lbl_Status_ReadingSelected" xml:space="preserve">
+    <value>Membaca data file yang dipilih ...</value>
+  </data>
+  <data name="lbl_Status_StartupFailed" xml:space="preserve">
+    <value>Gagal memulai: {0}</value>
+  </data>
+  <data name="Generic_OpenFolder" xml:space="preserve">
+    <value>Buka folder</value>
+  </data>
+  <data name="Generic_Filter" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="Generic_Drive" xml:space="preserve">
+    <value>Drive</value>
+  </data>
+  <data name="Generic_Folder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="Generic_Retry" xml:space="preserve">
+    <value>Coba lagi</value>
+  </data>
+  <data name="Generic_Abort" xml:space="preserve">
+    <value>Hentikan</value>
+  </data>
+  <data name="Generic_Ignore" xml:space="preserve">
+    <value>Abaikan</value>
+  </data>
+  <data name="Generic_Report" xml:space="preserve">
+    <value>Laporan</value>
+  </data>
+  <data name="Generic_ImportTrack" xml:space="preserve">
+    <value>Impor track</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_QuestionApplyPositions" xml:space="preserve">
+    <value>Ditemukan {0} posisi. Terapkan?</value>
+  </data>
+  <data name="lbl_Theme_system" xml:space="preserve">
+    <value>Ikuti Windows</value>
+  </data>
+  <data name="lbl_Theme_light" xml:space="preserve">
+    <value>Terang</value>
+  </data>
+  <data name="lbl_Theme_dark" xml:space="preserve">
+    <value>Gelap</value>
+  </data>
+  <data name="lbl_TextSize_small" xml:space="preserve">
+    <value>Kecil</value>
+  </data>
+  <data name="lbl_TextSize_medium" xml:space="preserve">
+    <value>Sedang</value>
+  </data>
+  <data name="lbl_TextSize_large" xml:space="preserve">
+    <value>Besar</value>
+  </data>
+  <data name="lbl_TextSize_xlarge" xml:space="preserve">
+    <value>XL</value>
+  </data>
 </root>

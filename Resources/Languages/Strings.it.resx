@@ -2187,4 +2187,97 @@ La casella di ricerca della mappa usa lo stesso nome utente: prima interroga Geo
   <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
     <value>Impossibile rinominare {0}: {1}</value>
   </data>
+  <data name="lbl_Status_Starting" xml:space="preserve">
+    <value>Avvio in corso ...</value>
+  </data>
+  <data name="lbl_Status_FolderNotFound" xml:space="preserve">
+    <value>Cartella non trovata: {0}</value>
+  </data>
+  <data name="lbl_Status_ReadingMetadata" xml:space="preserve">
+    <value>{0} file - lettura dei metadati ...</value>
+  </data>
+  <data name="lbl_Status_CouldNotOpenFolder" xml:space="preserve">
+    <value>Impossibile aprire la cartella: {0}</value>
+  </data>
+  <data name="lbl_Status_PositionApplied" xml:space="preserve">
+    <value>Posizione applicata a {0} file; salvare per scriverla.</value>
+  </data>
+  <data name="lbl_Status_ToponomyFound" xml:space="preserve">
+    <value>Toponimi e altitudine trovati per {0} di {1} file; salvare per scriverli.</value>
+  </data>
+  <data name="lbl_Status_WebServiceUnreachable" xml:space="preserve">
+    <value>L'app non è riuscita a raggiungere il servizio web (GeoNames).</value>
+  </data>
+  <data name="lbl_Status_LocationRemoved" xml:space="preserve">
+    <value>Dati di posizione rimossi da {0} file; salvare per scriverli.</value>
+  </data>
+  <data name="lbl_Status_SavingFailed" xml:space="preserve">
+    <value>Salvataggio non riuscito: {0}</value>
+  </data>
+  <data name="lbl_Status_Processing" xml:space="preserve">
+    <value>Elaborazione: {0}</value>
+  </data>
+  <data name="lbl_Status_FileCount" xml:space="preserve">
+    <value>{0} file</value>
+  </data>
+  <data name="lbl_Status_FilesFiltered" xml:space="preserve">
+    <value>{0} di {1} file - filtrati</value>
+  </data>
+  <data name="lbl_Status_ReadingSelected" xml:space="preserve">
+    <value>Lettura dei dati dei file selezionati ...</value>
+  </data>
+  <data name="lbl_Status_StartupFailed" xml:space="preserve">
+    <value>Avvio non riuscito: {0}</value>
+  </data>
+  <data name="Generic_OpenFolder" xml:space="preserve">
+    <value>Apri cartella</value>
+  </data>
+  <data name="Generic_Filter" xml:space="preserve">
+    <value>Filtro</value>
+  </data>
+  <data name="Generic_Drive" xml:space="preserve">
+    <value>Unità</value>
+  </data>
+  <data name="Generic_Folder" xml:space="preserve">
+    <value>Cartella</value>
+  </data>
+  <data name="Generic_Retry" xml:space="preserve">
+    <value>Riprova</value>
+  </data>
+  <data name="Generic_Abort" xml:space="preserve">
+    <value>Interrompi</value>
+  </data>
+  <data name="Generic_Ignore" xml:space="preserve">
+    <value>Ignora</value>
+  </data>
+  <data name="Generic_Report" xml:space="preserve">
+    <value>Rapporto</value>
+  </data>
+  <data name="Generic_ImportTrack" xml:space="preserve">
+    <value>Importa traccia</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_QuestionApplyPositions" xml:space="preserve">
+    <value>Sono state trovate {0} posizioni. Applicarle?</value>
+  </data>
+  <data name="lbl_Theme_system" xml:space="preserve">
+    <value>Segui Windows</value>
+  </data>
+  <data name="lbl_Theme_light" xml:space="preserve">
+    <value>Chiaro</value>
+  </data>
+  <data name="lbl_Theme_dark" xml:space="preserve">
+    <value>Scuro</value>
+  </data>
+  <data name="lbl_TextSize_small" xml:space="preserve">
+    <value>Piccolo</value>
+  </data>
+  <data name="lbl_TextSize_medium" xml:space="preserve">
+    <value>Medio</value>
+  </data>
+  <data name="lbl_TextSize_large" xml:space="preserve">
+    <value>Grande</value>
+  </data>
+  <data name="lbl_TextSize_xlarge" xml:space="preserve">
+    <value>XL</value>
+  </data>
 </root>

@@ -2187,4 +2187,97 @@
   <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
     <value>Не удалось переименовать {0}: {1}</value>
   </data>
+  <data name="lbl_Status_Starting" xml:space="preserve">
+    <value>Запуск ...</value>
+  </data>
+  <data name="lbl_Status_FolderNotFound" xml:space="preserve">
+    <value>Папка не найдена: {0}</value>
+  </data>
+  <data name="lbl_Status_ReadingMetadata" xml:space="preserve">
+    <value>Файлов: {0} - чтение метаданных ...</value>
+  </data>
+  <data name="lbl_Status_CouldNotOpenFolder" xml:space="preserve">
+    <value>Не удалось открыть папку: {0}</value>
+  </data>
+  <data name="lbl_Status_PositionApplied" xml:space="preserve">
+    <value>Местоположение применено к файлам: {0}; сохраните, чтобы записать его.</value>
+  </data>
+  <data name="lbl_Status_ToponomyFound" xml:space="preserve">
+    <value>Топонимы и высота найдены для {0} из {1} файл(ов); сохраните, чтобы записать их.</value>
+  </data>
+  <data name="lbl_Status_WebServiceUnreachable" xml:space="preserve">
+    <value>Приложению не удалось подключиться к веб-службе (GeoNames).</value>
+  </data>
+  <data name="lbl_Status_LocationRemoved" xml:space="preserve">
+    <value>Данные о местоположении удалены из файлов: {0}; сохраните, чтобы записать изменения.</value>
+  </data>
+  <data name="lbl_Status_SavingFailed" xml:space="preserve">
+    <value>Ошибка сохранения: {0}</value>
+  </data>
+  <data name="lbl_Status_Processing" xml:space="preserve">
+    <value>Обработка: {0}</value>
+  </data>
+  <data name="lbl_Status_FileCount" xml:space="preserve">
+    <value>Файлов: {0}</value>
+  </data>
+  <data name="lbl_Status_FilesFiltered" xml:space="preserve">
+    <value>{0} из {1} файлов - отфильтровано</value>
+  </data>
+  <data name="lbl_Status_ReadingSelected" xml:space="preserve">
+    <value>Чтение данных выбранных файлов ...</value>
+  </data>
+  <data name="lbl_Status_StartupFailed" xml:space="preserve">
+    <value>Ошибка запуска: {0}</value>
+  </data>
+  <data name="Generic_OpenFolder" xml:space="preserve">
+    <value>Открыть папку</value>
+  </data>
+  <data name="Generic_Filter" xml:space="preserve">
+    <value>Фильтр</value>
+  </data>
+  <data name="Generic_Drive" xml:space="preserve">
+    <value>Диск</value>
+  </data>
+  <data name="Generic_Folder" xml:space="preserve">
+    <value>Папка</value>
+  </data>
+  <data name="Generic_Retry" xml:space="preserve">
+    <value>Повторить</value>
+  </data>
+  <data name="Generic_Abort" xml:space="preserve">
+    <value>Прервать</value>
+  </data>
+  <data name="Generic_Ignore" xml:space="preserve">
+    <value>Пропустить</value>
+  </data>
+  <data name="Generic_Report" xml:space="preserve">
+    <value>Отчёт</value>
+  </data>
+  <data name="Generic_ImportTrack" xml:space="preserve">
+    <value>Импорт трека</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_QuestionApplyPositions" xml:space="preserve">
+    <value>Найдено позиций: {0}. Применить их?</value>
+  </data>
+  <data name="lbl_Theme_system" xml:space="preserve">
+    <value>Как в Windows</value>
+  </data>
+  <data name="lbl_Theme_light" xml:space="preserve">
+    <value>Светлая</value>
+  </data>
+  <data name="lbl_Theme_dark" xml:space="preserve">
+    <value>Тёмная</value>
+  </data>
+  <data name="lbl_TextSize_small" xml:space="preserve">
+    <value>Маленький</value>
+  </data>
+  <data name="lbl_TextSize_medium" xml:space="preserve">
+    <value>Средний</value>
+  </data>
+  <data name="lbl_TextSize_large" xml:space="preserve">
+    <value>Большой</value>
+  </data>
+  <data name="lbl_TextSize_xlarge" xml:space="preserve">
+    <value>XL</value>
+  </data>
 </root>

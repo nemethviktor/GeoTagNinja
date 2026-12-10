@@ -2187,4 +2187,97 @@ Thông tin thêm: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagN
   <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
     <value>Không thể đổi tên {0}: {1}</value>
   </data>
+  <data name="lbl_Status_Starting" xml:space="preserve">
+    <value>Đang khởi động ...</value>
+  </data>
+  <data name="lbl_Status_FolderNotFound" xml:space="preserve">
+    <value>Không tìm thấy thư mục: {0}</value>
+  </data>
+  <data name="lbl_Status_ReadingMetadata" xml:space="preserve">
+    <value>{0} tệp - đang đọc siêu dữ liệu ...</value>
+  </data>
+  <data name="lbl_Status_CouldNotOpenFolder" xml:space="preserve">
+    <value>Không thể mở thư mục: {0}</value>
+  </data>
+  <data name="lbl_Status_PositionApplied" xml:space="preserve">
+    <value>Đã áp dụng vị trí cho {0} tệp; lưu để ghi.</value>
+  </data>
+  <data name="lbl_Status_ToponomyFound" xml:space="preserve">
+    <value>Đã tìm thấy địa danh và độ cao cho {0} trên tổng {1} tệp; lưu để ghi.</value>
+  </data>
+  <data name="lbl_Status_WebServiceUnreachable" xml:space="preserve">
+    <value>Ứng dụng không thể kết nối tới dịch vụ web (GeoNames).</value>
+  </data>
+  <data name="lbl_Status_LocationRemoved" xml:space="preserve">
+    <value>Đã xóa dữ liệu vị trí khỏi {0} tệp; lưu để ghi.</value>
+  </data>
+  <data name="lbl_Status_SavingFailed" xml:space="preserve">
+    <value>Lưu thất bại: {0}</value>
+  </data>
+  <data name="lbl_Status_Processing" xml:space="preserve">
+    <value>Đang xử lý: {0}</value>
+  </data>
+  <data name="lbl_Status_FileCount" xml:space="preserve">
+    <value>{0} tệp</value>
+  </data>
+  <data name="lbl_Status_FilesFiltered" xml:space="preserve">
+    <value>{0} trên {1} tệp - đã lọc</value>
+  </data>
+  <data name="lbl_Status_ReadingSelected" xml:space="preserve">
+    <value>Đang đọc dữ liệu của các tệp đã chọn ...</value>
+  </data>
+  <data name="lbl_Status_StartupFailed" xml:space="preserve">
+    <value>Khởi động thất bại: {0}</value>
+  </data>
+  <data name="Generic_OpenFolder" xml:space="preserve">
+    <value>Mở thư mục</value>
+  </data>
+  <data name="Generic_Filter" xml:space="preserve">
+    <value>Bộ lọc</value>
+  </data>
+  <data name="Generic_Drive" xml:space="preserve">
+    <value>Ổ đĩa</value>
+  </data>
+  <data name="Generic_Folder" xml:space="preserve">
+    <value>Thư mục</value>
+  </data>
+  <data name="Generic_Retry" xml:space="preserve">
+    <value>Thử lại</value>
+  </data>
+  <data name="Generic_Abort" xml:space="preserve">
+    <value>Hủy bỏ</value>
+  </data>
+  <data name="Generic_Ignore" xml:space="preserve">
+    <value>Bỏ qua</value>
+  </data>
+  <data name="Generic_Report" xml:space="preserve">
+    <value>Báo cáo</value>
+  </data>
+  <data name="Generic_ImportTrack" xml:space="preserve">
+    <value>Nhập track</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_QuestionApplyPositions" xml:space="preserve">
+    <value>Đã tìm thấy {0} vị trí. Áp dụng chúng?</value>
+  </data>
+  <data name="lbl_Theme_system" xml:space="preserve">
+    <value>Theo Windows</value>
+  </data>
+  <data name="lbl_Theme_light" xml:space="preserve">
+    <value>Sáng</value>
+  </data>
+  <data name="lbl_Theme_dark" xml:space="preserve">
+    <value>Tối</value>
+  </data>
+  <data name="lbl_TextSize_small" xml:space="preserve">
+    <value>Nhỏ</value>
+  </data>
+  <data name="lbl_TextSize_medium" xml:space="preserve">
+    <value>Vừa</value>
+  </data>
+  <data name="lbl_TextSize_large" xml:space="preserve">
+    <value>Lớn</value>
+  </data>
+  <data name="lbl_TextSize_xlarge" xml:space="preserve">
+    <value>XL</value>
+  </data>
 </root>

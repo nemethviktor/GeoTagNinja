@@ -127,15 +127,15 @@ internal sealed class AvaloniaUiHost : IUiHost
 
     public void ShowReport(string text)
     {
-        _ = ShowMessage(message: text, caption: "Report", buttons: UiMessageButtons.OK, icon: UiMessageIcon.Information);
+        _ = ShowMessage(message: text, caption: EditFieldViewModel.LocalisedOr(controlName: "Generic_Report", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Generic, fallback: "Report"), buttons: UiMessageButtons.OK, icon: UiMessageIcon.Information);
     }
 
     public bool ConfirmTrackImport(int positionCount,
                                    string reviewText)
     {
         return ShowMessage(
-                   message: $"{positionCount} positions were found. Apply them?",
-                   caption: "Import track",
+                   message: string.Format(format: EditFieldViewModel.LocalisedOr(controlName: "mbx_FrmImportExportGpx_QuestionApplyPositions", type: HelperControlAndMessageBoxHandling.FakeControlTypes.MessageBox, fallback: "{0} positions were found. Apply them?"), arg0: positionCount),
+                   caption: EditFieldViewModel.LocalisedOr(controlName: "Generic_ImportTrack", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Generic, fallback: "Import track"),
                    buttons: UiMessageButtons.OKCancel,
                    icon: UiMessageIcon.Question) == UiDialogResult.OK;
     }

@@ -2187,4 +2187,97 @@ ArcGIS نے جون 2024 سے اپنا رجسٹریشن کا عمل تبدیل ک
   <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
     <value>{0} کا نام تبدیل نہیں ہو سکا: {1}</value>
   </data>
+  <data name="lbl_Status_Starting" xml:space="preserve">
+    <value>شروع ہو رہا ہے ...</value>
+  </data>
+  <data name="lbl_Status_FolderNotFound" xml:space="preserve">
+    <value>فولڈر نہیں ملا: {0}</value>
+  </data>
+  <data name="lbl_Status_ReadingMetadata" xml:space="preserve">
+    <value>{0} فائلیں - میٹا ڈیٹا پڑھا جا رہا ہے ...</value>
+  </data>
+  <data name="lbl_Status_CouldNotOpenFolder" xml:space="preserve">
+    <value>فولڈر نہیں کھولا جا سکا: {0}</value>
+  </data>
+  <data name="lbl_Status_PositionApplied" xml:space="preserve">
+    <value>{0} فائل(فائلوں) پر مقام لاگو کیا گیا؛ لکھنے کے لیے محفوظ کریں۔</value>
+  </data>
+  <data name="lbl_Status_ToponomyFound" xml:space="preserve">
+    <value>{1} فائل(فائلوں) میں سے {0} کے لیے جگہ کے نام اور بلندی ملی؛ لکھنے کے لیے محفوظ کریں۔</value>
+  </data>
+  <data name="lbl_Status_WebServiceUnreachable" xml:space="preserve">
+    <value>ایپ ویب سروس (GeoNames) تک نہیں پہنچ سکی۔</value>
+  </data>
+  <data name="lbl_Status_LocationRemoved" xml:space="preserve">
+    <value>{0} فائل(فائلوں) سے مقام کا ڈیٹا ہٹا دیا گیا؛ لکھنے کے لیے محفوظ کریں۔</value>
+  </data>
+  <data name="lbl_Status_SavingFailed" xml:space="preserve">
+    <value>محفوظ کرنا ناکام رہا: {0}</value>
+  </data>
+  <data name="lbl_Status_Processing" xml:space="preserve">
+    <value>عمل جاری: {0}</value>
+  </data>
+  <data name="lbl_Status_FileCount" xml:space="preserve">
+    <value>{0} فائلیں</value>
+  </data>
+  <data name="lbl_Status_FilesFiltered" xml:space="preserve">
+    <value>{1} میں سے {0} فائلیں - فلٹر شدہ</value>
+  </data>
+  <data name="lbl_Status_ReadingSelected" xml:space="preserve">
+    <value>منتخب فائل(فائلوں) کا ڈیٹا پڑھا جا رہا ہے ...</value>
+  </data>
+  <data name="lbl_Status_StartupFailed" xml:space="preserve">
+    <value>آغاز ناکام رہا: {0}</value>
+  </data>
+  <data name="Generic_OpenFolder" xml:space="preserve">
+    <value>فولڈر کھولیں</value>
+  </data>
+  <data name="Generic_Filter" xml:space="preserve">
+    <value>فلٹر</value>
+  </data>
+  <data name="Generic_Drive" xml:space="preserve">
+    <value>ڈرائیو</value>
+  </data>
+  <data name="Generic_Folder" xml:space="preserve">
+    <value>فولڈر</value>
+  </data>
+  <data name="Generic_Retry" xml:space="preserve">
+    <value>دوبارہ کوشش کریں</value>
+  </data>
+  <data name="Generic_Abort" xml:space="preserve">
+    <value>منسوخ کریں</value>
+  </data>
+  <data name="Generic_Ignore" xml:space="preserve">
+    <value>نظر انداز کریں</value>
+  </data>
+  <data name="Generic_Report" xml:space="preserve">
+    <value>رپورٹ</value>
+  </data>
+  <data name="Generic_ImportTrack" xml:space="preserve">
+    <value>ٹریک درآمد کریں</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_QuestionApplyPositions" xml:space="preserve">
+    <value>{0} مقامات ملے۔ کیا انہیں لاگو کریں؟</value>
+  </data>
+  <data name="lbl_Theme_system" xml:space="preserve">
+    <value>ونڈوز کی پیروی کریں</value>
+  </data>
+  <data name="lbl_Theme_light" xml:space="preserve">
+    <value>روشن</value>
+  </data>
+  <data name="lbl_Theme_dark" xml:space="preserve">
+    <value>گہرا</value>
+  </data>
+  <data name="lbl_TextSize_small" xml:space="preserve">
+    <value>چھوٹا</value>
+  </data>
+  <data name="lbl_TextSize_medium" xml:space="preserve">
+    <value>درمیانہ</value>
+  </data>
+  <data name="lbl_TextSize_large" xml:space="preserve">
+    <value>بڑا</value>
+  </data>
+  <data name="lbl_TextSize_xlarge" xml:space="preserve">
+    <value>XL</value>
+  </data>
 </root>

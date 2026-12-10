@@ -2791,4 +2791,128 @@ The map's search box uses the same username: it asks GeoNames first, and falls b
     <value>{0} could not be renamed: {1}</value>
     <comment>Location: file list, F2. {0} is the name, {1} the reason</comment>
   </data>
+  <data name="lbl_Status_Starting" xml:space="preserve">
+    <value>Starting ...</value>
+    <comment>Location: main window status bar, shown while the app starts</comment>
+  </data>
+  <data name="lbl_Status_FolderNotFound" xml:space="preserve">
+    <value>Folder not found: {0}</value>
+    <comment>Location: main window status bar. {0} is the folder path</comment>
+  </data>
+  <data name="lbl_Status_ReadingMetadata" xml:space="preserve">
+    <value>{0} files - reading metadata ...</value>
+    <comment>Location: main window status bar. {0} is the number of files</comment>
+  </data>
+  <data name="lbl_Status_CouldNotOpenFolder" xml:space="preserve">
+    <value>Could not open the folder: {0}</value>
+    <comment>Location: main window status bar. {0} is the reason</comment>
+  </data>
+  <data name="lbl_Status_PositionApplied" xml:space="preserve">
+    <value>Position applied to {0} file(s); save to write it.</value>
+    <comment>Location: main window status bar. {0} is the number of files</comment>
+  </data>
+  <data name="lbl_Status_ToponomyFound" xml:space="preserve">
+    <value>Toponomy and altitude found for {0} of {1} file(s); save to write it.</value>
+    <comment>Location: main window status bar. {0} is the number of files done, {1} the number of files tried</comment>
+  </data>
+  <data name="lbl_Status_WebServiceUnreachable" xml:space="preserve">
+    <value>The app could not reach the web service (GeoNames).</value>
+    <comment>Location: main window status bar</comment>
+  </data>
+  <data name="lbl_Status_LocationRemoved" xml:space="preserve">
+    <value>Location data removed from {0} file(s); save to write it.</value>
+    <comment>Location: main window status bar. {0} is the number of files</comment>
+  </data>
+  <data name="lbl_Status_SavingFailed" xml:space="preserve">
+    <value>Saving failed: {0}</value>
+    <comment>Location: main window status bar. {0} is the reason</comment>
+  </data>
+  <data name="lbl_Status_Processing" xml:space="preserve">
+    <value>Processing: {0}</value>
+    <comment>Location: main window status bar. {0} is the file name</comment>
+  </data>
+  <data name="lbl_Status_FileCount" xml:space="preserve">
+    <value>{0} files</value>
+    <comment>Location: main window status bar. {0} is the number of files in the folder</comment>
+  </data>
+  <data name="lbl_Status_FilesFiltered" xml:space="preserve">
+    <value>{0} of {1} files - filtered</value>
+    <comment>Location: main window status bar. {0} is the number of files shown, {1} the number in the folder</comment>
+  </data>
+  <data name="lbl_Status_ReadingSelected" xml:space="preserve">
+    <value>Reading the data of the selected file(s) ...</value>
+    <comment>Location: main window status bar</comment>
+  </data>
+  <data name="lbl_Status_StartupFailed" xml:space="preserve">
+    <value>Start-up failed: {0}</value>
+    <comment>Location: main window status bar. {0} is the reason</comment>
+  </data>
+  <data name="Generic_OpenFolder" xml:space="preserve">
+    <value>Open folder</value>
+    <comment>Title of the system folder picker</comment>
+  </data>
+  <data name="Generic_Filter" xml:space="preserve">
+    <value>Filter</value>
+    <comment>File list column filter: menu title and dialog title</comment>
+  </data>
+  <data name="Generic_Drive" xml:space="preserve">
+    <value>Drive</value>
+    <comment>Tile view: what a drive entry is called</comment>
+  </data>
+  <data name="Generic_Folder" xml:space="preserve">
+    <value>Folder</value>
+    <comment>Tile view: what a folder entry is called</comment>
+  </data>
+  <data name="Generic_Retry" xml:space="preserve">
+    <value>Retry</value>
+    <comment>Message box button</comment>
+  </data>
+  <data name="Generic_Abort" xml:space="preserve">
+    <value>Abort</value>
+    <comment>Message box button</comment>
+  </data>
+  <data name="Generic_Ignore" xml:space="preserve">
+    <value>Ignore</value>
+    <comment>Message box button</comment>
+  </data>
+  <data name="Generic_Report" xml:space="preserve">
+    <value>Report</value>
+    <comment>Title of the report message box</comment>
+  </data>
+  <data name="Generic_ImportTrack" xml:space="preserve">
+    <value>Import track</value>
+    <comment>Title of the track import question</comment>
+  </data>
+  <data name="mbx_FrmImportExportGpx_QuestionApplyPositions" xml:space="preserve">
+    <value>{0} positions were found. Apply them?</value>
+    <comment>Location: GPX track import. {0} is the number of positions found</comment>
+  </data>
+  <data name="lbl_Theme_system" xml:space="preserve">
+    <value>Follow Windows</value>
+    <comment>Theme picker: use the Windows light or dark setting</comment>
+  </data>
+  <data name="lbl_Theme_light" xml:space="preserve">
+    <value>Light</value>
+    <comment>Theme picker</comment>
+  </data>
+  <data name="lbl_Theme_dark" xml:space="preserve">
+    <value>Dark</value>
+    <comment>Theme picker</comment>
+  </data>
+  <data name="lbl_TextSize_small" xml:space="preserve">
+    <value>Small</value>
+    <comment>Text size picker</comment>
+  </data>
+  <data name="lbl_TextSize_medium" xml:space="preserve">
+    <value>Medium</value>
+    <comment>Text size picker</comment>
+  </data>
+  <data name="lbl_TextSize_large" xml:space="preserve">
+    <value>Large</value>
+    <comment>Text size picker</comment>
+  </data>
+  <data name="lbl_TextSize_xlarge" xml:space="preserve">
+    <value>XL</value>
+    <comment>Text size picker: extra large</comment>
+  </data>
 </root>

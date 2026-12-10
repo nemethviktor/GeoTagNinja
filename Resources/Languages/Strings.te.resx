@@ -2187,4 +2187,97 @@ ArcGIS జూన్ 2024 నుండి వారి నమోదు ప్ర�
   <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
     <value>{0} పేరు మార్చలేకపోయాం: {1}</value>
   </data>
+  <data name="lbl_Status_Starting" xml:space="preserve">
+    <value>ప్రారంభమవుతోంది ...</value>
+  </data>
+  <data name="lbl_Status_FolderNotFound" xml:space="preserve">
+    <value>ఫోల్డర్ కనుగొనబడలేదు: {0}</value>
+  </data>
+  <data name="lbl_Status_ReadingMetadata" xml:space="preserve">
+    <value>{0} ఫైళ్లు - మెటాడేటా చదువుతోంది ...</value>
+  </data>
+  <data name="lbl_Status_CouldNotOpenFolder" xml:space="preserve">
+    <value>ఫోల్డర్‌ను తెరవలేకపోయాం: {0}</value>
+  </data>
+  <data name="lbl_Status_PositionApplied" xml:space="preserve">
+    <value>{0} ఫైల్(ల)కు స్థానం వర్తింపజేయబడింది; రాయడానికి సేవ్ చేయండి.</value>
+  </data>
+  <data name="lbl_Status_ToponomyFound" xml:space="preserve">
+    <value>{1} ఫైల్(ల)లో {0} కోసం స్థల పేర్లు మరియు ఎత్తు కనుగొనబడ్డాయి; రాయడానికి సేవ్ చేయండి.</value>
+  </data>
+  <data name="lbl_Status_WebServiceUnreachable" xml:space="preserve">
+    <value>యాప్ వెబ్ సేవ (GeoNames)ను చేరుకోలేకపోయింది.</value>
+  </data>
+  <data name="lbl_Status_LocationRemoved" xml:space="preserve">
+    <value>{0} ఫైల్(ల) నుండి స్థాన డేటా తొలగించబడింది; రాయడానికి సేవ్ చేయండి.</value>
+  </data>
+  <data name="lbl_Status_SavingFailed" xml:space="preserve">
+    <value>సేవ్ విఫలమైంది: {0}</value>
+  </data>
+  <data name="lbl_Status_Processing" xml:space="preserve">
+    <value>ప్రాసెస్ చేస్తోంది: {0}</value>
+  </data>
+  <data name="lbl_Status_FileCount" xml:space="preserve">
+    <value>{0} ఫైళ్లు</value>
+  </data>
+  <data name="lbl_Status_FilesFiltered" xml:space="preserve">
+    <value>{1} ఫైళ్లలో {0} - ఫిల్టర్ చేయబడ్డాయి</value>
+  </data>
+  <data name="lbl_Status_ReadingSelected" xml:space="preserve">
+    <value>ఎంచుకున్న ఫైల్(ల) డేటాను చదువుతోంది ...</value>
+  </data>
+  <data name="lbl_Status_StartupFailed" xml:space="preserve">
+    <value>ప్రారంభం విఫలమైంది: {0}</value>
+  </data>
+  <data name="Generic_OpenFolder" xml:space="preserve">
+    <value>ఫోల్డర్ తెరువు</value>
+  </data>
+  <data name="Generic_Filter" xml:space="preserve">
+    <value>ఫిల్టర్</value>
+  </data>
+  <data name="Generic_Drive" xml:space="preserve">
+    <value>డ్రైవ్</value>
+  </data>
+  <data name="Generic_Folder" xml:space="preserve">
+    <value>ఫోల్డర్</value>
+  </data>
+  <data name="Generic_Retry" xml:space="preserve">
+    <value>మళ్లీ ప్రయత్నించు</value>
+  </data>
+  <data name="Generic_Abort" xml:space="preserve">
+    <value>రద్దు చేయి</value>
+  </data>
+  <data name="Generic_Ignore" xml:space="preserve">
+    <value>విస్మరించు</value>
+  </data>
+  <data name="Generic_Report" xml:space="preserve">
+    <value>నివేదిక</value>
+  </data>
+  <data name="Generic_ImportTrack" xml:space="preserve">
+    <value>ట్రాక్ దిగుమతి</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_QuestionApplyPositions" xml:space="preserve">
+    <value>{0} స్థానాలు కనుగొనబడ్డాయి. వాటిని వర్తింపజేయాలా?</value>
+  </data>
+  <data name="lbl_Theme_system" xml:space="preserve">
+    <value>Windowsను అనుసరించు</value>
+  </data>
+  <data name="lbl_Theme_light" xml:space="preserve">
+    <value>లైట్</value>
+  </data>
+  <data name="lbl_Theme_dark" xml:space="preserve">
+    <value>డార్క్</value>
+  </data>
+  <data name="lbl_TextSize_small" xml:space="preserve">
+    <value>చిన్నది</value>
+  </data>
+  <data name="lbl_TextSize_medium" xml:space="preserve">
+    <value>మధ్యస్థం</value>
+  </data>
+  <data name="lbl_TextSize_large" xml:space="preserve">
+    <value>పెద్దది</value>
+  </data>
+  <data name="lbl_TextSize_xlarge" xml:space="preserve">
+    <value>XL</value>
+  </data>
 </root>

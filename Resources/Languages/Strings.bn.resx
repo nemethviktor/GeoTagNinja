@@ -2187,4 +2187,97 @@ ArcGIS ২০২৪ সালের জুন থেকে তাদের ন�
   <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
     <value>{0} নাম পরিবর্তন করা যায়নি: {1}</value>
   </data>
+  <data name="lbl_Status_Starting" xml:space="preserve">
+    <value>শুরু হচ্ছে ...</value>
+  </data>
+  <data name="lbl_Status_FolderNotFound" xml:space="preserve">
+    <value>ফোল্ডার পাওয়া যায়নি: {0}</value>
+  </data>
+  <data name="lbl_Status_ReadingMetadata" xml:space="preserve">
+    <value>{0}টি ফাইল - মেটাডেটা পড়া হচ্ছে ...</value>
+  </data>
+  <data name="lbl_Status_CouldNotOpenFolder" xml:space="preserve">
+    <value>ফোল্ডার খোলা যায়নি: {0}</value>
+  </data>
+  <data name="lbl_Status_PositionApplied" xml:space="preserve">
+    <value>{0}টি ফাইলে অবস্থান প্রয়োগ করা হয়েছে; লিখতে সংরক্ষণ করুন।</value>
+  </data>
+  <data name="lbl_Status_ToponomyFound" xml:space="preserve">
+    <value>{1}টির মধ্যে {0}টি ফাইলের জন্য স্থাননাম ও উচ্চতা পাওয়া গেছে; লিখতে সংরক্ষণ করুন।</value>
+  </data>
+  <data name="lbl_Status_WebServiceUnreachable" xml:space="preserve">
+    <value>অ্যাপটি ওয়েব সার্ভিসে (GeoNames) পৌঁছাতে পারেনি।</value>
+  </data>
+  <data name="lbl_Status_LocationRemoved" xml:space="preserve">
+    <value>{0}টি ফাইল থেকে অবস্থানের তথ্য সরানো হয়েছে; লিখতে সংরক্ষণ করুন।</value>
+  </data>
+  <data name="lbl_Status_SavingFailed" xml:space="preserve">
+    <value>সংরক্ষণ ব্যর্থ: {0}</value>
+  </data>
+  <data name="lbl_Status_Processing" xml:space="preserve">
+    <value>প্রক্রিয়াকরণ চলছে: {0}</value>
+  </data>
+  <data name="lbl_Status_FileCount" xml:space="preserve">
+    <value>{0}টি ফাইল</value>
+  </data>
+  <data name="lbl_Status_FilesFiltered" xml:space="preserve">
+    <value>{1}টির মধ্যে {0}টি ফাইল - ফিল্টার করা</value>
+  </data>
+  <data name="lbl_Status_ReadingSelected" xml:space="preserve">
+    <value>নির্বাচিত ফাইলের তথ্য পড়া হচ্ছে ...</value>
+  </data>
+  <data name="lbl_Status_StartupFailed" xml:space="preserve">
+    <value>চালু করা ব্যর্থ: {0}</value>
+  </data>
+  <data name="Generic_OpenFolder" xml:space="preserve">
+    <value>ফোল্ডার খুলুন</value>
+  </data>
+  <data name="Generic_Filter" xml:space="preserve">
+    <value>ফিল্টার</value>
+  </data>
+  <data name="Generic_Drive" xml:space="preserve">
+    <value>ড্রাইভ</value>
+  </data>
+  <data name="Generic_Folder" xml:space="preserve">
+    <value>ফোল্ডার</value>
+  </data>
+  <data name="Generic_Retry" xml:space="preserve">
+    <value>আবার চেষ্টা করুন</value>
+  </data>
+  <data name="Generic_Abort" xml:space="preserve">
+    <value>বাতিল</value>
+  </data>
+  <data name="Generic_Ignore" xml:space="preserve">
+    <value>উপেক্ষা করুন</value>
+  </data>
+  <data name="Generic_Report" xml:space="preserve">
+    <value>প্রতিবেদন</value>
+  </data>
+  <data name="Generic_ImportTrack" xml:space="preserve">
+    <value>ট্র্যাক আমদানি</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_QuestionApplyPositions" xml:space="preserve">
+    <value>{0}টি অবস্থান পাওয়া গেছে। এগুলো প্রয়োগ করব?</value>
+  </data>
+  <data name="lbl_Theme_system" xml:space="preserve">
+    <value>Windows অনুযায়ী</value>
+  </data>
+  <data name="lbl_Theme_light" xml:space="preserve">
+    <value>হালকা</value>
+  </data>
+  <data name="lbl_Theme_dark" xml:space="preserve">
+    <value>গাঢ়</value>
+  </data>
+  <data name="lbl_TextSize_small" xml:space="preserve">
+    <value>ছোট</value>
+  </data>
+  <data name="lbl_TextSize_medium" xml:space="preserve">
+    <value>মাঝারি</value>
+  </data>
+  <data name="lbl_TextSize_large" xml:space="preserve">
+    <value>বড়</value>
+  </data>
+  <data name="lbl_TextSize_xlarge" xml:space="preserve">
+    <value>XL</value>
+  </data>
 </root>

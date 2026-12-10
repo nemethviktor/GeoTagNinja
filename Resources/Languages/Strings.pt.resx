@@ -2187,4 +2187,97 @@ A caixa de pesquisa do mapa usa o mesmo nome de utilizador: primeiro consulta o 
   <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
     <value>Não foi possível renomear {0}: {1}</value>
   </data>
+  <data name="lbl_Status_Starting" xml:space="preserve">
+    <value>Iniciando ...</value>
+  </data>
+  <data name="lbl_Status_FolderNotFound" xml:space="preserve">
+    <value>Pasta não encontrada: {0}</value>
+  </data>
+  <data name="lbl_Status_ReadingMetadata" xml:space="preserve">
+    <value>{0} arquivos - lendo metadados ...</value>
+  </data>
+  <data name="lbl_Status_CouldNotOpenFolder" xml:space="preserve">
+    <value>Não foi possível abrir a pasta: {0}</value>
+  </data>
+  <data name="lbl_Status_PositionApplied" xml:space="preserve">
+    <value>Posição aplicada a {0} arquivo(s); salve para gravá-la.</value>
+  </data>
+  <data name="lbl_Status_ToponomyFound" xml:space="preserve">
+    <value>Topônimos e altitude encontrados para {0} de {1} arquivo(s); salve para gravá-los.</value>
+  </data>
+  <data name="lbl_Status_WebServiceUnreachable" xml:space="preserve">
+    <value>O aplicativo não conseguiu acessar o serviço web (GeoNames).</value>
+  </data>
+  <data name="lbl_Status_LocationRemoved" xml:space="preserve">
+    <value>Dados de localização removidos de {0} arquivo(s); salve para gravar a alteração.</value>
+  </data>
+  <data name="lbl_Status_SavingFailed" xml:space="preserve">
+    <value>Falha ao salvar: {0}</value>
+  </data>
+  <data name="lbl_Status_Processing" xml:space="preserve">
+    <value>Processando: {0}</value>
+  </data>
+  <data name="lbl_Status_FileCount" xml:space="preserve">
+    <value>{0} arquivos</value>
+  </data>
+  <data name="lbl_Status_FilesFiltered" xml:space="preserve">
+    <value>{0} de {1} arquivos - filtrados</value>
+  </data>
+  <data name="lbl_Status_ReadingSelected" xml:space="preserve">
+    <value>Lendo os dados do(s) arquivo(s) selecionado(s) ...</value>
+  </data>
+  <data name="lbl_Status_StartupFailed" xml:space="preserve">
+    <value>Falha na inicialização: {0}</value>
+  </data>
+  <data name="Generic_OpenFolder" xml:space="preserve">
+    <value>Abrir pasta</value>
+  </data>
+  <data name="Generic_Filter" xml:space="preserve">
+    <value>Filtro</value>
+  </data>
+  <data name="Generic_Drive" xml:space="preserve">
+    <value>Unidade</value>
+  </data>
+  <data name="Generic_Folder" xml:space="preserve">
+    <value>Pasta</value>
+  </data>
+  <data name="Generic_Retry" xml:space="preserve">
+    <value>Tentar novamente</value>
+  </data>
+  <data name="Generic_Abort" xml:space="preserve">
+    <value>Abortar</value>
+  </data>
+  <data name="Generic_Ignore" xml:space="preserve">
+    <value>Ignorar</value>
+  </data>
+  <data name="Generic_Report" xml:space="preserve">
+    <value>Relatório</value>
+  </data>
+  <data name="Generic_ImportTrack" xml:space="preserve">
+    <value>Importar trilha</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_QuestionApplyPositions" xml:space="preserve">
+    <value>{0} posições foram encontradas. Aplicá-las?</value>
+  </data>
+  <data name="lbl_Theme_system" xml:space="preserve">
+    <value>Seguir o Windows</value>
+  </data>
+  <data name="lbl_Theme_light" xml:space="preserve">
+    <value>Claro</value>
+  </data>
+  <data name="lbl_Theme_dark" xml:space="preserve">
+    <value>Escuro</value>
+  </data>
+  <data name="lbl_TextSize_small" xml:space="preserve">
+    <value>Pequeno</value>
+  </data>
+  <data name="lbl_TextSize_medium" xml:space="preserve">
+    <value>Médio</value>
+  </data>
+  <data name="lbl_TextSize_large" xml:space="preserve">
+    <value>Grande</value>
+  </data>
+  <data name="lbl_TextSize_xlarge" xml:space="preserve">
+    <value>XL</value>
+  </data>
 </root>

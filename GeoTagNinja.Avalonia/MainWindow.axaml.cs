@@ -195,11 +195,12 @@ public partial class MainWindow : Window
             return;
         }
 
+        ThemeMenu.Items.Clear();
         foreach (ThemeDefinition theme in ThemeService.Themes)
         {
             MenuItem item = new()
             {
-                Header = theme.DisplayName,
+                Header = LocalisedChoiceNames.Theme(theme: theme).Replace(oldValue: "_", newValue: "__"),
                 ToggleType = MenuItemToggleType.Radio,
                 GroupName = "Theme",
                 IsChecked = theme == _themeService.Current
@@ -214,7 +215,7 @@ public partial class MainWindow : Window
     private async Task PickFolderAsync()
     {
         System.Collections.Generic.IReadOnlyList<IStorageFolder> folders = await StorageProvider.OpenFolderPickerAsync(
-            options: new FolderPickerOpenOptions { AllowMultiple = false, Title = "Open folder" });
+            options: new FolderPickerOpenOptions { AllowMultiple = false, Title = Caption(key: "Generic_OpenFolder", fallback: "Open folder", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Generic) });
         string path = folders.FirstOrDefault()?.TryGetLocalPath();
         if (path != null)
         {
@@ -410,6 +411,7 @@ public partial class MainWindow : Window
         }
 
         BuildSortMenu();
+        BuildThemeMenu();
     }
 
     // ---- Favourite locations ---------------------------------------------------------------------------------
@@ -621,9 +623,9 @@ public partial class MainWindow : Window
         }
 
         SortMenu.Items.Add(new Separator());
-        MenuItem ascending = new() { Header = "_Ascending" };
+        MenuItem ascending = new() { Header = Caption(key: "tmi_View_SortBy_Ascending", fallback: "Ascending").Replace(oldValue: "_", newValue: "__") };
         ascending.Click += (_, _) => _viewModel.SortBy(key: _viewModel.SortKey, ascending: true);
-        MenuItem descending = new() { Header = "_Descending" };
+        MenuItem descending = new() { Header = Caption(key: "tmi_View_SortBy_Descending", fallback: "Descending").Replace(oldValue: "_", newValue: "__") };
         descending.Click += (_, _) => _viewModel.SortBy(key: _viewModel.SortKey, ascending: false);
         SortMenu.Items.Add(ascending);
         SortMenu.Items.Add(descending);
@@ -698,7 +700,7 @@ public partial class MainWindow : Window
         if (unread.Count > 0)
         {
             string before = _viewModel.StatusText;
-            _viewModel.StatusText = "Reading the data of the selected file(s) ...";
+            _viewModel.StatusText = MainViewModel.Status(key: "lbl_Status_ReadingSelected", fallback: "Reading the data of the selected file(s) ...");
             HelperVariables.DirectoryElements.PrioritiseHydration(elements: unread);
             for (int waited = 0; unread.Any(predicate: element => !element.IsMetadataReadDone) && waited < 600; waited++)
             {
@@ -904,7 +906,7 @@ public partial class MainWindow : Window
         const HelperControlAndMessageBoxHandling.FakeControlTypes generic = HelperControlAndMessageBoxHandling.FakeControlTypes.Generic;
         string key = _menuColumnKey;
         string clicked = _menuRow != null ? _viewModel.CellText(row: _menuRow, key: key) : string.Empty;
-        MenuItem filter = new() { Header = $"Filter: {FileListColumnCatalogue.Caption(key: key).Replace(oldValue: "_", newValue: "__")}" };
+        MenuItem filter = new() { Header = $"{Caption(key: "Generic_Filter", fallback: "Filter", type: generic)}: {FileListColumnCatalogue.Caption(key: key).Replace(oldValue: "_", newValue: "__")}" };
 
         string OperatorText(FilterOperator op) => op switch
         {
@@ -928,7 +930,7 @@ public partial class MainWindow : Window
                 string text = value;
                 if (ask)
                 {
-                    text = await PromptWindow.AskAsync(owner: this, title: "Filter", prompt: $"{opText}:",
+                    text = await PromptWindow.AskAsync(owner: this, title: Caption(key: "Generic_Filter", fallback: "Filter", type: generic), prompt: $"{opText}:",
                         ok: Caption(key: "Generic_OK", fallback: "OK", type: generic), cancel: Caption(key: "Generic_Cancel", fallback: "Cancel", type: generic));
                     if (string.IsNullOrEmpty(value: text))
                     {
@@ -1485,7 +1487,7 @@ public partial class MainWindow : Window
     {
         if (startupError != null)
         {
-            _viewModel.StatusText = $"Start-up failed: {startupError.Message}";
+            _viewModel.StatusText = MainViewModel.Status(key: "lbl_Status_StartupFailed", fallback: "Start-up failed: {0}", arg0: startupError.Message);
             return;
         }
 

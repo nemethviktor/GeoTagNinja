@@ -2187,4 +2187,97 @@ ArcGIS 自 2024 年 6 月起更改了注册流程。请在[此处](https://locat
   <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
     <value>无法重命名 {0}：{1}</value>
   </data>
+  <data name="lbl_Status_Starting" xml:space="preserve">
+    <value>正在启动 ...</value>
+  </data>
+  <data name="lbl_Status_FolderNotFound" xml:space="preserve">
+    <value>找不到文件夹：{0}</value>
+  </data>
+  <data name="lbl_Status_ReadingMetadata" xml:space="preserve">
+    <value>{0} 个文件 - 正在读取元数据 ...</value>
+  </data>
+  <data name="lbl_Status_CouldNotOpenFolder" xml:space="preserve">
+    <value>无法打开文件夹：{0}</value>
+  </data>
+  <data name="lbl_Status_PositionApplied" xml:space="preserve">
+    <value>已将位置应用到 {0} 个文件；保存即可写入。</value>
+  </data>
+  <data name="lbl_Status_ToponomyFound" xml:space="preserve">
+    <value>已为 {1} 个文件中的 {0} 个找到地名和海拔；保存即可写入。</value>
+  </data>
+  <data name="lbl_Status_WebServiceUnreachable" xml:space="preserve">
+    <value>应用无法连接到 Web 服务 (GeoNames)。</value>
+  </data>
+  <data name="lbl_Status_LocationRemoved" xml:space="preserve">
+    <value>已从 {0} 个文件中移除位置数据；保存即可写入。</value>
+  </data>
+  <data name="lbl_Status_SavingFailed" xml:space="preserve">
+    <value>保存失败：{0}</value>
+  </data>
+  <data name="lbl_Status_Processing" xml:space="preserve">
+    <value>正在处理：{0}</value>
+  </data>
+  <data name="lbl_Status_FileCount" xml:space="preserve">
+    <value>{0} 个文件</value>
+  </data>
+  <data name="lbl_Status_FilesFiltered" xml:space="preserve">
+    <value>{1} 个文件中的 {0} 个 - 已筛选</value>
+  </data>
+  <data name="lbl_Status_ReadingSelected" xml:space="preserve">
+    <value>正在读取所选文件的数据 ...</value>
+  </data>
+  <data name="lbl_Status_StartupFailed" xml:space="preserve">
+    <value>启动失败：{0}</value>
+  </data>
+  <data name="Generic_OpenFolder" xml:space="preserve">
+    <value>打开文件夹</value>
+  </data>
+  <data name="Generic_Filter" xml:space="preserve">
+    <value>筛选</value>
+  </data>
+  <data name="Generic_Drive" xml:space="preserve">
+    <value>驱动器</value>
+  </data>
+  <data name="Generic_Folder" xml:space="preserve">
+    <value>文件夹</value>
+  </data>
+  <data name="Generic_Retry" xml:space="preserve">
+    <value>重试</value>
+  </data>
+  <data name="Generic_Abort" xml:space="preserve">
+    <value>中止</value>
+  </data>
+  <data name="Generic_Ignore" xml:space="preserve">
+    <value>忽略</value>
+  </data>
+  <data name="Generic_Report" xml:space="preserve">
+    <value>报告</value>
+  </data>
+  <data name="Generic_ImportTrack" xml:space="preserve">
+    <value>导入轨迹</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_QuestionApplyPositions" xml:space="preserve">
+    <value>找到 {0} 个位置。是否应用？</value>
+  </data>
+  <data name="lbl_Theme_system" xml:space="preserve">
+    <value>跟随 Windows</value>
+  </data>
+  <data name="lbl_Theme_light" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+  <data name="lbl_Theme_dark" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="lbl_TextSize_small" xml:space="preserve">
+    <value>小</value>
+  </data>
+  <data name="lbl_TextSize_medium" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="lbl_TextSize_large" xml:space="preserve">
+    <value>大</value>
+  </data>
+  <data name="lbl_TextSize_xlarge" xml:space="preserve">
+    <value>XL</value>
+  </data>
 </root>

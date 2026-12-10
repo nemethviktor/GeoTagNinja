@@ -58,7 +58,7 @@ public sealed partial class MainViewModel : ObservableObject
 
     /// <summary>Text for the status bar: scan progress, then "N files" counts.</summary>
     [ObservableProperty]
-    private string _statusText = "Starting ...";
+    private string _statusText = Status(key: "lbl_Status_Starting", fallback: "Starting ...");
 
     /// <summary>True while a folder is being scanned or its metadata is being read.</summary>
     [ObservableProperty]
@@ -176,7 +176,7 @@ public sealed partial class MainViewModel : ObservableObject
 
         if (!System.IO.Directory.Exists(path: folder))
         {
-            StatusText = $"Folder not found: {folder}";
+            StatusText = Status(key: "lbl_Status_FolderNotFound", fallback: "Folder not found: {0}", arg0: folder);
             return;
         }
 
@@ -263,7 +263,7 @@ public sealed partial class MainViewModel : ObservableObject
             await UiThread.FlushAsync();
             FlushNewRows();
             SortRows();
-            StatusText = $"{CountFiles(all: true)} files - reading metadata ...";
+            StatusText = Status(key: "lbl_Status_ReadingMetadata", fallback: "{0} files - reading metadata ...", arg0: CountFiles(all: true));
 
             // 2. ExifTool read, one file at a time off the UI thread; each finished file refreshes its row.
             await HelperVariables.DirectoryElements.StartBackgroundMetadataRead(
@@ -297,7 +297,7 @@ public sealed partial class MainViewModel : ObservableObject
         catch (Exception ex)
         {
             Log.Error(exception: ex, message: $"Could not open '{folder}'");
-            StatusText = $"Could not open the folder: {ex.Message}";
+            StatusText = Status(key: "lbl_Status_CouldNotOpenFolder", fallback: "Could not open the folder: {0}", arg0: ex.Message);
         }
         finally
         {
@@ -453,7 +453,7 @@ public sealed partial class MainViewModel : ObservableObject
             _stagingPosition = false;
         }
 
-        StatusText = $"Position applied to {files.Count} file(s); save to write it.";
+        StatusText = Status(key: "lbl_Status_PositionApplied", fallback: "Position applied to {0} file(s); save to write it.", arg0: files.Count);
         return notFound;
     }
 
@@ -501,8 +501,8 @@ public sealed partial class MainViewModel : ObservableObject
         }
 
         StatusText = HelperVariables.OperationAPIReturnedOKResponse
-            ? $"Toponomy and altitude found for {done} of {files.Count} file(s); save to write it."
-            : "The app could not reach the web service (GeoNames).";
+            ? Status(key: "lbl_Status_ToponomyFound", fallback: "Toponomy and altitude found for {0} of {1} file(s); save to write it.", arg0: done, arg1: files.Count)
+            : Status(key: "lbl_Status_WebServiceUnreachable", fallback: "The app could not reach the web service (GeoNames).");
         return done;
     }
 
@@ -543,7 +543,7 @@ public sealed partial class MainViewModel : ObservableObject
             FileLocking.FileListBeingUpdated = false;
         }
 
-        StatusText = $"Location data removed from {files.Count} file(s); save to write it.";
+        StatusText = Status(key: "lbl_Status_LocationRemoved", fallback: "Location data removed from {0} file(s); save to write it.", arg0: files.Count);
     }
 
     /// <summary>Stages blank place names (country, state, city, sublocation) on these files and redraws them.</summary>
@@ -589,7 +589,7 @@ public sealed partial class MainViewModel : ObservableObject
         catch (Exception ex)
         {
             Log.Error(exception: ex, message: "Saving failed");
-            StatusText = $"Saving failed: {ex.Message}";
+            StatusText = Status(key: "lbl_Status_SavingFailed", fallback: "Saving failed: {0}", arg0: ex.Message);
         }
         finally
         {
@@ -701,6 +701,15 @@ public sealed partial class MainViewModel : ObservableObject
         Exif.Refresh(element: directoryElement);
     }
 
+    /// <summary>A localised status-bar line; <paramref name="fallback" /> (English) is used when the key is missing. {0} and {1} take the arguments.</summary>
+    internal static string Status(string key,
+                                  string fallback,
+                                  object arg0 = null,
+                                  object arg1 = null)
+    {
+        return string.Format(format: EditFieldViewModel.LocalisedOr(controlName: key, type: HelperControlAndMessageBoxHandling.FakeControlTypes.Label, fallback: fallback), arg0: arg0, arg1: arg1);
+    }
+
     private static string Message(string key,
                                    string fallback)
     {
@@ -742,7 +751,7 @@ public sealed partial class MainViewModel : ObservableObject
                 await Task.Delay(millisecondsDelay: 10);
             }
 
-            StatusText = $"Processing: {file.ItemNameWithoutPath}";
+            StatusText = Status(key: "lbl_Status_Processing", fallback: "Processing: {0}", arg0: file.ItemNameWithoutPath);
             if (CopyPool.Paste(targets: [file], attributes: ticked, taken: choice.TakenMode, create: choice.CreateMode).Count > 0)
             {
                 RefreshRow(directoryElement: file);
@@ -752,7 +761,7 @@ public sealed partial class MainViewModel : ObservableObject
         }
 
         TaskbarProgress.SetState(state: UiTaskbarProgress.NoProgress);
-        StatusText = $"{CountFiles()} files";
+        StatusText = Status(key: "lbl_Status_FileCount", fallback: "{0} files", arg0: CountFiles());
         RefreshMap();
     }
 
@@ -1019,7 +1028,9 @@ public sealed partial class MainViewModel : ObservableObject
     /// <summary>The status line for a loaded folder: the file count, and "N of M files - filtered" while a filter is on.</summary>
     private string FilesStatus()
     {
-        return _filters.Count == 0 ? $"{CountFiles()} files" : $"{CountFiles()} of {CountFiles(all: true)} files - filtered";
+        return _filters.Count == 0
+            ? Status(key: "lbl_Status_FileCount", fallback: "{0} files", arg0: CountFiles())
+            : Status(key: "lbl_Status_FilesFiltered", fallback: "{0} of {1} files - filtered", arg0: CountFiles(), arg1: CountFiles(all: true));
     }
 
     /// <summary>The rows in the current sort (Core's comparer: folders on top; the name column sorts by the name shown).</summary>

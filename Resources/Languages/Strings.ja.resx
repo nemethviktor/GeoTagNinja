@@ -2187,4 +2187,97 @@ ArcGIS は 2024 年 6 月に登録手続きを変更しました。[こちら](h
   <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
     <value>{0} の名前を変更できませんでした: {1}</value>
   </data>
+  <data name="lbl_Status_Starting" xml:space="preserve">
+    <value>起動中 ...</value>
+  </data>
+  <data name="lbl_Status_FolderNotFound" xml:space="preserve">
+    <value>フォルダーが見つかりません: {0}</value>
+  </data>
+  <data name="lbl_Status_ReadingMetadata" xml:space="preserve">
+    <value>{0} 個のファイル - メタデータを読み込み中 ...</value>
+  </data>
+  <data name="lbl_Status_CouldNotOpenFolder" xml:space="preserve">
+    <value>フォルダーを開けませんでした: {0}</value>
+  </data>
+  <data name="lbl_Status_PositionApplied" xml:space="preserve">
+    <value>{0} 個のファイルに位置を適用しました。保存して書き込んでください。</value>
+  </data>
+  <data name="lbl_Status_ToponomyFound" xml:space="preserve">
+    <value>{1} 個のファイルのうち {0} 個で地名と高度が見つかりました。保存して書き込んでください。</value>
+  </data>
+  <data name="lbl_Status_WebServiceUnreachable" xml:space="preserve">
+    <value>アプリが Web サービス (GeoNames) に接続できませんでした。</value>
+  </data>
+  <data name="lbl_Status_LocationRemoved" xml:space="preserve">
+    <value>{0} 個のファイルから位置情報を削除しました。保存して書き込んでください。</value>
+  </data>
+  <data name="lbl_Status_SavingFailed" xml:space="preserve">
+    <value>保存に失敗しました: {0}</value>
+  </data>
+  <data name="lbl_Status_Processing" xml:space="preserve">
+    <value>処理中: {0}</value>
+  </data>
+  <data name="lbl_Status_FileCount" xml:space="preserve">
+    <value>{0} 個のファイル</value>
+  </data>
+  <data name="lbl_Status_FilesFiltered" xml:space="preserve">
+    <value>{1} 個中 {0} 個のファイル - フィルター適用</value>
+  </data>
+  <data name="lbl_Status_ReadingSelected" xml:space="preserve">
+    <value>選択したファイルのデータを読み込んでいます ...</value>
+  </data>
+  <data name="lbl_Status_StartupFailed" xml:space="preserve">
+    <value>起動に失敗しました: {0}</value>
+  </data>
+  <data name="Generic_OpenFolder" xml:space="preserve">
+    <value>フォルダーを開く</value>
+  </data>
+  <data name="Generic_Filter" xml:space="preserve">
+    <value>フィルター</value>
+  </data>
+  <data name="Generic_Drive" xml:space="preserve">
+    <value>ドライブ</value>
+  </data>
+  <data name="Generic_Folder" xml:space="preserve">
+    <value>フォルダー</value>
+  </data>
+  <data name="Generic_Retry" xml:space="preserve">
+    <value>再試行</value>
+  </data>
+  <data name="Generic_Abort" xml:space="preserve">
+    <value>中止</value>
+  </data>
+  <data name="Generic_Ignore" xml:space="preserve">
+    <value>無視</value>
+  </data>
+  <data name="Generic_Report" xml:space="preserve">
+    <value>レポート</value>
+  </data>
+  <data name="Generic_ImportTrack" xml:space="preserve">
+    <value>トラックのインポート</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_QuestionApplyPositions" xml:space="preserve">
+    <value>{0} 件の位置が見つかりました。適用しますか?</value>
+  </data>
+  <data name="lbl_Theme_system" xml:space="preserve">
+    <value>Windows に従う</value>
+  </data>
+  <data name="lbl_Theme_light" xml:space="preserve">
+    <value>ライト</value>
+  </data>
+  <data name="lbl_Theme_dark" xml:space="preserve">
+    <value>ダーク</value>
+  </data>
+  <data name="lbl_TextSize_small" xml:space="preserve">
+    <value>小</value>
+  </data>
+  <data name="lbl_TextSize_medium" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="lbl_TextSize_large" xml:space="preserve">
+    <value>大</value>
+  </data>
+  <data name="lbl_TextSize_xlarge" xml:space="preserve">
+    <value>XL</value>
+  </data>
 </root>

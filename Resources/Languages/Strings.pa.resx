@@ -2187,4 +2187,97 @@ ArcGIS ਨੇ ਜੂਨ 2024 ਤੋਂ ਆਪਣੀ ਰਜਿਸਟ੍ਰੇਸ�
   <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
     <value>{0} ਦਾ ਨਾਮ ਨਹੀਂ ਬਦਲਿਆ ਜਾ ਸਕਿਆ: {1}</value>
   </data>
+  <data name="lbl_Status_Starting" xml:space="preserve">
+    <value>ਸ਼ੁਰੂ ਹੋ ਰਿਹਾ ਹੈ ...</value>
+  </data>
+  <data name="lbl_Status_FolderNotFound" xml:space="preserve">
+    <value>ਫ਼ੋਲਡਰ ਨਹੀਂ ਮਿਲਿਆ: {0}</value>
+  </data>
+  <data name="lbl_Status_ReadingMetadata" xml:space="preserve">
+    <value>{0} ਫ਼ਾਈਲਾਂ - ਮੈਟਾਡੇਟਾ ਪੜ੍ਹਿਆ ਜਾ ਰਿਹਾ ਹੈ ...</value>
+  </data>
+  <data name="lbl_Status_CouldNotOpenFolder" xml:space="preserve">
+    <value>ਫ਼ੋਲਡਰ ਖੋਲ੍ਹਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ: {0}</value>
+  </data>
+  <data name="lbl_Status_PositionApplied" xml:space="preserve">
+    <value>{0} ਫ਼ਾਈਲ(ਾਂ) ਨੂੰ ਸਥਾਨ ਲਾਗੂ ਕੀਤਾ ਗਿਆ; ਲਿਖਣ ਲਈ ਸੇਵ ਕਰੋ।</value>
+  </data>
+  <data name="lbl_Status_ToponomyFound" xml:space="preserve">
+    <value>{1} ਫ਼ਾਈਲ(ਾਂ) ਵਿੱਚੋਂ {0} ਲਈ ਥਾਂਵਾਂ ਦੇ ਨਾਂ ਅਤੇ ਉਚਾਈ ਮਿਲੀ; ਲਿਖਣ ਲਈ ਸੇਵ ਕਰੋ।</value>
+  </data>
+  <data name="lbl_Status_WebServiceUnreachable" xml:space="preserve">
+    <value>ਐਪ ਵੈੱਬ ਸੇਵਾ (GeoNames) ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ ਸਕੀ।</value>
+  </data>
+  <data name="lbl_Status_LocationRemoved" xml:space="preserve">
+    <value>{0} ਫ਼ਾਈਲ(ਾਂ) ਤੋਂ ਸਥਾਨ ਡਾਟਾ ਹਟਾਇਆ ਗਿਆ; ਲਿਖਣ ਲਈ ਸੇਵ ਕਰੋ।</value>
+  </data>
+  <data name="lbl_Status_SavingFailed" xml:space="preserve">
+    <value>ਸੇਵ ਕਰਨਾ ਅਸਫ਼ਲ: {0}</value>
+  </data>
+  <data name="lbl_Status_Processing" xml:space="preserve">
+    <value>ਪ੍ਰੋਸੈਸ ਹੋ ਰਿਹਾ ਹੈ: {0}</value>
+  </data>
+  <data name="lbl_Status_FileCount" xml:space="preserve">
+    <value>{0} ਫ਼ਾਈਲਾਂ</value>
+  </data>
+  <data name="lbl_Status_FilesFiltered" xml:space="preserve">
+    <value>{1} ਵਿੱਚੋਂ {0} ਫ਼ਾਈਲਾਂ - ਫ਼ਿਲਟਰ ਕੀਤੀਆਂ</value>
+  </data>
+  <data name="lbl_Status_ReadingSelected" xml:space="preserve">
+    <value>ਚੁਣੀ ਫ਼ਾਈਲ(ਾਂ) ਦਾ ਡਾਟਾ ਪੜ੍ਹਿਆ ਜਾ ਰਿਹਾ ਹੈ ...</value>
+  </data>
+  <data name="lbl_Status_StartupFailed" xml:space="preserve">
+    <value>ਸ਼ੁਰੂਆਤ ਅਸਫ਼ਲ: {0}</value>
+  </data>
+  <data name="Generic_OpenFolder" xml:space="preserve">
+    <value>ਫ਼ੋਲਡਰ ਖੋਲ੍ਹੋ</value>
+  </data>
+  <data name="Generic_Filter" xml:space="preserve">
+    <value>ਫ਼ਿਲਟਰ</value>
+  </data>
+  <data name="Generic_Drive" xml:space="preserve">
+    <value>ਡਰਾਈਵ</value>
+  </data>
+  <data name="Generic_Folder" xml:space="preserve">
+    <value>ਫ਼ੋਲਡਰ</value>
+  </data>
+  <data name="Generic_Retry" xml:space="preserve">
+    <value>ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ</value>
+  </data>
+  <data name="Generic_Abort" xml:space="preserve">
+    <value>ਰੱਦ ਕਰੋ</value>
+  </data>
+  <data name="Generic_Ignore" xml:space="preserve">
+    <value>ਅਣਡਿੱਠਾ ਕਰੋ</value>
+  </data>
+  <data name="Generic_Report" xml:space="preserve">
+    <value>ਰਿਪੋਰਟ</value>
+  </data>
+  <data name="Generic_ImportTrack" xml:space="preserve">
+    <value>ਟਰੈਕ ਇੰਪੋਰਟ ਕਰੋ</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_QuestionApplyPositions" xml:space="preserve">
+    <value>{0} ਥਾਂਵਾਂ ਮਿਲੀਆਂ। ਇਹ ਲਾਗੂ ਕਰਨੀਆਂ ਹਨ?</value>
+  </data>
+  <data name="lbl_Theme_system" xml:space="preserve">
+    <value>Windows ਅਨੁਸਾਰ</value>
+  </data>
+  <data name="lbl_Theme_light" xml:space="preserve">
+    <value>ਹਲਕਾ</value>
+  </data>
+  <data name="lbl_Theme_dark" xml:space="preserve">
+    <value>ਗੂੜ੍ਹਾ</value>
+  </data>
+  <data name="lbl_TextSize_small" xml:space="preserve">
+    <value>ਛੋਟਾ</value>
+  </data>
+  <data name="lbl_TextSize_medium" xml:space="preserve">
+    <value>ਦਰਮਿਆਨਾ</value>
+  </data>
+  <data name="lbl_TextSize_large" xml:space="preserve">
+    <value>ਵੱਡਾ</value>
+  </data>
+  <data name="lbl_TextSize_xlarge" xml:space="preserve">
+    <value>XL</value>
+  </data>
 </root>

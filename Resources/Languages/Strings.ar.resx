@@ -2187,4 +2187,97 @@
   <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
     <value>تعذر إعادة تسمية {0}: {1}</value>
   </data>
+  <data name="lbl_Status_Starting" xml:space="preserve">
+    <value>جارٍ البدء ...</value>
+  </data>
+  <data name="lbl_Status_FolderNotFound" xml:space="preserve">
+    <value>المجلد غير موجود: {0}</value>
+  </data>
+  <data name="lbl_Status_ReadingMetadata" xml:space="preserve">
+    <value>{0} ملف - جارٍ قراءة البيانات الوصفية ...</value>
+  </data>
+  <data name="lbl_Status_CouldNotOpenFolder" xml:space="preserve">
+    <value>تعذّر فتح المجلد: {0}</value>
+  </data>
+  <data name="lbl_Status_PositionApplied" xml:space="preserve">
+    <value>تم تطبيق الموقع على {0} ملف؛ احفظ لكتابته.</value>
+  </data>
+  <data name="lbl_Status_ToponomyFound" xml:space="preserve">
+    <value>تم العثور على أسماء الأماكن والارتفاع لـ {0} من أصل {1} ملف؛ احفظ لكتابتها.</value>
+  </data>
+  <data name="lbl_Status_WebServiceUnreachable" xml:space="preserve">
+    <value>تعذّر على التطبيق الوصول إلى خدمة الويب (GeoNames).</value>
+  </data>
+  <data name="lbl_Status_LocationRemoved" xml:space="preserve">
+    <value>أُزيلت بيانات الموقع من {0} ملف؛ احفظ لكتابة ذلك.</value>
+  </data>
+  <data name="lbl_Status_SavingFailed" xml:space="preserve">
+    <value>فشل الحفظ: {0}</value>
+  </data>
+  <data name="lbl_Status_Processing" xml:space="preserve">
+    <value>جارٍ المعالجة: {0}</value>
+  </data>
+  <data name="lbl_Status_FileCount" xml:space="preserve">
+    <value>{0} ملف</value>
+  </data>
+  <data name="lbl_Status_FilesFiltered" xml:space="preserve">
+    <value>{0} من أصل {1} ملف - مُصفّى</value>
+  </data>
+  <data name="lbl_Status_ReadingSelected" xml:space="preserve">
+    <value>جارٍ قراءة بيانات الملف (الملفات) المحدد(ة) ...</value>
+  </data>
+  <data name="lbl_Status_StartupFailed" xml:space="preserve">
+    <value>فشل بدء التشغيل: {0}</value>
+  </data>
+  <data name="Generic_OpenFolder" xml:space="preserve">
+    <value>فتح مجلد</value>
+  </data>
+  <data name="Generic_Filter" xml:space="preserve">
+    <value>تصفية</value>
+  </data>
+  <data name="Generic_Drive" xml:space="preserve">
+    <value>محرك أقراص</value>
+  </data>
+  <data name="Generic_Folder" xml:space="preserve">
+    <value>مجلد</value>
+  </data>
+  <data name="Generic_Retry" xml:space="preserve">
+    <value>إعادة المحاولة</value>
+  </data>
+  <data name="Generic_Abort" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
+  <data name="Generic_Ignore" xml:space="preserve">
+    <value>تجاهل</value>
+  </data>
+  <data name="Generic_Report" xml:space="preserve">
+    <value>تقرير</value>
+  </data>
+  <data name="Generic_ImportTrack" xml:space="preserve">
+    <value>استيراد مسار</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_QuestionApplyPositions" xml:space="preserve">
+    <value>تم العثور على {0} موضعًا. هل تريد تطبيقها؟</value>
+  </data>
+  <data name="lbl_Theme_system" xml:space="preserve">
+    <value>حسب إعداد Windows</value>
+  </data>
+  <data name="lbl_Theme_light" xml:space="preserve">
+    <value>فاتح</value>
+  </data>
+  <data name="lbl_Theme_dark" xml:space="preserve">
+    <value>داكن</value>
+  </data>
+  <data name="lbl_TextSize_small" xml:space="preserve">
+    <value>صغير</value>
+  </data>
+  <data name="lbl_TextSize_medium" xml:space="preserve">
+    <value>متوسط</value>
+  </data>
+  <data name="lbl_TextSize_large" xml:space="preserve">
+    <value>كبير</value>
+  </data>
+  <data name="lbl_TextSize_xlarge" xml:space="preserve">
+    <value>XL</value>
+  </data>
 </root>

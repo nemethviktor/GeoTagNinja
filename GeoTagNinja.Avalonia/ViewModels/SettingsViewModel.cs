@@ -124,8 +124,8 @@ public sealed class SettingsViewModel : ObservableObject
                                       .Select(selector: r => LanguageChoice(code: r.Field<string>(columnName: "languageCode")))
                                       .ToList();
         _originalLanguage = LanguageCode;
-        Themes = ThemeService.Themes.Select(selector: t => new Choice(Value: t.Id, Text: t.DisplayName)).ToList();
-        TextSizes = TextSizeScale.Steps.Select(selector: t => new Choice(Value: t.Id, Text: t.DisplayName)).ToList();
+        Themes = ThemeService.Themes.Select(selector: t => new Choice(Value: t.Id, Text: LocalisedChoiceNames.Theme(theme: t))).ToList();
+        TextSizes = TextSizeScale.Steps.Select(selector: t => new Choice(Value: t.Id, Text: LocalisedChoiceNames.TextSize(step: t))).ToList();
 
         Extensions = SupportedFileExtensions.AllCompatibleExtensions().ToList();
         _selectedExtension = ExtensionName(entry: Extensions.FirstOrDefault());

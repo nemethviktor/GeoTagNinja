@@ -2187,4 +2187,97 @@ ArcGIS از ژوئن ۲۰۲۴ روند ثبت‌نام خود را تغییر د
   <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
     <value>نام {0} تغییر نکرد: {1}</value>
   </data>
+  <data name="lbl_Status_Starting" xml:space="preserve">
+    <value>در حال شروع ...</value>
+  </data>
+  <data name="lbl_Status_FolderNotFound" xml:space="preserve">
+    <value>پوشه پیدا نشد: {0}</value>
+  </data>
+  <data name="lbl_Status_ReadingMetadata" xml:space="preserve">
+    <value>{0} فایل - در حال خواندن فراداده ...</value>
+  </data>
+  <data name="lbl_Status_CouldNotOpenFolder" xml:space="preserve">
+    <value>باز کردن پوشه ممکن نشد: {0}</value>
+  </data>
+  <data name="lbl_Status_PositionApplied" xml:space="preserve">
+    <value>موقعیت روی {0} فایل اعمال شد؛ برای نوشتن ذخیره کنید.</value>
+  </data>
+  <data name="lbl_Status_ToponomyFound" xml:space="preserve">
+    <value>نام مکان‌ها و ارتفاع برای {0} از {1} فایل پیدا شد؛ برای نوشتن ذخیره کنید.</value>
+  </data>
+  <data name="lbl_Status_WebServiceUnreachable" xml:space="preserve">
+    <value>برنامه نتوانست به سرویس وب (GeoNames) دسترسی پیدا کند.</value>
+  </data>
+  <data name="lbl_Status_LocationRemoved" xml:space="preserve">
+    <value>داده‌های مکان از {0} فایل حذف شد؛ برای نوشتن ذخیره کنید.</value>
+  </data>
+  <data name="lbl_Status_SavingFailed" xml:space="preserve">
+    <value>ذخیره ناموفق بود: {0}</value>
+  </data>
+  <data name="lbl_Status_Processing" xml:space="preserve">
+    <value>در حال پردازش: {0}</value>
+  </data>
+  <data name="lbl_Status_FileCount" xml:space="preserve">
+    <value>{0} فایل</value>
+  </data>
+  <data name="lbl_Status_FilesFiltered" xml:space="preserve">
+    <value>{0} از {1} فایل - فیلترشده</value>
+  </data>
+  <data name="lbl_Status_ReadingSelected" xml:space="preserve">
+    <value>در حال خواندن داده‌های فایل(های) انتخاب‌شده ...</value>
+  </data>
+  <data name="lbl_Status_StartupFailed" xml:space="preserve">
+    <value>راه‌اندازی ناموفق بود: {0}</value>
+  </data>
+  <data name="Generic_OpenFolder" xml:space="preserve">
+    <value>باز کردن پوشه</value>
+  </data>
+  <data name="Generic_Filter" xml:space="preserve">
+    <value>فیلتر</value>
+  </data>
+  <data name="Generic_Drive" xml:space="preserve">
+    <value>درایو</value>
+  </data>
+  <data name="Generic_Folder" xml:space="preserve">
+    <value>پوشه</value>
+  </data>
+  <data name="Generic_Retry" xml:space="preserve">
+    <value>تلاش مجدد</value>
+  </data>
+  <data name="Generic_Abort" xml:space="preserve">
+    <value>لغو</value>
+  </data>
+  <data name="Generic_Ignore" xml:space="preserve">
+    <value>نادیده گرفتن</value>
+  </data>
+  <data name="Generic_Report" xml:space="preserve">
+    <value>گزارش</value>
+  </data>
+  <data name="Generic_ImportTrack" xml:space="preserve">
+    <value>وارد کردن مسیر</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_QuestionApplyPositions" xml:space="preserve">
+    <value>{0} موقعیت پیدا شد. اعمال شود؟</value>
+  </data>
+  <data name="lbl_Theme_system" xml:space="preserve">
+    <value>مطابق ویندوز</value>
+  </data>
+  <data name="lbl_Theme_light" xml:space="preserve">
+    <value>روشن</value>
+  </data>
+  <data name="lbl_Theme_dark" xml:space="preserve">
+    <value>تیره</value>
+  </data>
+  <data name="lbl_TextSize_small" xml:space="preserve">
+    <value>کوچک</value>
+  </data>
+  <data name="lbl_TextSize_medium" xml:space="preserve">
+    <value>متوسط</value>
+  </data>
+  <data name="lbl_TextSize_large" xml:space="preserve">
+    <value>بزرگ</value>
+  </data>
+  <data name="lbl_TextSize_xlarge" xml:space="preserve">
+    <value>XL</value>
+  </data>
 </root>

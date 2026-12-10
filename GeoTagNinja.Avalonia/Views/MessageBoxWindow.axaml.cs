@@ -88,14 +88,15 @@ public partial class MessageBoxWindow : Window
         string cancel = Generic(key: "Generic_Cancel", fallback: "Cancel");
         string yes = Generic(key: "Generic_Yes", fallback: "Yes");
         string no = Generic(key: "Generic_No", fallback: "No");
+        string retry = Generic(key: "Generic_Retry", fallback: "Retry");
         return buttons switch
         {
             UiMessageButtons.OKCancel => [(ok, UiDialogResult.OK), (cancel, UiDialogResult.Cancel)],
             UiMessageButtons.YesNo => [(yes, UiDialogResult.Yes), (no, UiDialogResult.No)],
             UiMessageButtons.YesNoCancel => [(yes, UiDialogResult.Yes), (no, UiDialogResult.No), (cancel, UiDialogResult.Cancel)],
-            UiMessageButtons.RetryCancel => [("Retry", UiDialogResult.Retry), (cancel, UiDialogResult.Cancel)],
+            UiMessageButtons.RetryCancel => [(retry, UiDialogResult.Retry), (cancel, UiDialogResult.Cancel)],
             UiMessageButtons.AbortRetryIgnore =>
-                [("Abort", UiDialogResult.Abort), ("Retry", UiDialogResult.Retry), ("Ignore", UiDialogResult.Ignore)],
+                [(Generic(key: "Generic_Abort", fallback: "Abort"), UiDialogResult.Abort), (retry, UiDialogResult.Retry), (Generic(key: "Generic_Ignore", fallback: "Ignore"), UiDialogResult.Ignore)],
             _ => [(ok, UiDialogResult.OK)]
         };
     }

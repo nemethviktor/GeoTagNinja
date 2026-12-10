@@ -2187,4 +2187,97 @@ ArcGIS는 2024년 6월부터 등록 절차를 변경했습니다. [여기](https
   <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
     <value>{0}의 이름을 바꿀 수 없습니다: {1}</value>
   </data>
+  <data name="lbl_Status_Starting" xml:space="preserve">
+    <value>시작 중 ...</value>
+  </data>
+  <data name="lbl_Status_FolderNotFound" xml:space="preserve">
+    <value>폴더를 찾을 수 없음: {0}</value>
+  </data>
+  <data name="lbl_Status_ReadingMetadata" xml:space="preserve">
+    <value>{0}개 파일 - 메타데이터 읽는 중 ...</value>
+  </data>
+  <data name="lbl_Status_CouldNotOpenFolder" xml:space="preserve">
+    <value>폴더를 열 수 없음: {0}</value>
+  </data>
+  <data name="lbl_Status_PositionApplied" xml:space="preserve">
+    <value>{0}개 파일에 위치를 적용했습니다. 저장해야 파일에 기록됩니다.</value>
+  </data>
+  <data name="lbl_Status_ToponomyFound" xml:space="preserve">
+    <value>{1}개 파일 중 {0}개에서 지명과 고도를 찾았습니다. 저장해야 파일에 기록됩니다.</value>
+  </data>
+  <data name="lbl_Status_WebServiceUnreachable" xml:space="preserve">
+    <value>앱이 웹 서비스(GeoNames)에 연결할 수 없습니다.</value>
+  </data>
+  <data name="lbl_Status_LocationRemoved" xml:space="preserve">
+    <value>{0}개 파일에서 위치 데이터를 제거했습니다. 저장해야 파일에 기록됩니다.</value>
+  </data>
+  <data name="lbl_Status_SavingFailed" xml:space="preserve">
+    <value>저장 실패: {0}</value>
+  </data>
+  <data name="lbl_Status_Processing" xml:space="preserve">
+    <value>처리 중: {0}</value>
+  </data>
+  <data name="lbl_Status_FileCount" xml:space="preserve">
+    <value>{0}개 파일</value>
+  </data>
+  <data name="lbl_Status_FilesFiltered" xml:space="preserve">
+    <value>{1}개 중 {0}개 파일 - 필터링됨</value>
+  </data>
+  <data name="lbl_Status_ReadingSelected" xml:space="preserve">
+    <value>선택한 파일의 데이터를 읽는 중 ...</value>
+  </data>
+  <data name="lbl_Status_StartupFailed" xml:space="preserve">
+    <value>시작 실패: {0}</value>
+  </data>
+  <data name="Generic_OpenFolder" xml:space="preserve">
+    <value>폴더 열기</value>
+  </data>
+  <data name="Generic_Filter" xml:space="preserve">
+    <value>필터</value>
+  </data>
+  <data name="Generic_Drive" xml:space="preserve">
+    <value>드라이브</value>
+  </data>
+  <data name="Generic_Folder" xml:space="preserve">
+    <value>폴더</value>
+  </data>
+  <data name="Generic_Retry" xml:space="preserve">
+    <value>다시 시도</value>
+  </data>
+  <data name="Generic_Abort" xml:space="preserve">
+    <value>중단</value>
+  </data>
+  <data name="Generic_Ignore" xml:space="preserve">
+    <value>무시</value>
+  </data>
+  <data name="Generic_Report" xml:space="preserve">
+    <value>보고서</value>
+  </data>
+  <data name="Generic_ImportTrack" xml:space="preserve">
+    <value>트랙 가져오기</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_QuestionApplyPositions" xml:space="preserve">
+    <value>위치 {0}개를 찾았습니다. 적용하시겠습니까?</value>
+  </data>
+  <data name="lbl_Theme_system" xml:space="preserve">
+    <value>Windows 설정 따르기</value>
+  </data>
+  <data name="lbl_Theme_light" xml:space="preserve">
+    <value>밝게</value>
+  </data>
+  <data name="lbl_Theme_dark" xml:space="preserve">
+    <value>어둡게</value>
+  </data>
+  <data name="lbl_TextSize_small" xml:space="preserve">
+    <value>작게</value>
+  </data>
+  <data name="lbl_TextSize_medium" xml:space="preserve">
+    <value>보통</value>
+  </data>
+  <data name="lbl_TextSize_large" xml:space="preserve">
+    <value>크게</value>
+  </data>
+  <data name="lbl_TextSize_xlarge" xml:space="preserve">
+    <value>XL</value>
+  </data>
 </root>

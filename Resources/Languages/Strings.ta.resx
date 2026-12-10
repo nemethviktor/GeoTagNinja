@@ -2246,4 +2246,97 @@
   <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
     <value>{0} என்ற பெயரை மாற்ற முடியவில்லை: {1}</value>
   </data>
+  <data name="lbl_Status_Starting" xml:space="preserve">
+    <value>தொடங்குகிறது ...</value>
+  </data>
+  <data name="lbl_Status_FolderNotFound" xml:space="preserve">
+    <value>கோப்புறை கிடைக்கவில்லை: {0}</value>
+  </data>
+  <data name="lbl_Status_ReadingMetadata" xml:space="preserve">
+    <value>{0} கோப்புகள் - மெட்டாடேட்டா படிக்கப்படுகிறது ...</value>
+  </data>
+  <data name="lbl_Status_CouldNotOpenFolder" xml:space="preserve">
+    <value>கோப்புறையைத் திறக்க முடியவில்லை: {0}</value>
+  </data>
+  <data name="lbl_Status_PositionApplied" xml:space="preserve">
+    <value>{0} கோப்பு(களு)க்கு நிலை பயன்படுத்தப்பட்டது; எழுத சேமிக்கவும்.</value>
+  </data>
+  <data name="lbl_Status_ToponomyFound" xml:space="preserve">
+    <value>{1} கோப்புகளில் {0}க்கு இடப்பெயர் மற்றும் உயரம் கண்டறியப்பட்டது; எழுத சேமிக்கவும்.</value>
+  </data>
+  <data name="lbl_Status_WebServiceUnreachable" xml:space="preserve">
+    <value>பயன்பாட்டால் இணைய சேவையை (GeoNames) அணுக முடியவில்லை.</value>
+  </data>
+  <data name="lbl_Status_LocationRemoved" xml:space="preserve">
+    <value>{0} கோப்பு(களு)விலிருந்து இருப்பிடத் தரவு நீக்கப்பட்டது; எழுத சேமிக்கவும்.</value>
+  </data>
+  <data name="lbl_Status_SavingFailed" xml:space="preserve">
+    <value>சேமிப்பு தோல்வியடைந்தது: {0}</value>
+  </data>
+  <data name="lbl_Status_Processing" xml:space="preserve">
+    <value>செயலாக்கப்படுகிறது: {0}</value>
+  </data>
+  <data name="lbl_Status_FileCount" xml:space="preserve">
+    <value>{0} கோப்புகள்</value>
+  </data>
+  <data name="lbl_Status_FilesFiltered" xml:space="preserve">
+    <value>{1} கோப்புகளில் {0} - வடிகட்டப்பட்டது</value>
+  </data>
+  <data name="lbl_Status_ReadingSelected" xml:space="preserve">
+    <value>தேர்ந்தெடுக்கப்பட்ட கோப்பு(கள்)ின் தரவு படிக்கப்படுகிறது ...</value>
+  </data>
+  <data name="lbl_Status_StartupFailed" xml:space="preserve">
+    <value>தொடக்கம் தோல்வியடைந்தது: {0}</value>
+  </data>
+  <data name="Generic_OpenFolder" xml:space="preserve">
+    <value>கோப்புறையைத் திற</value>
+  </data>
+  <data name="Generic_Filter" xml:space="preserve">
+    <value>வடிகட்டி</value>
+  </data>
+  <data name="Generic_Drive" xml:space="preserve">
+    <value>இயக்ககம்</value>
+  </data>
+  <data name="Generic_Folder" xml:space="preserve">
+    <value>கோப்புறை</value>
+  </data>
+  <data name="Generic_Retry" xml:space="preserve">
+    <value>மீண்டும் முயல்</value>
+  </data>
+  <data name="Generic_Abort" xml:space="preserve">
+    <value>நிறுத்து</value>
+  </data>
+  <data name="Generic_Ignore" xml:space="preserve">
+    <value>புறக்கணி</value>
+  </data>
+  <data name="Generic_Report" xml:space="preserve">
+    <value>அறிக்கை</value>
+  </data>
+  <data name="Generic_ImportTrack" xml:space="preserve">
+    <value>தடத்தை இறக்குமதி செய்</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_QuestionApplyPositions" xml:space="preserve">
+    <value>{0} நிலைகள் கண்டறியப்பட்டன. அவற்றைப் பயன்படுத்தவா?</value>
+  </data>
+  <data name="lbl_Theme_system" xml:space="preserve">
+    <value>Windows-ஐப் பின்பற்று</value>
+  </data>
+  <data name="lbl_Theme_light" xml:space="preserve">
+    <value>வெளிர்</value>
+  </data>
+  <data name="lbl_Theme_dark" xml:space="preserve">
+    <value>இருள்</value>
+  </data>
+  <data name="lbl_TextSize_small" xml:space="preserve">
+    <value>சிறிய</value>
+  </data>
+  <data name="lbl_TextSize_medium" xml:space="preserve">
+    <value>நடுத்தர</value>
+  </data>
+  <data name="lbl_TextSize_large" xml:space="preserve">
+    <value>பெரிய</value>
+  </data>
+  <data name="lbl_TextSize_xlarge" xml:space="preserve">
+    <value>XL</value>
+  </data>
 </root>

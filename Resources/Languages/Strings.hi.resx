@@ -2187,4 +2187,97 @@ ArcGIS ने जून 2024 से अपनी पंजीकरण प्र
   <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
     <value>{0} का नाम नहीं बदला जा सका: {1}</value>
   </data>
+  <data name="lbl_Status_Starting" xml:space="preserve">
+    <value>शुरू हो रहा है ...</value>
+  </data>
+  <data name="lbl_Status_FolderNotFound" xml:space="preserve">
+    <value>फ़ोल्डर नहीं मिला: {0}</value>
+  </data>
+  <data name="lbl_Status_ReadingMetadata" xml:space="preserve">
+    <value>{0} फ़ाइलें - मेटाडेटा पढ़ा जा रहा है ...</value>
+  </data>
+  <data name="lbl_Status_CouldNotOpenFolder" xml:space="preserve">
+    <value>फ़ोल्डर खोला नहीं जा सका: {0}</value>
+  </data>
+  <data name="lbl_Status_PositionApplied" xml:space="preserve">
+    <value>{0} फ़ाइल(ों) पर स्थान लागू किया गया; लिखने के लिए सहेजें।</value>
+  </data>
+  <data name="lbl_Status_ToponomyFound" xml:space="preserve">
+    <value>{1} में से {0} फ़ाइल(ों) के लिए स्थान-नाम और ऊँचाई मिली; लिखने के लिए सहेजें।</value>
+  </data>
+  <data name="lbl_Status_WebServiceUnreachable" xml:space="preserve">
+    <value>ऐप वेब सेवा (GeoNames) तक नहीं पहुँच सका।</value>
+  </data>
+  <data name="lbl_Status_LocationRemoved" xml:space="preserve">
+    <value>{0} फ़ाइल(ों) से स्थान डेटा हटाया गया; लिखने के लिए सहेजें।</value>
+  </data>
+  <data name="lbl_Status_SavingFailed" xml:space="preserve">
+    <value>सहेजना विफल: {0}</value>
+  </data>
+  <data name="lbl_Status_Processing" xml:space="preserve">
+    <value>प्रोसेस हो रहा है: {0}</value>
+  </data>
+  <data name="lbl_Status_FileCount" xml:space="preserve">
+    <value>{0} फ़ाइलें</value>
+  </data>
+  <data name="lbl_Status_FilesFiltered" xml:space="preserve">
+    <value>{1} में से {0} फ़ाइलें - फ़िल्टर किया गया</value>
+  </data>
+  <data name="lbl_Status_ReadingSelected" xml:space="preserve">
+    <value>चुनी गई फ़ाइल(ों) का डेटा पढ़ा जा रहा है ...</value>
+  </data>
+  <data name="lbl_Status_StartupFailed" xml:space="preserve">
+    <value>शुरुआत विफल: {0}</value>
+  </data>
+  <data name="Generic_OpenFolder" xml:space="preserve">
+    <value>फ़ोल्डर खोलें</value>
+  </data>
+  <data name="Generic_Filter" xml:space="preserve">
+    <value>फ़िल्टर</value>
+  </data>
+  <data name="Generic_Drive" xml:space="preserve">
+    <value>ड्राइव</value>
+  </data>
+  <data name="Generic_Folder" xml:space="preserve">
+    <value>फ़ोल्डर</value>
+  </data>
+  <data name="Generic_Retry" xml:space="preserve">
+    <value>फिर से कोशिश करें</value>
+  </data>
+  <data name="Generic_Abort" xml:space="preserve">
+    <value>रद्द करें</value>
+  </data>
+  <data name="Generic_Ignore" xml:space="preserve">
+    <value>अनदेखा करें</value>
+  </data>
+  <data name="Generic_Report" xml:space="preserve">
+    <value>रिपोर्ट</value>
+  </data>
+  <data name="Generic_ImportTrack" xml:space="preserve">
+    <value>ट्रैक आयात करें</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_QuestionApplyPositions" xml:space="preserve">
+    <value>{0} स्थितियाँ मिलीं। क्या इन्हें लागू करें?</value>
+  </data>
+  <data name="lbl_Theme_system" xml:space="preserve">
+    <value>Windows के अनुसार</value>
+  </data>
+  <data name="lbl_Theme_light" xml:space="preserve">
+    <value>हल्का</value>
+  </data>
+  <data name="lbl_Theme_dark" xml:space="preserve">
+    <value>गहरा</value>
+  </data>
+  <data name="lbl_TextSize_small" xml:space="preserve">
+    <value>छोटा</value>
+  </data>
+  <data name="lbl_TextSize_medium" xml:space="preserve">
+    <value>मध्यम</value>
+  </data>
+  <data name="lbl_TextSize_large" xml:space="preserve">
+    <value>बड़ा</value>
+  </data>
+  <data name="lbl_TextSize_xlarge" xml:space="preserve">
+    <value>XL</value>
+  </data>
 </root>

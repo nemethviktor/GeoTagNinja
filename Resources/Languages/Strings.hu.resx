@@ -2187,4 +2187,97 @@ A térkép keresőmezője ugyanazt a felhasználónevet használja: először a 
   <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
     <value>A(z) {0} nevét nem sikerült megváltoztatni: {1}</value>
   </data>
+  <data name="lbl_Status_Starting" xml:space="preserve">
+    <value>Indítás ...</value>
+  </data>
+  <data name="lbl_Status_FolderNotFound" xml:space="preserve">
+    <value>A mappa nem található: {0}</value>
+  </data>
+  <data name="lbl_Status_ReadingMetadata" xml:space="preserve">
+    <value>{0} fájl - metaadatok olvasása ...</value>
+  </data>
+  <data name="lbl_Status_CouldNotOpenFolder" xml:space="preserve">
+    <value>A mappa nem nyitható meg: {0}</value>
+  </data>
+  <data name="lbl_Status_PositionApplied" xml:space="preserve">
+    <value>A pozíció {0} fájlra alkalmazva; mentse az íráshoz.</value>
+  </data>
+  <data name="lbl_Status_ToponomyFound" xml:space="preserve">
+    <value>{1} fájlból {0} esetében megtalálva a helynevek és a magasság; mentse az íráshoz.</value>
+  </data>
+  <data name="lbl_Status_WebServiceUnreachable" xml:space="preserve">
+    <value>Az alkalmazás nem tudta elérni a webszolgáltatást (GeoNames).</value>
+  </data>
+  <data name="lbl_Status_LocationRemoved" xml:space="preserve">
+    <value>A helyadatok eltávolítva {0} fájlból; mentse az íráshoz.</value>
+  </data>
+  <data name="lbl_Status_SavingFailed" xml:space="preserve">
+    <value>A mentés sikertelen: {0}</value>
+  </data>
+  <data name="lbl_Status_Processing" xml:space="preserve">
+    <value>Feldolgozás: {0}</value>
+  </data>
+  <data name="lbl_Status_FileCount" xml:space="preserve">
+    <value>{0} fájl</value>
+  </data>
+  <data name="lbl_Status_FilesFiltered" xml:space="preserve">
+    <value>{0} / {1} fájl - szűrve</value>
+  </data>
+  <data name="lbl_Status_ReadingSelected" xml:space="preserve">
+    <value>A kijelölt fájl(ok) adatainak olvasása ...</value>
+  </data>
+  <data name="lbl_Status_StartupFailed" xml:space="preserve">
+    <value>Az indítás sikertelen: {0}</value>
+  </data>
+  <data name="Generic_OpenFolder" xml:space="preserve">
+    <value>Mappa megnyitása</value>
+  </data>
+  <data name="Generic_Filter" xml:space="preserve">
+    <value>Szűrő</value>
+  </data>
+  <data name="Generic_Drive" xml:space="preserve">
+    <value>Meghajtó</value>
+  </data>
+  <data name="Generic_Folder" xml:space="preserve">
+    <value>Mappa</value>
+  </data>
+  <data name="Generic_Retry" xml:space="preserve">
+    <value>Újrapróbálkozás</value>
+  </data>
+  <data name="Generic_Abort" xml:space="preserve">
+    <value>Megszakítás</value>
+  </data>
+  <data name="Generic_Ignore" xml:space="preserve">
+    <value>Figyelmen kívül hagyás</value>
+  </data>
+  <data name="Generic_Report" xml:space="preserve">
+    <value>Jelentés</value>
+  </data>
+  <data name="Generic_ImportTrack" xml:space="preserve">
+    <value>Track importálása</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_QuestionApplyPositions" xml:space="preserve">
+    <value>{0} pozíció található. Alkalmazza őket?</value>
+  </data>
+  <data name="lbl_Theme_system" xml:space="preserve">
+    <value>Windows szerint</value>
+  </data>
+  <data name="lbl_Theme_light" xml:space="preserve">
+    <value>Világos</value>
+  </data>
+  <data name="lbl_Theme_dark" xml:space="preserve">
+    <value>Sötét</value>
+  </data>
+  <data name="lbl_TextSize_small" xml:space="preserve">
+    <value>Kicsi</value>
+  </data>
+  <data name="lbl_TextSize_medium" xml:space="preserve">
+    <value>Közepes</value>
+  </data>
+  <data name="lbl_TextSize_large" xml:space="preserve">
+    <value>Nagy</value>
+  </data>
+  <data name="lbl_TextSize_xlarge" xml:space="preserve">
+    <value>XL</value>
+  </data>
 </root>

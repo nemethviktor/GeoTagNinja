@@ -2187,4 +2187,97 @@ Kisanduku cha utafutaji wa ramani kinatumia jina la mtumiaji lile lile: kwanza h
   <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
     <value>Haikuweza kubadilisha jina la {0}: {1}</value>
   </data>
+  <data name="lbl_Status_Starting" xml:space="preserve">
+    <value>Inaanza ...</value>
+  </data>
+  <data name="lbl_Status_FolderNotFound" xml:space="preserve">
+    <value>Folda haijapatikana: {0}</value>
+  </data>
+  <data name="lbl_Status_ReadingMetadata" xml:space="preserve">
+    <value>{0} faili - inasoma metadata ...</value>
+  </data>
+  <data name="lbl_Status_CouldNotOpenFolder" xml:space="preserve">
+    <value>Imeshindwa kufungua folda: {0}</value>
+  </data>
+  <data name="lbl_Status_PositionApplied" xml:space="preserve">
+    <value>Nafasi imetumika kwa faili {0}; hifadhi ili kuandika.</value>
+  </data>
+  <data name="lbl_Status_ToponomyFound" xml:space="preserve">
+    <value>Jina la mahali na mwinuko vimepatikana kwa faili {0} kati ya {1}; hifadhi ili kuandika.</value>
+  </data>
+  <data name="lbl_Status_WebServiceUnreachable" xml:space="preserve">
+    <value>Programu haikuweza kufikia huduma ya mtandao (GeoNames).</value>
+  </data>
+  <data name="lbl_Status_LocationRemoved" xml:space="preserve">
+    <value>Data ya eneo imeondolewa kwenye faili {0}; hifadhi ili kuandika.</value>
+  </data>
+  <data name="lbl_Status_SavingFailed" xml:space="preserve">
+    <value>Uhifadhi umeshindwa: {0}</value>
+  </data>
+  <data name="lbl_Status_Processing" xml:space="preserve">
+    <value>Inachakata: {0}</value>
+  </data>
+  <data name="lbl_Status_FileCount" xml:space="preserve">
+    <value>{0} faili</value>
+  </data>
+  <data name="lbl_Status_FilesFiltered" xml:space="preserve">
+    <value>{0} kati ya faili {1} - zimechujwa</value>
+  </data>
+  <data name="lbl_Status_ReadingSelected" xml:space="preserve">
+    <value>Inasoma data ya faili zilizochaguliwa ...</value>
+  </data>
+  <data name="lbl_Status_StartupFailed" xml:space="preserve">
+    <value>Kuanza kumeshindwa: {0}</value>
+  </data>
+  <data name="Generic_OpenFolder" xml:space="preserve">
+    <value>Fungua folda</value>
+  </data>
+  <data name="Generic_Filter" xml:space="preserve">
+    <value>Chuja</value>
+  </data>
+  <data name="Generic_Drive" xml:space="preserve">
+    <value>Diski</value>
+  </data>
+  <data name="Generic_Folder" xml:space="preserve">
+    <value>Folda</value>
+  </data>
+  <data name="Generic_Retry" xml:space="preserve">
+    <value>Jaribu tena</value>
+  </data>
+  <data name="Generic_Abort" xml:space="preserve">
+    <value>Ghairi</value>
+  </data>
+  <data name="Generic_Ignore" xml:space="preserve">
+    <value>Puuza</value>
+  </data>
+  <data name="Generic_Report" xml:space="preserve">
+    <value>Ripoti</value>
+  </data>
+  <data name="Generic_ImportTrack" xml:space="preserve">
+    <value>Ingiza njia</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_QuestionApplyPositions" xml:space="preserve">
+    <value>Nafasi {0} zimepatikana. Zitumike?</value>
+  </data>
+  <data name="lbl_Theme_system" xml:space="preserve">
+    <value>Fuata Windows</value>
+  </data>
+  <data name="lbl_Theme_light" xml:space="preserve">
+    <value>Angavu</value>
+  </data>
+  <data name="lbl_Theme_dark" xml:space="preserve">
+    <value>Giza</value>
+  </data>
+  <data name="lbl_TextSize_small" xml:space="preserve">
+    <value>Ndogo</value>
+  </data>
+  <data name="lbl_TextSize_medium" xml:space="preserve">
+    <value>Wastani</value>
+  </data>
+  <data name="lbl_TextSize_large" xml:space="preserve">
+    <value>Kubwa</value>
+  </data>
+  <data name="lbl_TextSize_xlarge" xml:space="preserve">
+    <value>XL</value>
+  </data>
 </root>

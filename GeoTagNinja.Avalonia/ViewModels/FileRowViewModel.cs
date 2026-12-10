@@ -55,10 +55,16 @@ public sealed class FileRowViewModel : ObservableObject
     public string Kind => Element.Type switch
     {
         DirectoryElement.ElementType.File => Element.Extension.TrimStart('.').ToUpperInvariant(),
-        DirectoryElement.ElementType.ParentDirectory => "Up",
-        DirectoryElement.ElementType.Drive => "Drive",
-        _ => "Folder"
+        DirectoryElement.ElementType.ParentDirectory => Local(key: "tsb_OneFolderUp", fallback: "Up"),
+        DirectoryElement.ElementType.Drive => Local(key: "Generic_Drive", fallback: "Drive"),
+        _ => Local(key: "Generic_Folder", fallback: "Folder")
     };
+
+    private static string Local(string key,
+                                string fallback)
+    {
+        return EditFieldViewModel.LocalisedOr(controlName: key, type: GeoTagNinja.Helpers.UI.HelperControlAndMessageBoxHandling.FakeControlTypes.Generic, fallback: fallback);
+    }
 
     /// <summary>True when the file has edits that are not written yet.</summary>
     public bool IsDirty => Element.HasDirtyAttributes();
