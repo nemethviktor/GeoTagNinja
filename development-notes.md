@@ -349,3 +349,20 @@ Bugs found while porting (also fixed on master): reserved names with an extensio
 ## Modern .NET on avalonia-port
 
 With net48 gone from this branch, shared code adopts modern .NET where it pays: `TimedWeb` (a shared `HttpClient`) replaces the obsolete `WebClient` subclass, and `ExifTool` uses `ProcessStartInfo.StandardInputEncoding` instead of wrapping the stdin stream. Further candidates: `System.Text.Json` for `Newtonsoft.Json`, async file and HTTP APIs, a dedicated `Lock` instead of `lock (this)`. Do these when touching the code, not as a sweep.
+
+## Ported from WinForms: gap inventory (avalonia-port)
+
+Checked 2026-12-10 against the WinForms menus and `View/Forms`. Master gets a last Windows 7 WinForms release; this branch replaces it (net10 only) and the WinForms files are deleted once the installer-critical gaps below are closed. Any bug found while porting is fixed in Core test-first and backfilled by hand to master (worktree `D:/temp/gtn_m2`) until that final release is cut.
+
+**Ported:** Settings, Favourites (manage, map strip, GeoSetter import), Batch Rename, Column selection, Edit file data and templates, Paste What, Please wait, splash, message boxes, map strip, Exif tab, thumbnails, themes and text size.
+
+**Not ported yet (menu or form exists in WinForms, none in Avalonia):**
+- Edit menu: Select All, Select None, Invert Selection.
+- File: Import/Export GPX (`FrmImportExportGpx`, track import choice box, toolbar buttons).
+- Help menu: About, Donate (PayPal, Revolut QR, BuyMeACoffee), Feedback / Feature request, Bug report; F1 Help window and Changelog window.
+- Toolbar actions: Get all from web, Remove geo data.
+- Context menu: Remove cached data, Open coordinates in a browser (Bing, GeoNames Maps, Google, WeGoHere, OpenStreetMap), Open in API.
+- Debug menu: Customise controls (`FrmCustomiseFormControls`); probably dropped, as it is WinForms-specific.
+- Auto-update (`AutoUpdaterCallbacks`), the "don't ask again" place-name checkbox, main-window English leftovers.
+
+**Removal order:** installer-critical ports (GPX, Help, About, updates), then delete `View/`, the WinForms project and its helpers, repoint `GeoTagNinja.Setup` and `.vscode/` at the Avalonia exe.

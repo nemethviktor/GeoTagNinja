@@ -75,6 +75,11 @@
         <Separator />
         <MenuItem x:Name="ExitMenuItem" Header="E_xit" InputGesture="Alt+F4" Click="OnExitClick" />
       </MenuItem>
+      <MenuItem x:Name="EditMenu" Header="_Edit">
+        <MenuItem x:Name="SelectAllMenuItem" Header="Select _All" InputGesture="Ctrl+A" Click="OnSelectAllClick" />
+        <MenuItem x:Name="SelectNoneMenuItem" Header="Select _None" Click="OnSelectNoneClick" />
+        <MenuItem x:Name="InvertSelectionMenuItem" Header="_Invert Selection" Click="OnInvertSelectionClick" />
+      </MenuItem>
       <MenuItem x:Name="SettingsMenu" Header="_Settings">
         <MenuItem x:Name="SettingsMenuItem" Header="_Settings..." Click="OnSettingsClick" />
         <MenuItem x:Name="FavouritesMenuItem" Header="_Favourites..." Click="OnManageFavouritesClick" />

@@ -371,6 +371,10 @@ public partial class MainWindow : Window
         SaveAllMenuItem.Header = Menu(key: "tmi_File_SaveAll", fallback: "Save all");
         SaveSelectedMenuItem.Header = Menu(key: "tmi_File_SaveSelected", fallback: "Save selected");
         ExitMenuItem.Header = Menu(key: "tmi_File_Quit", fallback: "Exit");
+        EditMenu.Header = Menu(key: "tmi_Edit", fallback: "Edit");
+        SelectAllMenuItem.Header = Menu(key: "tmi_Edit_SelectAll", fallback: "Select All");
+        SelectNoneMenuItem.Header = Menu(key: "tmi_Edit_SelectNone", fallback: "Select None");
+        InvertSelectionMenuItem.Header = Menu(key: "tmi_Edit_InvertSelection", fallback: "Invert Selection");
         SettingsMenu.Header = Menu(key: "tmi_Settings", fallback: "Settings");
         SettingsMenuItem.Header = Menu(key: "tmi_Settings_Settings", fallback: "Settings");
         ViewMenu.Header = Menu(key: "tmi_View", fallback: "View");
@@ -1354,6 +1358,27 @@ public partial class MainWindow : Window
         {
             _mirroringSelection = false;
         }
+    }
+
+    /// <summary>Edit | Select All: every file (the same as the context menu).</summary>
+    private void OnSelectAllClick(object sender,
+                                  RoutedEventArgs e)
+    {
+        _viewModel.SelectAllFiles();
+    }
+
+    /// <summary>Edit | Select None.</summary>
+    private void OnSelectNoneClick(object sender,
+                                   RoutedEventArgs e)
+    {
+        _viewModel.SelectNoFiles();
+    }
+
+    /// <summary>Edit | Invert Selection.</summary>
+    private void OnInvertSelectionClick(object sender,
+                                        RoutedEventArgs e)
+    {
+        _viewModel.InvertSelection();
     }
 
     private void OnShowDetailsClick(object sender,
