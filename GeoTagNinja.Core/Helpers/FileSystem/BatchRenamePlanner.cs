@@ -184,8 +184,10 @@ internal static class BatchRenamePlanner
             entry.Problem = BatchRenameText.Get(key: "mbx_BatchRename_Problem_EmptyName");
         }
 
+        // Windows reserves a device name with any extension too ("CON.txt" is as unusable as "CON"), so what counts is the
+        // part before the first full stop
         if (entry.Problem == null &&
-            ReservedNames.Contains(item: newBase))
+            ReservedNames.Contains(item: newBase.Split(separator: '.')[0].Trim()))
         {
             entry.Problem = BatchRenameText.Get(key: "mbx_BatchRename_Problem_Reserved", newBase);
         }

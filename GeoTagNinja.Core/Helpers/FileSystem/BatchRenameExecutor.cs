@@ -118,6 +118,12 @@ internal static class BatchRenameExecutor
                 continue;
             }
 
+            // the name only differs in the extension of the photo (a.jpg to a.png): the sidecar is already right
+            if (string.Equals(a: sidecar, b: entry.NewSidecarPath, comparisonType: StringComparison.Ordinal))
+            {
+                continue;
+            }
+
             if (copying ||
                 entry.Source.SidecarShared)
             {
@@ -139,6 +145,8 @@ internal static class BatchRenameExecutor
             }
         }
 
+        // folders this run makes, deepest first, so a rollback can take them away again
+        List<string> createdFolders = [];
         try
         {
             if (destination != BatchRenameDestination.SameFolder)
@@ -147,6 +155,7 @@ internal static class BatchRenameExecutor
                                                .Select(selector: op => Path.GetDirectoryName(path: op.to))
                                                .Distinct(comparer: StringComparer.OrdinalIgnoreCase))
                 {
+                    createdFolders.AddRange(collection: MissingFolders(folder: folder));
                     _ = Directory.CreateDirectory(path: folder);
                 }
             }
@@ -167,7 +176,47 @@ internal static class BatchRenameExecutor
             result.Error = ex.Message;
         }
 
+        if (!result.Success)
+        {
+            RemoveEmptyFolders(folders: createdFolders);
+        }
+
         return result;
+    }
+
+    /// <summary>The folder and those of its parents that do not exist yet, deepest first.</summary>
+    internal static List<string> MissingFolders(string folder)
+    {
+        List<string> missing = [];
+        string current = folder;
+        while (!string.IsNullOrEmpty(value: current) &&
+               !Directory.Exists(path: current))
+        {
+            missing.Add(item: current);
+            current = Path.GetDirectoryName(path: current);
+        }
+
+        return missing;
+    }
+
+    /// <summary>Deletes the folders (given deepest first) that are still empty; one that has something in it is left.</summary>
+    internal static void RemoveEmptyFolders(IEnumerable<string> folders)
+    {
+        foreach (string folder in folders)
+        {
+            try
+            {
+                if (Directory.Exists(path: folder) &&
+                    !Directory.EnumerateFileSystemEntries(path: folder).Any())
+                {
+                    Directory.Delete(path: folder);
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Warn(exception: ex, message: $"Could not remove the empty folder '{folder}' left by a failed batch rename");
+            }
+        }
     }
 
     private static bool Matches(BatchRenameEntry entry,

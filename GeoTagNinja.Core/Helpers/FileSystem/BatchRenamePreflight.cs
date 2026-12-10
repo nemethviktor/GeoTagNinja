@@ -118,10 +118,12 @@ internal static class BatchRenamePreflight
     private static string FolderProblem(string folder)
     {
         string probe = null;
+        List<string> made = [];
         try
         {
             if (!Directory.Exists(path: folder))
             {
+                made = BatchRenameExecutor.MissingFolders(folder: folder);
                 _ = Directory.CreateDirectory(path: folder);
             }
 
@@ -150,6 +152,10 @@ internal static class BatchRenamePreflight
                     Log.Warn(exception: ex, message: $"Could not remove the write-test file '{probe}'");
                 }
             }
+
+            // a folder made only to try it must not outlive a batch that is then cancelled or fails (the executor makes it
+            // again when the batch runs)
+            BatchRenameExecutor.RemoveEmptyFolders(folders: made);
         }
     }
 
