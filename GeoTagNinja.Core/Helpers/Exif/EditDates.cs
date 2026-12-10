@@ -160,9 +160,17 @@ internal static class EditDates
     private static int ShiftValue(DirectoryElement file,
                                   ElementAttribute attribute)
     {
-        return file.HasSpecificAttributeWithVersion(attribute: attribute, version: Pending)
-            ? file.GetAttributeValue<int>(attribute: attribute, version: Pending, notFoundValue: 0) ?? 0
-            : 0;
+        // Pending (this dialog session), else Queued (committed by an earlier OK), as the WinForms dialog does, so a shift
+        // that was already applied is still there to be adjusted rather than replaced by a fixed date.
+        foreach (DirectoryElement.AttributeVersion version in new[] { Pending, Queued })
+        {
+            if (file.HasSpecificAttributeWithVersion(attribute: attribute, version: version))
+            {
+                return file.GetAttributeValue<int>(attribute: attribute, version: version, notFoundValue: 0) ?? 0;
+            }
+        }
+
+        return 0;
     }
 
     private static void StageShiftPart(DirectoryElement file,

@@ -90,6 +90,22 @@ public class EditDatesTests
     }
 
     [Test]
+    public void ACommittedShiftIsStillThereWhenTheDialogIsOpenedAgain()
+    {
+        DirectoryElement file = FileWithTakenDate();
+        EditSession first = new(files: [file]);
+        _ = EditDates.SetShift(file: file, role: EditDateRole.Taken, shift: new EditDateShift(Days: 1, Hours: 0, Minutes: 0, Seconds: 0));
+        _ = first.Commit();
+
+        // A new session drops pending edits; the committed shift must still be read.
+        _ = new EditSession(files: [file]);
+        Assert.That(actual: EditDates.GetShift(file: file, role: EditDateRole.Taken), expression: Is.EqualTo(expected: new EditDateShift(Days: 1, Hours: 0, Minutes: 0, Seconds: 0)));
+
+        DateTime? result = EditDates.SetShift(file: file, role: EditDateRole.Taken, shift: new EditDateShift(Days: 1, Hours: -1, Minutes: 0, Seconds: 0));
+        Assert.That(actual: result, expression: Is.EqualTo(expected: Original.AddHours(value: 23)));
+    }
+
+    [Test]
     public void InsertGivesAFileWithoutADateOne()
     {
         DirectoryElement file = new(itemNameWithoutPath: "a.jpg", type: DirectoryElement.ElementType.File, fileNameWithPath: @"C:\p\a.jpg");
