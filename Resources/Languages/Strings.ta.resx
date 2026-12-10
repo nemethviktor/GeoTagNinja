@@ -2126,6 +2126,9 @@
   <data name="lbl_Theme" xml:space="preserve">
     <value>தீம்</value>
   </data>
+  <data name="lbl_TextSize" xml:space="preserve">
+    <value>எழுத்துரு அளவு</value>
+  </data>
   <data name="btn_AddRule" xml:space="preserve">
     <value>விதியைச் சேர்</value>
   </data>

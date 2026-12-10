@@ -39,6 +39,7 @@ public partial class SettingsWindow : Window
         _viewModel = viewModel;
         _themeService = themeService;
         viewModel.SetCurrentTheme(themeId: themeService.Current.Id);
+        viewModel.SetCurrentTextSize(textSizeId: TextSizeService.Instance?.Current.Id ?? TextSizeScale.DefaultId);
         DataContext = viewModel;
         Title = Mnemonics.Strip(caption: viewModel.Captions["tmi_Settings_Settings"]);
         SetGridHeaders();

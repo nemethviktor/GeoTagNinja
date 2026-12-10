@@ -2067,6 +2067,9 @@ ArcGIS జూన్ 2024 నుండి వారి నమోదు ప్ర�
   <data name="lbl_Theme" xml:space="preserve">
     <value>థీమ్</value>
   </data>
+  <data name="lbl_TextSize" xml:space="preserve">
+    <value>వచన పరిమాణం</value>
+  </data>
   <data name="btn_AddRule" xml:space="preserve">
     <value>నియమాన్ని జోడించు</value>
   </data>

@@ -2067,6 +2067,9 @@ Kullanmak için Ayarlar&apos;ı açın, Dil listesinden seçin ve uygulamayı ye
   <data name="lbl_Theme" xml:space="preserve">
     <value>Tema</value>
   </data>
+  <data name="lbl_TextSize" xml:space="preserve">
+    <value>Metin boyutu</value>
+  </data>
   <data name="btn_AddRule" xml:space="preserve">
     <value>Kural ekle</value>
   </data>

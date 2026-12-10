@@ -2067,6 +2067,9 @@ Untuk menggunakannya, buka Pengaturan, pilih di daftar Bahasa, lalu mulai ulang 
   <data name="lbl_Theme" xml:space="preserve">
     <value>Tema</value>
   </data>
+  <data name="lbl_TextSize" xml:space="preserve">
+    <value>Ukuran teks</value>
+  </data>
   <data name="btn_AddRule" xml:space="preserve">
     <value>Tambah aturan</value>
   </data>

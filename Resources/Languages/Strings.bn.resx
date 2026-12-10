@@ -2067,6 +2067,9 @@ ArcGIS ২০২৪ সালের জুন থেকে তাদের ন�
   <data name="lbl_Theme" xml:space="preserve">
     <value>থিম</value>
   </data>
+  <data name="lbl_TextSize" xml:space="preserve">
+    <value>লেখার আকার</value>
+  </data>
   <data name="btn_AddRule" xml:space="preserve">
     <value>নিয়ম যোগ করুন</value>
   </data>

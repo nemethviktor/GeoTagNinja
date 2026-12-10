@@ -18,7 +18,7 @@
                   <Button Content="{Binding $parent[Window].((vm:PasteWhatViewModel)DataContext).GroupAllCaption}" Command="{Binding AllCommand}" />
                   <Button Content="{Binding $parent[Window].((vm:PasteWhatViewModel)DataContext).GroupNoneCaption}" Command="{Binding NoneCommand}" />
                 </StackPanel>
-                <TextBlock Text="{Binding Title}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding Title}" Classes="subheading" VerticalAlignment="Center" />
               </DockPanel>
               <ItemsControl ItemsSource="{Binding Items}">
                 <ItemsControl.ItemTemplate>

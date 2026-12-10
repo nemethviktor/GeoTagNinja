@@ -101,6 +101,8 @@ public sealed class SettingsViewModel : ObservableObject
     private string _selectedExtension;
     private string _themeId;
     private string _originalThemeId = ThemeService.DefaultThemeId;
+    private string _textSizeId;
+    private string _originalTextSizeId = TextSizeScale.DefaultId;
 
     internal SettingsViewModel()
     {
@@ -123,6 +125,7 @@ public sealed class SettingsViewModel : ObservableObject
                                       .ToList();
         _originalLanguage = LanguageCode;
         Themes = ThemeService.Themes.Select(selector: t => new Choice(Value: t.Id, Text: t.DisplayName)).ToList();
+        TextSizes = TextSizeScale.Steps.Select(selector: t => new Choice(Value: t.Id, Text: t.DisplayName)).ToList();
 
         Extensions = SupportedFileExtensions.AllCompatibleExtensions().ToList();
         _selectedExtension = ExtensionName(entry: Extensions.FirstOrDefault());
@@ -165,7 +168,7 @@ public sealed class SettingsViewModel : ObservableObject
         ("clh_TargetPointNameCustomCityLogic", "Reads city from"),
         ("gbx_SettingsMap", "Map"), ("gbx_SettingsFiles", "Reading and writing files"), ("gbx_SettingsDisplay", "Language, units and appearance"),
         ("gbx_SettingsUpdates", "Updates"), ("gbx_SettingsVideo", "Video"),
-        ("lbl_Theme", "Theme"), ("btn_AddRule", "Add rule"), ("btn_MoveUp", "Move up"), ("btn_MoveDown", "Move down"),
+        ("lbl_Theme", "Theme"), ("lbl_TextSize", "Text size"), ("btn_AddRule", "Add rule"), ("btn_MoveUp", "Move up"), ("btn_MoveDown", "Move down"),
         ("lbl_RulesAppliedOnOk", "Changes to the rules are applied when you click OK; Cancel discards them. To apply them to files you have already looked up, right-click the files and choose Remove Cached Data.")
     ];
 
@@ -261,6 +264,22 @@ public sealed class SettingsViewModel : ObservableObject
         _originalThemeId = themeId;
         _themeId = null;
         OnPropertyChanged(propertyName: nameof(ThemeId));
+    }
+
+    public IReadOnlyList<Choice> TextSizes { get; }
+
+    /// <summary>The text size (Small, Medium, Large): applied on OK, no restart.</summary>
+    public string TextSizeId
+    {
+        get => _textSizeId ?? _originalTextSizeId;
+        set => SetProperty(field: ref _textSizeId, newValue: value);
+    }
+
+    internal void SetCurrentTextSize(string textSizeId)
+    {
+        _originalTextSizeId = textSizeId;
+        _textSizeId = null;
+        OnPropertyChanged(propertyName: nameof(TextSizeId));
     }
 
     public IReadOnlyList<Choice> Languages { get; }
@@ -681,7 +700,7 @@ public sealed class SettingsViewModel : ObservableObject
     internal bool NeedsRestart => _snapshot.IsChangedValue(tab: App, id: "ckb_UseImperialNotMetric");
 
     /// <summary>True if anything differs from when the dialog opened.</summary>
-    internal bool IsChanged => _snapshot.IsChanged || ThemeId != _originalThemeId || RulesChanged();
+    internal bool IsChanged => _snapshot.IsChanged || ThemeId != _originalThemeId || TextSizeId != _originalTextSizeId || RulesChanged();
 
     private bool RulesChanged()
     {
@@ -736,6 +755,11 @@ public sealed class SettingsViewModel : ObservableObject
         if (ThemeId != _originalThemeId)
         {
             themeService.Apply(themeId: ThemeId);
+        }
+
+        if (TextSizeId != _originalTextSizeId)
+        {
+            TextSizeService.Instance?.Apply(id: TextSizeId);
         }
     }
 

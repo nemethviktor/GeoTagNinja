@@ -2067,6 +2067,9 @@ Aby z niego korzystać, otwórz Ustawienia, wybierz go na liście Język i uruch
   <data name="lbl_Theme" xml:space="preserve">
     <value>Motyw</value>
   </data>
+  <data name="lbl_TextSize" xml:space="preserve">
+    <value>Rozmiar tekstu</value>
+  </data>
   <data name="btn_AddRule" xml:space="preserve">
     <value>Dodaj regułę</value>
   </data>

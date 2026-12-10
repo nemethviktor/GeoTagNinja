@@ -40,8 +40,8 @@
     <Style Selector="TabStrip#RightTabs > TabStripItem">
       <Setter Property="MinHeight" Value="0" />
       <Setter Property="MinWidth" Value="0" />
-      <Setter Property="Height" Value="24" />
-      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Height" Value="{DynamicResource Metric.TabHeight}" />
+      <Setter Property="FontSize" Value="{DynamicResource FontSize.Body}" />
       <Setter Property="Padding" Value="12,0" />
     </Style>
     <Style Selector="TextBlock.changed">
@@ -158,7 +158,7 @@
               <MenuFlyout Opening="OnFavouritesOpening" />
             </Button.Flyout>
           </Button>
-          <TextBlock Text="{Binding Captions.Title}" VerticalAlignment="Center" FontWeight="SemiBold"
+          <TextBlock Text="{Binding Captions.Title}" VerticalAlignment="Center" Classes="subheading"
                      Foreground="{DynamicResource Brush.Text}" />
         </DockPanel>
         <TreeView ItemsSource="{Binding Roots}" SelectedItem="{Binding SelectedNode, Mode=TwoWay}"

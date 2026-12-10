@@ -2067,6 +2067,9 @@ ArcGIS 自 2024 年 6 月起更改了注册流程。请在[此处](https://locat
   <data name="lbl_Theme" xml:space="preserve">
     <value>主题</value>
   </data>
+  <data name="lbl_TextSize" xml:space="preserve">
+    <value>文字大小</value>
+  </data>
   <data name="btn_AddRule" xml:space="preserve">
     <value>添加规则</value>
   </data>

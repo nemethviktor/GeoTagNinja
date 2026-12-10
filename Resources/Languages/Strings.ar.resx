@@ -2067,6 +2067,9 @@
   <data name="lbl_Theme" xml:space="preserve">
     <value>السمة</value>
   </data>
+  <data name="lbl_TextSize" xml:space="preserve">
+    <value>حجم النص</value>
+  </data>
   <data name="btn_AddRule" xml:space="preserve">
     <value>إضافة قاعدة</value>
   </data>

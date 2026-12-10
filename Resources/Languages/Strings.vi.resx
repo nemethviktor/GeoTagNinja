@@ -2067,6 +2067,9 @@ Hiện các địa điểm được tìm trước qua GeoNames (dùng tên ngư�
   <data name="lbl_Theme" xml:space="preserve">
     <value>Giao diện</value>
   </data>
+  <data name="lbl_TextSize" xml:space="preserve">
+    <value>Cỡ chữ</value>
+  </data>
   <data name="btn_AddRule" xml:space="preserve">
     <value>Thêm quy tắc</value>
   </data>

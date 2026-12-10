@@ -2067,6 +2067,9 @@ Használatához nyissa meg a Beállításokat, válassza ki a Nyelv listából, 
   <data name="lbl_Theme" xml:space="preserve">
     <value>Téma</value>
   </data>
+  <data name="lbl_TextSize" xml:space="preserve">
+    <value>Szövegméret</value>
+  </data>
   <data name="btn_AddRule" xml:space="preserve">
     <value>Szabály hozzáadása</value>
   </data>

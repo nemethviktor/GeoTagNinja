@@ -2126,6 +2126,9 @@ Pour l&apos;utiliser, ouvrez les Paramètres, choisissez-la dans la liste Langue
   <data name="lbl_Theme" xml:space="preserve">
     <value>Thème</value>
   </data>
+  <data name="lbl_TextSize" xml:space="preserve">
+    <value>Taille du texte</value>
+  </data>
   <data name="btn_AddRule" xml:space="preserve">
     <value>Ajouter une règle</value>
   </data>

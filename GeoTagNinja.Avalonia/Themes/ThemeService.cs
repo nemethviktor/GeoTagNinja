@@ -46,14 +46,15 @@ public sealed class ThemeService
     /// <summary>Raised after a theme was applied.</summary>
     public event EventHandler ThemeChanged;
 
-    /// <summary>Applies the stored theme (or the default). Call once at start-up.</summary>
+    /// <summary>Applies the stored theme (or the default). Call once, after the settings database has been opened.</summary>
     public void ApplyStored()
     {
-        Apply(themeId: _store.Load());
+        Apply(themeId: _store.Load(), save: false);
     }
 
     /// <summary>Applies a theme by id and stores the choice. An unknown id falls back to the default.</summary>
-    public void Apply(string themeId)
+    public void Apply(string themeId,
+                      bool save = true)
     {
         ThemeDefinition theme = Themes.FirstOrDefault(predicate: t => t.Id == themeId) ?? Themes[0];
 
@@ -72,7 +73,11 @@ public sealed class ThemeService
 
         _application.RequestedThemeVariant = theme.Variant;
         Current = theme;
-        _store.Save(themeId: theme.Id);
+        if (save)
+        {
+            _store.Save(themeId: theme.Id);
+        }
+
         ThemeChanged?.Invoke(sender: this, e: EventArgs.Empty);
     }
 }
@@ -84,41 +89,4 @@ public interface IThemePreferenceStore
     string Load();
 
     void Save(string themeId);
-}
-
-/// <summary>
-///     Keeps the theme id in a one-line text file in <c>%APPDATA%\GeoTagNinja</c>. Temporary: it moves into the shared
-///     SQLite settings once the Avalonia start-up opens that database.
-/// </summary>
-public sealed class FileThemePreferenceStore : IThemePreferenceStore
-{
-    private static string FilePath => Path.Combine(
-        path1: Environment.GetFolderPath(folder: Environment.SpecialFolder.ApplicationData),
-        path2: "GeoTagNinja",
-        path3: "avalonia-theme.txt");
-
-    public string Load()
-    {
-        try
-        {
-            return File.Exists(path: FilePath) ? File.ReadAllText(path: FilePath).Trim() : null;
-        }
-        catch (IOException)
-        {
-            return null;
-        }
-    }
-
-    public void Save(string themeId)
-    {
-        try
-        {
-            _ = Directory.CreateDirectory(path: Path.GetDirectoryName(path: FilePath));
-            File.WriteAllText(path: FilePath, contents: themeId);
-        }
-        catch (IOException)
-        {
-            // A theme that isn't remembered is not worth an error box.
-        }
-    }
 }

@@ -2067,6 +2067,9 @@ Per usarla, apri Impostazioni, selezionala nell&apos;elenco Lingua e riavvia l&a
   <data name="lbl_Theme" xml:space="preserve">
     <value>Tema</value>
   </data>
+  <data name="lbl_TextSize" xml:space="preserve">
+    <value>Dimensione del testo</value>
+  </data>
   <data name="btn_AddRule" xml:space="preserve">
     <value>Aggiungi regola</value>
   </data>

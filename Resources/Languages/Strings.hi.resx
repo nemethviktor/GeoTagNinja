@@ -2067,6 +2067,9 @@ ArcGIS ने जून 2024 से अपनी पंजीकरण प्र
   <data name="lbl_Theme" xml:space="preserve">
     <value>थीम</value>
   </data>
+  <data name="lbl_TextSize" xml:space="preserve">
+    <value>टेक्स्ट का आकार</value>
+  </data>
   <data name="btn_AddRule" xml:space="preserve">
     <value>नियम जोड़ें</value>
   </data>

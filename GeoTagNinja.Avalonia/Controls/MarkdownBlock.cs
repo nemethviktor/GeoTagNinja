@@ -69,8 +69,8 @@ public sealed class MarkdownBlock : StackPanel
         {
             case HeadingBlock heading:
                 TextBlock title = Text(inline: heading.Inline);
-                title.FontWeight = FontWeight.SemiBold;
-                title.FontSize = heading.Level <= 1 ? 16 : 14;
+                // The size comes from the shared heading styles (App.axaml), so it follows the user's text size.
+                title.Classes.Add(heading.Level <= 1 ? "heading" : "subheading");
                 return title;
             case ParagraphBlock paragraph:
                 return Text(inline: paragraph.Inline);

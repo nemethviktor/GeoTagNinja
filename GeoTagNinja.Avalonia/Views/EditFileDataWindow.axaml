@@ -12,7 +12,7 @@
     <Style Selector="TextBox.edited, ListBox.edited, NumericUpDown.edited, ComboBox.edited, CalendarDatePicker.edited"><Setter Property="FontWeight" Value="Bold" /></Style>
     <Style Selector="TextBox.invalid"><Setter Property="BorderBrush" Value="IndianRed" /><Setter Property="BorderThickness" Value="2" /></Style>
     <!-- The theme's tab headers default to 28 px, which is far too big for a dialog. -->
-    <Style Selector="TabItem"><Setter Property="FontSize" Value="13" /><Setter Property="MinHeight" Value="32" /></Style>
+    <Style Selector="TabItem"><Setter Property="FontSize" Value="{DynamicResource FontSize.Tab}" /><Setter Property="MinHeight" Value="{DynamicResource Metric.DialogTabHeight}" /></Style>
   </Window.Styles>
   <!-- Like the WinForms form: left, the files being edited (always shown) with the picture of the selected one under them;
        right, the tabs; bottom, the buttons. Fields use the control type the WinForms form had: text boxes, number boxes,
@@ -81,7 +81,7 @@
                         <!-- Image direction: the nearest compass point. -->
                         <ComboBox IsVisible="{Binding HasCompass}" ItemsSource="{Binding CompassPoints}" SelectedIndex="{Binding CompassIndex, Mode=TwoWay}" Width="120" />
                         <Button IsVisible="{Binding HasWebAltitude}" Content="{Binding WebAltitudeCaption}" Command="{Binding GetAltitudeFromWebCommand}" />
-                        <TextBlock IsVisible="{Binding HasInfoTip}" Text="&#xE946;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="18"
+                        <TextBlock IsVisible="{Binding HasInfoTip}" Text="&#xE946;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="{DynamicResource Metric.IconGlyph}"
                                    VerticalAlignment="Center" ToolTip.Tip="{Binding InfoTip}" />
                       </StackPanel>
                       <ComboBox Grid.Column="1" IsVisible="{Binding IsChoice}" SelectedItem="{Binding ChoiceItem, Mode=TwoWay}"
@@ -127,7 +127,7 @@
               <!-- Location tab: the toponomy buttons and Remove geo data, as in the WinForms form. -->
               <Border IsVisible="{Binding IsLocationTab}" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,8,0,0">
                 <StackPanel Spacing="8">
-                  <TextBlock Text="{Binding ToponomyCaption}" FontWeight="SemiBold" />
+                  <TextBlock Text="{Binding ToponomyCaption}" Classes="subheading" />
                   <StackPanel Orientation="Horizontal" Spacing="8">
                     <Button Content="{Binding GetFromWebCaption}" Command="{Binding Owner.GetPlaceFromWebCommand}" />
                     <Button Content="{Binding GetAllFromWebCaption}" Command="{Binding Owner.GetAllFromWebCommand}" />
@@ -142,7 +142,7 @@
                   <DataTemplate x:DataType="vm:EditDateGroupViewModel">
                     <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
                       <StackPanel Spacing="8">
-                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding Title}" Classes="subheading" />
                         <RadioButton Content="{Binding FixedCaption}" GroupName="{Binding GroupName}"
                                      IsChecked="{Binding IsFixedMode, Mode=TwoWay}" IsEnabled="{Binding HasValue}" />
                         <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,0">

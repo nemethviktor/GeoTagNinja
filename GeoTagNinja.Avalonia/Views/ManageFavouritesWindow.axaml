@@ -22,7 +22,7 @@
     <Grid ColumnDefinitions="300,12,*">
       <!-- All favourites -->
       <DockPanel Grid.Column="0">
-        <TextBlock DockPanel.Dock="Top" Text="{Binding AllFavouritesCaption}" FontWeight="SemiBold" Margin="0,0,0,6" />
+        <TextBlock DockPanel.Dock="Top" Text="{Binding AllFavouritesCaption}" Classes="subheading" Margin="0,0,0,6" />
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="6" Margin="0,0,0,6">
           <Button Content="{Binding DuplicateCaption}" Command="{Binding DuplicateCommand}" />
           <Button Content="{Binding DeleteCaption}" Command="{Binding DeleteCommand}" />
@@ -60,7 +60,7 @@
         <StackPanel Spacing="10" IsEnabled="{Binding HasFavourite}">
           <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="6" Padding="12">
             <StackPanel Spacing="6">
-              <TextBlock Text="{Binding DetailsCaption}" FontWeight="SemiBold" />
+              <TextBlock Text="{Binding DetailsCaption}" Classes="subheading" />
               <Grid ColumnDefinitions="140,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="6">
                 <TextBlock Grid.Row="0" Text="{Binding NameCaption}" VerticalAlignment="Center" />
                 <TextBox x:Name="NameBox" Grid.Row="0" Grid.Column="1" Text="{Binding Name, Mode=TwoWay}" />
@@ -82,7 +82,7 @@
 
           <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="6" Padding="12">
             <StackPanel Spacing="6">
-              <TextBlock Text="{Binding AdditionalInfoCaption}" FontWeight="SemiBold" />
+              <TextBlock Text="{Binding AdditionalInfoCaption}" Classes="subheading" />
               <Grid ColumnDefinitions="140,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="6">
                 <TextBlock Grid.Row="0" Text="{Binding CountryCodeCaption}" VerticalAlignment="Center" />
                 <ComboBox Grid.Row="0" Grid.Column="1" IsEditable="True" ItemsSource="{Binding CountryCodes}" Text="{Binding CountryCode, Mode=TwoWay}" MinWidth="140" />
@@ -104,7 +104,7 @@
 
           <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="6" Padding="12">
             <StackPanel Spacing="6">
-              <TextBlock Text="{Binding KeywordsCaption}" FontWeight="SemiBold" />
+              <TextBlock Text="{Binding KeywordsCaption}" Classes="subheading" />
               <DockPanel>
                 <Button DockPanel.Dock="Right" Content="{Binding AddKeywordCaption}" Command="{Binding AddKeywordCommand}" Margin="6,0,0,0" />
                 <TextBox Text="{Binding KeywordInput, Mode=TwoWay}" KeyDown="OnKeywordKeyDown" />

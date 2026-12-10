@@ -2067,6 +2067,9 @@ Para usarlo, abra Configuración, elíjalo en la lista Idioma y reinicie la apli
   <data name="lbl_Theme" xml:space="preserve">
     <value>Tema</value>
   </data>
+  <data name="lbl_TextSize" xml:space="preserve">
+    <value>Tamaño del texto</value>
+  </data>
   <data name="btn_AddRule" xml:space="preserve">
     <value>Añadir regla</value>
   </data>

@@ -2067,6 +2067,9 @@ ArcGIS змінили процес реєстрації з червня 2024 р�
   <data name="lbl_Theme" xml:space="preserve">
     <value>Тема</value>
   </data>
+  <data name="lbl_TextSize" xml:space="preserve">
+    <value>Розмір тексту</value>
+  </data>
   <data name="btn_AddRule" xml:space="preserve">
     <value>Додати правило</value>
   </data>

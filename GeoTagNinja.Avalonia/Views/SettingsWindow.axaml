@@ -12,8 +12,8 @@
   <Window.Styles>
     <!-- the theme's tab headers are large; the dialog has five of them -->
     <Style Selector="TabItem">
-      <Setter Property="FontSize" Value="12" />
-      <Setter Property="MinHeight" Value="24" />
+      <Setter Property="FontSize" Value="{DynamicResource FontSize.Body}" />
+      <Setter Property="MinHeight" Value="{DynamicResource Metric.TabHeight}" />
     </Style>
   </Window.Styles>
   <DockPanel Margin="12">
@@ -31,7 +31,7 @@
           <StackPanel Margin="12" Spacing="14">
             <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="6" Padding="12">
               <StackPanel Spacing="6">
-                <TextBlock Text="{Binding Captions[gbx_SettingsMap]}" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Captions[gbx_SettingsMap]}" Classes="subheading" />
                 <CheckBox Content="{Binding Captions[ckb_AlwaysRecenterMap]}" IsChecked="{Binding AlwaysRecenterMap}" />
                 <CheckBox Content="{Binding Captions[ckb_RetainMapZoom]}" IsChecked="{Binding RetainMapZoom}" />
                 <CheckBox Content="{Binding Captions[ckb_ResetMapToZero]}" IsChecked="{Binding ResetMapToZero}" />
@@ -46,7 +46,7 @@
 
             <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="6" Padding="12">
               <StackPanel Spacing="6">
-                <TextBlock Text="{Binding Captions[gbx_SettingsFiles]}" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Captions[gbx_SettingsFiles]}" Classes="subheading" />
                 <CheckBox Content="{Binding Captions[ckb_RemoveGeoDataRemovesTimeOffset]}" IsChecked="{Binding RemoveGeoDataRemovesTimeOffset}" />
                 <CheckBox Content="{Binding Captions[ckb_PreserveFileModifiedDate]}" IsChecked="{Binding PreserveFileModifiedDate}" />
                 <CheckBox Content="{Binding Captions[ckb_SyncGeoKeywords]}" IsChecked="{Binding SyncGeoKeywords}" />
@@ -56,14 +56,17 @@
 
             <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="6" Padding="12">
               <StackPanel Spacing="6">
-                <TextBlock Text="{Binding Captions[gbx_SettingsDisplay]}" FontWeight="SemiBold" />
-                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" Margin="0,0,0,2">
+                <TextBlock Text="{Binding Captions[gbx_SettingsDisplay]}" Classes="subheading" />
+                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" Margin="0,0,0,2">
                   <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Captions[lbl_Language]}" VerticalAlignment="Center" Margin="0,0,10,6" />
                   <ComboBox Grid.Row="0" Grid.Column="1" ItemsSource="{Binding Languages}" SelectedValueBinding="{Binding Value}"
                             SelectedValue="{Binding LanguageCode}" MinWidth="260" Margin="0,0,0,6" />
-                  <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding Captions[lbl_Theme]}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                  <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding Captions[lbl_Theme]}" VerticalAlignment="Center" Margin="0,0,10,6" />
                   <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding Themes}" SelectedValueBinding="{Binding Value}"
-                            SelectedValue="{Binding ThemeId}" MinWidth="260" />
+                            SelectedValue="{Binding ThemeId}" MinWidth="260" Margin="0,0,0,6" />
+                  <TextBlock Grid.Row="2" Grid.Column="0" Text="{Binding Captions[lbl_TextSize]}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                  <ComboBox Grid.Row="2" Grid.Column="1" ItemsSource="{Binding TextSizes}" SelectedValueBinding="{Binding Value}"
+                            SelectedValue="{Binding TextSizeId}" MinWidth="260" />
                 </Grid>
                 <CheckBox Content="{Binding Captions[ckb_UseImperialNotMetric]}" IsChecked="{Binding UseImperial}" />
               </StackPanel>
@@ -71,7 +74,7 @@
 
             <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="6" Padding="12">
               <StackPanel Spacing="6">
-                <TextBlock Text="{Binding Captions[gbx_Startup_Folder]}" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Captions[gbx_Startup_Folder]}" Classes="subheading" />
                 <RadioButton GroupName="Startup" Content="{Binding Captions[rbt_SetStartup_Folder]}" IsChecked="{Binding StartupUsesFolder}" />
                 <DockPanel Margin="28,0,0,0" IsEnabled="{Binding StartupUsesFolder}">
                   <Button DockPanel.Dock="Right" Content="..." Click="OnBrowseStartupFolderClick" Margin="6,0,0,0" />
@@ -83,7 +86,7 @@
 
             <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="6" Padding="12">
               <StackPanel Spacing="6">
-                <TextBlock Text="{Binding Captions[gbx_SettingsUpdates]}" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Captions[gbx_SettingsUpdates]}" Classes="subheading" />
                 <CheckBox Content="{Binding Captions[ckb_CheckForUpdates]}" IsChecked="{Binding CheckForUpdates}" IsEnabled="{Binding CanChangeUpdateCheck}" />
                 <CheckBox Content="{Binding Captions[ckb_UpdateCheckPreRelease]}" IsChecked="{Binding UpdateCheckPreRelease}" />
                 <CheckBox Content="{Binding Captions[ckb_ShowChangelogAfterUpdate]}" IsChecked="{Binding ShowChangelogAfterUpdate}" />
@@ -92,7 +95,7 @@
 
             <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="6" Padding="12">
               <StackPanel Spacing="6">
-                <TextBlock Text="{Binding Captions[gbx_SettingsVideo]}" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Captions[gbx_SettingsVideo]}" Classes="subheading" />
                 <CheckBox x:Name="VideoBox" Content="{Binding Captions[ckb_EnableVideoFiles]}" IsChecked="{Binding EnableVideoFiles}" />
                 <TextBlock Text="{Binding Captions[lbl_FfmpegPath]}" Margin="0,6,0,0" />
                 <DockPanel>
@@ -111,7 +114,7 @@
           <StackPanel Margin="12" Spacing="14">
             <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="6" Padding="12">
               <StackPanel Spacing="6">
-                <TextBlock Text="{Binding Captions[gbx_GeoNamesSettings]}" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Captions[gbx_GeoNamesSettings]}" Classes="subheading" />
                 <c:MarkdownBlock Markdown="{Binding Captions[lbl_RegisterGeoNames]}" />
                 <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto" Margin="0,10,0,0">
                   <TextBlock Grid.Row="0" Text="{Binding Captions[lbl_GeoNames_UserName]}" VerticalAlignment="Center" Margin="0,0,10,6" />
@@ -140,7 +143,7 @@
 
             <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="6" Padding="12">
               <StackPanel Spacing="6">
-                <TextBlock Text="{Binding Captions[gbx_GeoNamesLanguageSettings]}" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Captions[gbx_GeoNamesLanguageSettings]}" Classes="subheading" />
                 <RadioButton GroupName="ApiLanguage" Content="{Binding Captions[rbt_UseGeoNamesLocalLanguage]}" IsChecked="{Binding UseLocalApiLanguage}" />
                 <RadioButton GroupName="ApiLanguage" Content="{Binding Captions[rbt_TryUseGeoNamesLanguage]}" IsChecked="{Binding TryApiLanguage}" />
                 <ComboBox Margin="28,0,0,0" MinWidth="260" ItemsSource="{Binding ApiLanguages}" SelectedValueBinding="{Binding Value}"

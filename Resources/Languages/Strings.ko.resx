@@ -2067,6 +2067,9 @@ ArcGIS는 2024년 6월부터 등록 절차를 변경했습니다. [여기](https
   <data name="lbl_Theme" xml:space="preserve">
     <value>테마</value>
   </data>
+  <data name="lbl_TextSize" xml:space="preserve">
+    <value>글자 크기</value>
+  </data>
   <data name="btn_AddRule" xml:space="preserve">
     <value>규칙 추가</value>
   </data>

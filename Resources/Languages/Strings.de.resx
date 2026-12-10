@@ -2068,6 +2068,9 @@ Um sie zu verwenden, öffnen Sie die Einstellungen, wählen Sie sie in der Liste
   <data name="lbl_Theme" xml:space="preserve">
     <value>Design</value>
   </data>
+  <data name="lbl_TextSize" xml:space="preserve">
+    <value>Textgröße</value>
+  </data>
   <data name="btn_AddRule" xml:space="preserve">
     <value>Regel hinzufügen</value>
   </data>

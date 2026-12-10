@@ -2067,6 +2067,9 @@ ArcGIS ਨੇ ਜੂਨ 2024 ਤੋਂ ਆਪਣੀ ਰਜਿਸਟ੍ਰੇਸ�
   <data name="lbl_Theme" xml:space="preserve">
     <value>ਥੀਮ</value>
   </data>
+  <data name="lbl_TextSize" xml:space="preserve">
+    <value>ਟੈਕਸਟ ਦਾ ਆਕਾਰ</value>
+  </data>
   <data name="btn_AddRule" xml:space="preserve">
     <value>ਨਿਯਮ ਸ਼ਾਮਲ ਕਰੋ</value>
   </data>

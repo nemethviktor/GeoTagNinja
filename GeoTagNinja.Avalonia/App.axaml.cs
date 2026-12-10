@@ -23,8 +23,10 @@ public class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            ThemeService themeService = new(application: this, store: new FileThemePreferenceStore());
-            themeService.ApplyStored();
+            // The stored theme and text size live in the settings database, which is only open after start-up: until then
+            // the defaults of App.axaml apply, and both are applied below, before the main window is shown.
+            ThemeService themeService = new(application: this, store: new SqlitePreferenceStore(settingId: "avaloniaTheme", legacyFileName: "avalonia-theme.txt"));
+            TextSizeService textSizeService = new(application: this, store: new SqlitePreferenceStore(settingId: "avaloniaTextSize", legacyFileName: "avalonia-textsize.txt"));
 
             // Logging first: the shared start-up steps log from their first line.
             AvaloniaStartup.ConfigureLogging();
@@ -52,6 +54,12 @@ public class App : Application
                 catch (Exception ex)
                 {
                     startupError = ex;
+                }
+
+                if (startupError == null)
+                {
+                    themeService.ApplyStored();
+                    textSizeService.ApplyStored();
                 }
 
                 await splash.WaitMinimumAsync();

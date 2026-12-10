@@ -2067,6 +2067,9 @@ ArcGIS از ژوئن ۲۰۲۴ روند ثبت‌نام خود را تغییر د
   <data name="lbl_Theme" xml:space="preserve">
     <value>پوسته</value>
   </data>
+  <data name="lbl_TextSize" xml:space="preserve">
+    <value>اندازه متن</value>
+  </data>
   <data name="btn_AddRule" xml:space="preserve">
     <value>افزودن قانون</value>
   </data>

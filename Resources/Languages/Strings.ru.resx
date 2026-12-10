@@ -2067,6 +2067,9 @@
   <data name="lbl_Theme" xml:space="preserve">
     <value>Тема</value>
   </data>
+  <data name="lbl_TextSize" xml:space="preserve">
+    <value>Размер текста</value>
+  </data>
   <data name="btn_AddRule" xml:space="preserve">
     <value>Добавить правило</value>
   </data>
