@@ -22,7 +22,8 @@ internal static class SkiaAvalonia
         using SKBitmap converted = new(info: info);
         using (SKCanvas canvas = new(bitmap: converted))
         {
-            canvas.DrawBitmap(bitmap: source, x: 0, y: 0);
+            using SKImage image = SKImage.FromBitmap(bitmap: source);
+            canvas.DrawImage(image: image, x: 0, y: 0, sampling: new SKSamplingOptions(), paint: null);
         }
 
         WriteableBitmap target = new(size: new PixelSize(width: info.Width, height: info.Height), dpi: new Vector(x: 96, y: 96),

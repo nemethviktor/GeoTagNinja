@@ -62,7 +62,7 @@
                     <Grid ColumnDefinitions="190,*,Auto" Margin="0,3">
                       <TextBlock Text="{Binding Caption}" VerticalAlignment="Top" Margin="0,8,8,0" TextWrapping="Wrap" />
                       <!-- Text: TextBox. Number: NumericUpDown. Choice: editable ComboBox. Offset: ComboBox + DST tick + read-only offset. -->
-                      <TextBox Grid.Column="1" IsVisible="{Binding IsText}" Text="{Binding Text, Mode=TwoWay}" Watermark="{Binding Hint}"
+                      <TextBox Grid.Column="1" IsVisible="{Binding IsText}" Text="{Binding Text, Mode=TwoWay}" PlaceholderText="{Binding Hint}"
                                AcceptsReturn="{Binding IsMultiLine}" TextWrapping="Wrap" MinHeight="{Binding BoxMinHeight}"
                                Classes.edited="{Binding IsEdited}" Classes.invalid="{Binding IsInvalid}" />
                       <!-- Single-line free text: an editable drop-down that offers what was typed there before. -->

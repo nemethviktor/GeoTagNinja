@@ -18,6 +18,10 @@
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <!-- Not part of the end-user flow yet: keeps the exe distinguishable from the WinForms build. -->
     <Product>GeoTagNinja (Avalonia pre-release)</Product>
+    <!-- MSB3277: the WebView2 package also brings Microsoft.Web.WebView2.Wpf (built for net5.0, WindowsBase 5.0.0.0), which
+         conflicts with the net10 reference WindowsBase. Nothing here uses the WPF control (the map uses the Core
+         control), so the conflict is harmless; silenced rather than chased. -->
+    <NoWarn>$(NoWarn);MSB3277</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>

@@ -6,7 +6,6 @@ using GeoTagNinja.Helpers.UI;
 using GeoTagNinja.Avalonia.Services;
 using System.Threading.Tasks;
 using Avalonia.VisualTree;
-using GeoTagNinja.Helpers.Data;
 using GeoTagNinja.Model;
 using System;
 using System.Collections.Generic;
@@ -15,7 +14,6 @@ using Avalonia.Input;
 using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
 using GeoTagNinja.Avalonia.ViewModels;
-using GeoTagNinja.Helpers.UI;
 
 namespace GeoTagNinja.Avalonia.Views;
 
