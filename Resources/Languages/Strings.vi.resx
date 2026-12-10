@@ -2164,4 +2164,27 @@ Thông tin thêm: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagN
   <data name="lbl_ExifSeveralSelected" xml:space="preserve">
     <value>(tệp đầu tiên trong số {0} tệp đã chọn)</value>
   </data>
+  <data name="mbx_FrmMainApp_CaptionConfirmDeletion" xml:space="preserve">
+    <value>Xác nhận xóa</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmRecycle" xml:space="preserve">
+    <value>Chuyển {0} mục vào Thùng rác?</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmDeletePermanently" xml:space="preserve">
+    <value>Xóa vĩnh viễn {0} mục? Không thể khôi phục các mục này.</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteBusy" xml:space="preserve">
+    <value>Các tệp này có thay đổi chưa được lưu, hoặc đang có tác vụ lưu, nên chúng không được xóa:
+{0}</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteFailed" xml:space="preserve">
+    <value>Không thể xóa các mục này:
+{0}</value>
+  </data>
+  <data name="lbl_FrmMainApp_RenamePrompt" xml:space="preserve">
+    <value>Tên mới:</value>
+  </data>
+  <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
+    <value>Không thể đổi tên {0}: {1}</value>
+  </data>
 </root>

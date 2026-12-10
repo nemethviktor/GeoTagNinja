@@ -2164,4 +2164,27 @@ Pole wyszukiwania na mapie używa tej samej nazwy użytkownika: najpierw pyta Ge
   <data name="lbl_ExifSeveralSelected" xml:space="preserve">
     <value>(pierwszy z {0} wybranych plików)</value>
   </data>
+  <data name="mbx_FrmMainApp_CaptionConfirmDeletion" xml:space="preserve">
+    <value>Potwierdź usunięcie</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmRecycle" xml:space="preserve">
+    <value>Przenieść {0} element(y/ów) do Kosza?</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmDeletePermanently" xml:space="preserve">
+    <value>Trwale usunąć {0} element(y/ów)? Nie będzie można ich odzyskać.</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteBusy" xml:space="preserve">
+    <value>Te pliki mają niezapisane zmiany lub trwa zapisywanie, dlatego nie zostały usunięte:
+{0}</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteFailed" xml:space="preserve">
+    <value>Nie udało się usunąć tych elementów:
+{0}</value>
+  </data>
+  <data name="lbl_FrmMainApp_RenamePrompt" xml:space="preserve">
+    <value>Nowa nazwa:</value>
+  </data>
+  <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
+    <value>Nie można zmienić nazwy {0}: {1}</value>
+  </data>
 </root>

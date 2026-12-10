@@ -92,6 +92,7 @@ public partial class MainWindow : Window
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+Shift+C"), Command = new RelayAction(action: () => _viewModel.CopyGeoData()) });
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+Shift+V"), Command = new RelayAction(action: () => _ = PasteGeoDataAsync()) });
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "F5"), Command = new RelayAction(action: () => _ = _viewModel.RefreshAsync()) });
+        WireFileOperationKeys();
     }
 
     /// <summary>
@@ -365,6 +366,7 @@ public partial class MainWindow : Window
         FileMenu.Header = Menu(key: "tmi_File", fallback: "File");
         RefreshMenuItem.Header = Caption(key: "tsb_Refresh_lvwFileList", fallback: "Refresh").Replace(oldValue: "_", newValue: "__");
         EditDataMenuItem.Header = Menu(key: "tmi_File_EditFiles", fallback: "Edit file data...");
+        BatchRenameMenuItem.Header = Menu(key: "tmi_File_BatchRename", fallback: "Batch Rename...");
         SaveAllMenuItem.Header = Menu(key: "tmi_File_SaveAll", fallback: "Save all");
         SaveSelectedMenuItem.Header = Menu(key: "tmi_File_SaveSelected", fallback: "Save selected");
         ExitMenuItem.Header = Menu(key: "tmi_File_Quit", fallback: "Exit");
@@ -848,9 +850,10 @@ public partial class MainWindow : Window
         MenuItem Item(string key,
                       string fallback,
                       EventHandler<RoutedEventArgs> click,
-                      string gesture = null)
+                      string gesture = null,
+                      HelperControlAndMessageBoxHandling.FakeControlTypes type = HelperControlAndMessageBoxHandling.FakeControlTypes.ToolStripMenuItem)
         {
-            MenuItem item = new() { Header = Caption(key: key, fallback: fallback) };
+            MenuItem item = new() { Header = Mnemonics.Strip(caption: Caption(key: key, fallback: fallback, type: type)).Replace(oldValue: "_", newValue: "__") };
             if (gesture != null)
             {
                 item.InputGesture = KeyGesture.Parse(gesture: gesture);
@@ -860,6 +863,10 @@ public partial class MainWindow : Window
             return item;
         }
 
+        menu.Items.Add(Item(key: "cmi_BatchRename", fallback: "Batch Rename...", click: OnBatchRenameClick, gesture: "Ctrl+Shift+R"));
+        menu.Items.Add(Item(key: "Generic_Rename", fallback: "Rename", click: (_, _) => _ = RenameSelectedAsync(), gesture: "F2", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Generic));
+        menu.Items.Add(Item(key: "Generic_Delete", fallback: "Delete", click: (_, _) => _ = DeleteSelectedAsync(permanently: false), gesture: "Delete", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Generic));
+        menu.Items.Add(new Separator());
         menu.Items.Add(Item(key: "cmi_ShowHideCols", fallback: "Show / hide columns", click: OnChooseColumnsClick));
         menu.Items.Add(new Separator());
         menu.Items.Add(Item(key: "cmi_RemoveCachedData", fallback: "Remove cached data", click: (_, _) => _viewModel.RemoveCachedData()));

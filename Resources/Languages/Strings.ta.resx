@@ -2223,4 +2223,27 @@
   <data name="lbl_ExifSeveralSelected" xml:space="preserve">
     <value>(தேர்ந்தெடுக்கப்பட்ட {0} கோப்புகளில் முதலாவது)</value>
   </data>
+  <data name="mbx_FrmMainApp_CaptionConfirmDeletion" xml:space="preserve">
+    <value>நீக்குதலை உறுதிப்படுத்தவும்</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmRecycle" xml:space="preserve">
+    <value>{0} உருப்படி(கள்) மறுசுழற்சி தொட்டிக்கு நகர்த்தப்படட்டுமா?</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmDeletePermanently" xml:space="preserve">
+    <value>{0} உருப்படி(கள்) நிரந்தரமாக நீக்கப்படட்டுமா? அவற்றை மீட்டெடுக்க முடியாது.</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteBusy" xml:space="preserve">
+    <value>இந்தக் கோப்புகளில் இன்னும் சேமிக்கப்படாத மாற்றங்கள் உள்ளன, அல்லது சேமிப்பு நடைபெறுகிறது, எனவே இவை நீக்கப்படவில்லை:
+{0}</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteFailed" xml:space="preserve">
+    <value>இந்த உருப்படிகளை நீக்க முடியவில்லை:
+{0}</value>
+  </data>
+  <data name="lbl_FrmMainApp_RenamePrompt" xml:space="preserve">
+    <value>புதிய பெயர்:</value>
+  </data>
+  <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
+    <value>{0} என்ற பெயரை மாற்ற முடியவில்லை: {1}</value>
+  </data>
 </root>

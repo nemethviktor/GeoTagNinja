@@ -2164,4 +2164,27 @@
   <data name="lbl_ExifSeveralSelected" xml:space="preserve">
     <value>(الأول من {0} ملفات محددة)</value>
   </data>
+  <data name="mbx_FrmMainApp_CaptionConfirmDeletion" xml:space="preserve">
+    <value>تأكيد الحذف</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmRecycle" xml:space="preserve">
+    <value>هل تريد نقل {0} عنصرًا إلى سلة المحذوفات؟</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmDeletePermanently" xml:space="preserve">
+    <value>هل تريد حذف {0} عنصرًا نهائيًا؟ لا يمكن استعادتها.</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteBusy" xml:space="preserve">
+    <value>لم يتم حذف هذه الملفات لأن بها تغييرات غير محفوظة بعد، أو لأن عملية حفظ قيد التنفيذ:
+{0}</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteFailed" xml:space="preserve">
+    <value>تعذر حذف هذه العناصر:
+{0}</value>
+  </data>
+  <data name="lbl_FrmMainApp_RenamePrompt" xml:space="preserve">
+    <value>الاسم الجديد:</value>
+  </data>
+  <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
+    <value>تعذر إعادة تسمية {0}: {1}</value>
+  </data>
 </root>

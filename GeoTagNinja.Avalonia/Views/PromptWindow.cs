@@ -16,8 +16,10 @@ public sealed class PromptWindow : Window
     private PromptWindow(string title,
                          string prompt,
                          string ok,
-                         string cancel)
+                         string cancel,
+                         string initialText)
     {
+        _input.Text = initialText ?? string.Empty;
         Title = title;
         SizeToContent = SizeToContent.WidthAndHeight;
         CanResize = false;
@@ -41,17 +43,22 @@ public sealed class PromptWindow : Window
         content.Children.Add(item: _input);
         content.Children.Add(item: buttons);
         Content = content;
-        Opened += (_, _) => _input.Focus();
+        Opened += (_, _) =>
+        {
+            _ = _input.Focus();
+            _input.SelectAll();
+        };
     }
 
-    /// <summary>Asks for a text; returns null when the user cancelled (or closed the box).</summary>
+    /// <summary>Asks for a text (optionally pre-filled and selected); returns null when the user cancelled (or closed the box).</summary>
     internal static async Task<string> AskAsync(Window owner,
                                                 string title,
                                                 string prompt,
                                                 string ok,
-                                                string cancel)
+                                                string cancel,
+                                                string initialText = null)
     {
-        PromptWindow window = new(title: title, prompt: prompt, ok: ok, cancel: cancel);
+        PromptWindow window = new(title: title, prompt: prompt, ok: ok, cancel: cancel, initialText: initialText);
         await window.ShowDialog(owner: owner);
         return window._result;
     }

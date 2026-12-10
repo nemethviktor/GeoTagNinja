@@ -1,8 +1,6 @@
 ﻿using GeoTagNinja.Helpers.FileSystem;
 using GeoTagNinja.Helpers.Localisation;
 using GeoTagNinja.Model;
-using GeoTagNinja.View.FileList;
-using GeoTagNinja.View.Forms;
 using NUnit.Framework;
 using System;
 using System.Collections.Generic;
@@ -44,12 +42,12 @@ public class BatchRenameTextTests
             yield return $"lbl_BatchRename_SubstituteSource_{value}";
         }
 
-        for (int digits = 1; digits <= FrmBatchRename.MaxDigitsOffered; digits++)
+        for (int digits = 1; digits <= BatchRenameChoices.MaxDigitsOffered; digits++)
         {
             yield return $"lbl_BatchRename_Digits_{digits}";
         }
 
-        foreach (SourcesAndAttributes.ElementAttribute attribute in FileListView.BatchRenameFields)
+        foreach (SourcesAndAttributes.ElementAttribute attribute in BatchRenameSources.Fields)
         {
             yield return $"lbl_BatchRename_Field_{SourcesAndAttributes.GetElementAttributesName(attributeToFind: attribute)}";
         }
@@ -64,8 +62,8 @@ public class BatchRenameTextTests
     [Test]
     public void EveryKindAndDate_IsOfferedInItsDropDown()
     {
-        Assert.That(actual: FrmBatchRename.KindOrder, expression: Is.EquivalentTo(expected: Enum.GetValues(enumType: typeof(BatchRenameKind)).Cast<BatchRenameKind>()));
-        Assert.That(actual: FrmBatchRename.DateSourceOrder, expression: Is.EquivalentTo(expected: Enum.GetValues(enumType: typeof(BatchRenameDateSource)).Cast<BatchRenameDateSource>()));
+        Assert.That(actual: BatchRenameChoices.KindOrder, expression: Is.EquivalentTo(expected: Enum.GetValues(enumType: typeof(BatchRenameKind)).Cast<BatchRenameKind>()));
+        Assert.That(actual: BatchRenameChoices.DateSourceOrder, expression: Is.EquivalentTo(expected: Enum.GetValues(enumType: typeof(BatchRenameDateSource)).Cast<BatchRenameDateSource>()));
     }
 
     [Test]

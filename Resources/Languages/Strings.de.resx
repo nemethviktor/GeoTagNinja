@@ -2165,4 +2165,27 @@ Das Suchfeld der Karte verwendet denselben Benutzernamen: Zuerst wird GeoNames a
   <data name="lbl_ExifSeveralSelected" xml:space="preserve">
     <value>(die erste von {0} ausgewählten Dateien)</value>
   </data>
+  <data name="mbx_FrmMainApp_CaptionConfirmDeletion" xml:space="preserve">
+    <value>Löschen bestätigen</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmRecycle" xml:space="preserve">
+    <value>{0} Element(e) in den Papierkorb verschieben?</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmDeletePermanently" xml:space="preserve">
+    <value>{0} Element(e) endgültig löschen? Sie können nicht wiederhergestellt werden.</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteBusy" xml:space="preserve">
+    <value>Diese Dateien enthalten noch nicht gespeicherte Änderungen oder ein Speichervorgang läuft, daher wurden sie nicht gelöscht:
+{0}</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteFailed" xml:space="preserve">
+    <value>Diese Elemente konnten nicht gelöscht werden:
+{0}</value>
+  </data>
+  <data name="lbl_FrmMainApp_RenamePrompt" xml:space="preserve">
+    <value>Neuer Name:</value>
+  </data>
+  <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
+    <value>{0} konnte nicht umbenannt werden: {1}</value>
+  </data>
 </root>

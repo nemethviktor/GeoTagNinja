@@ -2164,4 +2164,27 @@ Haritanın arama kutusu aynı kullanıcı adını kullanır: önce GeoNames&apos
   <data name="lbl_ExifSeveralSelected" xml:space="preserve">
     <value>(seçili {0} dosyanın ilki)</value>
   </data>
+  <data name="mbx_FrmMainApp_CaptionConfirmDeletion" xml:space="preserve">
+    <value>Silme işlemini onayla</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmRecycle" xml:space="preserve">
+    <value>{0} öğe Geri Dönüşüm Kutusu'na taşınsın mı?</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmDeletePermanently" xml:space="preserve">
+    <value>{0} öğe kalıcı olarak silinsin mi? Geri getirilemezler.</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteBusy" xml:space="preserve">
+    <value>Bu dosyaların henüz kaydedilmemiş değişiklikleri var ya da bir kaydetme işlemi çalışıyor; bu yüzden silinmediler:
+{0}</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteFailed" xml:space="preserve">
+    <value>Bu öğeler silinemedi:
+{0}</value>
+  </data>
+  <data name="lbl_FrmMainApp_RenamePrompt" xml:space="preserve">
+    <value>Yeni ad:</value>
+  </data>
+  <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
+    <value>{0} yeniden adlandırılamadı: {1}</value>
+  </data>
 </root>

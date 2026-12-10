@@ -2164,4 +2164,27 @@ ArcGIS는 2024년 6월부터 등록 절차를 변경했습니다. [여기](https
   <data name="lbl_ExifSeveralSelected" xml:space="preserve">
     <value>(선택한 {0}개 파일 중 첫 번째)</value>
   </data>
+  <data name="mbx_FrmMainApp_CaptionConfirmDeletion" xml:space="preserve">
+    <value>삭제 확인</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmRecycle" xml:space="preserve">
+    <value>항목 {0}개를 휴지통으로 이동하시겠습니까?</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmDeletePermanently" xml:space="preserve">
+    <value>항목 {0}개를 영구적으로 삭제하시겠습니까? 삭제한 항목은 복구할 수 없습니다.</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteBusy" xml:space="preserve">
+    <value>이 파일들은 저장되지 않은 변경 내용이 있거나 저장이 진행 중이어서 삭제되지 않았습니다:
+{0}</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteFailed" xml:space="preserve">
+    <value>다음 항목은 삭제할 수 없습니다:
+{0}</value>
+  </data>
+  <data name="lbl_FrmMainApp_RenamePrompt" xml:space="preserve">
+    <value>새 이름:</value>
+  </data>
+  <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
+    <value>{0}의 이름을 바꿀 수 없습니다: {1}</value>
+  </data>
 </root>

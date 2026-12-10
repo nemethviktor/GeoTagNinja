@@ -2164,4 +2164,27 @@ Kisanduku cha utafutaji wa ramani kinatumia jina la mtumiaji lile lile: kwanza h
   <data name="lbl_ExifSeveralSelected" xml:space="preserve">
     <value>(la kwanza kati ya faili {0} zilizochaguliwa)</value>
   </data>
+  <data name="mbx_FrmMainApp_CaptionConfirmDeletion" xml:space="preserve">
+    <value>Thibitisha Kufuta</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmRecycle" xml:space="preserve">
+    <value>Hamisha vipengee {0} kwenda Recycle Bin?</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmDeletePermanently" xml:space="preserve">
+    <value>Futa vipengee {0} kabisa? Haviwezi kurejeshwa.</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteBusy" xml:space="preserve">
+    <value>Faili hizi zina mabadiliko ambayo bado hayajahifadhiwa, au kuhifadhi kunaendelea, kwa hiyo hazikufutwa:
+{0}</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteFailed" xml:space="preserve">
+    <value>Vipengee hivi havikuweza kufutwa:
+{0}</value>
+  </data>
+  <data name="lbl_FrmMainApp_RenamePrompt" xml:space="preserve">
+    <value>Jina jipya:</value>
+  </data>
+  <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
+    <value>Haikuweza kubadilisha jina la {0}: {1}</value>
+  </data>
 </root>

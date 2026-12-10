@@ -2164,4 +2164,27 @@ ArcGIS змінили процес реєстрації з червня 2024 р�
   <data name="lbl_ExifSeveralSelected" xml:space="preserve">
     <value>(перший із {0} вибраних файлів)</value>
   </data>
+  <data name="mbx_FrmMainApp_CaptionConfirmDeletion" xml:space="preserve">
+    <value>Підтвердження видалення</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmRecycle" xml:space="preserve">
+    <value>Перемістити елементи ({0}) до Кошика?</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmDeletePermanently" xml:space="preserve">
+    <value>Остаточно видалити елементи ({0})? Їх неможливо буде відновити.</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteBusy" xml:space="preserve">
+    <value>Ці файли мають незбережені зміни або зараз виконується збереження, тому їх не було видалено:
+{0}</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteFailed" xml:space="preserve">
+    <value>Не вдалося видалити ці елементи:
+{0}</value>
+  </data>
+  <data name="lbl_FrmMainApp_RenamePrompt" xml:space="preserve">
+    <value>Нова назва:</value>
+  </data>
+  <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
+    <value>Не вдалося перейменувати {0}: {1}</value>
+  </data>
 </root>

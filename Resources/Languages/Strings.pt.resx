@@ -2164,4 +2164,27 @@ A caixa de pesquisa do mapa usa o mesmo nome de utilizador: primeiro consulta o 
   <data name="lbl_ExifSeveralSelected" xml:space="preserve">
     <value>(o primeiro dos {0} arquivos selecionados)</value>
   </data>
+  <data name="mbx_FrmMainApp_CaptionConfirmDeletion" xml:space="preserve">
+    <value>Confirmar exclusão</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmRecycle" xml:space="preserve">
+    <value>Mover {0} item(ns) para a Lixeira?</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmDeletePermanently" xml:space="preserve">
+    <value>Excluir permanentemente {0} item(ns)? Não será possível recuperá-los.</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteBusy" xml:space="preserve">
+    <value>Estes arquivos têm alterações ainda não salvas, ou um salvamento está em andamento, então não foram excluídos:
+{0}</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteFailed" xml:space="preserve">
+    <value>Não foi possível excluir estes itens:
+{0}</value>
+  </data>
+  <data name="lbl_FrmMainApp_RenamePrompt" xml:space="preserve">
+    <value>Novo nome:</value>
+  </data>
+  <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
+    <value>Não foi possível renomear {0}: {1}</value>
+  </data>
 </root>

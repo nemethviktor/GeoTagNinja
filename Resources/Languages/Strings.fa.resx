@@ -2164,4 +2164,27 @@ ArcGIS از ژوئن ۲۰۲۴ روند ثبت‌نام خود را تغییر د
   <data name="lbl_ExifSeveralSelected" xml:space="preserve">
     <value>(اولین از {0} پرونده انتخاب‌شده)</value>
   </data>
+  <data name="mbx_FrmMainApp_CaptionConfirmDeletion" xml:space="preserve">
+    <value>تأیید حذف</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmRecycle" xml:space="preserve">
+    <value>{0} مورد به زباله‌دان منتقل شود؟</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmDeletePermanently" xml:space="preserve">
+    <value>{0} مورد برای همیشه حذف شود؟ امکان بازیابی آن‌ها وجود ندارد.</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteBusy" xml:space="preserve">
+    <value>این فایل‌ها تغییراتی دارند که هنوز ذخیره نشده‌اند، یا ذخیره‌سازی در حال اجراست، بنابراین حذف نشدند:
+{0}</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteFailed" xml:space="preserve">
+    <value>این موارد حذف نشدند:
+{0}</value>
+  </data>
+  <data name="lbl_FrmMainApp_RenamePrompt" xml:space="preserve">
+    <value>نام جدید:</value>
+  </data>
+  <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
+    <value>نام {0} تغییر نکرد: {1}</value>
+  </data>
 </root>

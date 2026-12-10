@@ -2761,4 +2761,34 @@ The map's search box uses the same username: it asks GeoNames first, and falls b
   <data name="lbl_ExifSeveralSelected" xml:space="preserve">
     <value>(the first of {0} selected files)</value>
   </data>
+  <data name="mbx_FrmMainApp_CaptionConfirmDeletion" xml:space="preserve">
+    <value>Confirm Deletion</value>
+    <comment>Location: file list, Delete key</comment>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmRecycle" xml:space="preserve">
+    <value>Move {0} item(s) to the Recycle Bin?</value>
+    <comment>Location: file list, Delete key. {0} is a number</comment>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmDeletePermanently" xml:space="preserve">
+    <value>Permanently delete {0} item(s)? They cannot be recovered.</value>
+    <comment>Location: file list, Shift+Delete. {0} is a number</comment>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteBusy" xml:space="preserve">
+    <value>These files have changes that are not saved yet, or a save is running, so they were not deleted:
+{0}</value>
+    <comment>Location: file list, Delete key. {0} is a list of file names</comment>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteFailed" xml:space="preserve">
+    <value>These items could not be deleted:
+{0}</value>
+    <comment>Location: file list, Delete key. {0} is a list of names with the reason</comment>
+  </data>
+  <data name="lbl_FrmMainApp_RenamePrompt" xml:space="preserve">
+    <value>New name:</value>
+    <comment>Location: file list, F2 (rename the selected file or folder)</comment>
+  </data>
+  <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
+    <value>{0} could not be renamed: {1}</value>
+    <comment>Location: file list, F2. {0} is the name, {1} the reason</comment>
+  </data>
 </root>

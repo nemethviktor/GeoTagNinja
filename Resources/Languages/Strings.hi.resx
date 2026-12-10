@@ -2164,4 +2164,27 @@ ArcGIS ने जून 2024 से अपनी पंजीकरण प्र
   <data name="lbl_ExifSeveralSelected" xml:space="preserve">
     <value>(चयनित {0} फ़ाइलों में से पहली)</value>
   </data>
+  <data name="mbx_FrmMainApp_CaptionConfirmDeletion" xml:space="preserve">
+    <value>हटाने की पुष्टि करें</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmRecycle" xml:space="preserve">
+    <value>{0} आइटम रीसायकल बिन में ले जाएँ?</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmDeletePermanently" xml:space="preserve">
+    <value>{0} आइटम स्थायी रूप से हटाएँ? इन्हें वापस नहीं लाया जा सकेगा।</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteBusy" xml:space="preserve">
+    <value>इन फ़ाइलों में अभी तक सहेजे न गए बदलाव हैं, या सहेजने की प्रक्रिया चल रही है, इसलिए इन्हें नहीं हटाया गया:
+{0}</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteFailed" xml:space="preserve">
+    <value>ये आइटम हटाए नहीं जा सके:
+{0}</value>
+  </data>
+  <data name="lbl_FrmMainApp_RenamePrompt" xml:space="preserve">
+    <value>नया नाम:</value>
+  </data>
+  <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
+    <value>{0} का नाम नहीं बदला जा सका: {1}</value>
+  </data>
 </root>

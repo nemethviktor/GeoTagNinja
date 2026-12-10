@@ -2164,4 +2164,27 @@ Kotak pencarian peta menggunakan nama pengguna yang sama: pertama-tama meminta k
   <data name="lbl_ExifSeveralSelected" xml:space="preserve">
     <value>(yang pertama dari {0} berkas yang dipilih)</value>
   </data>
+  <data name="mbx_FrmMainApp_CaptionConfirmDeletion" xml:space="preserve">
+    <value>Konfirmasi Penghapusan</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmRecycle" xml:space="preserve">
+    <value>Pindahkan {0} item ke Recycle Bin?</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmDeletePermanently" xml:space="preserve">
+    <value>Hapus {0} item secara permanen? Item tidak dapat dipulihkan.</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteBusy" xml:space="preserve">
+    <value>File-file ini memiliki perubahan yang belum disimpan, atau penyimpanan sedang berjalan, sehingga tidak dihapus:
+{0}</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteFailed" xml:space="preserve">
+    <value>Item-item ini tidak dapat dihapus:
+{0}</value>
+  </data>
+  <data name="lbl_FrmMainApp_RenamePrompt" xml:space="preserve">
+    <value>Nama baru:</value>
+  </data>
+  <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
+    <value>{0} tidak dapat diganti namanya: {1}</value>
+  </data>
 </root>

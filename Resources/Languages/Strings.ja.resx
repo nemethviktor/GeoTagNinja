@@ -2164,4 +2164,27 @@ ArcGIS は 2024 年 6 月に登録手続きを変更しました。[こちら](h
   <data name="lbl_ExifSeveralSelected" xml:space="preserve">
     <value>(選択された {0} 件のファイルの最初のもの)</value>
   </data>
+  <data name="mbx_FrmMainApp_CaptionConfirmDeletion" xml:space="preserve">
+    <value>削除の確認</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmRecycle" xml:space="preserve">
+    <value>{0} 個の項目をごみ箱に移動しますか?</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmDeletePermanently" xml:space="preserve">
+    <value>{0} 個の項目を完全に削除しますか? 削除したものは元に戻せません。</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteBusy" xml:space="preserve">
+    <value>これらのファイルには未保存の変更があるか、保存処理が実行中のため、削除されませんでした:
+{0}</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteFailed" xml:space="preserve">
+    <value>これらの項目は削除できませんでした:
+{0}</value>
+  </data>
+  <data name="lbl_FrmMainApp_RenamePrompt" xml:space="preserve">
+    <value>新しい名前:</value>
+  </data>
+  <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
+    <value>{0} の名前を変更できませんでした: {1}</value>
+  </data>
 </root>

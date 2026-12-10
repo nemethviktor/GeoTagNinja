@@ -64,6 +64,7 @@
         <MenuItem x:Name="FlatModeMenuItem" Header="Flat Mode (parse Subfolders)" ToggleType="CheckBox" Click="OnFlatModeClick" />
         <Separator />
         <MenuItem x:Name="EditDataMenuItem" Header="_Edit file data..." InputGesture="Ctrl+Enter" Click="OnEditFileDataClick" />
+        <MenuItem x:Name="BatchRenameMenuItem" Header="Batch _Rename..." InputGesture="Ctrl+Shift+R" Click="OnBatchRenameClick" />
         <MenuItem x:Name="SaveAllMenuItem" Header="Save _all" InputGesture="Ctrl+S" Click="OnSaveAllClick" />
         <MenuItem x:Name="SaveSelectedMenuItem" Header="_Save selected" InputGesture="Ctrl+Shift+S" Click="OnSaveSelectedClick" />
         <Separator />

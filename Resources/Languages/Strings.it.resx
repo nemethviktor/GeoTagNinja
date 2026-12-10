@@ -2164,4 +2164,27 @@ La casella di ricerca della mappa usa lo stesso nome utente: prima interroga Geo
   <data name="lbl_ExifSeveralSelected" xml:space="preserve">
     <value>(il primo dei {0} file selezionati)</value>
   </data>
+  <data name="mbx_FrmMainApp_CaptionConfirmDeletion" xml:space="preserve">
+    <value>Conferma eliminazione</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmRecycle" xml:space="preserve">
+    <value>Spostare {0} elemento/i nel Cestino?</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmDeletePermanently" xml:space="preserve">
+    <value>Eliminare definitivamente {0} elemento/i? Non sarà possibile recuperarli.</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteBusy" xml:space="preserve">
+    <value>Questi file contengono modifiche non ancora salvate oppure è in corso un salvataggio, quindi non sono stati eliminati:
+{0}</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteFailed" xml:space="preserve">
+    <value>Non è stato possibile eliminare questi elementi:
+{0}</value>
+  </data>
+  <data name="lbl_FrmMainApp_RenamePrompt" xml:space="preserve">
+    <value>Nuovo nome:</value>
+  </data>
+  <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
+    <value>Impossibile rinominare {0}: {1}</value>
+  </data>
 </root>

@@ -2164,4 +2164,27 @@ ArcGIS ২০২৪ সালের জুন থেকে তাদের ন�
   <data name="lbl_ExifSeveralSelected" xml:space="preserve">
     <value>(নির্বাচিত {0}টি ফাইলের প্রথমটি)</value>
   </data>
+  <data name="mbx_FrmMainApp_CaptionConfirmDeletion" xml:space="preserve">
+    <value>মোছা নিশ্চিত করুন</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmRecycle" xml:space="preserve">
+    <value>{0}টি আইটেম রিসাইকেল বিনে সরাতে চান?</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmDeletePermanently" xml:space="preserve">
+    <value>{0}টি আইটেম স্থায়ীভাবে মুছে ফেলতে চান? এগুলো আর ফিরে পাওয়া যাবে না।</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteBusy" xml:space="preserve">
+    <value>এই ফাইলগুলিতে এখনও সংরক্ষিত হয়নি এমন পরিবর্তন আছে, বা সংরক্ষণ চলছে, তাই এগুলি মোছা হয়নি:
+{0}</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteFailed" xml:space="preserve">
+    <value>এই আইটেমগুলি মুছে ফেলা যায়নি:
+{0}</value>
+  </data>
+  <data name="lbl_FrmMainApp_RenamePrompt" xml:space="preserve">
+    <value>নতুন নাম:</value>
+  </data>
+  <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
+    <value>{0} নাম পরিবর্তন করা যায়নি: {1}</value>
+  </data>
 </root>

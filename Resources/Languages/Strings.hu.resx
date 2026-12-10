@@ -2164,4 +2164,27 @@ A térkép keresőmezője ugyanazt a felhasználónevet használja: először a 
   <data name="lbl_ExifSeveralSelected" xml:space="preserve">
     <value>(a kijelölt {0} fájl közül az első)</value>
   </data>
+  <data name="mbx_FrmMainApp_CaptionConfirmDeletion" xml:space="preserve">
+    <value>Törlés megerősítése</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmRecycle" xml:space="preserve">
+    <value>Áthelyezi a(z) {0} elemet a Lomtárba?</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmDeletePermanently" xml:space="preserve">
+    <value>Véglegesen törli a(z) {0} elemet? A törlés nem vonható vissza.</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteBusy" xml:space="preserve">
+    <value>Ezek a fájlok még nem mentett módosításokat tartalmaznak, vagy mentés fut, ezért nem lettek törölve:
+{0}</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteFailed" xml:space="preserve">
+    <value>Ezeket az elemeket nem sikerült törölni:
+{0}</value>
+  </data>
+  <data name="lbl_FrmMainApp_RenamePrompt" xml:space="preserve">
+    <value>Új név:</value>
+  </data>
+  <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
+    <value>A(z) {0} nevét nem sikerült megváltoztatni: {1}</value>
+  </data>
 </root>

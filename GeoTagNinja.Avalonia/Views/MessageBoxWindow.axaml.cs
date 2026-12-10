@@ -1,4 +1,5 @@
 ﻿using Avalonia.Controls;
+using GeoTagNinja.Avalonia.Services;
 using GeoTagNinja.Helpers.UI;
 using System;
 using System.Collections.Generic;
@@ -66,22 +67,36 @@ public partial class MessageBoxWindow : Window
         return box._result;
     }
 
+    /// <summary>The localised caption of a generic button (OK, Cancel, Yes, No); English only if the key is missing.</summary>
+    private static string Generic(string key,
+                                  string fallback)
+    {
+        string text = Mnemonics.Strip(caption: HelperControlAndMessageBoxHandling.ReturnControlText(controlName: key,
+            fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.Generic));
+        return string.IsNullOrWhiteSpace(value: text) || string.Equals(a: text, b: key, comparisonType: StringComparison.Ordinal)
+            ? fallback
+            : text;
+    }
+
     /// <summary>
-    ///     The captions and results of the buttons of each button set. The captions are English for now: they move to
-    ///     the shared resource strings with the localisation phase.
+    ///     The captions and results of the buttons of each button set. OK, Cancel, Yes and No are localised; Retry, Abort
+    ///     and Ignore have no translated captions yet and nothing asks for them.
     /// </summary>
     private static IEnumerable<(string Label, UiDialogResult Result)> ButtonsFor(UiMessageButtons buttons)
     {
+        string ok = Generic(key: "Generic_OK", fallback: "OK");
+        string cancel = Generic(key: "Generic_Cancel", fallback: "Cancel");
+        string yes = Generic(key: "Generic_Yes", fallback: "Yes");
+        string no = Generic(key: "Generic_No", fallback: "No");
         return buttons switch
         {
-            UiMessageButtons.OKCancel => [("OK", UiDialogResult.OK), ("Cancel", UiDialogResult.Cancel)],
-            UiMessageButtons.YesNo => [("Yes", UiDialogResult.Yes), ("No", UiDialogResult.No)],
-            UiMessageButtons.YesNoCancel =>
-                [("Yes", UiDialogResult.Yes), ("No", UiDialogResult.No), ("Cancel", UiDialogResult.Cancel)],
-            UiMessageButtons.RetryCancel => [("Retry", UiDialogResult.Retry), ("Cancel", UiDialogResult.Cancel)],
+            UiMessageButtons.OKCancel => [(ok, UiDialogResult.OK), (cancel, UiDialogResult.Cancel)],
+            UiMessageButtons.YesNo => [(yes, UiDialogResult.Yes), (no, UiDialogResult.No)],
+            UiMessageButtons.YesNoCancel => [(yes, UiDialogResult.Yes), (no, UiDialogResult.No), (cancel, UiDialogResult.Cancel)],
+            UiMessageButtons.RetryCancel => [("Retry", UiDialogResult.Retry), (cancel, UiDialogResult.Cancel)],
             UiMessageButtons.AbortRetryIgnore =>
                 [("Abort", UiDialogResult.Abort), ("Retry", UiDialogResult.Retry), ("Ignore", UiDialogResult.Ignore)],
-            _ => [("OK", UiDialogResult.OK)]
+            _ => [(ok, UiDialogResult.OK)]
         };
     }
 }

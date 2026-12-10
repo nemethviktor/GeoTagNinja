@@ -23,11 +23,10 @@
     <ProjectReference Include="..\GeoTagNinja.Core\GeoTagNinja.Core.csproj" />
   </ItemGroup>
 
-  <!-- These two fixtures test code that still lives in the WinForms project (FrmBatchRename, FileListView, ThumbnailLayout),
-       which this branch no longer builds (Core is net10 only, WinForms is net48). They stay valid and run on master; each
-       comes back here when its subject is ported to Core. -->
+  <!-- This fixture tests code that still lives in the WinForms project (ThumbnailLayout), which this branch no longer
+       builds (Core is net10 only, WinForms is net48). It stays valid and runs on master; it comes back here when its
+       subject is ported to Core. -->
   <ItemGroup>
-    <Compile Remove="BatchRenameTextTests.cs" />
     <Compile Remove="ThumbnailLayoutTests.cs" />
   </ItemGroup>
 

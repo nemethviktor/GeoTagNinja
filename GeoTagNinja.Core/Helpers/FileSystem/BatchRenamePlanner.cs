@@ -185,7 +185,7 @@ internal static class BatchRenamePlanner
         }
 
         if (entry.Problem == null &&
-            ReservedNames.Contains(item: newBase))
+            IsReservedName(name: newBase))
         {
             entry.Problem = BatchRenameText.Get(key: "mbx_BatchRename_Problem_Reserved", newBase);
         }
@@ -216,6 +216,15 @@ internal static class BatchRenamePlanner
                           settings.Destination != BatchRenameDestination.CopyToFolder &&
                           string.Equals(a: entry.NewPath, b: source.FullPath, comparisonType: StringComparison.Ordinal);
         return entry;
+    }
+
+    /// <summary>
+    ///     Windows reserves a device name with any extension too ("CON.txt" is as unusable as "CON"), so what counts is the
+    ///     part before the first full stop.
+    /// </summary>
+    internal static bool IsReservedName(string name)
+    {
+        return ReservedNames.Contains(item: name.Split(separator: '.')[0].Trim());
     }
 
     /// <summary>The text one component adds to the name; <paramref name="problem" /> says why it cannot.</summary>

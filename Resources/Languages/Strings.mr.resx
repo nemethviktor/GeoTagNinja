@@ -2164,4 +2164,27 @@ ArcGIS ने जून 2024 पासून त्यांची नोंद�
   <data name="lbl_ExifSeveralSelected" xml:space="preserve">
     <value>(निवडलेल्या {0} फाइलींपैकी पहिली)</value>
   </data>
+  <data name="mbx_FrmMainApp_CaptionConfirmDeletion" xml:space="preserve">
+    <value>हटवण्याची पुष्टी करा</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmRecycle" xml:space="preserve">
+    <value>{0} आयटम रीसायकल बिनमध्ये हलवायचे?</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmDeletePermanently" xml:space="preserve">
+    <value>{0} आयटम कायमचे हटवायचे? ते परत मिळवता येणार नाहीत.</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteBusy" xml:space="preserve">
+    <value>या फाइल्समध्ये अजून न सेव्ह केलेले बदल आहेत किंवा सेव्ह सुरू आहे, म्हणून त्या हटवल्या गेल्या नाहीत:
+{0}</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteFailed" xml:space="preserve">
+    <value>हे आयटम हटवता आले नाहीत:
+{0}</value>
+  </data>
+  <data name="lbl_FrmMainApp_RenamePrompt" xml:space="preserve">
+    <value>नवीन नाव:</value>
+  </data>
+  <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
+    <value>{0} चे नाव बदलता आले नाही: {1}</value>
+  </data>
 </root>

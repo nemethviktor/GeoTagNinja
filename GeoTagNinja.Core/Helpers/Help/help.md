@@ -127,7 +127,7 @@ Open `Import/Export GPX` from the `File` menu, or use the two toolbar buttons: `
 - `Enter`: open the selected folder
 - `Backspace`: up one folder
 - `F5`: refresh the folder
-- `F2`: rename the selected file
+- `F2`: rename the selected file or folder (a file keeps its extension)
 - `Delete`: send the selected files to the Recycle Bin after asking (`Shift+Delete` deletes them permanently, also after asking)
 - `Shift+F10` or the menu key: right-click menu
 

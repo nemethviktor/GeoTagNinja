@@ -2164,4 +2164,27 @@ ArcGIS نے جون 2024 سے اپنا رجسٹریشن کا عمل تبدیل ک
   <data name="lbl_ExifSeveralSelected" xml:space="preserve">
     <value>(منتخب کی گئی {0} فائلوں میں سے پہلی)</value>
   </data>
+  <data name="mbx_FrmMainApp_CaptionConfirmDeletion" xml:space="preserve">
+    <value>حذف کی تصدیق کریں</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmRecycle" xml:space="preserve">
+    <value>{0} آئٹم ری سائیکل بن میں منتقل کریں؟</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmDeletePermanently" xml:space="preserve">
+    <value>{0} آئٹم مستقل طور پر حذف کریں؟ انہیں بحال نہیں کیا جا سکے گا۔</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteBusy" xml:space="preserve">
+    <value>ان فائلوں میں ابھی تک محفوظ نہ کی گئی تبدیلیاں ہیں، یا محفوظ کرنے کا عمل جاری ہے، اس لیے یہ حذف نہیں ہوئیں:
+{0}</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteFailed" xml:space="preserve">
+    <value>یہ آئٹمز حذف نہیں ہو سکے:
+{0}</value>
+  </data>
+  <data name="lbl_FrmMainApp_RenamePrompt" xml:space="preserve">
+    <value>نیا نام:</value>
+  </data>
+  <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
+    <value>{0} کا نام تبدیل نہیں ہو سکا: {1}</value>
+  </data>
 </root>

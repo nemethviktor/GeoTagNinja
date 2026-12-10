@@ -81,12 +81,27 @@ internal static class BatchRenamePresets
         try
         {
             using SQLiteConnection connection = Open();
-            using SQLiteCommand command = new(
-                commandText: "INSERT OR REPLACE INTO BatchRenamePresets (presetName, presetJson) VALUES (@presetName, @presetJson);",
-                connection: connection);
-            _ = command.Parameters.AddWithValue(parameterName: "@presetName", value: presetName);
-            _ = command.Parameters.AddWithValue(parameterName: "@presetJson", value: settings.ToJson());
-            _ = command.ExecuteNonQuery();
+            using SQLiteTransaction transaction = connection.BeginTransaction();
+
+            // the key is case-sensitive but the dialog treats "Holiday" and "holiday" as one name: replace whichever exists
+            using (SQLiteCommand remove = new(
+                       commandText: "DELETE FROM BatchRenamePresets WHERE presetName = @presetName COLLATE NOCASE;",
+                       connection: connection, transaction: transaction))
+            {
+                _ = remove.Parameters.AddWithValue(parameterName: "@presetName", value: presetName);
+                _ = remove.ExecuteNonQuery();
+            }
+
+            using (SQLiteCommand insert = new(
+                       commandText: "INSERT INTO BatchRenamePresets (presetName, presetJson) VALUES (@presetName, @presetJson);",
+                       connection: connection, transaction: transaction))
+            {
+                _ = insert.Parameters.AddWithValue(parameterName: "@presetName", value: presetName);
+                _ = insert.Parameters.AddWithValue(parameterName: "@presetJson", value: settings.ToJson());
+                _ = insert.ExecuteNonQuery();
+            }
+
+            transaction.Commit();
             return true;
         }
         catch (Exception ex)

@@ -2223,4 +2223,27 @@ La zone de recherche de la carte utilise le même nom d&apos;utilisateur : elle 
   <data name="lbl_ExifSeveralSelected" xml:space="preserve">
     <value>(le premier des {0} fichiers sélectionnés)</value>
   </data>
+  <data name="mbx_FrmMainApp_CaptionConfirmDeletion" xml:space="preserve">
+    <value>Confirmer la suppression</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmRecycle" xml:space="preserve">
+    <value>Déplacer {0} élément(s) vers la Corbeille ?</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmDeletePermanently" xml:space="preserve">
+    <value>Supprimer définitivement {0} élément(s) ? Ils ne pourront pas être récupérés.</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteBusy" xml:space="preserve">
+    <value>Ces fichiers contiennent des modifications non enregistrées, ou un enregistrement est en cours ; ils n'ont donc pas été supprimés :
+{0}</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteFailed" xml:space="preserve">
+    <value>Ces éléments n'ont pas pu être supprimés :
+{0}</value>
+  </data>
+  <data name="lbl_FrmMainApp_RenamePrompt" xml:space="preserve">
+    <value>Nouveau nom :</value>
+  </data>
+  <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
+    <value>{0} n'a pas pu être renommé : {1}</value>
+  </data>
 </root>

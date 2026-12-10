@@ -2164,4 +2164,27 @@ ArcGIS జూన్ 2024 నుండి వారి నమోదు ప్ర�
   <data name="lbl_ExifSeveralSelected" xml:space="preserve">
     <value>(ఎంచుకున్న {0} ఫైల్‌లలో మొదటిది)</value>
   </data>
+  <data name="mbx_FrmMainApp_CaptionConfirmDeletion" xml:space="preserve">
+    <value>తొలగింపును నిర్ధారించండి</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmRecycle" xml:space="preserve">
+    <value>{0} అంశం(ల)ను రీసైకిల్ బిన్‌కు తరలించాలా?</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmDeletePermanently" xml:space="preserve">
+    <value>{0} అంశం(ల)ను శాశ్వతంగా తొలగించాలా? వాటిని తిరిగి పొందలేరు.</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteBusy" xml:space="preserve">
+    <value>ఈ ఫైళ్లలో ఇంకా సేవ్ చేయని మార్పులు ఉన్నాయి, లేదా సేవ్ జరుగుతోంది, కాబట్టి అవి తొలగించబడలేదు:
+{0}</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteFailed" xml:space="preserve">
+    <value>ఈ అంశాలను తొలగించలేకపోయాం:
+{0}</value>
+  </data>
+  <data name="lbl_FrmMainApp_RenamePrompt" xml:space="preserve">
+    <value>కొత్త పేరు:</value>
+  </data>
+  <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
+    <value>{0} పేరు మార్చలేకపోయాం: {1}</value>
+  </data>
 </root>

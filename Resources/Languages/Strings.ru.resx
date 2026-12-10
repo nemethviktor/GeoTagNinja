@@ -2164,4 +2164,27 @@
   <data name="lbl_ExifSeveralSelected" xml:space="preserve">
     <value>(первый из {0} выбранных файлов)</value>
   </data>
+  <data name="mbx_FrmMainApp_CaptionConfirmDeletion" xml:space="preserve">
+    <value>Подтверждение удаления</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmRecycle" xml:space="preserve">
+    <value>Переместить в Корзину элементов: {0}?</value>
+  </data>
+  <data name="mbx_FrmMainApp_ConfirmDeletePermanently" xml:space="preserve">
+    <value>Удалить безвозвратно элементов: {0}? Их нельзя будет восстановить.</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteBusy" xml:space="preserve">
+    <value>Эти файлы содержат несохранённые изменения или сохранение выполняется, поэтому они не были удалены:
+{0}</value>
+  </data>
+  <data name="mbx_FrmMainApp_DeleteFailed" xml:space="preserve">
+    <value>Не удалось удалить эти элементы:
+{0}</value>
+  </data>
+  <data name="lbl_FrmMainApp_RenamePrompt" xml:space="preserve">
+    <value>Новое имя:</value>
+  </data>
+  <data name="mbx_FrmMainApp_RenameFailed" xml:space="preserve">
+    <value>Не удалось переименовать {0}: {1}</value>
+  </data>
 </root>

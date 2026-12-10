@@ -3,6 +3,7 @@ using NUnit.Framework;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Threading;
 
@@ -275,6 +276,111 @@ public class BatchRenamePlannerTests
         Assert.That(actual: excluded[index: 0], expression: Is.SameAs(expected: cd));
         Assert.That(actual: new[] { ab, bc, cd }.All(predicate: e => e.Unchanged), expression: Is.True);
         Assert.That(actual: zy.Unchanged, expression: Is.False);
+    }
+
+    [TestCase("con")]
+    [TestCase("CON.backup")]
+    [TestCase("lpt1.txt")]
+    [TestCase("aux .x")]
+    public void ReservedDeviceName_IsAProblem_WithOrWithoutAnExtension(string name)
+    {
+        List<BatchRenameEntry> plan = Plan(settings: Settings(Text(text: name)), exists: null, Source(path: @"C:\p\a.jpg"));
+
+        Assert.That(actual: plan[index: 0].Problem, expression: Is.Not.Null);
+    }
+
+    [Test]
+    public void NameThatMerelyStartsLikeADeviceName_IsFine()
+    {
+        List<BatchRenameEntry> plan = Plan(settings: Settings(Text(text: "console")), exists: null, Source(path: @"C:\p\a.jpg"));
+
+        Assert.That(actual: plan[index: 0].Problem, expression: Is.Null);
+    }
+
+    [Test]
+    public void ExtensionOnlyChange_LeavesTheSidecarAlone()
+    {
+        // a.jpg to a.png: the sidecar a.xmp keeps its name, so the executor must not try to move it onto itself
+        string folder = Path.Combine(path1: Path.GetTempPath(), path2: "gtn-rename-" + Guid.NewGuid().ToString(format: "N"));
+        _ = Directory.CreateDirectory(path: folder);
+        try
+        {
+            string photo = Path.Combine(path1: folder, path2: "a.jpg");
+            string sidecar = Path.Combine(path1: folder, path2: "a.xmp");
+            File.WriteAllText(path: photo, contents: "x");
+            File.WriteAllText(path: sidecar, contents: "y");
+
+            BatchRenameSettings settings = Settings(
+                new BatchRenameComponent { Kind = BatchRenameKind.CurrentFilename, Part = BatchRenameFilePart.Name });
+            BatchRenameEntry entry = BatchRenamePlanner.Plan(sources: [Source(path: photo, sidecar: true)], settings: settings,
+                pathExists: BatchRenameSources.PathExists, now: DateTime.Now)[index: 0];
+            // the planner only changes the case of the extension; build the extension change by hand
+            entry.NewPath = Path.Combine(path1: folder, path2: "a.png");
+            entry.NewFileName = "a.png";
+            entry.Unchanged = false;
+
+            BatchRenameResult result = BatchRenameExecutor.Execute(entries: [entry], destination: BatchRenameDestination.SameFolder);
+
+            Assert.That(actual: result.Success, expression: Is.True, message: result.Error);
+            Assert.That(actual: File.Exists(path: Path.Combine(path1: folder, path2: "a.png")), expression: Is.True);
+            Assert.That(actual: File.Exists(path: sidecar), expression: Is.True);
+        }
+        finally
+        {
+            Directory.Delete(path: folder, recursive: true);
+        }
+    }
+
+    [Test]
+    public void FailedBatch_RemovesTheFoldersItMade_ButNotOnesThatAlreadyExisted()
+    {
+        string root = Path.Combine(path1: Path.GetTempPath(), path2: "gtn-rename-" + Guid.NewGuid().ToString(format: "N"));
+        string source = Path.Combine(path1: root, path2: "src");
+        _ = Directory.CreateDirectory(path: source);
+        try
+        {
+            string photo = Path.Combine(path1: source, path2: "a.jpg");
+            File.WriteAllText(path: photo, contents: "x");
+
+            // the second file is not there, so the batch fails after the folder has been made
+            string made = Path.Combine(path1: root, path2: "new", "deeper");
+            BatchRenameEntry good = new()
+            {
+                Source = new BatchRenameSource { FullPath = photo }, NewPath = Path.Combine(path1: made, path2: "a.jpg"), NewFileName = "a.jpg"
+            };
+            BatchRenameEntry missing = new()
+            {
+                Source = new BatchRenameSource { FullPath = Path.Combine(path1: source, path2: "gone.jpg") },
+                NewPath = Path.Combine(path1: made, path2: "gone.jpg"), NewFileName = "gone.jpg"
+            };
+
+            BatchRenameResult result = BatchRenameExecutor.Execute(entries: [good, missing], destination: BatchRenameDestination.MoveToFolder);
+
+            Assert.That(actual: result.Success, expression: Is.False);
+            Assert.That(actual: File.Exists(path: photo), expression: Is.True, message: "the first file was put back");
+            Assert.That(actual: Directory.Exists(path: Path.Combine(path1: root, path2: "new")), expression: Is.False);
+            Assert.That(actual: Directory.Exists(path: source), expression: Is.True);
+        }
+        finally
+        {
+            Directory.Delete(path: root, recursive: true);
+        }
+    }
+
+    [Test]
+    public void PathExists_SeesAFolderWithTheNewName()
+    {
+        string folder = Path.Combine(path1: Path.GetTempPath(), path2: "gtn-rename-" + Guid.NewGuid().ToString(format: "N"));
+        _ = Directory.CreateDirectory(path: Path.Combine(path1: folder, path2: "taken.jpg"));
+        try
+        {
+            Assert.That(actual: BatchRenameSources.PathExists(path: Path.Combine(path1: folder, path2: "taken.jpg")), expression: Is.True);
+            Assert.That(actual: BatchRenameSources.PathExists(path: Path.Combine(path1: folder, path2: "free.jpg")), expression: Is.False);
+        }
+        finally
+        {
+            Directory.Delete(path: folder, recursive: true);
+        }
     }
 
     [Test]
