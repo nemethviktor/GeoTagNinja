@@ -2103,17 +2103,9 @@ Untuk setiap negara, pilih nama GeoNames mana yang menjadi **Kota**; toponim kem
 Latar belakang lainnya: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
   </data>
   <data name="lbl_RegisterGeoNames" xml:space="preserve">
-    <value>Anda memerlukan akun [GeoNames](https://www.geonames.org/login) gratis untuk mencari tempat dari koordinat (negara, kota, dan sebagainya). Setelah mendaftar, aktifkan **Free Web Services** untuk akun tersebut di [halaman akun](https://www.geonames.org/manageaccount), lalu masukkan nama pengguna di bawah.</value>
-  </data>
-  <data name="lbl_RegisterArcGis" xml:space="preserve">
-    <value>Anda memerlukan kunci API ArcGIS untuk menggunakan pencarian peta. ArcGIS mengubah pendaftarannya pada Juni 2024: [daftar di sini](https://location.arcgis.com/sign-up/). Anda akan diminta URL portal; apa saja boleh.
+    <value>Anda memerlukan akun [GeoNames](https://www.geonames.org/login) gratis untuk mencari tempat dari koordinat (negara, kota, dan sebagainya). Setelah mendaftar, aktifkan **Free Web Services** untuk akun tersebut di [halaman akun](https://www.geonames.org/manageaccount), lalu masukkan nama pengguna di bawah.
 
-1. Buka **Developer credential creator**, lalu **New Item**, lalu **Developer Credentials**.
-2. Pilih **API Key** (bukan OAuth).
-3. Atur masa berlaku sejauh yang diizinkan (satu tahun) dan biarkan **Referrers** kosong.
-4. Di halaman berikutnya pilih **Geocoding (not stored)**, lewati **Item Access**, dan beri judul apa saja.
-5. Klik **Generate the API key and go to item details page. I am ready to copy and save the key.**
-6. Simpan kunci saat diminta. Jika terlewat, Anda harus membuat kunci lain.</value>
+Kotak pencarian peta menggunakan nama pengguna yang sama: pertama-tama meminta ke GeoNames, lalu beralih ke Photon dan kemudian Nominatim (keduanya gratis, tidak perlu akun) jika GeoNames tidak memberi jawaban atau jika nama pengguna belum diatur. Tidak diperlukan kunci lain.</value>
   </data>
   <data name="lbl_ConditionStartsWith" xml:space="preserve">
     <value>Diawali dengan</value>

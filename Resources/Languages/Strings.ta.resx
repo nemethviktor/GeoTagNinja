@@ -2162,17 +2162,9 @@
 கூடுதல் பின்னணி: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
   </data>
   <data name="lbl_RegisterGeoNames" xml:space="preserve">
-    <value>ஆயத்தொலைவுகளிலிருந்து இடங்களைத் (நாடு, நகரம் போன்றவை) தேட இலவச [GeoNames](https://www.geonames.org/login) கணக்கு தேவை. பதிவு செய்த பிறகு, அதன் [கணக்குப் பக்கத்தில்](https://www.geonames.org/manageaccount) கணக்கிற்கு **Free Web Services** ஐ இயக்கவும், பின்னர் கீழே பயனர்பெயரை உள்ளிடவும்.</value>
-  </data>
-  <data name="lbl_RegisterArcGis" xml:space="preserve">
-    <value>வரைபடத் தேடலைப் பயன்படுத்த ArcGIS API விசை தேவை. ArcGIS ஜூன் 2024-இல் தனது பதிவு முறையை மாற்றியது: [இங்கே பதிவு செய்யவும்](https://location.arcgis.com/sign-up/). போர்ட்டல் URL கேட்கப்படும்; எதுவாக இருந்தாலும் பரவாயில்லை.
+    <value>ஆயத்தொலைவுகளிலிருந்து இடங்களைத் (நாடு, நகரம் போன்றவை) தேட இலவச [GeoNames](https://www.geonames.org/login) கணக்கு தேவை. பதிவு செய்த பிறகு, அதன் [கணக்குப் பக்கத்தில்](https://www.geonames.org/manageaccount) கணக்கிற்கு **Free Web Services** ஐ இயக்கவும், பின்னர் கீழே பயனர்பெயரை உள்ளிடவும்.
 
-1. **Developer credential creator**-க்குச் செல்லவும், பின்னர் **New Item**, பின்னர் **Developer Credentials**.
-2. **API Key** ஐத் தேர்ந்தெடுக்கவும் (OAuth அல்ல).
-3. காலாவதி தேதியை அனுமதிக்கப்பட்ட அளவுக்கு முன்னால் (ஒரு ஆண்டு) அமைத்து, **Referrers** ஐ வெறுமையாக விடவும்.
-4. அடுத்த பக்கத்தில் **Geocoding (not stored)** ஐத் தேர்ந்தெடுக்கவும், **Item Access** ஐத் தவிர்க்கவும், எந்தத் தலைப்பும் கொடுக்கவும்.
-5. **Generate the API key and go to item details page. I am ready to copy and save the key.** என்பதைக் கிளிக் செய்யவும்.
-6. கேட்கப்படும்போது விசையைச் சேமிக்கவும். தவறவிட்டால், இன்னொன்றை உருவாக்க வேண்டும்.</value>
+வரைபடத் தேடல் பெட்டி அதே பயனர்பெயரைப் பயன்படுத்துகிறது: முதலில் GeoNames-இடம் கேட்கிறது; GeoNames பதில் அளிக்காதபோதோ அல்லது பயனர்பெயர் அமைக்கப்படாதபோதோ, Photon-க்கும் பின்னர் Nominatim-க்கும் மாறுகிறது (இரண்டும் இலவசம், கணக்கு தேவையில்லை). வேறு எந்த விசையும் தேவையில்லை.</value>
   </data>
   <data name="lbl_ConditionStartsWith" xml:space="preserve">
     <value>தொடங்கும்</value>

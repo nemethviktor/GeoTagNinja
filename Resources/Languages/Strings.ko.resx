@@ -2103,17 +2103,9 @@ ArcGIS는 2024년 6월부터 등록 절차를 변경했습니다. [여기](https
 자세한 배경: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255)</value>
   </data>
   <data name="lbl_RegisterGeoNames" xml:space="preserve">
-    <value>좌표(국가, 도시 등)로 장소를 조회하려면 무료 [GeoNames](https://www.geonames.org/login) 계정이 필요합니다. 가입한 후 [계정 페이지](https://www.geonames.org/manageaccount)에서 계정의 **Free Web Services**를 활성화하고, 아래에 사용자 이름을 입력하세요.</value>
-  </data>
-  <data name="lbl_RegisterArcGis" xml:space="preserve">
-    <value>지도 검색을 사용하려면 ArcGIS API 키가 필요합니다. ArcGIS는 2024년 6월에 등록 방식을 변경했습니다: [여기에서 가입하세요](https://location.arcgis.com/sign-up/). 포털 URL을 묻는 메시지가 표시되며, 아무 값이나 입력해도 됩니다.
+    <value>좌표(국가, 도시 등)로 장소를 조회하려면 무료 [GeoNames](https://www.geonames.org/login) 계정이 필요합니다. 가입한 후 [계정 페이지](https://www.geonames.org/manageaccount)에서 계정의 **Free Web Services**를 활성화하고, 아래에 사용자 이름을 입력하세요.
 
-1. **Developer credential creator**, **New Item**, **Developer Credentials** 순서로 이동합니다.
-2. **API Key**를 선택합니다(OAuth 아님).
-3. 만료일은 허용되는 가장 먼 날짜(1년)로 설정하고, **Referrers**는 비워 둡니다.
-4. 다음 페이지에서 **Geocoding (not stored)**를 선택하고, **Item Access**는 건너뛴 다음 원하는 제목을 입력합니다.
-5. **Generate the API key and go to item details page. I am ready to copy and save the key.**를 클릭합니다.
-6. 메시지가 나타나면 키를 저장하세요. 놓치면 다시 생성해야 합니다.</value>
+지도 검색 상자도 같은 사용자 이름을 사용합니다. 먼저 GeoNames에 요청하고, GeoNames가 응답하지 않거나 사용자 이름이 설정되어 있지 않으면 Photon, 그다음 Nominatim으로 대체합니다(둘 다 무료이며 계정이 필요 없습니다). 다른 키는 필요하지 않습니다.</value>
   </data>
   <data name="lbl_ConditionStartsWith" xml:space="preserve">
     <value>다음으로 시작</value>

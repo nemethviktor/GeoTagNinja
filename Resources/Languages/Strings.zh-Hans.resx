@@ -2103,17 +2103,9 @@ ArcGIS 自 2024 年 6 月起更改了注册流程。请在[此处](https://locat
 更多背景信息：[GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255)。</value>
   </data>
   <data name="lbl_RegisterGeoNames" xml:space="preserve">
-    <value>您需要一个免费的 [GeoNames](https://www.geonames.org/login) 账户，才能根据坐标查询地点（国家、城市等）。注册后，请在其[账户页面](https://www.geonames.org/manageaccount)为该账户启用 **Free Web Services**，然后在下方输入用户名。</value>
-  </data>
-  <data name="lbl_RegisterArcGis" xml:space="preserve">
-    <value>您需要 ArcGIS API 密钥才能使用地图搜索。ArcGIS 在 2024 年 6 月更改了注册方式：[在此注册](https://location.arcgis.com/sign-up/)。系统会要求您输入门户网站 URL；随便填写即可。
+    <value>您需要一个免费的 [GeoNames](https://www.geonames.org/login) 账户，才能根据坐标查询地点（国家、城市等）。注册后，请在其[账户页面](https://www.geonames.org/manageaccount)为该账户启用 **Free Web Services**，然后在下方输入用户名。
 
-1. 进入 **Developer credential creator**，然后 **New Item**，然后 **Developer Credentials**。
-2. 选择 **API Key**（而不是 OAuth）。
-3. 将有效期设置为允许的最长时间（一年），并将 **Referrers** 留空。
-4. 在下一页选择 **Geocoding (not stored)**，跳过 **Item Access**，并填写任意标题。
-5. 点击 **Generate the API key and go to item details page. I am ready to copy and save the key.**
-6. 出现提示时保存密钥。如果错过了，您需要重新生成一个。</value>
+地图的搜索框使用相同的用户名：先向 GeoNames 查询；如果 GeoNames 没有返回结果或未设置用户名，则依次改用 Photon 和 Nominatim（两者均免费，无需账户）。无需其他密钥。</value>
   </data>
   <data name="lbl_ConditionStartsWith" xml:space="preserve">
     <value>以……开头</value>

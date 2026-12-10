@@ -2103,17 +2103,9 @@ Minden országhoz válassza ki, melyik GeoNames-név legyen a **Város**; a topo
 További háttér: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
   </data>
   <data name="lbl_RegisterGeoNames" xml:space="preserve">
-    <value>Ahhoz, hogy koordinátákból helyeket kereshessen (ország, város stb.), szüksége van egy ingyenes [GeoNames](https://www.geonames.org/login) fiókra. A regisztráció után engedélyezze a fiókhoz a **Free Web Services** szolgáltatást a [fiókoldalon](https://www.geonames.org/manageaccount), majd írja be alul a felhasználónevet.</value>
-  </data>
-  <data name="lbl_RegisterArcGis" xml:space="preserve">
-    <value>A térképes kereséshez ArcGIS API-kulcsra van szüksége. Az ArcGIS 2024 júniusában megváltoztatta a regisztrációt: [itt regisztrálhat](https://location.arcgis.com/sign-up/). Portál URL-t fognak kérni; bármi megteszi.
+    <value>Ahhoz, hogy koordinátákból helyeket kereshessen (ország, város stb.), szüksége van egy ingyenes [GeoNames](https://www.geonames.org/login) fiókra. A regisztráció után engedélyezze a fiókhoz a **Free Web Services** szolgáltatást a [fiókoldalon](https://www.geonames.org/manageaccount), majd írja be alul a felhasználónevet.
 
-1. Lépjen a **Developer credential creator** menübe, majd a **New Item**, majd a **Developer Credentials** menüpontra.
-2. Válassza az **API Key** lehetőséget (nem OAuth).
-3. Állítsa a lejárati időt a lehető legtávolabbira (egy év), a **Referrers** mezőt pedig hagyja üresen.
-4. A következő oldalon válassza a **Geocoding (not stored)** lehetőséget, hagyja ki az **Item Access** részt, és adjon neki tetszőleges címet.
-5. Kattintson a **Generate the API key and go to item details page. I am ready to copy and save the key.** gombra.
-6. Amikor kéri, mentse el a kulcsot. Ha lemarad róla, új kulcsot kell generálnia.</value>
+A térkép keresőmezője ugyanazt a felhasználónevet használja: először a GeoNames-t kérdezi meg, és ha a GeoNames nem válaszol, vagy nincs felhasználónév beállítva, akkor a Photon, majd a Nominatim következik (mindkettő ingyenes, fiók nélkül használható). Más kulcsra nincs szükség.</value>
   </data>
   <data name="lbl_ConditionStartsWith" xml:space="preserve">
     <value>Ezzel kezdődik</value>

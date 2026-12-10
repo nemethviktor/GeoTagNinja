@@ -2103,17 +2103,9 @@ ArcGIS از ژوئن ۲۰۲۴ روند ثبت‌نام خود را تغییر د
 زمینهٔ بیشتر: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
   </data>
   <data name="lbl_RegisterGeoNames" xml:space="preserve">
-    <value>برای یافتن مکان‌ها از روی مختصات (کشور، شهر و غیره) به یک حساب رایگان [GeoNames](https://www.geonames.org/login) نیاز دارید. پس از ثبت‌نام، **Free Web Services** را برای حساب در [صفحهٔ حساب](https://www.geonames.org/manageaccount) فعال کنید، سپس نام کاربری را در زیر وارد کنید.</value>
-  </data>
-  <data name="lbl_RegisterArcGis" xml:space="preserve">
-    <value>برای استفاده از جستجوی نقشه به کلید API ArcGIS نیاز دارید. ArcGIS ثبت‌نام خود را در ژوئن ۲۰۲۴ تغییر داد: [اینجا ثبت‌نام کنید](https://location.arcgis.com/sign-up/). از شما نشانی پورتال خواسته می‌شود؛ هر چیزی کافی است.
+    <value>برای یافتن مکان‌ها از روی مختصات (کشور، شهر و غیره) به یک حساب رایگان [GeoNames](https://www.geonames.org/login) نیاز دارید. پس از ثبت‌نام، **Free Web Services** را برای حساب در [صفحهٔ حساب](https://www.geonames.org/manageaccount) فعال کنید، سپس نام کاربری را در زیر وارد کنید.
 
-1. به **Developer credential creator** بروید، سپس **New Item**، سپس **Developer Credentials**.
-2. **API Key** را انتخاب کنید (نه OAuth).
-3. تاریخ انقضا را تا حد مجاز دورتر تنظیم کنید (یک سال) و **Referrers** را خالی بگذارید.
-4. در صفحهٔ بعد **Geocoding (not stored)** را انتخاب کنید، **Item Access** را رد کنید و هر عنوانی بدهید.
-5. روی **Generate the API key and go to item details page. I am ready to copy and save the key.** کلیک کنید.
-6. وقتی خواسته شد کلید را ذخیره کنید. اگر آن را از دست بدهید، باید کلید دیگری بسازید.</value>
+کادر جستجوی نقشه از همان نام کاربری استفاده می‌کند: ابتدا از GeoNames می‌پرسد و اگر GeoNames پاسخی نداشته باشد یا نام کاربری تنظیم نشده باشد، به Photon و سپس Nominatim روی می‌آورد (هر دو رایگان و بدون نیاز به حساب کاربری). به هیچ کلید دیگری نیاز نیست.</value>
   </data>
   <data name="lbl_ConditionStartsWith" xml:space="preserve">
     <value>شروع با</value>

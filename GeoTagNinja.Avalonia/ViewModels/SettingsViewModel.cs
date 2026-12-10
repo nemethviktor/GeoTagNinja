@@ -151,7 +151,7 @@ public sealed class SettingsViewModel : ObservableObject
         ("rbt_SetStartup_Folder", "Start in this folder"), ("rbt_UseLastUsedFolder", "Start in the last used folder"),
         ("rbt_MapColourModeNormal", "Normal"), ("rbt_MapColourModeDarkInverse", "Dark (inverse)"), ("rbt_MapColourModeDarkPale", "Dark (pale)"),
         ("lbl_FfmpegPath", "Path to ffmpeg (optional, for video previews)"), ("btn_FfmpegBrowse", "Browse..."),
-        ("lbl_GeoNames_UserName", "GeoNames username"), ("lbl_GeoNames_Pwd", "GeoNames password"), ("lbl_ARCGIS_APIKey", "ArcGIS API key"),
+        ("lbl_GeoNames_UserName", "GeoNames username"), ("lbl_GeoNames_Pwd", "GeoNames password"),
         ("Generic_ShowUserName", "Show username"), ("Generic_ShowPassword", "Show password"),
         ("ckb_PopulatedPlacesOnly", "Populated places only"), ("rbt_UseGeoNamesLocalLanguage", "Use the local language"), ("rbt_TryUseGeoNamesLanguage", "Try this language"),
         ("ckb_ReplaceBlankToponyms", "Replace blank toponyms with"), ("lbl_ChoiceRadius", "Search radius (km)"), ("lbl_ChoiceOfferCount", "Number of choices to offer"),
@@ -170,7 +170,7 @@ public sealed class SettingsViewModel : ObservableObject
     ];
 
     // Long explanations are Markdown (shown by MarkdownBlock); the English text is the fallback for a missing translation.
-    private static readonly string[] LongTextKeys = ["lbl_CustomRulesExplanation", "lbl_CustomCityLogicExplanation", "lbl_RegisterGeoNames", "lbl_RegisterArcGis"];
+    private static readonly string[] LongTextKeys = ["lbl_CustomRulesExplanation", "lbl_CustomCityLogicExplanation", "lbl_RegisterGeoNames"];
 
     private void RefreshCaptions()
     {
@@ -339,12 +339,10 @@ public sealed class SettingsViewModel : ObservableObject
 
     public string GeoNamesUserName { get => GetS(id: "tbx_GeoNames_UserName"); set => SetS(id: "tbx_GeoNames_UserName", value: value); }
     public string GeoNamesPassword { get => GetS(id: "tbx_GeoNames_Pwd"); set => SetS(id: "tbx_GeoNames_Pwd", value: value); }
-    public string ArcGisKey { get => GetS(id: "tbx_ARCGIS_APIKey"); set => SetS(id: "tbx_ARCGIS_APIKey", value: value); }
 
-    // not persisted: the three are masked until asked for, each time the dialog opens
+    // not persisted: the two are masked until asked for, each time the dialog opens
     private bool _showUserName;
     private bool _showPassword;
-    private bool _showArcGisKey;
 
     public bool ShowUserName
     {
@@ -370,21 +368,8 @@ public sealed class SettingsViewModel : ObservableObject
         }
     }
 
-    public bool ShowArcGisKey
-    {
-        get => _showArcGisKey;
-        set
-        {
-            if (SetProperty(field: ref _showArcGisKey, newValue: value))
-            {
-                OnPropertyChanged(propertyName: nameof(ArcGisMask));
-            }
-        }
-    }
-
     public char UserNameMask => _showUserName ? '\0' : '●';
     public char PasswordMask => _showPassword ? '\0' : '●';
-    public char ArcGisMask => _showArcGisKey ? '\0' : '●';
 
     public bool PopulatedPlacesOnly { get => GetB(id: "ckb_PopulatedPlacesOnly"); set => SetB(id: "ckb_PopulatedPlacesOnly", value: value); }
 

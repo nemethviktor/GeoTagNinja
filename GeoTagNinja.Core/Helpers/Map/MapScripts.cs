@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Text.Json;
 
 namespace GeoTagNinja.Helpers.Map;
 
@@ -59,6 +60,18 @@ internal static class MapScripts
         return retainedZoom != null
             ? $"map.setView([{Number(value: (minLat + maxLat) / 2)}, {Number(value: (minLng + maxLng) / 2)}], {retainedZoom.Value.ToString(provider: CultureInfo.InvariantCulture)});"
             : $"map.fitBounds([[{Number(value: minLat)}, {Number(value: minLng)}], [{Number(value: maxLat)}, {Number(value: maxLng)}]], {{padding: [50, 50], maxZoom: 18}});";
+    }
+
+    /// <summary>
+    ///     Hands the place-search box the current GeoNames username, search language and captions, so a change made in
+    ///     Settings applies to the open page without a reload. Values go in as JSON string literals, so a stray quote
+    ///     can't break out of the script.
+    /// </summary>
+    internal static string UpdateSearchSettings()
+    {
+        string userName = JsonSerializer.Serialize(value: HelperVariables.UserSettingGeoNamesUserName ?? "");
+        string language = JsonSerializer.Serialize(value: HelperVariables.AppLanguage ?? "");
+        return $"if (typeof setSearchSettings === 'function') {{ setSearchSettings({userName}, {language}, {MapPage.SearchTextsJson()}); }}";
     }
 
     /// <summary>A number the way JavaScript reads it, whatever the culture.</summary>

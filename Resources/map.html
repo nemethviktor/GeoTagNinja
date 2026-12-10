@@ -9,7 +9,7 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 
     <!-- No Esri Leaflet scripts any more: the place search below is a small self-contained control,
-         and the ArcGIS geocoder (if ever re-enabled) is called via plain REST. -->
+         and the geocoders are called via plain REST. -->
 
 	<script>{ HTMLPolylineDecoratorScript }</script>
 
@@ -137,10 +137,8 @@
         //   GeoNames  - uses the username already needed for toponyms. Place names only, no street addresses.
         //   Photon    - OpenStreetMap data, built for search-as-you-type, no key.
         //   Nominatim - OpenStreetMap data, no key. Its usage policy forbids autocomplete, so it only runs on Enter.
-        //   ArcGIS    - DORMANT (its Settings controls are hidden). Needs an API key. It is not in the list below;
-        //               to bring it back add arcGisProvider to searchProviders and unhide the Settings controls.
-        const geoNamesUserName = replaceGeoNamesUserName;
-        const arcGisApiKey = replaceArcGisApiKey;
+        // A var so the app can change it live after a Settings change (see setSearchSettings).
+        var geoNamesUserName = replaceGeoNamesUserName;
         const searchResultLimit = 6;
         // The app's UI language (ISO 639-1, e.g. "hu"): the providers return place names in it where they can.
         // A var so the app can change it live after a language change (see FrmMainApp.ReapplyLanguage).
@@ -157,6 +155,11 @@
             if (searchInput) {
                 searchInput.placeholder = texts.placeholder;
             }
+        }
+        // Called by the app after Settings were saved: the GeoNames username may have changed as well as the language.
+        function setSearchSettings(userName, language, texts) {
+            geoNamesUserName = userName;
+            setSearchTexts(language, texts);
         }
 
         async function fetchJson(url, signal) {
@@ -224,23 +227,6 @@
                     (searchLanguage ? '&accept-language=' + encodeURIComponent(searchLanguage) : ''), signal);
                 return data.map(function (r) {
                     return { label: r.display_name, lat: parseFloat(r.lat), lng: parseFloat(r.lon) };
-                });
-            }
-        };
-
-        // Not in use, and not tested since the move off the esri-leaflet-geocoder widget.
-        const arcGisProvider = {
-            name: 'ArcGIS',
-            typeAhead: true,
-            enabled: function () { return arcGisApiKey.length > 0; },
-            search: async function (query, signal) {
-                const data = await fetchJson('https://geocode-api.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?f=json&maxLocations=' +
-                    searchResultLimit + '&singleLine=' + encodeURIComponent(query) + '&token=' + encodeURIComponent(arcGisApiKey), signal);
-                if (data.error) {
-                    throw new Error(data.error.message);
-                }
-                return (data.candidates || []).map(function (c) {
-                    return { label: c.address, lat: c.location.y, lng: c.location.x };
                 });
             }
         };

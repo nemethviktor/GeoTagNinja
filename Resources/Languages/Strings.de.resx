@@ -2104,17 +2104,9 @@ Wählen Sie für jedes Land aus, welcher GeoNames-Name zur **Stadt** wird. Das T
 Mehr Hintergrund: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
   </data>
   <data name="lbl_RegisterGeoNames" xml:space="preserve">
-    <value>Sie benötigen ein kostenloses [GeoNames](https://www.geonames.org/login)-Konto, um Orte anhand von Koordinaten nachzuschlagen (Land, Stadt usw.). Nach der Anmeldung aktivieren Sie **Free Web Services** für das Konto auf der [Kontoseite](https://www.geonames.org/manageaccount) und geben dann unten den Benutzernamen ein.</value>
-  </data>
-  <data name="lbl_RegisterArcGis" xml:space="preserve">
-    <value>Sie benötigen einen ArcGIS-API-Schlüssel, um die Kartensuche zu verwenden. ArcGIS hat seine Registrierung im Juni 2024 geändert: [hier anmelden](https://location.arcgis.com/sign-up/). Sie werden nach einer Portal-URL gefragt; irgendeine ist ausreichend.
+    <value>Sie benötigen ein kostenloses [GeoNames](https://www.geonames.org/login)-Konto, um Orte anhand von Koordinaten nachzuschlagen (Land, Stadt usw.). Nach der Anmeldung aktivieren Sie **Free Web Services** für das Konto auf der [Kontoseite](https://www.geonames.org/manageaccount) und geben dann unten den Benutzernamen ein.
 
-1. Gehen Sie zu **Developer credential creator**, dann zu **New Item**, dann zu **Developer Credentials**.
-2. Wählen Sie **API Key** (nicht OAuth).
-3. Legen Sie das Ablaufdatum so weit wie erlaubt fest (ein Jahr) und lassen Sie **Referrers** leer.
-4. Wählen Sie auf der nächsten Seite **Geocoding (not stored)**, überspringen Sie **Item Access** und geben Sie einen beliebigen Titel ein.
-5. Klicken Sie auf **Generate the API key and go to item details page. I am ready to copy and save the key.**
-6. Speichern Sie den Schlüssel, wenn Sie dazu aufgefordert werden. Wenn Sie ihn verpassen, müssen Sie einen neuen erzeugen.</value>
+Das Suchfeld der Karte verwendet denselben Benutzernamen: Zuerst wird GeoNames abgefragt, und wenn GeoNames keine Antwort liefert oder kein Benutzername eingestellt ist, wird auf Photon und danach auf Nominatim zurückgegriffen (beide kostenlos, ohne Konto). Ein anderer Schlüssel wird nicht benötigt.</value>
   </data>
   <data name="lbl_ConditionStartsWith" xml:space="preserve">
     <value>Beginnt mit</value>

@@ -240,6 +240,18 @@ public sealed partial class MapViewModel : ObservableObject
             retainedZoom: HelperVariables.UserSettingRetainMapZoom ? _state.RetainedZoom : null));
     }
 
+    /// <summary>
+    ///     Settings were saved: gives the open page's search box the new GeoNames username, language and captions. Does
+    ///     nothing before the page has loaded, as the page is then built from the saved settings anyway.
+    /// </summary>
+    internal void ApplySearchSettings()
+    {
+        if (_pageReady)
+        {
+            ScriptRequested?.Invoke(obj: MapScripts.UpdateSearchSettings());
+        }
+    }
+
     private void Send(string script)
     {
         if (_pageReady)

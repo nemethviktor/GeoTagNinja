@@ -2103,17 +2103,9 @@ Para cada país, escolha qual nome do GeoNames se torna a **Cidade**; o topônim
 Mais informações: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
   </data>
   <data name="lbl_RegisterGeoNames" xml:space="preserve">
-    <value>Você precisa de uma conta gratuita no [GeoNames](https://www.geonames.org/login) para buscar locais a partir de coordenadas (país, cidade etc.). Depois de se cadastrar, ative **Free Web Services** para a conta na [página da conta](https://www.geonames.org/manageaccount) e, em seguida, informe o nome de usuário abaixo.</value>
-  </data>
-  <data name="lbl_RegisterArcGis" xml:space="preserve">
-    <value>Você precisa de uma chave de API do ArcGIS para usar a busca no mapa. O ArcGIS mudou o cadastro em junho de 2024: [cadastre-se aqui](https://location.arcgis.com/sign-up/). Você será solicitado a informar uma URL de portal; qualquer uma serve.
+    <value>Você precisa de uma conta gratuita no [GeoNames](https://www.geonames.org/login) para buscar locais a partir de coordenadas (país, cidade etc.). Depois de se cadastrar, ative **Free Web Services** para a conta na [página da conta](https://www.geonames.org/manageaccount) e, em seguida, informe o nome de usuário abaixo.
 
-1. Acesse **Developer credential creator**, depois **New Item**, depois **Developer Credentials**.
-2. Escolha **API Key** (não OAuth).
-3. Defina a validade o mais distante possível (um ano) e deixe **Referrers** em branco.
-4. Na página seguinte, escolha **Geocoding (not stored)**, ignore **Item Access** e dê qualquer título.
-5. Clique em **Generate the API key and go to item details page. I am ready to copy and save the key.**
-6. Salve a chave quando solicitado. Se você perder, terá de gerar outra.</value>
+A caixa de pesquisa do mapa usa o mesmo nome de utilizador: primeiro consulta o GeoNames e, quando o GeoNames não responde ou não há nome de utilizador definido, recorre ao Photon e depois ao Nominatim (ambos gratuitos, sem necessidade de conta). Não é necessária nenhuma outra chave.</value>
   </data>
   <data name="lbl_ConditionStartsWith" xml:space="preserve">
     <value>Começa com</value>

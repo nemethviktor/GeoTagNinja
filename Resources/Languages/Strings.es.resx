@@ -2103,17 +2103,9 @@ Para cada país, elija qué nombre de GeoNames pasa a ser la **Ciudad**; el top�
 Más información: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
   </data>
   <data name="lbl_RegisterGeoNames" xml:space="preserve">
-    <value>Necesita una cuenta gratuita de [GeoNames](https://www.geonames.org/login) para buscar lugares a partir de coordenadas (país, ciudad, etc.). Tras registrarse, active **Free Web Services** para la cuenta en su [página de cuenta](https://www.geonames.org/manageaccount) e introduzca después el nombre de usuario abajo.</value>
-  </data>
-  <data name="lbl_RegisterArcGis" xml:space="preserve">
-    <value>Necesita una clave de API de ArcGIS para usar la búsqueda en el mapa. ArcGIS cambió su registro en junio de 2024: [regístrese aquí](https://location.arcgis.com/sign-up/). Se le pedirá una URL de portal; cualquiera sirve.
+    <value>Necesita una cuenta gratuita de [GeoNames](https://www.geonames.org/login) para buscar lugares a partir de coordenadas (país, ciudad, etc.). Tras registrarse, active **Free Web Services** para la cuenta en su [página de cuenta](https://www.geonames.org/manageaccount) e introduzca después el nombre de usuario abajo.
 
-1. Vaya a **Developer credential creator**, después a **New Item** y luego a **Developer Credentials**.
-2. Elija **API Key** (no OAuth).
-3. Establezca la caducidad lo más lejos posible (un año) y deje **Referrers** en blanco.
-4. En la página siguiente elija **Geocoding (not stored)**, omita **Item Access** y ponga el título que quiera.
-5. Haga clic en **Generate the API key and go to item details page. I am ready to copy and save the key.**
-6. Guarde la clave cuando se le pida. Si no la guarda, tendrá que generar otra.</value>
+El cuadro de búsqueda del mapa usa el mismo nombre de usuario: primero consulta GeoNames y, si GeoNames no responde o no hay nombre de usuario configurado, recurre a Photon y luego a Nominatim (ambos gratuitos, sin necesidad de cuenta). No se necesita ninguna otra clave.</value>
   </data>
   <data name="lbl_ConditionStartsWith" xml:space="preserve">
     <value>Empieza por</value>

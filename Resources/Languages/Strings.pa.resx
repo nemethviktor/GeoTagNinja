@@ -2103,17 +2103,9 @@ ArcGIS ਨੇ ਜੂਨ 2024 ਤੋਂ ਆਪਣੀ ਰਜਿਸਟ੍ਰੇਸ�
 ਹੋਰ ਜਾਣਕਾਰੀ: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
   </data>
   <data name="lbl_RegisterGeoNames" xml:space="preserve">
-    <value>ਨਿਰਦੇਸ਼ਾਂਕਾਂ ਤੋਂ ਥਾਵਾਂ ਲੱਭਣ ਲਈ (ਦੇਸ਼, ਸ਼ਹਿਰ ਆਦਿ) ਤੁਹਾਨੂੰ ਇੱਕ ਮੁਫ਼ਤ [GeoNames](https://www.geonames.org/login) ਖਾਤੇ ਦੀ ਲੋੜ ਹੈ। ਸਾਈਨ ਅੱਪ ਕਰਨ ਮਗਰੋਂ, ਇਸਦੇ [ਖਾਤਾ ਪੰਨੇ](https://www.geonames.org/manageaccount) 'ਤੇ ਖਾਤੇ ਲਈ **Free Web Services** ਚਾਲੂ ਕਰੋ, ਫਿਰ ਹੇਠਾਂ ਯੂਜ਼ਰਨੇਮ ਦਿਓ।</value>
-  </data>
-  <data name="lbl_RegisterArcGis" xml:space="preserve">
-    <value>ਨਕਸ਼ੇ ਦੀ ਖੋਜ ਵਰਤਣ ਲਈ ਤੁਹਾਨੂੰ ArcGIS API ਕੀ ਦੀ ਲੋੜ ਹੈ। ArcGIS ਨੇ ਜੂਨ 2024 ਵਿੱਚ ਆਪਣੀ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਬਦਲੀ: [ਇੱਥੇ ਸਾਈਨ ਅੱਪ ਕਰੋ](https://location.arcgis.com/sign-up/)। ਤੁਹਾਡੇ ਤੋਂ portal URL ਮੰਗਿਆ ਜਾਵੇਗਾ; ਕੁਝ ਵੀ ਚੱਲੇਗਾ।
+    <value>ਨਿਰਦੇਸ਼ਾਂਕਾਂ ਤੋਂ ਥਾਵਾਂ ਲੱਭਣ ਲਈ (ਦੇਸ਼, ਸ਼ਹਿਰ ਆਦਿ) ਤੁਹਾਨੂੰ ਇੱਕ ਮੁਫ਼ਤ [GeoNames](https://www.geonames.org/login) ਖਾਤੇ ਦੀ ਲੋੜ ਹੈ। ਸਾਈਨ ਅੱਪ ਕਰਨ ਮਗਰੋਂ, ਇਸਦੇ [ਖਾਤਾ ਪੰਨੇ](https://www.geonames.org/manageaccount) 'ਤੇ ਖਾਤੇ ਲਈ **Free Web Services** ਚਾਲੂ ਕਰੋ, ਫਿਰ ਹੇਠਾਂ ਯੂਜ਼ਰਨੇਮ ਦਿਓ।
 
-1. **Developer credential creator**, ਫਿਰ **New Item**, ਫਿਰ **Developer Credentials** 'ਤੇ ਜਾਓ।
-2. **API Key** ਚੁਣੋ (OAuth ਨਹੀਂ)।
-3. ਮਿਆਦ ਖ਼ਤਮ ਹੋਣ ਦੀ ਤਾਰੀਖ਼ ਜਿੰਨੀ ਅੱਗੇ ਹੋ ਸਕੇ (ਇੱਕ ਸਾਲ) ਸੈੱਟ ਕਰੋ ਅਤੇ **Referrers** ਖਾਲੀ ਛੱਡੋ।
-4. ਅਗਲੇ ਪੰਨੇ 'ਤੇ **Geocoding (not stored)** ਚੁਣੋ, **Item Access** ਛੱਡ ਦਿਓ, ਅਤੇ ਕੋਈ ਵੀ ਸਿਰਲੇਖ ਦਿਓ।
-5. **Generate the API key and go to item details page. I am ready to copy and save the key.** 'ਤੇ ਕਲਿੱਕ ਕਰੋ।
-6. ਪੁੱਛੇ ਜਾਣ 'ਤੇ ਕੀ ਸੰਭਾਲੋ। ਜੇ ਇਹ ਖੁੰਝ ਜਾਵੇ, ਤਾਂ ਦੂਜੀ ਬਣਾਉਣੀ ਪਵੇਗੀ।</value>
+ਨਕਸ਼ੇ ਦੇ ਖੋਜ ਬਕਸੇ ਵਿੱਚ ਉਹੀ ਯੂਜ਼ਰਨੇਮ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ: ਇਹ ਪਹਿਲਾਂ GeoNames ਤੋਂ ਪੁੱਛਦਾ ਹੈ, ਅਤੇ ਜਦੋਂ GeoNames ਜਵਾਬ ਨਾ ਦੇਵੇ ਜਾਂ ਕੋਈ ਯੂਜ਼ਰਨੇਮ ਸੈੱਟ ਨਾ ਹੋਵੇ, ਤਾਂ Photon ਅਤੇ ਫਿਰ Nominatim ਵੱਲ ਜਾਂਦਾ ਹੈ (ਦੋਵੇਂ ਮੁਫ਼ਤ ਹਨ, ਕਿਸੇ ਖਾਤੇ ਦੀ ਲੋੜ ਨਹੀਂ)। ਕਿਸੇ ਹੋਰ ਕੁੰਜੀ ਦੀ ਲੋੜ ਨਹੀਂ ਹੈ।</value>
   </data>
   <data name="lbl_ConditionStartsWith" xml:space="preserve">
     <value>ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ</value>

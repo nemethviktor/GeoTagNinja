@@ -2103,17 +2103,9 @@ Với mỗi quốc gia, hãy chọn tên GeoNames nào sẽ là **Thành phố**
 Thông tin thêm: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
   </data>
   <data name="lbl_RegisterGeoNames" xml:space="preserve">
-    <value>Bạn cần một tài khoản [GeoNames](https://www.geonames.org/login) miễn phí để tra cứu địa điểm từ tọa độ (quốc gia, thành phố, v.v.). Sau khi đăng ký, bật **Free Web Services** cho tài khoản trên [trang tài khoản](https://www.geonames.org/manageaccount), rồi nhập tên người dùng bên dưới.</value>
-  </data>
-  <data name="lbl_RegisterArcGis" xml:space="preserve">
-    <value>Bạn cần khóa API ArcGIS để sử dụng tìm kiếm trên bản đồ. ArcGIS đã thay đổi cách đăng ký vào tháng 6 năm 2024: [đăng ký tại đây](https://location.arcgis.com/sign-up/). Bạn sẽ được hỏi URL của portal; nhập gì cũng được.
+    <value>Bạn cần một tài khoản [GeoNames](https://www.geonames.org/login) miễn phí để tra cứu địa điểm từ tọa độ (quốc gia, thành phố, v.v.). Sau khi đăng ký, bật **Free Web Services** cho tài khoản trên [trang tài khoản](https://www.geonames.org/manageaccount), rồi nhập tên người dùng bên dưới.
 
-1. Vào **Developer credential creator**, rồi **New Item**, rồi **Developer Credentials**.
-2. Chọn **API Key** (không phải OAuth).
-3. Đặt thời hạn hết hạn xa nhất có thể (một năm) và để trống **Referrers**.
-4. Ở trang tiếp theo, chọn **Geocoding (not stored)**, bỏ qua **Item Access**, và đặt tiêu đề tùy ý.
-5. Nhấp **Generate the API key and go to item details page. I am ready to copy and save the key.**
-6. Lưu khóa khi được yêu cầu. Nếu bỏ lỡ, bạn sẽ phải tạo khóa khác.</value>
+Ô tìm kiếm trên bản đồ dùng cùng tên người dùng: trước hết hỏi GeoNames; nếu GeoNames không trả lời hoặc chưa đặt tên người dùng thì chuyển sang Photon, rồi đến Nominatim (cả hai đều miễn phí, không cần tài khoản). Không cần khóa nào khác.</value>
   </data>
   <data name="lbl_ConditionStartsWith" xml:space="preserve">
     <value>Bắt đầu bằng</value>

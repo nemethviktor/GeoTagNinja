@@ -2103,17 +2103,9 @@
 Подробнее: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
   </data>
   <data name="lbl_RegisterGeoNames" xml:space="preserve">
-    <value>Чтобы искать места по координатам (страна, город и т. д.), нужна бесплатная учётная запись [GeoNames](https://www.geonames.org/login). После регистрации включите **Free Web Services** для учётной записи на её [странице](https://www.geonames.org/manageaccount), затем введите имя пользователя ниже.</value>
-  </data>
-  <data name="lbl_RegisterArcGis" xml:space="preserve">
-    <value>Для поиска на карте нужен ключ API ArcGIS. ArcGIS изменил регистрацию в июне 2024 года: [зарегистрируйтесь здесь](https://location.arcgis.com/sign-up/). Вас попросят указать URL портала; подойдёт любой.
+    <value>Чтобы искать места по координатам (страна, город и т. д.), нужна бесплатная учётная запись [GeoNames](https://www.geonames.org/login). После регистрации включите **Free Web Services** для учётной записи на её [странице](https://www.geonames.org/manageaccount), затем введите имя пользователя ниже.
 
-1. Перейдите в **Developer credential creator**, затем **New Item**, затем **Developer Credentials**.
-2. Выберите **API Key** (не OAuth).
-3. Установите срок действия как можно дальше (один год) и оставьте **Referrers** пустым.
-4. На следующей странице выберите **Geocoding (not stored)**, пропустите **Item Access** и задайте любое название.
-5. Нажмите **Generate the API key and go to item details page. I am ready to copy and save the key.**
-6. Когда появится запрос, сохраните ключ. Если пропустите его, придётся создать новый.</value>
+Строка поиска на карте использует то же имя пользователя: сначала она обращается к GeoNames, а если GeoNames не дал ответа или имя пользователя не задано, переходит к Photon, а затем к Nominatim (оба бесплатны, учётная запись не нужна). Никакой другой ключ не требуется.</value>
   </data>
   <data name="lbl_ConditionStartsWith" xml:space="preserve">
     <value>Начинается с</value>

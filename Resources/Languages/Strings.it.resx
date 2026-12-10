@@ -2103,17 +2103,9 @@ Per ogni Paese, scegli quale nome di GeoNames diventa la **Città**; il toponimo
 Altre informazioni: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
   </data>
   <data name="lbl_RegisterGeoNames" xml:space="preserve">
-    <value>Ti serve un account gratuito su [GeoNames](https://www.geonames.org/login) per cercare luoghi a partire dalle coordinate (Paese, città e così via). Dopo la registrazione, attiva **Free Web Services** per l'account nella sua [pagina account](https://www.geonames.org/manageaccount), quindi inserisci sotto il nome utente.</value>
-  </data>
-  <data name="lbl_RegisterArcGis" xml:space="preserve">
-    <value>Ti serve una chiave API di ArcGIS per usare la ricerca sulla mappa. ArcGIS ha cambiato la registrazione nel giugno 2024: [registrati qui](https://location.arcgis.com/sign-up/). Ti verrà chiesto un URL del portale; va bene qualsiasi valore.
+    <value>Ti serve un account gratuito su [GeoNames](https://www.geonames.org/login) per cercare luoghi a partire dalle coordinate (Paese, città e così via). Dopo la registrazione, attiva **Free Web Services** per l'account nella sua [pagina account](https://www.geonames.org/manageaccount), quindi inserisci sotto il nome utente.
 
-1. Vai su **Developer credential creator**, poi **New Item**, poi **Developer Credentials**.
-2. Scegli **API Key** (non OAuth).
-3. Imposta la scadenza il più lontano possibile (un anno) e lascia vuoto **Referrers**.
-4. Nella pagina successiva scegli **Geocoding (not stored)**, salta **Item Access** e assegna un titolo qualsiasi.
-5. Fai clic su **Generate the API key and go to item details page. I am ready to copy and save the key.**
-6. Salva la chiave quando richiesto. Se la perdi, dovrai generarne un'altra.</value>
+La casella di ricerca della mappa usa lo stesso nome utente: prima interroga GeoNames e, se GeoNames non risponde o non è impostato alcun nome utente, ricorre a Photon e poi a Nominatim (entrambi gratuiti, senza bisogno di un account). Non serve nessun&apos;altra chiave.</value>
   </data>
   <data name="lbl_ConditionStartsWith" xml:space="preserve">
     <value>Inizia con</value>

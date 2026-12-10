@@ -2727,17 +2727,9 @@ For each country, choose which GeoNames name becomes the **City**; the toponym t
 More background: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
   </data>
   <data name="lbl_RegisterGeoNames" xml:space="preserve">
-    <value>You need a free [GeoNames](https://www.geonames.org/login) account to look up places from coordinates (country, city and so on). After signing up, enable **Free Web Services** for the account on its [account page](https://www.geonames.org/manageaccount), then enter the username below.</value>
-  </data>
-  <data name="lbl_RegisterArcGis" xml:space="preserve">
-    <value>You need an ArcGIS API key to use the map search. ArcGIS changed its registration in June 2024: [sign up here](https://location.arcgis.com/sign-up/). You will be asked for a portal URL; anything will do.
+    <value>You need a free [GeoNames](https://www.geonames.org/login) account to look up places from coordinates (country, city and so on). After signing up, enable **Free Web Services** for the account on its [account page](https://www.geonames.org/manageaccount), then enter the username below.
 
-1. Go to **Developer credential creator**, then **New Item**, then **Developer Credentials**.
-2. Pick **API Key** (not OAuth).
-3. Set the expiry as far ahead as allowed (one year) and leave **Referrers** blank.
-4. On the next page choose **Geocoding (not stored)**, skip **Item Access**, and give it any title.
-5. Click **Generate the API key and go to item details page. I am ready to copy and save the key.**
-6. Save the key when prompted. If you miss it, you will have to generate another one.</value>
+The map's search box uses the same username: it asks GeoNames first, and falls back to Photon and then Nominatim (both free, no account needed) when GeoNames has no answer or no username is set. No other key is needed.</value>
   </data>
   <data name="lbl_ConditionStartsWith" xml:space="preserve">
     <value>Starts with</value>

@@ -2103,17 +2103,9 @@ Kwa kila nchi, chagua jina la GeoNames litakalokuwa **Jiji**; toponym kisha itak
 Maelezo zaidi: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
   </data>
   <data name="lbl_RegisterGeoNames" xml:space="preserve">
-    <value>Unahitaji akaunti ya bure ya [GeoNames](https://www.geonames.org/login) ili kutafuta mahali kutoka kwenye viwianishi (nchi, jiji na kadhalika). Baada ya kujisajili, washa **Free Web Services** kwa akaunti yako kwenye [ukurasa wa akaunti](https://www.geonames.org/manageaccount), kisha weka jina la mtumiaji hapa chini.</value>
-  </data>
-  <data name="lbl_RegisterArcGis" xml:space="preserve">
-    <value>Unahitaji ufunguo wa API wa ArcGIS ili kutumia utafutaji wa ramani. ArcGIS ilibadilisha usajili wake Juni 2024: [jisajili hapa](https://location.arcgis.com/sign-up/). Utaulizwa URL ya portal; chochote kitafaa.
+    <value>Unahitaji akaunti ya bure ya [GeoNames](https://www.geonames.org/login) ili kutafuta mahali kutoka kwenye viwianishi (nchi, jiji na kadhalika). Baada ya kujisajili, washa **Free Web Services** kwa akaunti yako kwenye [ukurasa wa akaunti](https://www.geonames.org/manageaccount), kisha weka jina la mtumiaji hapa chini.
 
-1. Nenda kwa **Developer credential creator**, kisha **New Item**, kisha **Developer Credentials**.
-2. Chagua **API Key** (si OAuth).
-3. Weka muda wa kuisha mbele iwezekanavyo (mwaka mmoja) na uache **Referrers** tupu.
-4. Kwenye ukurasa unaofuata chagua **Geocoding (not stored)**, ruka **Item Access**, na upe jina lolote.
-5. Bofya **Generate the API key and go to item details page. I am ready to copy and save the key.**
-6. Hifadhi ufunguo utakapoulizwa. Ukiukosa, itabidi utengeneze mwingine.</value>
+Kisanduku cha utafutaji wa ramani kinatumia jina la mtumiaji lile lile: kwanza huuliza GeoNames, na GeoNames isipojibu au jina la mtumiaji lisipowekwa, hutumia Photon kisha Nominatim (zote mbili ni bure, hazihitaji akaunti). Hakuna ufunguo mwingine unaohitajika.</value>
   </data>
   <data name="lbl_ConditionStartsWith" xml:space="preserve">
     <value>Inaanza na</value>

@@ -2103,17 +2103,9 @@ ArcGIS జూన్ 2024 నుండి వారి నమోదు ప్ర�
 మరింత నేపథ్యం: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
   </data>
   <data name="lbl_RegisterGeoNames" xml:space="preserve">
-    <value>అక్షాంశాల నుండి ప్రదేశాలను (దేశం, నగరం మొదలైనవి) వెతకడానికి ఉచిత [GeoNames](https://www.geonames.org/login) ఖాతా అవసరం. సైన్ అప్ చేసిన తర్వాత, దాని [ఖాతా పేజీ](https://www.geonames.org/manageaccount)లో ఖాతా కోసం **Free Web Services**ను ఎనేబుల్ చేసి, దిగువన యూజర్‌నేమ్ నమోదు చేయండి.</value>
-  </data>
-  <data name="lbl_RegisterArcGis" xml:space="preserve">
-    <value>మ్యాప్ శోధనను ఉపయోగించడానికి ArcGIS API కీ అవసరం. ArcGIS జూన్ 2024లో తన రిజిస్ట్రేషన్‌ను మార్చింది: [ఇక్కడ సైన్ అప్ చేయండి](https://location.arcgis.com/sign-up/). పోర్టల్ URL అడుగుతారు; ఏదైనా సరిపోతుంది.
+    <value>అక్షాంశాల నుండి ప్రదేశాలను (దేశం, నగరం మొదలైనవి) వెతకడానికి ఉచిత [GeoNames](https://www.geonames.org/login) ఖాతా అవసరం. సైన్ అప్ చేసిన తర్వాత, దాని [ఖాతా పేజీ](https://www.geonames.org/manageaccount)లో ఖాతా కోసం **Free Web Services**ను ఎనేబుల్ చేసి, దిగువన యూజర్‌నేమ్ నమోదు చేయండి.
 
-1. **Developer credential creator**కు వెళ్లండి, తర్వాత **New Item**, తర్వాత **Developer Credentials**.
-2. **API Key**ని ఎంచుకోండి (OAuth కాదు).
-3. గడువు తేదీని అనుమతించినంత ముందుకు (ఒక సంవత్సరం) సెట్ చేసి, **Referrers**ను ఖాళీగా వదలండి.
-4. తదుపరి పేజీలో **Geocoding (not stored)**ని ఎంచుకోండి, **Item Access**ను దాటవేయండి, ఏదైనా శీర్షిక ఇవ్వండి.
-5. **Generate the API key and go to item details page. I am ready to copy and save the key.** పై క్లిక్ చేయండి.
-6. అడిగినప్పుడు కీని సేవ్ చేయండి. మిస్ అయితే, మరొకటి జనరేట్ చేయాలి.</value>
+మ్యాప్ సెర్చ్ బాక్స్ అదే యూజర్‌నేమ్‌ను ఉపయోగిస్తుంది: ముందుగా GeoNames ని అడుగుతుంది; GeoNames సమాధానం ఇవ్వకపోయినా లేదా యూజర్‌నేమ్ సెట్ చేయకపోయినా, Photon కు, తర్వాత Nominatim కు మారుతుంది (రెండూ ఉచితం, ఖాతా అవసరం లేదు). వేరే కీ అవసరం లేదు.</value>
   </data>
   <data name="lbl_ConditionStartsWith" xml:space="preserve">
     <value>తో ప్రారంభమవుతుంది</value>

@@ -2103,17 +2103,9 @@ Her ülke için hangi GeoNames adının **Şehir** olacağını seçin; toponym 
 Daha fazla bilgi: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
   </data>
   <data name="lbl_RegisterGeoNames" xml:space="preserve">
-    <value>Koordinatlardan yer (ülke, şehir vb.) aramak için ücretsiz bir [GeoNames](https://www.geonames.org/login) hesabına ihtiyacınız var. Kaydolduktan sonra, hesabınız için [hesap sayfasında](https://www.geonames.org/manageaccount) **Free Web Services** seçeneğini etkinleştirin, ardından aşağıya kullanıcı adınızı girin.</value>
-  </data>
-  <data name="lbl_RegisterArcGis" xml:space="preserve">
-    <value>Harita aramasını kullanmak için bir ArcGIS API anahtarına ihtiyacınız var. ArcGIS, kaydını Haziran 2024'te değiştirdi: [buradan kaydolun](https://location.arcgis.com/sign-up/). Bir portal URL'si istenecek; herhangi bir adres olabilir.
+    <value>Koordinatlardan yer (ülke, şehir vb.) aramak için ücretsiz bir [GeoNames](https://www.geonames.org/login) hesabına ihtiyacınız var. Kaydolduktan sonra, hesabınız için [hesap sayfasında](https://www.geonames.org/manageaccount) **Free Web Services** seçeneğini etkinleştirin, ardından aşağıya kullanıcı adınızı girin.
 
-1. **Developer credential creator** sayfasına gidin, ardından **New Item**, sonra **Developer Credentials**.
-2. **API Key** seçin (OAuth değil).
-3. Son kullanma tarihini izin verilen en uzak tarihe (bir yıl) ayarlayın ve **Referrers** alanını boş bırakın.
-4. Sonraki sayfada **Geocoding (not stored)** seçin, **Item Access** adımını atlayın ve herhangi bir başlık verin.
-5. **Generate the API key and go to item details page. I am ready to copy and save the key.** düğmesine tıklayın.
-6. İstendiğinde anahtarı kaydedin. Kaçırırsanız yeni bir anahtar oluşturmanız gerekir.</value>
+Haritanın arama kutusu aynı kullanıcı adını kullanır: önce GeoNames&apos;e sorar; GeoNames yanıt vermezse veya kullanıcı adı ayarlanmamışsa Photon&apos;a, ardından Nominatim&apos;e başvurur (ikisi de ücretsizdir, hesap gerekmez). Başka bir anahtar gerekmez.</value>
   </data>
   <data name="lbl_ConditionStartsWith" xml:space="preserve">
     <value>Şununla başlar</value>

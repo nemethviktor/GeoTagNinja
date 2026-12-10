@@ -2103,17 +2103,9 @@
 لمزيد من المعلومات: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
   </data>
   <data name="lbl_RegisterGeoNames" xml:space="preserve">
-    <value>تحتاج إلى حساب مجاني في [GeoNames](https://www.geonames.org/login) للبحث عن الأماكن انطلاقاً من الإحداثيات (الدولة والمدينة وغير ذلك). بعد التسجيل، فعّل **Free Web Services** للحساب من [صفحة الحساب](https://www.geonames.org/manageaccount)، ثم أدخل اسم المستخدم أدناه.</value>
-  </data>
-  <data name="lbl_RegisterArcGis" xml:space="preserve">
-    <value>تحتاج إلى مفتاح API من ArcGIS لاستخدام البحث على الخريطة. غيّرت ArcGIS طريقة التسجيل في يونيو 2024: [سجّل هنا](https://location.arcgis.com/sign-up/). سيُطلب منك عنوان URL للبوابة؛ أي عنوان يكفي.
+    <value>تحتاج إلى حساب مجاني في [GeoNames](https://www.geonames.org/login) للبحث عن الأماكن انطلاقاً من الإحداثيات (الدولة والمدينة وغير ذلك). بعد التسجيل، فعّل **Free Web Services** للحساب من [صفحة الحساب](https://www.geonames.org/manageaccount)، ثم أدخل اسم المستخدم أدناه.
 
-1. انتقل إلى **Developer credential creator**، ثم **New Item**، ثم **Developer Credentials**.
-2. اختر **API Key** (وليس OAuth).
-3. اضبط تاريخ الانتهاء على أبعد مدة مسموحة (سنة واحدة) واترك حقل **Referrers** فارغاً.
-4. في الصفحة التالية اختر **Geocoding (not stored)**، وتخطَّ **Item Access**، وأعطه أي عنوان.
-5. انقر على **Generate the API key and go to item details page. I am ready to copy and save the key.**
-6. احفظ المفتاح عند الطلب. إذا فاتك، فسيلزمك إنشاء مفتاح آخر.</value>
+يستخدم مربع البحث في الخريطة اسم المستخدم نفسه: يطلب النتيجة من GeoNames أولاً، ثم يلجأ إلى Photon ثم Nominatim (كلاهما مجاني ولا يتطلب حساباً) عندما لا يرد GeoNames أو عند عدم تعيين اسم مستخدم. لا حاجة إلى أي مفتاح آخر.</value>
   </data>
   <data name="lbl_ConditionStartsWith" xml:space="preserve">
     <value>تبدأ بـ</value>

@@ -41,8 +41,6 @@ internal static class MapPage
         html = html.Replace(oldValue: "replaceSearchLanguage",
             newValue: JsonSerializer.Serialize(value: HelperVariables.AppLanguage ?? ""));
         html = html.Replace(oldValue: "replaceSearchTexts", newValue: SearchTextsJson());
-        html = html.Replace(oldValue: "replaceArcGisApiKey",
-            newValue: JsonSerializer.Serialize(value: HelperVariables.UserSettingArcGisApiKey ?? ""));
 
         // The layer declarations: which layer shows first, and the name-to-layer list for the layer menu.
         string layerList = string.Concat(values: MapLayers.GetMapLayers()
@@ -104,7 +102,7 @@ internal static class MapPage
             path2: "leaflet.polylineDecorator.js"));
 
     /// <summary>The place-search box's own captions in the app language, as a JSON object for the page.</summary>
-    private static string SearchTextsJson()
+    internal static string SearchTextsJson()
     {
         string Text(string controlName) =>
             HelperControlAndMessageBoxHandling.ReturnControlText(controlName: controlName,

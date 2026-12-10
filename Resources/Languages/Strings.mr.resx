@@ -2103,17 +2103,9 @@ ArcGIS ने जून 2024 पासून त्यांची नोंद�
 अधिक माहिती: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
   </data>
   <data name="lbl_RegisterGeoNames" xml:space="preserve">
-    <value>निर्देशांकांवरून (देश, शहर इत्यादी) ठिकाणे शोधण्यासाठी तुम्हाला एक मोफत [GeoNames](https://www.geonames.org/login) खाते लागेल. नोंदणीनंतर, त्याच्या [खाते पृष्ठावर](https://www.geonames.org/manageaccount) खात्यासाठी **Free Web Services** सक्षम करा, आणि खाली वापरकर्तानाव टाका.</value>
-  </data>
-  <data name="lbl_RegisterArcGis" xml:space="preserve">
-    <value>नकाशा शोधासाठी तुम्हाला ArcGIS API की लागेल. ArcGIS ने जून 2024 मध्ये नोंदणी बदलली: [येथे नोंदणी करा](https://location.arcgis.com/sign-up/). तुम्हाला portal URL विचारला जाईल; काहीही चालेल.
+    <value>निर्देशांकांवरून (देश, शहर इत्यादी) ठिकाणे शोधण्यासाठी तुम्हाला एक मोफत [GeoNames](https://www.geonames.org/login) खाते लागेल. नोंदणीनंतर, त्याच्या [खाते पृष्ठावर](https://www.geonames.org/manageaccount) खात्यासाठी **Free Web Services** सक्षम करा, आणि खाली वापरकर्तानाव टाका.
 
-1. **Developer credential creator**, नंतर **New Item**, नंतर **Developer Credentials** वर जा.
-2. **API Key** निवडा (OAuth नाही).
-3. कालबाह्यता शक्य तितकी पुढे (एक वर्ष) सेट करा आणि **Referrers** रिकामे ठेवा.
-4. पुढील पृष्ठावर **Geocoding (not stored)** निवडा, **Item Access** वगळा, आणि कोणतेही शीर्षक द्या.
-5. **Generate the API key and go to item details page. I am ready to copy and save the key.** क्लिक करा.
-6. विचारल्यावर की जतन करा. ती चुकल्यास, दुसरी तयार करावी लागेल.</value>
+नकाशाच्या शोध बॉक्समध्ये तेच वापरकर्तानाव वापरले जाते: ते आधी GeoNames ला विचारते, आणि GeoNames कडून उत्तर आले नाही किंवा वापरकर्तानाव सेट केलेले नसेल तर Photon आणि नंतर Nominatim वापरते (दोन्ही विनामूल्य आहेत, खाते लागत नाही). इतर कोणत्याही कीची गरज नाही.</value>
   </data>
   <data name="lbl_ConditionStartsWith" xml:space="preserve">
     <value>ने सुरू होते</value>

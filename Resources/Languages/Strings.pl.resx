@@ -2103,17 +2103,9 @@ Dla każdego kraju wybierz, która nazwa GeoNames stanie się **Miastem**; topon
 Więcej informacji: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
   </data>
   <data name="lbl_RegisterGeoNames" xml:space="preserve">
-    <value>Aby wyszukiwać miejsca na podstawie współrzędnych (kraj, miasto itd.), potrzebujesz darmowego konta [GeoNames](https://www.geonames.org/login). Po rejestracji włącz **Free Web Services** dla konta na jego [stronie konta](https://www.geonames.org/manageaccount), a następnie wpisz poniżej nazwę użytkownika.</value>
-  </data>
-  <data name="lbl_RegisterArcGis" xml:space="preserve">
-    <value>Aby korzystać z wyszukiwania na mapie, potrzebujesz klucza API ArcGIS. ArcGIS zmienił rejestrację w czerwcu 2024: [zarejestruj się tutaj](https://location.arcgis.com/sign-up/). Zostaniesz poproszony o adres URL portalu; może być dowolny.
+    <value>Aby wyszukiwać miejsca na podstawie współrzędnych (kraj, miasto itd.), potrzebujesz darmowego konta [GeoNames](https://www.geonames.org/login). Po rejestracji włącz **Free Web Services** dla konta na jego [stronie konta](https://www.geonames.org/manageaccount), a następnie wpisz poniżej nazwę użytkownika.
 
-1. Przejdź do **Developer credential creator**, potem **New Item**, potem **Developer Credentials**.
-2. Wybierz **API Key** (nie OAuth).
-3. Ustaw wygaśnięcie tak daleko, jak to możliwe (rok), a pole **Referrers** zostaw puste.
-4. Na następnej stronie wybierz **Geocoding (not stored)**, pomiń **Item Access** i podaj dowolny tytuł.
-5. Kliknij **Generate the API key and go to item details page. I am ready to copy and save the key.**
-6. Gdy pojawi się pytanie, zapisz klucz. Jeśli go przegapisz, trzeba będzie wygenerować kolejny.</value>
+Pole wyszukiwania na mapie używa tej samej nazwy użytkownika: najpierw pyta GeoNames, a gdy GeoNames nie odpowie lub nie ustawiono nazwy użytkownika, korzysta z Photon, a następnie z Nominatim (oba bezpłatne, bez konta). Nie jest potrzebny żaden inny klucz.</value>
   </data>
   <data name="lbl_ConditionStartsWith" xml:space="preserve">
     <value>Zaczyna się od</value>

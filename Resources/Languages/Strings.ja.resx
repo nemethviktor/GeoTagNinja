@@ -2103,17 +2103,9 @@ ArcGIS は 2024 年 6 月に登録手続きを変更しました。[こちら](h
 詳しい背景: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255)</value>
   </data>
   <data name="lbl_RegisterGeoNames" xml:space="preserve">
-    <value>座標（国、市区町村など）から場所を検索するには、無料の [GeoNames](https://www.geonames.org/login) アカウントが必要です。登録後、[アカウントページ](https://www.geonames.org/manageaccount) でアカウントの **Free Web Services** を有効にし、下にユーザー名を入力してください。</value>
-  </data>
-  <data name="lbl_RegisterArcGis" xml:space="preserve">
-    <value>地図検索を使うには ArcGIS API キーが必要です。ArcGIS は 2024 年 6 月に登録方法を変更しました: [こちらから登録](https://location.arcgis.com/sign-up/)。ポータルの URL を求められますが、何を入力しても構いません。
+    <value>座標（国、市区町村など）から場所を検索するには、無料の [GeoNames](https://www.geonames.org/login) アカウントが必要です。登録後、[アカウントページ](https://www.geonames.org/manageaccount) でアカウントの **Free Web Services** を有効にし、下にユーザー名を入力してください。
 
-1. **Developer credential creator**、**New Item**、**Developer Credentials** の順に進みます。
-2. **API Key** を選びます（OAuth ではありません）。
-3. 有効期限は許される限り先（1 年）に設定し、**Referrers** は空欄のままにします。
-4. 次のページで **Geocoding (not stored)** を選び、**Item Access** は飛ばして、任意のタイトルを付けます。
-5. **Generate the API key and go to item details page. I am ready to copy and save the key.** をクリックします。
-6. 表示されたらキーを保存してください。保存し忘れた場合は、もう一度生成する必要があります。</value>
+地図の検索ボックスも同じユーザー名を使います。まず GeoNames に問い合わせ、GeoNames から回答がない場合やユーザー名が未設定の場合は、Photon、次に Nominatim に切り替えます（どちらも無料で、アカウントは不要です）。ほかのキーは必要ありません。</value>
   </data>
   <data name="lbl_ConditionStartsWith" xml:space="preserve">
     <value>で始まる</value>

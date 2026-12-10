@@ -2103,17 +2103,9 @@ ArcGIS змінили процес реєстрації з червня 2024 р�
 Докладніше: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
   </data>
   <data name="lbl_RegisterGeoNames" xml:space="preserve">
-    <value>Для пошуку місць за координатами (країна, місто тощо) потрібен безкоштовний обліковий запис [GeoNames](https://www.geonames.org/login). Після реєстрації увімкніть **Free Web Services** для свого облікового запису на його [сторінці](https://www.geonames.org/manageaccount), а потім введіть нижче ім'я користувача.</value>
-  </data>
-  <data name="lbl_RegisterArcGis" xml:space="preserve">
-    <value>Для пошуку на карті потрібен ключ API ArcGIS. У червні 2024 року ArcGIS змінив реєстрацію: [зареєструватися тут](https://location.arcgis.com/sign-up/). Вас попросять вказати URL порталу; підійде будь-який.
+    <value>Для пошуку місць за координатами (країна, місто тощо) потрібен безкоштовний обліковий запис [GeoNames](https://www.geonames.org/login). Після реєстрації увімкніть **Free Web Services** для свого облікового запису на його [сторінці](https://www.geonames.org/manageaccount), а потім введіть нижче ім'я користувача.
 
-1. Перейдіть до **Developer credential creator**, потім **New Item**, потім **Developer Credentials**.
-2. Виберіть **API Key** (а не OAuth).
-3. Установіть термін дії якомога далі (один рік) і залиште **Referrers** порожнім.
-4. На наступній сторінці виберіть **Geocoding (not stored)**, пропустіть **Item Access** і дайте будь-яку назву.
-5. Натисніть **Generate the API key and go to item details page. I am ready to copy and save the key.**
-6. Збережіть ключ, коли буде запропоновано. Якщо ви його пропустите, доведеться згенерувати інший.</value>
+Пошукове поле на карті використовує те саме ім&apos;я користувача: спершу воно звертається до GeoNames, а якщо GeoNames не відповідає або ім&apos;я користувача не вказано, переходить до Photon, а потім до Nominatim (обидва безкоштовні, обліковий запис не потрібен). Жоден інший ключ не потрібен.</value>
   </data>
   <data name="lbl_ConditionStartsWith" xml:space="preserve">
     <value>Починається з</value>

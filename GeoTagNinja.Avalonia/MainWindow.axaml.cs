@@ -533,6 +533,9 @@ public partial class MainWindow : Window
                 ApplyLanguage();
             }
 
+            // the map's search box reads the GeoNames username and language from the page, so hand it the new ones
+            _viewModel.Map.ApplySearchSettings();
+
             _viewModel.StatusText = EditFieldViewModel.LocalisedOr(controlName: "Generic_Done", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Label, fallback: "Done.");
         }
     }

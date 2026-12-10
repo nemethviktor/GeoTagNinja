@@ -2103,17 +2103,9 @@ ArcGIS ২০২৪ সালের জুন থেকে তাদের ন�
 আরও পটভূমি: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255)।</value>
   </data>
   <data name="lbl_RegisterGeoNames" xml:space="preserve">
-    <value>স্থানাঙ্ক থেকে স্থান (দেশ, শহর ইত্যাদি) খুঁজতে আপনার একটি বিনামূল্যের [GeoNames](https://www.geonames.org/login) অ্যাকাউন্ট দরকার। সাইন আপ করার পরে, তার [অ্যাকাউন্ট পৃষ্ঠায়](https://www.geonames.org/manageaccount) অ্যাকাউন্টের জন্য **Free Web Services** সক্রিয় করুন, তারপর নিচে ব্যবহারকারীর নাম লিখুন।</value>
-  </data>
-  <data name="lbl_RegisterArcGis" xml:space="preserve">
-    <value>মানচিত্রে অনুসন্ধান ব্যবহার করতে আপনার একটি ArcGIS API কী দরকার। ArcGIS ২০২৪ সালের জুনে তার নিবন্ধন পরিবর্তন করেছে: [এখানে সাইন আপ করুন](https://location.arcgis.com/sign-up/)। আপনাকে একটি পোর্টাল URL চাওয়া হবে; যেকোনো কিছুই চলবে।
+    <value>স্থানাঙ্ক থেকে স্থান (দেশ, শহর ইত্যাদি) খুঁজতে আপনার একটি বিনামূল্যের [GeoNames](https://www.geonames.org/login) অ্যাকাউন্ট দরকার। সাইন আপ করার পরে, তার [অ্যাকাউন্ট পৃষ্ঠায়](https://www.geonames.org/manageaccount) অ্যাকাউন্টের জন্য **Free Web Services** সক্রিয় করুন, তারপর নিচে ব্যবহারকারীর নাম লিখুন।
 
-1. **Developer credential creator**-এ যান, তারপর **New Item**, তারপর **Developer Credentials**।
-2. **API Key** বেছে নিন (OAuth নয়)।
-3. মেয়াদ যতটা সম্ভব দূরে সেট করুন (এক বছর) এবং **Referrers** ফাঁকা রাখুন।
-4. পরের পৃষ্ঠায় **Geocoding (not stored)** বেছে নিন, **Item Access** বাদ দিন এবং যেকোনো শিরোনাম দিন।
-5. **Generate the API key and go to item details page. I am ready to copy and save the key.** ক্লিক করুন।
-6. জিজ্ঞাসা করা হলে কী সংরক্ষণ করুন। মিস করলে আরেকটি তৈরি করতে হবে।</value>
+মানচিত্রের সার্চ বক্স একই ব্যবহারকারী নাম ব্যবহার করে: এটি প্রথমে GeoNames-কে জিজ্ঞেস করে, এবং GeoNames উত্তর না দিলে বা কোনো ব্যবহারকারী নাম সেট না থাকলে Photon এবং তারপর Nominatim-এ চলে যায় (দুটিই বিনামূল্যে, কোনো অ্যাকাউন্ট লাগে না)। আর কোনো কী-এর প্রয়োজন নেই।</value>
   </data>
   <data name="lbl_ConditionStartsWith" xml:space="preserve">
     <value>দিয়ে শুরু</value>

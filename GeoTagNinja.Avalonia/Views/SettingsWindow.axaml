@@ -113,17 +113,13 @@
               <StackPanel Spacing="6">
                 <TextBlock Text="{Binding Captions[gbx_GeoNamesSettings]}" FontWeight="SemiBold" />
                 <c:MarkdownBlock Markdown="{Binding Captions[lbl_RegisterGeoNames]}" />
-                <c:MarkdownBlock Markdown="{Binding Captions[lbl_RegisterArcGis]}" />
-                <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto,Auto" Margin="0,10,0,0">
+                <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto" Margin="0,10,0,0">
                   <TextBlock Grid.Row="0" Text="{Binding Captions[lbl_GeoNames_UserName]}" VerticalAlignment="Center" Margin="0,0,10,6" />
                   <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding GeoNamesUserName}" PasswordChar="{Binding UserNameMask}" Margin="0,0,10,6" />
                   <CheckBox Grid.Row="0" Grid.Column="2" Content="{Binding Captions[Generic_ShowUserName]}" IsChecked="{Binding ShowUserName}" />
                   <TextBlock Grid.Row="1" Text="{Binding Captions[lbl_GeoNames_Pwd]}" VerticalAlignment="Center" Margin="0,0,10,6" />
                   <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding GeoNamesPassword}" PasswordChar="{Binding PasswordMask}" Margin="0,0,10,6" />
                   <CheckBox Grid.Row="1" Grid.Column="2" Content="{Binding Captions[Generic_ShowPassword]}" IsChecked="{Binding ShowPassword}" />
-                  <TextBlock Grid.Row="2" Text="{Binding Captions[lbl_ARCGIS_APIKey]}" VerticalAlignment="Center" Margin="0,0,10,0" />
-                  <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding ArcGisKey}" PasswordChar="{Binding ArcGisMask}" Margin="0,0,10,0" />
-                  <CheckBox Grid.Row="2" Grid.Column="2" Content="{Binding Captions[Generic_ShowPassword]}" IsChecked="{Binding ShowArcGisKey}" />
                 </Grid>
                 <CheckBox Content="{Binding Captions[ckb_PopulatedPlacesOnly]}" IsChecked="{Binding PopulatedPlacesOnly}" Margin="0,8,0,0" />
                 <DockPanel>

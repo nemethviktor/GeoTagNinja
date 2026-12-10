@@ -2103,17 +2103,9 @@ ArcGIS ने जून 2024 से अपनी पंजीकरण प्र
 अधिक पृष्ठभूमि: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255)।</value>
   </data>
   <data name="lbl_RegisterGeoNames" xml:space="preserve">
-    <value>स्थानों को निर्देशांक से खोजने (देश, शहर आदि) के लिए आपको एक निःशुल्क [GeoNames](https://www.geonames.org/login) खाते की आवश्यकता है। साइन अप करने के बाद, उसके [खाता पृष्ठ](https://www.geonames.org/manageaccount) पर खाते के लिए **Free Web Services** सक्षम करें, फिर नीचे उपयोगकर्ता नाम दर्ज करें।</value>
-  </data>
-  <data name="lbl_RegisterArcGis" xml:space="preserve">
-    <value>मानचित्र खोज का उपयोग करने के लिए आपको एक ArcGIS API कुंजी की आवश्यकता है। ArcGIS ने जून 2024 में अपना पंजीकरण बदला: [यहाँ साइन अप करें](https://location.arcgis.com/sign-up/)। आपसे एक पोर्टल URL माँगा जाएगा; कोई भी चलेगा।
+    <value>स्थानों को निर्देशांक से खोजने (देश, शहर आदि) के लिए आपको एक निःशुल्क [GeoNames](https://www.geonames.org/login) खाते की आवश्यकता है। साइन अप करने के बाद, उसके [खाता पृष्ठ](https://www.geonames.org/manageaccount) पर खाते के लिए **Free Web Services** सक्षम करें, फिर नीचे उपयोगकर्ता नाम दर्ज करें।
 
-1. **Developer credential creator** पर जाएँ, फिर **New Item**, फिर **Developer Credentials**।
-2. **API Key** चुनें (OAuth नहीं)।
-3. समाप्ति तिथि जितनी दूर संभव हो उतनी रखें (एक वर्ष) और **Referrers** खाली छोड़ें।
-4. अगले पृष्ठ पर **Geocoding (not stored)** चुनें, **Item Access** छोड़ें और इसे कोई भी शीर्षक दें।
-5. **Generate the API key and go to item details page. I am ready to copy and save the key.** पर क्लिक करें।
-6. पूछे जाने पर कुंजी सहेजें। यदि आप इसे चूक गए, तो आपको दूसरी कुंजी बनानी होगी।</value>
+मानचित्र के खोज बॉक्स में वही उपयोगकर्ता नाम इस्तेमाल होता है: यह पहले GeoNames से पूछता है, और जब GeoNames कोई जवाब न दे या कोई उपयोगकर्ता नाम सेट न हो, तब Photon और फिर Nominatim पर चला जाता है (दोनों मुफ़्त हैं, किसी खाते की ज़रूरत नहीं)। किसी और कुंजी की आवश्यकता नहीं है।</value>
   </data>
   <data name="lbl_ConditionStartsWith" xml:space="preserve">
     <value>से शुरू होता है</value>

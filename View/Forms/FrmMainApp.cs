@@ -1209,18 +1209,15 @@ public partial class FrmMainApp : Form
 
         // Hand the place-search credentials to the page as JSON string literals, so a stray quote in a
         // username or key can't break out of the script. The GeoNames username is what the map search tries first.
-        // The ArcGIS key is only used if the (currently disabled) ArcGIS provider in map.html is re-enabled.
         htmlCode = htmlCode.Replace(oldValue: "replaceGeoNamesUserName",
             newValue: JsonSerializer.Serialize(value: HelperVariables.UserSettingGeoNamesUserName ?? ""));
         htmlCode = htmlCode.Replace(oldValue: "replaceSearchLanguage",
             newValue: JsonSerializer.Serialize(value: HelperVariables.AppLanguage ?? ""));
         htmlCode = htmlCode.Replace(oldValue: "replaceSearchTexts",
             newValue: MapSearchTextsJson());
-        htmlCode = htmlCode.Replace(oldValue: "replaceArcGisApiKey",
-            newValue: JsonSerializer.Serialize(value: HelperVariables.UserSettingArcGisApiKey ?? ""));
 
         Log.Trace(message:
-            $"Map search - GeoNames username set: {!string.IsNullOrEmpty(value: HelperVariables.UserSettingGeoNamesUserName)}, ArcGIS key set: {!string.IsNullOrEmpty(value: HelperVariables.UserSettingArcGisApiKey)}");
+            $"Map search - GeoNames username set: {!string.IsNullOrEmpty(value: HelperVariables.UserSettingGeoNamesUserName)}");
 
         foreach (KeyValuePair<string, string> replacement in replacements)
         {
@@ -2252,18 +2249,6 @@ public partial class FrmMainApp : Form
                     settingId: "tbx_GeoNames_UserName",
                     returnBlankIfNull: true);
             Log.Trace(message: "UserSettingGeoNamesUserName obtained from SQLite OK");
-        }
-
-        // Get the ArcGis API Key (dormant - only used if the ArcGIS provider in map.html is re-enabled)
-        if (string.IsNullOrEmpty(value: HelperVariables.UserSettingArcGisApiKey))
-        {
-            HelperVariables.UserSettingArcGisApiKey =
-                ApplicationSettings.DataReadSQLiteSettings(
-                    dataTable: HelperVariables.DtHelperDataApplicationSettings,
-                    settingTabPage: "tpg_Application",
-                    settingId: "tbx_ARCGIS_APIKey",
-                    returnBlankIfNull: true);
-            Log.Trace(message: "UserSettingArcGisApiKey obtained from SQLite OK");
         }
 
         // Parse coords from lat/lng text box

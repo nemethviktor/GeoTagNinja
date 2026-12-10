@@ -2162,17 +2162,9 @@ Pour chaque pays, choisissez le nom GeoNames qui devient la **Ville** ; le topon
 Pour en savoir plus : [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagNinja/issues/38#issuecomment-1356844255).</value>
   </data>
   <data name="lbl_RegisterGeoNames" xml:space="preserve">
-    <value>Vous avez besoin d'un compte [GeoNames](https://www.geonames.org/login) gratuit pour rechercher des lieux à partir de coordonnées (pays, ville, etc.). Après l'inscription, activez **Free Web Services** pour le compte sur sa [page de compte](https://www.geonames.org/manageaccount), puis saisissez ci-dessous le nom d'utilisateur.</value>
-  </data>
-  <data name="lbl_RegisterArcGis" xml:space="preserve">
-    <value>Vous avez besoin d'une clé d'API ArcGIS pour utiliser la recherche sur la carte. ArcGIS a modifié son inscription en juin 2024 : [inscrivez-vous ici](https://location.arcgis.com/sign-up/). Une URL de portail vous sera demandée ; n'importe laquelle convient.
+    <value>Vous avez besoin d'un compte [GeoNames](https://www.geonames.org/login) gratuit pour rechercher des lieux à partir de coordonnées (pays, ville, etc.). Après l'inscription, activez **Free Web Services** pour le compte sur sa [page de compte](https://www.geonames.org/manageaccount), puis saisissez ci-dessous le nom d'utilisateur.
 
-1. Allez dans **Developer credential creator**, puis **New Item**, puis **Developer Credentials**.
-2. Choisissez **API Key** (et non OAuth).
-3. Réglez l'expiration aussi loin que possible (un an) et laissez **Referrers** vide.
-4. Sur la page suivante, choisissez **Geocoding (not stored)**, ignorez **Item Access** et donnez-lui un titre quelconque.
-5. Cliquez sur **Generate the API key and go to item details page. I am ready to copy and save the key.**
-6. Enregistrez la clé lorsque vous y êtes invité. Si vous la manquez, vous devrez en générer une autre.</value>
+La zone de recherche de la carte utilise le même nom d&apos;utilisateur : elle interroge d&apos;abord GeoNames, puis se rabat sur Photon, puis sur Nominatim (tous deux gratuits, sans compte nécessaire) si GeoNames ne répond pas ou si aucun nom d&apos;utilisateur n&apos;est défini. Aucune autre clé n&apos;est nécessaire.</value>
   </data>
   <data name="lbl_ConditionStartsWith" xml:space="preserve">
     <value>Commence par</value>
