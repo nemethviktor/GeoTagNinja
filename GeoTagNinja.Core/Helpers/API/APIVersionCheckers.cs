@@ -327,17 +327,28 @@ internal static class APIVersionCheckers
             path2: $"exiftool-{version}_{CPUBitness}.zip");
         try
         {
+            // Downloaded under a temporary name and renamed once complete: closing the app mid-download used to leave a
+            // truncated exiftool-*.zip that every later run found, armed and failed to unpack.
+            string partPath = zipPath + ".part";
             HttpClient httpClient = new();
-            using Stream stream = await httpClient.GetStreamAsync(requestUri: remoteUri);
-            using FileStream fileStream = new(path: zipPath, mode: FileMode.Create);
-            await stream.CopyToAsync(destination: fileStream);
-            fileStream.Flush();
-            fileStream.Close();
+            using (Stream stream = await httpClient.GetStreamAsync(requestUri: remoteUri))
+            using (FileStream fileStream = new(path: partPath, mode: FileMode.Create))
+            {
+                await stream.CopyToAsync(destination: fileStream);
+                fileStream.Flush();
+            }
+
+            if (File.Exists(path: zipPath))
+            {
+                File.Delete(path: zipPath);
+            }
+
+            File.Move(sourceFileName: partPath, destFileName: zipPath);
             HelperVariables.ExifToolExeZippedPathRoamingTemp = zipPath;
         }
         catch (Exception ex)
         {
-            Debug.Print($"Exiftool Download failed - {ex.Message}");
+            Log.Warn(message: $"Exiftool download failed - {ex.Message}");
         }
     }
 

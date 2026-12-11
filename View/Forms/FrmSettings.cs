@@ -75,7 +75,7 @@ public partial class FrmSettings : Form
         // this one is largely responsible for disabling the detection of "new" (changed) data. (ie when going from "noting" to "something")
         _nowLoadingSettingsData = true;
         AssignControlLabelsAndValues();
-        // Not armed yet (see UpdateCheckPolicy.ForceOffOnWindows7): when update checks are locked off the box shows
+        // (see UpdateCheckPolicy.ForceOffOnLegacyWindows, armed): when update checks are locked off the box shows
         // as unticked and can't be changed.
         if (UpdateCheckPolicy.IsLockedOff &&
             Controls.Find(key: "ckb_CheckForUpdates", searchAllChildren: true).FirstOrDefault() is CheckBox updatesBox)

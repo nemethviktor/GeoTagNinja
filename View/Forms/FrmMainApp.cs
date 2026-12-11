@@ -729,6 +729,19 @@ public partial class FrmMainApp : Form
                     // nothing: FsoCleanUpUserFolder only keeps exiftool-*.zip, so a stray zip is retried or removed later
                 }
             }
+            else if (File.Exists(path: HelperVariables.ExifToolExeZippedPathRoamingTemp))
+            {
+                // a zip that will not unpack (cut short, say) would be armed and fail on every run: drop it, so the next
+                // check downloads a fresh one
+                try
+                {
+                    File.Delete(path: HelperVariables.ExifToolExeZippedPathRoamingTemp);
+                }
+                catch
+                {
+                    // nothing: retried or cleaned up later
+                }
+            }
         }
 
         // Clean up Roaming folder

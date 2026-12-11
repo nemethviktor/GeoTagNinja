@@ -8,40 +8,44 @@ using System.Globalization;
 namespace GeoTagNinja.Helpers.Startup;
 
 /// <summary>
-///     One-off warning for Windows 7 users that support for it ends in 2027. The planned move to Avalonia needs
-///     .NET 8 or newer, which does not run on Windows 7. Shown once per settings database, whatever the build, so it
+///     One-off warning for users of a Windows that GeoTagNinja 2.0 cannot run on (Windows 7, 8, 8.1 and Windows 10
+///     before version 1809): this is the last version for them. The move to Avalonia needs .NET 10, which does not
+///     run there. Shown once per settings database, whatever the build, so it
 ///     is independent of <see cref="UpgradeNotices" /> (which is keyed on the build and would also show it to new
-///     Windows 7 users only if they happened to be upgrading).
+///     users of an old Windows only if they happened to be upgrading).
 /// </summary>
 internal static class LegacyWindowsNotice
 {
     private static readonly Logger Log = LogManager.GetCurrentClassLogger();
 
     private const string SettingTabPage = "generic";
-    private const string SettingId = "win7EndOfSupportNoticeShown";
+    private const string SettingId = "legacyWindowsLastVersionNoticeShown";
 
     // The text is in code, not Strings.resx, for the same reason as the upgrade notices: it is time-bound
     // and shouldn't wait for translators.
     internal const string Message =
-        "Support for Windows 7 will end in 2027." +
+        "This is the last version of GeoTagNinja that runs on your version of Windows." +
         "\r\n\r\n" +
-        "GeoTagNinja is moving to Avalonia, which requires .NET 8 or newer, and that does not run on Windows 7. " +
-        "Versions released after the move will need Windows 10 or later." +
+        "GeoTagNinja 2.0 is built on Avalonia and .NET 10, which need Windows 10 version 1809 or newer. " +
+        "Windows 7, 8, 8.1 and older builds of Windows 10 cannot run it, so automatic update checks are now switched off here (this also stops the automatic ExifTool updates; the ExifTool that comes with the app keeps working). This version stays available on GitHub." +
         "\r\n\r\n" +
         "This message is shown only once.";
 
-    /// <summary>Windows 7 and Windows Server 2008 R2 report 6.1. (Newer versions only ever report higher.)</summary>
-    internal static bool IsWindows7(Version osVersion)
+    /// <summary>The oldest Windows that can run GeoTagNinja 2.0: Windows 10 version 1809 (build 17763).</summary>
+    internal static readonly Version MinimumForNextVersion = new(major: 10, minor: 0, build: 17763);
+
+    /// <summary>True for a Windows that cannot run the next major version (anything before Windows 10 1809).</summary>
+    internal static bool CannotRunNextVersion(Version osVersion)
     {
-        return osVersion.Major == 6 && osVersion.Minor == 1;
+        return osVersion < MinimumForNextVersion;
     }
 
-    /// <summary>Shows the notice if this is Windows 7 and it has not been shown before. Never throws.</summary>
+    /// <summary>Shows the notice if this Windows cannot run 2.0 and it has not been shown before. Never throws.</summary>
     internal static void ShowIfNeeded()
     {
         try
         {
-            if (!IsWindows7(osVersion: Environment.OSVersion.Version))
+            if (!CannotRunNextVersion(osVersion: Environment.OSVersion.Version))
             {
                 return;
             }
@@ -70,7 +74,7 @@ internal static class LegacyWindowsNotice
         }
         catch (Exception ex)
         {
-            Log.Error(message: $"Windows 7 notice - could not show: {ex.Message}");
+            Log.Error(message: $"Legacy Windows notice - could not show: {ex.Message}");
         }
     }
 }
