@@ -1340,6 +1340,7 @@ public partial class MainWindow : Window
             SaveColumnLayout();
             _viewModel.Map.SaveLastPosition();
             _closeConfirmed = true;
+            global::GeoTagNinja.Helpers.Startup.AppShutdown.Run();
             Close();
         }
     }
@@ -1608,5 +1609,8 @@ public partial class MainWindow : Window
         {
             NLog.LogManager.GetCurrentClassLogger().Warn(exception: ex, message: "The upgrade notices could not be shown");
         }
+
+        // then the online check and, if a newer version is out, the offer to update
+        await Services.UpdateService.CheckAsync(window: this);
     }
 }

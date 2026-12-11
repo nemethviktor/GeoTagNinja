@@ -301,7 +301,7 @@ internal static class UpgradeNotices
     /// </summary>
     private static int CurrentBuild()
     {
-        return Assembly.GetExecutingAssembly().GetName().Version.Build;
+        return Update.AppUpdater.InstalledVersion.Build;
     }
 
     private static void WriteStoredBuild(int build)

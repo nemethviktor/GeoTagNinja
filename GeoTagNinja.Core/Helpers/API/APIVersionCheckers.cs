@@ -266,23 +266,10 @@ internal static class APIVersionCheckers
             // Done w ExifTool and move on to checking GTN stuff
             // current version may be something like "0.5.8251.40825"
             // Assembly.GetExecutingAssembly().GetName().Version.Build is just "8251"
-            string currentGTNVersionBuildMajor = Assembly.GetExecutingAssembly()
-                                                         .GetName()
-                                                         .Version.Major
-                                                         .ToString(
-                                                              provider: CultureInfo
-                                                                 .InvariantCulture);
-
-            string currentGTNVersionBuildMinor = Assembly.GetExecutingAssembly()
-                                                         .GetName()
-                                                         .Version.Minor
-                                                         .ToString(
-                                                              provider: CultureInfo
-                                                                 .InvariantCulture);
-
-            int currentGTNVersionBuild = Assembly.GetExecutingAssembly()
-                                                 .GetName()
-                                                 .Version.Build;
+            // the running app's version (the entry assembly: this library may be stamped on another day)
+            Version installedVersion = AppUpdater.InstalledVersion;
+            string currentGTNVersionBuildMajor = installedVersion.Major.ToString(provider: CultureInfo.InvariantCulture);
+            string currentGTNVersionBuildMinor = installedVersion.Minor.ToString(provider: CultureInfo.InvariantCulture);
 
             HelperVariables.OperationAPIReturnedOKResponse = true;
             int newestOnlineGTNVersion = 0;
@@ -335,17 +322,23 @@ internal static class APIVersionCheckers
             path2: $"exiftool-{version}_{CPUBitness}.zip");
         try
         {
+            // Downloaded under a temporary name and renamed once complete: closing the app mid-download used to leave a
+            // truncated exiftool-*.zip that every later run found, armed and failed to unpack.
+            string partPath = zipPath + ".part";
             HttpClient httpClient = new();
-            using Stream stream = await httpClient.GetStreamAsync(requestUri: remoteUri);
-            using FileStream fileStream = new(path: zipPath, mode: FileMode.Create);
-            await stream.CopyToAsync(destination: fileStream);
-            fileStream.Flush();
-            fileStream.Close();
+            using (Stream stream = await httpClient.GetStreamAsync(requestUri: remoteUri))
+            using (FileStream fileStream = new(path: partPath, mode: FileMode.Create))
+            {
+                await stream.CopyToAsync(destination: fileStream);
+                fileStream.Flush();
+            }
+
+            File.Move(sourceFileName: partPath, destFileName: zipPath, overwrite: true);
             HelperVariables.ExifToolExeZippedPathRoamingTemp = zipPath;
         }
         catch (Exception ex)
         {
-            Debug.Print($"Exiftool Download failed - {ex.Message}");
+            Log.Warn(message: $"Exiftool download failed - {ex.Message}");
         }
     }
 

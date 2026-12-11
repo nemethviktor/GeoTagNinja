@@ -20,7 +20,7 @@
          lets the wildcard resolve. FileVersion is left to the compiler (= AssemblyVersion): the SDK would otherwise
          stamp a fixed 1.0.0.0 file version, which is what the installer compares. -->
     <Deterministic>false</Deterministic>
-    <AssemblyVersion>1.19.*</AssemblyVersion>
+    <AssemblyVersion>2.0.*</AssemblyVersion>
     <GenerateAssemblyFileVersionAttribute>false</GenerateAssemblyFileVersionAttribute>
   </PropertyGroup>
 
