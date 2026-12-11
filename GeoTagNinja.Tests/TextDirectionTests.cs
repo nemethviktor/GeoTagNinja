@@ -25,4 +25,12 @@ public class TextDirectionTests
     {
         Assert.That(LanguageManager.IsRightToLeft(code: code), Is.False);
     }
+
+    [TestCase(arg: null)]
+    [TestCase(arg: "")]
+    [TestCase(arg: "  ")]
+    public void CultureFor_NoCode_IsEnglishAndDoesNotThrow(string code)
+    {
+        Assert.That(actual: LanguageManager.CultureFor(code: code).TwoLetterISOLanguageName, expression: Is.EqualTo(expected: "en"));
+    }
 }

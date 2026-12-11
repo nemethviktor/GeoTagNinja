@@ -84,6 +84,12 @@ internal static class LanguageManager
     /// <param name="code">A TwoLetterISOLanguageName.</param>
     public static CultureInfo CultureFor(string code)
     {
+        // Asked before the language is known (early start-up): English, instead of a first-chance exception from the cache.
+        if (string.IsNullOrWhiteSpace(value: code))
+        {
+            code = HelperVariables.DefaultEnglishString;
+        }
+
         if (CultureForCodeCache.TryGetValue(key: code, value: out CultureInfo cached))
         {
             return cached;
