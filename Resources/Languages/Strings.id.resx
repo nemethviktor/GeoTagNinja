@@ -2058,4 +2058,48 @@ Untuk menggunakannya, buka Pengaturan, pilih di daftar Bahasa, lalu mulai ulang 
     <value>Terapkan</value>
     <comment>Location: button</comment>
   </data>
+  <data name="lbl_About_VersionBuild" xml:space="preserve">
+    <value>Versi/Build:</value>
+  </data>
+  <data name="lbl_About_Rights" xml:space="preserve">
+    <value>Hak cipta:</value>
+  </data>
+  <data name="lbl_About_WrittenBy" xml:space="preserve">
+    <value>Ditulis oleh:</value>
+  </data>
+  <data name="lbl_About_ExifToolVersion" xml:space="preserve">
+    <value>Versi ExifTool:</value>
+  </data>
+  <data name="lbl_Changelog_TitleUpdate" xml:space="preserve">
+    <value>GeoTagNinja - Pembaruan tersedia</value>
+  </data>
+  <data name="lbl_Changelog_TitleWhatsNew" xml:space="preserve">
+    <value>GeoTagNinja - Yang baru</value>
+  </data>
+  <data name="btn_Changelog_UpdateNow" xml:space="preserve">
+    <value>Perbarui sekarang</value>
+  </data>
+  <data name="btn_Changelog_Later" xml:space="preserve">
+    <value>Nanti</value>
+  </data>
+  <data name="ckb_Changelog_DoNotShowAgain" xml:space="preserve">
+    <value>Jangan tampilkan ini setelah pembaruan (dapat diaktifkan kembali di Pengaturan)</value>
+  </data>
+  <data name="mbx_Changelog_IntroBeforeUpdate" xml:space="preserve">
+    <value>Versi {0} tersedia. Anda menggunakan versi {1}. Berikut perubahan sejak itu. Apakah Anda ingin memperbarui sekarang?</value>
+  </data>
+  <data name="mbx_Changelog_IntroAfterUpdate" xml:space="preserve">
+    <value>GeoTagNinja telah diperbarui ke versi {0}. Berikut perubahan sejak versi terakhir yang Anda gunakan.</value>
+  </data>
+  <data name="mbx_Update_NewVersionAvailable" xml:space="preserve">
+    <value>Versi baru ({0}) tersedia. Anda menggunakan versi {1}.
+Apakah Anda ingin memperbarui aplikasi sekarang?</value>
+  </data>
+  <data name="mbx_LegacyWindowsLastVersionNotice" xml:space="preserve">
+    <value>Ini adalah versi terakhir GeoTagNinja yang berjalan di versi Windows Anda.
+
+GeoTagNinja 2.0 dibangun di atas Avalonia dan .NET 10, yang memerlukan Windows 10 versi 1809 atau yang lebih baru. Windows 7, 8, 8.1, dan build Windows 10 yang lebih lama tidak dapat menjalankannya, jadi pemeriksaan pembaruan otomatis kini dinonaktifkan di sini (ini juga menghentikan pembaruan ExifTool otomatis; ExifTool yang disertakan dengan aplikasi tetap berfungsi). Versi ini tetap tersedia di GitHub.
+
+Pesan ini hanya ditampilkan sekali.</value>
+  </data>
 </root>

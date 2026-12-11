@@ -1,4 +1,5 @@
 ﻿using GeoTagNinja.Helpers.UI;
+using GeoTagNinja.Helpers.UI;
 using GeoTagNinja.Helpers.Update;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
@@ -56,8 +57,8 @@ internal sealed class FrmChangelog : Form
         _sections = sections;
 
         Text = mode == Mode.BeforeUpdate
-            ? "GeoTagNinja - update available"
-            : "GeoTagNinja - what's new";
+            ? HelperControlAndMessageBoxHandling.TextOrFallback(key: "lbl_Changelog_TitleUpdate", fallback: "GeoTagNinja - Update available")
+            : HelperControlAndMessageBoxHandling.TextOrFallback(key: "lbl_Changelog_TitleWhatsNew", fallback: "GeoTagNinja - What's new");
         FormBorderStyle = FormBorderStyle.Sizable;
         StartPosition = FormStartPosition.CenterParent;
         MinimizeBox = false;
@@ -92,14 +93,14 @@ internal sealed class FrmChangelog : Form
         {
             Button btnYes = new()
             {
-                Text = "Update now",
+                Text = HelperControlAndMessageBoxHandling.TextOrFallback(key: "btn_Changelog_UpdateNow", fallback: "Update now"),
                 DialogResult = DialogResult.Yes,
                 Size = new Size(width: 110, height: 28),
                 Anchor = AnchorStyles.Top | AnchorStyles.Right
             };
             Button btnNo = new()
             {
-                Text = "Later",
+                Text = HelperControlAndMessageBoxHandling.TextOrFallback(key: "btn_Changelog_Later", fallback: "Later"),
                 DialogResult = DialogResult.No,
                 Size = new Size(width: 110, height: 28),
                 Anchor = AnchorStyles.Top | AnchorStyles.Right
@@ -114,12 +115,12 @@ internal sealed class FrmChangelog : Form
         }
         else
         {
-            _ckbDoNotShowAgain.Text = "Don't show this after updates (can be turned back on in Settings)";
+            _ckbDoNotShowAgain.Text = HelperControlAndMessageBoxHandling.TextOrFallback(key: "ckb_Changelog_DoNotShowAgain", fallback: "Don't show this after updates (can be turned back on in Settings)");
             _ckbDoNotShowAgain.AutoSize = true;
             _ckbDoNotShowAgain.Location = new Point(x: 12, y: 14);
             Button btnClose = new()
             {
-                Text = "Close",
+                Text = HelperControlAndMessageBoxHandling.TextOrFallback(key: "Generic_Close", fallback: "Close"),
                 DialogResult = DialogResult.OK,
                 Size = new Size(width: 110, height: 28),
                 Anchor = AnchorStyles.Top | AnchorStyles.Right

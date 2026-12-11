@@ -2058,4 +2058,48 @@ Aby z niego korzystać, otwórz Ustawienia, wybierz go na liście Język i uruch
     <value>Zastosuj</value>
     <comment>Location: button</comment>
   </data>
+  <data name="lbl_About_VersionBuild" xml:space="preserve">
+    <value>Wersja/kompilacja:</value>
+  </data>
+  <data name="lbl_About_Rights" xml:space="preserve">
+    <value>Prawa autorskie:</value>
+  </data>
+  <data name="lbl_About_WrittenBy" xml:space="preserve">
+    <value>Autor:</value>
+  </data>
+  <data name="lbl_About_ExifToolVersion" xml:space="preserve">
+    <value>Wersja ExifTool:</value>
+  </data>
+  <data name="lbl_Changelog_TitleUpdate" xml:space="preserve">
+    <value>GeoTagNinja - Dostępna aktualizacja</value>
+  </data>
+  <data name="lbl_Changelog_TitleWhatsNew" xml:space="preserve">
+    <value>GeoTagNinja - Co nowego</value>
+  </data>
+  <data name="btn_Changelog_UpdateNow" xml:space="preserve">
+    <value>Aktualizuj teraz</value>
+  </data>
+  <data name="btn_Changelog_Later" xml:space="preserve">
+    <value>Później</value>
+  </data>
+  <data name="ckb_Changelog_DoNotShowAgain" xml:space="preserve">
+    <value>Nie pokazuj tego po aktualizacjach (można to ponownie włączyć w Ustawieniach)</value>
+  </data>
+  <data name="mbx_Changelog_IntroBeforeUpdate" xml:space="preserve">
+    <value>Dostępna jest wersja {0}. Używasz wersji {1}. Oto zmiany, które zaszły od tego czasu. Czy chcesz zaktualizować teraz?</value>
+  </data>
+  <data name="mbx_Changelog_IntroAfterUpdate" xml:space="preserve">
+    <value>GeoTagNinja został zaktualizowany do wersji {0}. Oto zmiany od wersji, której używano ostatnio.</value>
+  </data>
+  <data name="mbx_Update_NewVersionAvailable" xml:space="preserve">
+    <value>Dostępna jest nowa wersja ({0}). Używasz wersji {1}.
+Czy chcesz teraz zaktualizować aplikację?</value>
+  </data>
+  <data name="mbx_LegacyWindowsLastVersionNotice" xml:space="preserve">
+    <value>To jest ostatnia wersja GeoTagNinja, która działa w Twojej wersji systemu Windows.
+
+GeoTagNinja 2.0 jest oparty na Avalonia i .NET 10, które wymagają systemu Windows 10 w wersji 1809 lub nowszej. Windows 7, 8, 8.1 oraz starsze kompilacje Windows 10 nie mogą jej uruchomić, dlatego automatyczne sprawdzanie aktualizacji zostało tutaj wyłączone (wyłącza to także automatyczne aktualizacje ExifTool; ExifTool dołączony do aplikacji nadal działa). Ta wersja pozostaje dostępna w serwisie GitHub.
+
+Ta wiadomość jest wyświetlana tylko raz.</value>
+  </data>
 </root>

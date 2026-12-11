@@ -2058,4 +2058,48 @@ ArcGIS از ژوئن ۲۰۲۴ روند ثبت‌نام خود را تغییر د
     <value>اعمال</value>
     <comment>Location: button</comment>
   </data>
+  <data name="lbl_About_VersionBuild" xml:space="preserve">
+    <value>نسخه/ساخت:</value>
+  </data>
+  <data name="lbl_About_Rights" xml:space="preserve">
+    <value>حقوق:</value>
+  </data>
+  <data name="lbl_About_WrittenBy" xml:space="preserve">
+    <value>نویسنده:</value>
+  </data>
+  <data name="lbl_About_ExifToolVersion" xml:space="preserve">
+    <value>نسخه ExifTool:</value>
+  </data>
+  <data name="lbl_Changelog_TitleUpdate" xml:space="preserve">
+    <value>GeoTagNinja - به‌روزرسانی موجود است</value>
+  </data>
+  <data name="lbl_Changelog_TitleWhatsNew" xml:space="preserve">
+    <value>GeoTagNinja - تازه‌ها</value>
+  </data>
+  <data name="btn_Changelog_UpdateNow" xml:space="preserve">
+    <value>هم‌اکنون به‌روزرسانی شود</value>
+  </data>
+  <data name="btn_Changelog_Later" xml:space="preserve">
+    <value>بعداً</value>
+  </data>
+  <data name="ckb_Changelog_DoNotShowAgain" xml:space="preserve">
+    <value>بعد از به‌روزرسانی‌ها این را نشان نده (می‌توان در تنظیمات دوباره فعال کرد)</value>
+  </data>
+  <data name="mbx_Changelog_IntroBeforeUpdate" xml:space="preserve">
+    <value>نسخه {0} در دسترس است. شما از نسخه {1} استفاده می‌کنید. از آن زمان این تغییرات انجام شده است. آیا می‌خواهید هم‌اکنون به‌روزرسانی کنید؟</value>
+  </data>
+  <data name="mbx_Changelog_IntroAfterUpdate" xml:space="preserve">
+    <value>GeoTagNinja به نسخه {0} به‌روزرسانی شده است. این تغییراتی است که از نسخه‌ای که قبلاً استفاده می‌کردید تاکنون رخ داده است.</value>
+  </data>
+  <data name="mbx_Update_NewVersionAvailable" xml:space="preserve">
+    <value>نسخه جدید ({0}) در دسترس است. شما از نسخه {1} استفاده می‌کنید.
+آیا می‌خواهید هم‌اکنون برنامه را به‌روزرسانی کنید؟</value>
+  </data>
+  <data name="mbx_LegacyWindowsLastVersionNotice" xml:space="preserve">
+    <value>این آخرین نسخه GeoTagNinja است که روی نسخه ویندوز شما اجرا می‌شود.
+
+GeoTagNinja 2.0 بر پایه Avalonia و .NET 10 ساخته شده که به Windows 10 نسخه 1809 یا جدیدتر نیاز دارد. Windows 7، 8، 8.1 و نسخه‌های قدیمی‌تر Windows 10 نمی‌توانند آن را اجرا کنند، بنابراین بررسی خودکار به‌روزرسانی در اینجا غیرفعال شده است (این کار به‌روزرسانی خودکار ExifTool را هم متوقف می‌کند؛ ExifTool همراه برنامه همچنان کار می‌کند). این نسخه همچنان در GitHub در دسترس است.
+
+این پیام فقط یک بار نشان داده می‌شود.</value>
+  </data>
 </root>

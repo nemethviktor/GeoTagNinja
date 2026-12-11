@@ -2058,4 +2058,48 @@
     <value>تطبيق</value>
     <comment>Location: button</comment>
   </data>
+  <data name="lbl_About_VersionBuild" xml:space="preserve">
+    <value>الإصدار/البناء:</value>
+  </data>
+  <data name="lbl_About_Rights" xml:space="preserve">
+    <value>الحقوق:</value>
+  </data>
+  <data name="lbl_About_WrittenBy" xml:space="preserve">
+    <value>المؤلف:</value>
+  </data>
+  <data name="lbl_About_ExifToolVersion" xml:space="preserve">
+    <value>إصدار ExifTool:</value>
+  </data>
+  <data name="lbl_Changelog_TitleUpdate" xml:space="preserve">
+    <value>GeoTagNinja - يتوفر تحديث</value>
+  </data>
+  <data name="lbl_Changelog_TitleWhatsNew" xml:space="preserve">
+    <value>GeoTagNinja - ما الجديد</value>
+  </data>
+  <data name="btn_Changelog_UpdateNow" xml:space="preserve">
+    <value>تحديث الآن</value>
+  </data>
+  <data name="btn_Changelog_Later" xml:space="preserve">
+    <value>لاحقاً</value>
+  </data>
+  <data name="ckb_Changelog_DoNotShowAgain" xml:space="preserve">
+    <value>لا تعرض هذا بعد التحديثات (يمكن إعادة تفعيله من الإعدادات)</value>
+  </data>
+  <data name="mbx_Changelog_IntroBeforeUpdate" xml:space="preserve">
+    <value>الإصدار {0} متاح. أنت تستخدم الإصدار {1}. هذه هي التغييرات منذ ذلك الحين. هل تريد التحديث الآن؟</value>
+  </data>
+  <data name="mbx_Changelog_IntroAfterUpdate" xml:space="preserve">
+    <value>تم تحديث GeoTagNinja إلى الإصدار {0}. هذه هي التغييرات منذ الإصدار الذي استخدمته آخر مرة.</value>
+  </data>
+  <data name="mbx_Update_NewVersionAvailable" xml:space="preserve">
+    <value>يتوفر إصدار جديد ({0}). أنت تستخدم الإصدار {1}.
+هل تريد تحديث التطبيق الآن؟</value>
+  </data>
+  <data name="mbx_LegacyWindowsLastVersionNotice" xml:space="preserve">
+    <value>هذه هي آخر نسخة من GeoTagNinja تعمل على إصدار Windows الذي لديك.
+
+تم بناء GeoTagNinja 2.0 على Avalonia و .NET 10، واللذين يتطلبان Windows 10 الإصدار 1809 أو أحدث. لا يمكن تشغيله على Windows 7 و 8 و 8.1 والإصدارات الأقدم من Windows 10، لذلك تم إيقاف التحقق التلقائي من التحديثات هنا (وهذا يوقف أيضًا التحديثات التلقائية لـ ExifTool؛ أما ExifTool المرفق مع التطبيق فيستمر في العمل). تبقى هذه النسخة متاحة على GitHub.
+
+يتم عرض هذه الرسالة مرة واحدة فقط.</value>
+  </data>
 </root>

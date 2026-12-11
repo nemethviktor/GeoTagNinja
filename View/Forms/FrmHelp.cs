@@ -36,7 +36,7 @@ internal sealed class FrmHelp : Form
 
     private FrmHelp()
     {
-        Text = "GeoTagNinja - Help";
+        Text = $"GeoTagNinja - {HelperControlAndMessageBoxHandling.TextOrFallback(key: "tmi_Help", fallback: "Help").Replace(oldValue: "&", newValue: "")}";
         FormBorderStyle = FormBorderStyle.Sizable;
         StartPosition = FormStartPosition.CenterParent;
         MinimizeBox = false;

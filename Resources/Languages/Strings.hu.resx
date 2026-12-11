@@ -2058,4 +2058,48 @@ Használatához nyissa meg a Beállításokat, válassza ki a Nyelv listából, 
     <value>Alkalmaz</value>
     <comment>Location: button</comment>
   </data>
+  <data name="lbl_About_VersionBuild" xml:space="preserve">
+    <value>Verzió/Build:</value>
+  </data>
+  <data name="lbl_About_Rights" xml:space="preserve">
+    <value>Jogok:</value>
+  </data>
+  <data name="lbl_About_WrittenBy" xml:space="preserve">
+    <value>Szerző:</value>
+  </data>
+  <data name="lbl_About_ExifToolVersion" xml:space="preserve">
+    <value>ExifTool verzió:</value>
+  </data>
+  <data name="lbl_Changelog_TitleUpdate" xml:space="preserve">
+    <value>GeoTagNinja - Elérhető frissítés</value>
+  </data>
+  <data name="lbl_Changelog_TitleWhatsNew" xml:space="preserve">
+    <value>GeoTagNinja - Újdonságok</value>
+  </data>
+  <data name="btn_Changelog_UpdateNow" xml:space="preserve">
+    <value>Frissítés most</value>
+  </data>
+  <data name="btn_Changelog_Later" xml:space="preserve">
+    <value>Később</value>
+  </data>
+  <data name="ckb_Changelog_DoNotShowAgain" xml:space="preserve">
+    <value>Ne jelenjen meg ez frissítések után (a Beállításokban újra bekapcsolható)</value>
+  </data>
+  <data name="mbx_Changelog_IntroBeforeUpdate" xml:space="preserve">
+    <value>A(z) {0} verzió elérhető. Ön az {1} verziót használja. Ez azóta változott. Szeretné most frissíteni?</value>
+  </data>
+  <data name="mbx_Changelog_IntroAfterUpdate" xml:space="preserve">
+    <value>A GeoTagNinja frissítve lett a(z) {0} verzióra. Ez az Ön által legutóbb használt verzió óta történt változások listája.</value>
+  </data>
+  <data name="mbx_Update_NewVersionAvailable" xml:space="preserve">
+    <value>Új verzió ({0}) érhető el. Ön az {1} verziót használja.
+Szeretné most frissíteni az alkalmazást?</value>
+  </data>
+  <data name="mbx_LegacyWindowsLastVersionNotice" xml:space="preserve">
+    <value>Ez a GeoTagNinja utolsó olyan verziója, amely az Ön Windows-verzióján fut.
+
+A GeoTagNinja 2.0 az Avalonia és a .NET 10 keretrendszerre épül, amelyekhez Windows 10 1809-es vagy újabb verziója szükséges. A Windows 7, a 8, a 8.1 és a régebbi Windows 10 buildek nem tudják futtatni, ezért az automatikus frissítés-ellenőrzés itt kikapcsolásra került (ez az automatikus ExifTool-frissítéseket is leállítja; az alkalmazással érkező ExifTool továbbra is működik). Ez a verzió továbbra is elérhető a GitHubon.
+
+Ez az üzenet csak egyszer jelenik meg.</value>
+  </data>
 </root>

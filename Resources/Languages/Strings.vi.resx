@@ -2058,4 +2058,48 @@ Hiện các địa điểm được tìm trước qua GeoNames (dùng tên ngư�
     <value>Áp dụng</value>
     <comment>Location: button</comment>
   </data>
+  <data name="lbl_About_VersionBuild" xml:space="preserve">
+    <value>Phiên bản/Bản dựng:</value>
+  </data>
+  <data name="lbl_About_Rights" xml:space="preserve">
+    <value>Bản quyền:</value>
+  </data>
+  <data name="lbl_About_WrittenBy" xml:space="preserve">
+    <value>Tác giả:</value>
+  </data>
+  <data name="lbl_About_ExifToolVersion" xml:space="preserve">
+    <value>Phiên bản ExifTool:</value>
+  </data>
+  <data name="lbl_Changelog_TitleUpdate" xml:space="preserve">
+    <value>GeoTagNinja - Có bản cập nhật</value>
+  </data>
+  <data name="lbl_Changelog_TitleWhatsNew" xml:space="preserve">
+    <value>GeoTagNinja - Có gì mới</value>
+  </data>
+  <data name="btn_Changelog_UpdateNow" xml:space="preserve">
+    <value>Cập nhật ngay</value>
+  </data>
+  <data name="btn_Changelog_Later" xml:space="preserve">
+    <value>Để sau</value>
+  </data>
+  <data name="ckb_Changelog_DoNotShowAgain" xml:space="preserve">
+    <value>Không hiển thị lại sau các lần cập nhật (có thể bật lại trong Cài đặt)</value>
+  </data>
+  <data name="mbx_Changelog_IntroBeforeUpdate" xml:space="preserve">
+    <value>Phiên bản {0} đã có sẵn. Bạn đang dùng phiên bản {1}. Đây là những thay đổi kể từ đó. Bạn có muốn cập nhật ngay không?</value>
+  </data>
+  <data name="mbx_Changelog_IntroAfterUpdate" xml:space="preserve">
+    <value>GeoTagNinja đã được cập nhật lên phiên bản {0}. Đây là những thay đổi kể từ phiên bản bạn dùng lần trước.</value>
+  </data>
+  <data name="mbx_Update_NewVersionAvailable" xml:space="preserve">
+    <value>Đã có phiên bản mới ({0}). Bạn đang dùng phiên bản {1}.
+Bạn có muốn cập nhật ứng dụng ngay bây giờ không?</value>
+  </data>
+  <data name="mbx_LegacyWindowsLastVersionNotice" xml:space="preserve">
+    <value>Đây là phiên bản GeoTagNinja cuối cùng chạy được trên phiên bản Windows của bạn.
+
+GeoTagNinja 2.0 được xây dựng trên Avalonia và .NET 10, yêu cầu Windows 10 phiên bản 1809 trở lên. Windows 7, 8, 8.1 và các bản dựng Windows 10 cũ hơn không thể chạy ứng dụng này, nên việc tự động kiểm tra cập nhật đã bị tắt tại đây (điều này cũng dừng cập nhật tự động của ExifTool; ExifTool đi kèm ứng dụng vẫn hoạt động bình thường). Phiên bản này vẫn có sẵn trên GitHub.
+
+Thông báo này chỉ hiển thị một lần.</value>
+  </data>
 </root>

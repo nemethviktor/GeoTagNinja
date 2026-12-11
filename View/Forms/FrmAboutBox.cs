@@ -43,16 +43,16 @@ internal partial class FrmAboutBox : Form
         List<(string text, string link)> aboutBoxEntries =
         [
             (text: AssemblyTitle, link: null),
-            (text: $"Version/Build: {Assembly.GetExecutingAssembly()
+            (text: $"{HelperControlAndMessageBoxHandling.TextOrFallback(key: "lbl_About_VersionBuild", fallback: "Version/Build:")} {Assembly.GetExecutingAssembly()
                                              .GetName()
                                              .Version.Build.ToString(provider: CultureInfo.InvariantCulture)} [{buildDateTime:yyyyMMdd:HHmm}]",
              link: null),
 
-            (text: $"Rights: {AssemblyCopyright}", link: null),
-            (text: $"Written by: {AssemblyCompany}", link: null),
+            (text: $"{HelperControlAndMessageBoxHandling.TextOrFallback(key: "lbl_About_Rights", fallback: "Rights:")} {AssemblyCopyright}", link: null),
+            (text: $"{HelperControlAndMessageBoxHandling.TextOrFallback(key: "lbl_About_WrittenBy", fallback: "Written by:")} {AssemblyCompany}", link: null),
             (text: "Paypal: ", link: "https://paypal.me/NemethV"),
             (text: "GitHub: ", link: "https://github.com/nemethviktor/GeoTagNinja"),
-            (text: $"ExifTool Ver: {HelperVariables.CurrentExifToolVersionLocal}", link: null)
+            (text: $"{HelperControlAndMessageBoxHandling.TextOrFallback(key: "lbl_About_ExifToolVersion", fallback: "ExifTool version:")} {HelperVariables.CurrentExifToolVersionLocal}", link: null)
         ];
         foreach ((string text, string link) in aboutBoxEntries)
         {

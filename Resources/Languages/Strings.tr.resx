@@ -2058,4 +2058,48 @@ Kullanmak için Ayarlar&apos;ı açın, Dil listesinden seçin ve uygulamayı ye
     <value>Uygula</value>
     <comment>Location: button</comment>
   </data>
+  <data name="lbl_About_VersionBuild" xml:space="preserve">
+    <value>Sürüm/Derleme:</value>
+  </data>
+  <data name="lbl_About_Rights" xml:space="preserve">
+    <value>Haklar:</value>
+  </data>
+  <data name="lbl_About_WrittenBy" xml:space="preserve">
+    <value>Yazan:</value>
+  </data>
+  <data name="lbl_About_ExifToolVersion" xml:space="preserve">
+    <value>ExifTool sürümü:</value>
+  </data>
+  <data name="lbl_Changelog_TitleUpdate" xml:space="preserve">
+    <value>GeoTagNinja - Güncelleme mevcut</value>
+  </data>
+  <data name="lbl_Changelog_TitleWhatsNew" xml:space="preserve">
+    <value>GeoTagNinja - Yenilikler</value>
+  </data>
+  <data name="btn_Changelog_UpdateNow" xml:space="preserve">
+    <value>Şimdi güncelle</value>
+  </data>
+  <data name="btn_Changelog_Later" xml:space="preserve">
+    <value>Sonra</value>
+  </data>
+  <data name="ckb_Changelog_DoNotShowAgain" xml:space="preserve">
+    <value>Güncellemelerden sonra bunu gösterme (Ayarlar'dan yeniden açılabilir)</value>
+  </data>
+  <data name="mbx_Changelog_IntroBeforeUpdate" xml:space="preserve">
+    <value>Sürüm {0} mevcut. Şu an {1} sürümünü kullanıyorsunuz. Bu sürümden bu yana değişenler aşağıda. Şimdi güncellemek ister misiniz?</value>
+  </data>
+  <data name="mbx_Changelog_IntroAfterUpdate" xml:space="preserve">
+    <value>GeoTagNinja {0} sürümüne güncellendi. Son kullandığınız sürümden bu yana değişenler aşağıda.</value>
+  </data>
+  <data name="mbx_Update_NewVersionAvailable" xml:space="preserve">
+    <value>Yeni bir sürüm ({0}) mevcut. Şu an {1} sürümünü kullanıyorsunuz.
+Uygulamayı şimdi güncellemek ister misiniz?</value>
+  </data>
+  <data name="mbx_LegacyWindowsLastVersionNotice" xml:space="preserve">
+    <value>Bu, Windows sürümünüzde çalışan GeoTagNinja'nın son sürümüdür.
+
+GeoTagNinja 2.0, Windows 10 1809 sürümü veya daha yenisini gerektiren Avalonia ve .NET 10 üzerine kuruldu. Windows 7, 8, 8.1 ve eski Windows 10 derlemeleri onu çalıştıramaz; bu yüzden otomatik güncelleme denetimleri burada kapatıldı (bu, ExifTool'un otomatik güncellemelerini de durdurur; uygulamayla gelen ExifTool çalışmaya devam eder). Bu sürüm GitHub'da kullanılabilir olmaya devam edecek.
+
+Bu ileti yalnızca bir kez gösterilir.</value>
+  </data>
 </root>

@@ -2655,4 +2655,61 @@ To use it, open Settings, pick it in the Language list and restart the app. The 
     <value>Apply</value>
     <comment>Location: button</comment>
   </data>
+  <data name="mbx_LegacyWindowsLastVersionNotice" xml:space="preserve">
+    <value>This is the last version of GeoTagNinja that runs on your version of Windows.
+
+GeoTagNinja 2.0 is built on Avalonia and .NET 10, which need Windows 10 version 1809 or newer. Windows 7, 8, 8.1 and older builds of Windows 10 cannot run it, so automatic update checks are now switched off here (this also stops the automatic ExifTool updates; the ExifTool that comes with the app keeps working). This version stays available on GitHub.
+
+This message is shown only once.</value>
+    <comment>Location: one-off message at start-up on Windows 7, 8, 8.1 and Windows 10 before 1809</comment>
+  </data>
+  <data name="lbl_About_VersionBuild" xml:space="preserve">
+    <value>Version/Build:</value>
+    <comment>Location: About box</comment>
+  </data>
+  <data name="lbl_About_Rights" xml:space="preserve">
+    <value>Rights:</value>
+    <comment>Location: About box, the copyright line</comment>
+  </data>
+  <data name="lbl_About_WrittenBy" xml:space="preserve">
+    <value>Written by:</value>
+    <comment>Location: About box</comment>
+  </data>
+  <data name="lbl_About_ExifToolVersion" xml:space="preserve">
+    <value>ExifTool version:</value>
+    <comment>Location: About box, followed by the version number</comment>
+  </data>
+  <data name="lbl_Changelog_TitleUpdate" xml:space="preserve">
+    <value>GeoTagNinja - Update available</value>
+    <comment>Location: Title of the window that shows what a new version brings</comment>
+  </data>
+  <data name="lbl_Changelog_TitleWhatsNew" xml:space="preserve">
+    <value>GeoTagNinja - What's new</value>
+    <comment>Location: Title of the window shown after an update</comment>
+  </data>
+  <data name="btn_Changelog_UpdateNow" xml:space="preserve">
+    <value>Update now</value>
+    <comment>Location: Button: download and install the new version</comment>
+  </data>
+  <data name="btn_Changelog_Later" xml:space="preserve">
+    <value>Later</value>
+    <comment>Location: Button: do not update now</comment>
+  </data>
+  <data name="ckb_Changelog_DoNotShowAgain" xml:space="preserve">
+    <value>Don't show this after updates (can be turned back on in Settings)</value>
+    <comment>Location: Tick box in the What's new window</comment>
+  </data>
+  <data name="mbx_Changelog_IntroBeforeUpdate" xml:space="preserve">
+    <value>Version {0} is available. You are using version {1}. This is what has changed since then. Do you want to update now?</value>
+    <comment>Location: Above the release notes when an update is offered. {0} new build, {1} running build</comment>
+  </data>
+  <data name="mbx_Changelog_IntroAfterUpdate" xml:space="preserve">
+    <value>GeoTagNinja has been updated to version {0}. This is what has changed since the version you used last.</value>
+    <comment>Location: Above the release notes after an update. {0} the build now running</comment>
+  </data>
+  <data name="mbx_Update_NewVersionAvailable" xml:space="preserve">
+    <value>There is a new version ({0}) available. You are using version {1}.
+Do you want to update the application now?</value>
+    <comment>Location: Plain update question when the release notes could not be fetched. {0} new version, {1} running version</comment>
+  </data>
 </root>

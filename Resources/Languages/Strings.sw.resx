@@ -2058,4 +2058,48 @@ Ili kuitumia, fungua Mipangilio, chagua lugha hiyo kwenye orodha ya Lugha kisha 
     <value>Tekeleza</value>
     <comment>Location: button</comment>
   </data>
+  <data name="lbl_About_VersionBuild" xml:space="preserve">
+    <value>Toleo/Muundo:</value>
+  </data>
+  <data name="lbl_About_Rights" xml:space="preserve">
+    <value>Hakimiliki:</value>
+  </data>
+  <data name="lbl_About_WrittenBy" xml:space="preserve">
+    <value>Imeandikwa na:</value>
+  </data>
+  <data name="lbl_About_ExifToolVersion" xml:space="preserve">
+    <value>Toleo la ExifTool:</value>
+  </data>
+  <data name="lbl_Changelog_TitleUpdate" xml:space="preserve">
+    <value>GeoTagNinja - Sasisho linapatikana</value>
+  </data>
+  <data name="lbl_Changelog_TitleWhatsNew" xml:space="preserve">
+    <value>GeoTagNinja - Kipya ni nini</value>
+  </data>
+  <data name="btn_Changelog_UpdateNow" xml:space="preserve">
+    <value>Sasisha sasa</value>
+  </data>
+  <data name="btn_Changelog_Later" xml:space="preserve">
+    <value>Baadaye</value>
+  </data>
+  <data name="ckb_Changelog_DoNotShowAgain" xml:space="preserve">
+    <value>Usionyeshe hili baada ya masasisho (linaweza kuwashwa tena katika Mipangilio)</value>
+  </data>
+  <data name="mbx_Changelog_IntroBeforeUpdate" xml:space="preserve">
+    <value>Toleo {0} linapatikana. Unatumia toleo {1}. Hizi ndizo mabadiliko tangu wakati huo. Je, ungependa kusasisha sasa?</value>
+  </data>
+  <data name="mbx_Changelog_IntroAfterUpdate" xml:space="preserve">
+    <value>GeoTagNinja imesasishwa hadi toleo {0}. Hizi ndizo mabadiliko tangu toleo ulilotumia mara ya mwisho.</value>
+  </data>
+  <data name="mbx_Update_NewVersionAvailable" xml:space="preserve">
+    <value>Toleo jipya ({0}) linapatikana. Unatumia toleo {1}.
+Je, ungependa kusasisha programu sasa?</value>
+  </data>
+  <data name="mbx_LegacyWindowsLastVersionNotice" xml:space="preserve">
+    <value>Hii ni toleo la mwisho la GeoTagNinja linaloendeshwa kwenye toleo lako la Windows.
+
+GeoTagNinja 2.0 imejengwa kwenye Avalonia na .NET 10, ambavyo vinahitaji Windows 10 toleo la 1809 au jipya zaidi. Windows 7, 8, 8.1 na matoleo ya zamani ya Windows 10 haziwezi kuiendesha, kwa hiyo ukaguzi wa masasisho ya kiotomatiki umezimwa hapa (hii pia inasimamisha masasisho ya kiotomatiki ya ExifTool; ExifTool iliyokuja na programu itaendelea kufanya kazi). Toleo hili litaendelea kupatikana kwenye GitHub.
+
+Ujumbe huu huonyeshwa mara moja tu.</value>
+  </data>
 </root>

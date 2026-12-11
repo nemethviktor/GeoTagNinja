@@ -50,8 +50,9 @@ internal static class AutoUpdaterCallbacks
                 : null;
 
         UiDialogResult dialogResult = withNotes ?? UiServices.ShowMessageBoxWithResult(
-            message:
-            $@"There is a new version ({args.CurrentVersion}) available. You are using version {args.InstalledVersion}.{Environment.NewLine}Do you want to update the application now?",
+            message: HelperControlAndMessageBoxHandling.TextOrFallback(key: "mbx_Update_NewVersionAvailable",
+                fallback: "There is a new version ({0}) available. You are using version {1}.\r\nDo you want to update the application now?",
+                arg0: args.CurrentVersion, arg1: args.InstalledVersion),
             icon: UiMessageIcon.Question,
             buttons: UiMessageButtons.YesNo);
 

@@ -102,8 +102,9 @@ internal static class ChangelogNotes
             }
 
             return UiServices.ShowChangelog(beforeUpdate: true,
-                intro: $"Version {newBuild} is available. You are using version {installedBuild}. " +
-                       "This is what has changed since then. Do you want to update now?",
+                intro: HelperControlAndMessageBoxHandling.TextOrFallback(key: "mbx_Changelog_IntroBeforeUpdate",
+                    fallback: "Version {0} is available. You are using version {1}. This is what has changed since then. Do you want to update now?",
+                    arg0: newBuild, arg1: installedBuild),
                 sections: sections, doNotShowAgain: out _);
         }
         catch (Exception ex)
@@ -138,8 +139,9 @@ internal static class ChangelogNotes
             }
 
             _ = UiServices.ShowChangelog(beforeUpdate: false,
-                intro: $"GeoTagNinja has been updated to version {currentBuild}. " +
-                       "This is what has changed since the version you used last.",
+                intro: HelperControlAndMessageBoxHandling.TextOrFallback(key: "mbx_Changelog_IntroAfterUpdate",
+                    fallback: "GeoTagNinja has been updated to version {0}. This is what has changed since the version you used last.",
+                    arg0: currentBuild),
                 sections: sections, doNotShowAgain: out bool doNotShowAgain);
 
             if (doNotShowAgain)

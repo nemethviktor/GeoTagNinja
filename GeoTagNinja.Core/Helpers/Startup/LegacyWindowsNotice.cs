@@ -2,6 +2,7 @@
 using GeoTagNinja.Helpers.Data;
 using GeoTagNinja.Helpers.UI;
 using GeoTagNinja.Model;
+using GeoTagNinja.Resources.Languages;
 using System;
 using System.Globalization;
 
@@ -21,8 +22,8 @@ internal static class LegacyWindowsNotice
     private const string SettingTabPage = "generic";
     private const string SettingId = "legacyWindowsLastVersionNoticeShown";
 
-    // The text is in code, not Strings.resx, for the same reason as the upgrade notices: it is time-bound
-    // and shouldn't wait for translators.
+    // The text lives in Strings.resx (mbx_LegacyWindowsLastVersionNotice) and is translated like everything else; this
+    // English copy is only the fallback.
     internal const string Message =
         "This is the last version of GeoTagNinja that runs on your version of Windows." +
         "\r\n\r\n" +
@@ -59,7 +60,9 @@ internal static class LegacyWindowsNotice
                 return;
             }
 
-            UiServices.ShowMessageBox(message: Message, caption: "GeoTagNinja", icon: UiMessageIcon.Warning);
+            // in the app's language (Strings.resx); the English constant is the fallback if the key is somehow missing
+            string text = Strings.ResourceManager.GetString(name: "mbx_LegacyWindowsLastVersionNotice");
+            UiServices.ShowMessageBox(message: string.IsNullOrWhiteSpace(value: text) ? Message : text, caption: "GeoTagNinja", icon: UiMessageIcon.Warning);
 
             ApplicationSettings.DataWriteSQLiteSettings(settingsToWrite:
             [

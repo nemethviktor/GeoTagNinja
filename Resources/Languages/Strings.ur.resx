@@ -2058,4 +2058,48 @@ ArcGIS نے جون 2024 سے اپنا رجسٹریشن کا عمل تبدیل ک
     <value>لاگو کریں</value>
     <comment>Location: button</comment>
   </data>
+  <data name="lbl_About_VersionBuild" xml:space="preserve">
+    <value>ورژن/بلڈ:</value>
+  </data>
+  <data name="lbl_About_Rights" xml:space="preserve">
+    <value>حقوق:</value>
+  </data>
+  <data name="lbl_About_WrittenBy" xml:space="preserve">
+    <value>تحریر کنندہ:</value>
+  </data>
+  <data name="lbl_About_ExifToolVersion" xml:space="preserve">
+    <value>ExifTool ورژن:</value>
+  </data>
+  <data name="lbl_Changelog_TitleUpdate" xml:space="preserve">
+    <value>GeoTagNinja - اپڈیٹ دستیاب ہے</value>
+  </data>
+  <data name="lbl_Changelog_TitleWhatsNew" xml:space="preserve">
+    <value>GeoTagNinja - نیا کیا ہے</value>
+  </data>
+  <data name="btn_Changelog_UpdateNow" xml:space="preserve">
+    <value>ابھی اپڈیٹ کریں</value>
+  </data>
+  <data name="btn_Changelog_Later" xml:space="preserve">
+    <value>بعد میں</value>
+  </data>
+  <data name="ckb_Changelog_DoNotShowAgain" xml:space="preserve">
+    <value>اپڈیٹس کے بعد یہ نہ دکھائیں (ترتیبات میں دوبارہ آن کیا جا سکتا ہے)</value>
+  </data>
+  <data name="mbx_Changelog_IntroBeforeUpdate" xml:space="preserve">
+    <value>ورژن {0} دستیاب ہے۔ آپ ورژن {1} استعمال کر رہے ہیں۔ اس کے بعد سے یہ تبدیلیاں ہوئی ہیں۔ کیا آپ ابھی اپڈیٹ کرنا چاہتے ہیں؟</value>
+  </data>
+  <data name="mbx_Changelog_IntroAfterUpdate" xml:space="preserve">
+    <value>GeoTagNinja کو ورژن {0} میں اپڈیٹ کر دیا گیا ہے۔ یہ وہ تبدیلیاں ہیں جو اس ورژن کے بعد ہوئی ہیں جو آپ نے آخری بار استعمال کیا تھا۔</value>
+  </data>
+  <data name="mbx_Update_NewVersionAvailable" xml:space="preserve">
+    <value>نیا ورژن ({0}) دستیاب ہے۔ آپ ورژن {1} استعمال کر رہے ہیں۔
+کیا آپ ایپلیکیشن کو ابھی اپڈیٹ کرنا چاہتے ہیں؟</value>
+  </data>
+  <data name="mbx_LegacyWindowsLastVersionNotice" xml:space="preserve">
+    <value>یہ GeoTagNinja کا آخری ورژن ہے جو آپ کے Windows ورژن پر چلتا ہے۔
+
+GeoTagNinja 2.0 Avalonia اور .NET 10 پر بنایا گیا ہے، جن کے لیے Windows 10 ورژن 1809 یا اس سے نیا درکار ہے۔ Windows 7، 8، 8.1 اور Windows 10 کے پرانے بلڈز اسے نہیں چلا سکتے، اس لیے یہاں خودکار اپڈیٹ کی جانچ اب بند کر دی گئی ہے (اس سے ExifTool کی خودکار اپڈیٹس بھی رک جاتی ہیں؛ ایپ کے ساتھ آنے والا ExifTool کام کرتا رہے گا)۔ یہ ورژن GitHub پر دستیاب رہے گا۔
+
+یہ پیغام صرف ایک بار دکھایا جاتا ہے۔</value>
+  </data>
 </root>

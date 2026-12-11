@@ -2058,4 +2058,48 @@
     <value>Применить</value>
     <comment>Location: button</comment>
   </data>
+  <data name="lbl_About_VersionBuild" xml:space="preserve">
+    <value>Версия/сборка:</value>
+  </data>
+  <data name="lbl_About_Rights" xml:space="preserve">
+    <value>Авторские права:</value>
+  </data>
+  <data name="lbl_About_WrittenBy" xml:space="preserve">
+    <value>Автор:</value>
+  </data>
+  <data name="lbl_About_ExifToolVersion" xml:space="preserve">
+    <value>Версия ExifTool:</value>
+  </data>
+  <data name="lbl_Changelog_TitleUpdate" xml:space="preserve">
+    <value>GeoTagNinja - Доступно обновление</value>
+  </data>
+  <data name="lbl_Changelog_TitleWhatsNew" xml:space="preserve">
+    <value>GeoTagNinja - Что нового</value>
+  </data>
+  <data name="btn_Changelog_UpdateNow" xml:space="preserve">
+    <value>Обновить сейчас</value>
+  </data>
+  <data name="btn_Changelog_Later" xml:space="preserve">
+    <value>Позже</value>
+  </data>
+  <data name="ckb_Changelog_DoNotShowAgain" xml:space="preserve">
+    <value>Не показывать это после обновлений (можно снова включить в Параметрах)</value>
+  </data>
+  <data name="mbx_Changelog_IntroBeforeUpdate" xml:space="preserve">
+    <value>Доступна версия {0}. Вы используете версию {1}. Вот что изменилось с тех пор. Хотите обновить сейчас?</value>
+  </data>
+  <data name="mbx_Changelog_IntroAfterUpdate" xml:space="preserve">
+    <value>GeoTagNinja обновлён до версии {0}. Вот что изменилось с версии, которую вы использовали в последний раз.</value>
+  </data>
+  <data name="mbx_Update_NewVersionAvailable" xml:space="preserve">
+    <value>Доступна новая версия ({0}). Вы используете версию {1}.
+Обновить приложение сейчас?</value>
+  </data>
+  <data name="mbx_LegacyWindowsLastVersionNotice" xml:space="preserve">
+    <value>Это последняя версия GeoTagNinja, которая работает в вашей версии Windows.
+
+GeoTagNinja 2.0 создан на основе Avalonia и .NET 10, для которых требуется Windows 10 версии 1809 или новее. Windows 7, 8, 8.1 и более старые сборки Windows 10 не могут его запустить, поэтому автоматическая проверка обновлений здесь отключена (это также останавливает автоматические обновления ExifTool; ExifTool, поставляемый с приложением, продолжит работать). Эта версия по-прежнему доступна на GitHub.
+
+Это сообщение показывается только один раз.</value>
+  </data>
 </root>

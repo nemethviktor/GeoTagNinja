@@ -2117,4 +2117,48 @@ Pour l&apos;utiliser, ouvrez les Paramètres, choisissez-la dans la liste Langue
     <value>Appliquer</value>
     <comment>Location: button</comment>
   </data>
+  <data name="lbl_About_VersionBuild" xml:space="preserve">
+    <value>Version/Build :</value>
+  </data>
+  <data name="lbl_About_Rights" xml:space="preserve">
+    <value>Droits :</value>
+  </data>
+  <data name="lbl_About_WrittenBy" xml:space="preserve">
+    <value>Écrit par :</value>
+  </data>
+  <data name="lbl_About_ExifToolVersion" xml:space="preserve">
+    <value>Version d'ExifTool :</value>
+  </data>
+  <data name="lbl_Changelog_TitleUpdate" xml:space="preserve">
+    <value>GeoTagNinja - Mise à jour disponible</value>
+  </data>
+  <data name="lbl_Changelog_TitleWhatsNew" xml:space="preserve">
+    <value>GeoTagNinja - Nouveautés</value>
+  </data>
+  <data name="btn_Changelog_UpdateNow" xml:space="preserve">
+    <value>Mettre à jour maintenant</value>
+  </data>
+  <data name="btn_Changelog_Later" xml:space="preserve">
+    <value>Plus tard</value>
+  </data>
+  <data name="ckb_Changelog_DoNotShowAgain" xml:space="preserve">
+    <value>Ne plus afficher ceci après les mises à jour (peut être réactivé dans Paramètres)</value>
+  </data>
+  <data name="mbx_Changelog_IntroBeforeUpdate" xml:space="preserve">
+    <value>La version {0} est disponible. Vous utilisez la version {1}. Voici les changements depuis. Voulez-vous mettre à jour maintenant ?</value>
+  </data>
+  <data name="mbx_Changelog_IntroAfterUpdate" xml:space="preserve">
+    <value>GeoTagNinja a été mis à jour vers la version {0}. Voici les changements depuis la version que vous utilisiez précédemment.</value>
+  </data>
+  <data name="mbx_Update_NewVersionAvailable" xml:space="preserve">
+    <value>Une nouvelle version ({0}) est disponible. Vous utilisez la version {1}.
+Voulez-vous mettre l'application à jour maintenant ?</value>
+  </data>
+  <data name="mbx_LegacyWindowsLastVersionNotice" xml:space="preserve">
+    <value>Ceci est la dernière version de GeoTagNinja compatible avec votre version de Windows.
+
+GeoTagNinja 2.0 repose sur Avalonia et .NET 10, qui nécessitent Windows 10 version 1809 ou ultérieure. Windows 7, 8, 8.1 et les anciennes versions de Windows 10 ne peuvent pas l'exécuter ; la vérification automatique des mises à jour est donc désactivée ici (cela arrête aussi les mises à jour automatiques d'ExifTool ; l'ExifTool fourni avec l'application continue de fonctionner). Cette version reste disponible sur GitHub.
+
+Ce message ne s'affiche qu'une seule fois.</value>
+  </data>
 </root>

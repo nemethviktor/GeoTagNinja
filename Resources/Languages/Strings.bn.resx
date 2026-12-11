@@ -2058,4 +2058,48 @@ ArcGIS ২০২৪ সালের জুন থেকে তাদের ন�
     <value>প্রয়োগ করুন</value>
     <comment>Location: button</comment>
   </data>
+  <data name="lbl_About_VersionBuild" xml:space="preserve">
+    <value>সংস্করণ/বিল্ড:</value>
+  </data>
+  <data name="lbl_About_Rights" xml:space="preserve">
+    <value>স্বত্ব:</value>
+  </data>
+  <data name="lbl_About_WrittenBy" xml:space="preserve">
+    <value>লিখেছেন:</value>
+  </data>
+  <data name="lbl_About_ExifToolVersion" xml:space="preserve">
+    <value>ExifTool সংস্করণ:</value>
+  </data>
+  <data name="lbl_Changelog_TitleUpdate" xml:space="preserve">
+    <value>GeoTagNinja - আপডেট উপলব্ধ</value>
+  </data>
+  <data name="lbl_Changelog_TitleWhatsNew" xml:space="preserve">
+    <value>GeoTagNinja - নতুন কী আছে</value>
+  </data>
+  <data name="btn_Changelog_UpdateNow" xml:space="preserve">
+    <value>এখনই আপডেট করুন</value>
+  </data>
+  <data name="btn_Changelog_Later" xml:space="preserve">
+    <value>পরে</value>
+  </data>
+  <data name="ckb_Changelog_DoNotShowAgain" xml:space="preserve">
+    <value>আপডেটের পর এটি আর দেখাবেন না (সেটিংসে আবার চালু করা যাবে)</value>
+  </data>
+  <data name="mbx_Changelog_IntroBeforeUpdate" xml:space="preserve">
+    <value>সংস্করণ {0} উপলব্ধ। আপনি সংস্করণ {1} ব্যবহার করছেন। এরপর থেকে যা যা পরিবর্তন হয়েছে তা এখানে দেওয়া হলো। আপনি কি এখনই আপডেট করতে চান?</value>
+  </data>
+  <data name="mbx_Changelog_IntroAfterUpdate" xml:space="preserve">
+    <value>GeoTagNinja সংস্করণ {0}-এ আপডেট করা হয়েছে। আপনি শেষবার যে সংস্করণ ব্যবহার করেছিলেন তার পর থেকে যা যা পরিবর্তন হয়েছে তা এখানে দেওয়া হলো।</value>
+  </data>
+  <data name="mbx_Update_NewVersionAvailable" xml:space="preserve">
+    <value>একটি নতুন সংস্করণ ({0}) উপলব্ধ। আপনি সংস্করণ {1} ব্যবহার করছেন।
+আপনি কি এখনই অ্যাপ্লিকেশনটি আপডেট করতে চান?</value>
+  </data>
+  <data name="mbx_LegacyWindowsLastVersionNotice" xml:space="preserve">
+    <value>এটি আপনার Windows সংস্করণে চলা GeoTagNinja-এর শেষ সংস্করণ।
+
+GeoTagNinja 2.0 Avalonia ও .NET 10-এর উপর তৈরি, যেগুলোর জন্য Windows 10 সংস্করণ 1809 বা তার নতুন সংস্করণ প্রয়োজন। Windows 7, 8, 8.1 এবং Windows 10-এর পুরোনো বিল্ডে এটি চালানো যাবে না, তাই এখানে স্বয়ংক্রিয় আপডেট পরীক্ষা এখন বন্ধ করা হয়েছে (এতে ExifTool-এর স্বয়ংক্রিয় আপডেটও বন্ধ থাকবে; অ্যাপের সঙ্গে আসা ExifTool কাজ করতে থাকবে)। এই সংস্করণটি GitHub-এ পাওয়া যাবে।
+
+এই বার্তাটি শুধু একবার দেখানো হবে।</value>
+  </data>
 </root>
