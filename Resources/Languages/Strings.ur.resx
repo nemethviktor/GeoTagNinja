@@ -2102,4 +2102,7 @@ GeoTagNinja 2.0 Avalonia اور .NET 10 پر بنایا گیا ہے، جن کے 
 
 یہ پیغام صرف ایک بار دکھایا جاتا ہے۔</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>منتخب کی گئی کسی بھی فائل میں مقام موجود نہیں، اس لیے ٹریک فائل میں کوئی نقطہ نہیں ہے۔ (صرف ساتھ والی .xmp فائل میں موجود مقام استعمال نہیں ہوتا۔)</value>
+  </data>
 </root>

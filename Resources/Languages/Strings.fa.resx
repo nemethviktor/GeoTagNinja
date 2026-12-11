@@ -2102,4 +2102,7 @@ GeoTagNinja 2.0 بر پایه Avalonia و .NET 10 ساخته شده که به Wi
 
 این پیام فقط یک بار نشان داده می‌شود.</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>هیچ‌یک از فایل‌های انتخاب‌شده موقعیت ندارند، بنابراین فایل مسیر هیچ نقطه‌ای ندارد. (موقعیتی که فقط در یک فایل .xmp همراه وجود دارد استفاده نمی‌شود.)</value>
+  </data>
 </root>

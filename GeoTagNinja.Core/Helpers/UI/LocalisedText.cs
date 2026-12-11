@@ -74,6 +74,12 @@ internal static class HelperControlAndMessageBoxHandling
             controlName = $"frm_{controlName}";
         }
 
+        // message box titles are the kind of message ("Question" -> mbc_Question); callers pass the enum name
+        if (fakeControlType == FakeControlTypes.MessageBoxCaption && !controlName.StartsWith(value: "mbc_"))
+        {
+            controlName = $"mbc_{controlName}";
+        }
+
         return ResourceManager.GetResourceValue(controlName: controlName, location: "Strings");
     }
 }

@@ -2102,4 +2102,7 @@ GeoTagNinja 2.0 は Avalonia と .NET 10 で構築されており、Windows 10 �
 
 このメッセージは一度だけ表示されます。</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>選択したファイルのいずれにも位置情報がないため、トラックファイルにポイントはありません。（付属の .xmp ファイルにのみある位置情報は使用されません。）</value>
+  </data>
 </root>

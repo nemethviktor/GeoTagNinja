@@ -2102,4 +2102,7 @@ GeoTagNinja 2.0, Avalonia और .NET 10 पर बना है, जिनक�
 
 यह संदेश केवल एक बार दिखाया जाता है।</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>चुनी गई किसी भी फ़ाइल में स्थान नहीं है, इसलिए ट्रैक फ़ाइल में कोई बिंदु नहीं है। (केवल साइडकार .xmp फ़ाइल में मौजूद स्थान का उपयोग नहीं किया जाता।)</value>
+  </data>
 </root>

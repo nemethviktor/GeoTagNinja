@@ -2102,4 +2102,7 @@ GeoTagNinja 2.0 Avalonia ও .NET 10-এর উপর তৈরি, যেগু
 
 এই বার্তাটি শুধু একবার দেখানো হবে।</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>নির্বাচিত ফাইলগুলোর কোনোটিতেই অবস্থান নেই, তাই ট্র্যাক ফাইলে কোনো বিন্দু নেই। (শুধু একটি সহায়ক .xmp ফাইলে থাকা অবস্থান ব্যবহার করা হয় না।)</value>
+  </data>
 </root>

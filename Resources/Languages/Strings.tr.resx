@@ -2102,4 +2102,7 @@ GeoTagNinja 2.0, Windows 10 1809 sürümü veya daha yenisini gerektiren Avaloni
 
 Bu ileti yalnızca bir kez gösterilir.</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>Seçilen dosyaların hiçbirinde konum yok, bu nedenle iz dosyasında nokta bulunmuyor. (Yalnızca yan .xmp dosyasında bulunan bir konum kullanılmaz.)</value>
+  </data>
 </root>

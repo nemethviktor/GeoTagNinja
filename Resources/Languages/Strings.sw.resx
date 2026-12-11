@@ -2102,4 +2102,7 @@ GeoTagNinja 2.0 imejengwa kwenye Avalonia na .NET 10, ambavyo vinahitaji Windows
 
 Ujumbe huu huonyeshwa mara moja tu.</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>Hakuna faili lililochaguliwa lenye eneo, kwa hiyo faili la njia halina pointi. (Eneo lililo kwenye faili shirikishi la .xmp pekee halitumiki.)</value>
+  </data>
 </root>

@@ -2102,4 +2102,7 @@ A GeoTagNinja 2.0 az Avalonia és a .NET 10 keretrendszerre épül, amelyekhez W
 
 Ez az üzenet csak egyszer jelenik meg.</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>A kijelölt fájlok egyikében sincs pozíció, ezért a nyomvonalfájl nem tartalmaz pontokat. (A csak egy .xmp segédfájlban lévő pozíciót nem használjuk.)</value>
+  </data>
 </root>

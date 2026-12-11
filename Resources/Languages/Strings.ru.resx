@@ -2102,4 +2102,7 @@ GeoTagNinja 2.0 создан на основе Avalonia и .NET 10, для ко�
 
 Это сообщение показывается только один раз.</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>Ни у одного из выбранных файлов нет координат, поэтому в файле трека нет точек. (Координаты, которые есть только в сопутствующем файле .xmp, не используются.)</value>
+  </data>
 </root>

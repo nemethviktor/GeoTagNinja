@@ -2712,4 +2712,8 @@ This message is shown only once.</value>
 Do you want to update the application now?</value>
     <comment>Location: Plain update question when the release notes could not be fetched. {0} new version, {1} running version</comment>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>None of the selected files has a position, so the track file holds no points. (A position that is only in a sidecar .xmp file is not used.)</value>
+    <comment>Location: Import/Export GPX, shown instead of "export completed" when the exported file is empty</comment>
+  </data>
 </root>

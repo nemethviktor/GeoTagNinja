@@ -2161,4 +2161,7 @@ GeoTagNinja 2.0, Avalonia மற்றும் .NET 10 அடிப்படை
 
 இந்தச் செய்தி ஒருமுறை மட்டுமே காட்டப்படும்.</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>தேர்ந்தெடுக்கப்பட்ட கோப்புகளில் எதிலும் இருப்பிடம் இல்லை, எனவே டிராக் கோப்பில் புள்ளிகள் எதுவும் இல்லை. (துணைக் .xmp கோப்பில் மட்டும் உள்ள இருப்பிடம் பயன்படுத்தப்படாது.)</value>
+  </data>
 </root>

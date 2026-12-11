@@ -2103,4 +2103,7 @@ GeoTagNinja 2.0 basiert auf Avalonia und .NET 10, die Windows 10 Version 1809 od
 
 Diese Meldung wird nur einmal angezeigt.</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>Keine der ausgewählten Dateien hat eine Position, daher enthält die Track-Datei keine Punkte. (Eine Position, die nur in einer .xmp-Begleitdatei steht, wird nicht verwendet.)</value>
+  </data>
 </root>

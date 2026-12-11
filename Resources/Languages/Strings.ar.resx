@@ -2102,4 +2102,7 @@
 
 يتم عرض هذه الرسالة مرة واحدة فقط.</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>لا يحتوي أي من الملفات المحددة على موقع، لذلك لا يحتوي ملف المسار على أي نقاط. (الموقع الموجود فقط في ملف .xmp المرافق لا يُستخدم.)</value>
+  </data>
 </root>

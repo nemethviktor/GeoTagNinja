@@ -2102,4 +2102,7 @@ GeoTagNinja 2.0 Avalonia ਅਤੇ .NET 10 'ਤੇ ਬਣਿਆ ਹੈ, ਜਿ�
 
 ਇਹ ਸੁਨੇਹਾ ਸਿਰਫ਼ ਇੱਕ ਵਾਰ ਦਿਖਾਇਆ ਜਾਂਦਾ ਹੈ।</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>ਚੁਣੀਆਂ ਗਈਆਂ ਫ਼ਾਈਲਾਂ ਵਿੱਚੋਂ ਕਿਸੇ ਵਿੱਚ ਵੀ ਸਥਿਤੀ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਟਰੈਕ ਫ਼ਾਈਲ ਵਿੱਚ ਕੋਈ ਬਿੰਦੂ ਨਹੀਂ ਹੈ। (ਸਿਰਫ਼ ਸਹਾਇਕ .xmp ਫ਼ਾਈਲ ਵਿੱਚ ਮੌਜੂਦ ਸਥਿਤੀ ਵਰਤੀ ਨਹੀਂ ਜਾਂਦੀ।)</value>
+  </data>
 </root>

@@ -2102,4 +2102,7 @@ GeoTagNinja 2.0 dibangun di atas Avalonia dan .NET 10, yang memerlukan Windows 1
 
 Pesan ini hanya ditampilkan sekali.</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>Tidak ada file yang dipilih yang memiliki posisi, jadi file track tidak berisi titik. (Posisi yang hanya ada di file pendamping .xmp tidak digunakan.)</value>
+  </data>
 </root>

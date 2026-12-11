@@ -2102,4 +2102,7 @@ GeoTagNinja 2.0 được xây dựng trên Avalonia và .NET 10, yêu cầu Wind
 
 Thông báo này chỉ hiển thị một lần.</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>Không có tệp nào được chọn có vị trí, vì vậy tệp track không chứa điểm nào. (Vị trí chỉ có trong tệp .xmp đi kèm sẽ không được sử dụng.)</value>
+  </data>
 </root>
