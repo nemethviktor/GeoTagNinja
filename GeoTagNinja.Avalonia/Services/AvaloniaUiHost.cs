@@ -123,7 +123,8 @@ internal sealed class AvaloniaUiHost : IUiHost
 
     public void RequestMapRefresh()
     {
-        // The map arrives with its own phase.
+        // Core raises this after reading a track for the overlay (it fills LstTrackPath); the map draws it as a line.
+        UiThread.Post(action: () => _mainViewModel.Map.ShowTrack());
     }
 
     public void ShowReport(string text)

@@ -46,6 +46,31 @@ internal static class MapScripts
     }
 
     /// <summary>
+    ///     Draws an imported track as a line on the map (replacing any earlier one) and brings it into view; an empty
+    ///     list just removes the line. The layer is created on first use, so the page needs no change.
+    /// </summary>
+    /// <param name="points">The track in order, as decimal degrees.</param>
+    internal static string ShowTrack(IReadOnlyList<(double lat, double lng)> points)
+    {
+        string pointArray = string.Join(separator: ", ",
+            values: points.Select(selector: c => $"[{Number(value: c.lat)}, {Number(value: c.lng)}]"));
+
+        return $$"""
+                 (() => {
+                     if (typeof map === 'undefined' || !map) { return false; }
+                     if (typeof trackLayer === 'undefined' || !trackLayer) { window.trackLayer = L.layerGroup().addTo(map); }
+                     trackLayer.clearLayers();
+                     var points = [{{pointArray}}];
+                     if (points.length > 1) {
+                         var line = L.polyline(points, {color: '#e8452c', weight: 4, opacity: 0.85}).addTo(trackLayer);
+                         map.fitBounds(line.getBounds(), {padding: [50, 50], maxZoom: 18});
+                     }
+                     return true;
+                 })();
+                 """;
+    }
+
+    /// <summary>
     ///     The statement that brings the coordinates into view: fits them (capped at zoom 18, or a single photo would
     ///     open at street-corner level), or - when a zoom level is to be retained - pans to their centre at that zoom.
     /// </summary>

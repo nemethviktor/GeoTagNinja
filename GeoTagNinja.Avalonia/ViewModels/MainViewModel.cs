@@ -182,6 +182,13 @@ public sealed partial class MainViewModel : ObservableObject
             return;
         }
 
+        // An imported track belongs to the folder it was loaded for; leaving it behind would draw a stray line.
+        if (HelperVariables.LstTrackPath.Count > 0)
+        {
+            HelperVariables.LstTrackPath.Clear();
+            Map.ShowTrack();
+        }
+
         bool turnFlatModeOff = askFlatMode && FlatMode &&
                                UiServices.ShowMessageBoxWithResult(message: Message(key: "mbx_FrmMainApp_QuestionDisableFlatMode", fallback: "Flat mode is on. Do you want to turn it off?"),
                                    icon: UiMessageIcon.Question, buttons: UiMessageButtons.YesNo) == UiDialogResult.Yes;

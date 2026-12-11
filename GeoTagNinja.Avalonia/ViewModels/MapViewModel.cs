@@ -252,6 +252,25 @@ public sealed partial class MapViewModel : ObservableObject
         }
     }
 
+    /// <summary>
+    ///     Draws the imported track (<see cref="HelperVariables.LstTrackPath" />, kept as invariant text) as a line, or
+    ///     removes the line when the list is empty.
+    /// </summary>
+    internal void ShowTrack()
+    {
+        List<(double lat, double lng)> points = [];
+        foreach ((string strLat, string strLng) in HelperVariables.LstTrackPath)
+        {
+            if (double.TryParse(s: strLat, style: System.Globalization.NumberStyles.Float, provider: System.Globalization.CultureInfo.InvariantCulture, result: out double lat) &&
+                double.TryParse(s: strLng, style: System.Globalization.NumberStyles.Float, provider: System.Globalization.CultureInfo.InvariantCulture, result: out double lng))
+            {
+                points.Add(item: (lat, lng));
+            }
+        }
+
+        Send(script: MapScripts.ShowTrack(points: points));
+    }
+
     private void Send(string script)
     {
         if (_pageReady)
