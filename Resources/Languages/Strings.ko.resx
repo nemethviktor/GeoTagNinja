@@ -2304,4 +2304,50 @@ ArcGIS는 2024년 6월부터 등록 절차를 변경했습니다. [여기](https
   <data name="mbx_FrmImportExportGpx_NoPositionsToApply" xml:space="preserve">
     <value>트랙에서 새로운 위치를 가져오지 못했습니다. 선택한 파일에 이미 위치 정보가 있거나, 촬영 시간이 트랙의 시간 범위에 포함되지 않습니다. 예상과 다르다면 시간대 및 시간 이동 설정을 확인하세요.</value>
   </data>
+  <data name="lbl_About_VersionBuild" xml:space="preserve">
+    <value>버전/빌드:</value>
+  </data>
+  <data name="lbl_About_Rights" xml:space="preserve">
+    <value>저작권:</value>
+  </data>
+  <data name="lbl_About_WrittenBy" xml:space="preserve">
+    <value>작성자:</value>
+  </data>
+  <data name="lbl_About_ExifToolVersion" xml:space="preserve">
+    <value>ExifTool 버전:</value>
+  </data>
+  <data name="lbl_Changelog_TitleUpdate" xml:space="preserve">
+    <value>GeoTagNinja - 업데이트 가능</value>
+  </data>
+  <data name="lbl_Changelog_TitleWhatsNew" xml:space="preserve">
+    <value>GeoTagNinja - 새로운 기능</value>
+  </data>
+  <data name="btn_Changelog_UpdateNow" xml:space="preserve">
+    <value>지금 업데이트</value>
+  </data>
+  <data name="btn_Changelog_Later" xml:space="preserve">
+    <value>나중에</value>
+  </data>
+  <data name="ckb_Changelog_DoNotShowAgain" xml:space="preserve">
+    <value>업데이트 후에는 이 창을 표시하지 않음(설정에서 다시 켤 수 있음)</value>
+  </data>
+  <data name="mbx_Changelog_IntroBeforeUpdate" xml:space="preserve">
+    <value>버전 {0}을(를) 사용할 수 있습니다. 현재 사용 중인 버전은 {1}입니다. 그 이후 변경된 내용은 다음과 같습니다. 지금 업데이트하시겠습니까?</value>
+  </data>
+  <data name="mbx_Changelog_IntroAfterUpdate" xml:space="preserve">
+    <value>GeoTagNinja가 버전 {0}(으)로 업데이트되었습니다. 마지막으로 사용한 버전 이후 변경된 내용은 다음과 같습니다.</value>
+  </data>
+  <data name="mbx_Update_NewVersionAvailable" xml:space="preserve">
+    <value>새 버전({0})을(를) 사용할 수 있습니다. 현재 사용 중인 버전은 {1}입니다.
+지금 애플리케이션을 업데이트하시겠습니까?</value>
+  </data>
+  <data name="lbl_Update_Title" xml:space="preserve">
+    <value>GeoTagNinja - 업데이트 중</value>
+  </data>
+  <data name="lbl_Update_Downloading" xml:space="preserve">
+    <value>새 버전을 다운로드하는 중...</value>
+  </data>
+  <data name="mbx_Update_DownloadFailed" xml:space="preserve">
+    <value>업데이트를 다운로드할 수 없습니다: {0}</value>
+  </data>
 </root>

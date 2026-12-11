@@ -2304,4 +2304,50 @@ ArcGIS از ژوئن ۲۰۲۴ روند ثبت‌نام خود را تغییر د
   <data name="mbx_FrmImportExportGpx_NoPositionsToApply" xml:space="preserve">
     <value>مسیر هیچ موقعیت جدیدی ارائه نکرد: فایل‌های انتخاب‌شده از قبل آن‌ها را دارند، یا زمان گرفتن آن‌ها در بازه مسیر قرار نمی‌گیرد. اگر این نتیجه مورد انتظار شما نبود، تنظیمات منطقه زمانی و جابه‌جایی زمان را بررسی کنید.</value>
   </data>
+  <data name="lbl_About_VersionBuild" xml:space="preserve">
+    <value>نسخه/ساخت:</value>
+  </data>
+  <data name="lbl_About_Rights" xml:space="preserve">
+    <value>حقوق:</value>
+  </data>
+  <data name="lbl_About_WrittenBy" xml:space="preserve">
+    <value>نویسنده:</value>
+  </data>
+  <data name="lbl_About_ExifToolVersion" xml:space="preserve">
+    <value>نسخه ExifTool:</value>
+  </data>
+  <data name="lbl_Changelog_TitleUpdate" xml:space="preserve">
+    <value>GeoTagNinja - به‌روزرسانی موجود است</value>
+  </data>
+  <data name="lbl_Changelog_TitleWhatsNew" xml:space="preserve">
+    <value>GeoTagNinja - تازه‌ها</value>
+  </data>
+  <data name="btn_Changelog_UpdateNow" xml:space="preserve">
+    <value>هم‌اکنون به‌روزرسانی شود</value>
+  </data>
+  <data name="btn_Changelog_Later" xml:space="preserve">
+    <value>بعداً</value>
+  </data>
+  <data name="ckb_Changelog_DoNotShowAgain" xml:space="preserve">
+    <value>بعد از به‌روزرسانی‌ها این را نشان نده (می‌توان در تنظیمات دوباره فعال کرد)</value>
+  </data>
+  <data name="mbx_Changelog_IntroBeforeUpdate" xml:space="preserve">
+    <value>نسخه {0} در دسترس است. شما از نسخه {1} استفاده می‌کنید. از آن زمان این تغییرات انجام شده است. آیا می‌خواهید هم‌اکنون به‌روزرسانی کنید؟</value>
+  </data>
+  <data name="mbx_Changelog_IntroAfterUpdate" xml:space="preserve">
+    <value>GeoTagNinja به نسخه {0} به‌روزرسانی شده است. این تغییراتی است که از نسخه‌ای که قبلاً استفاده می‌کردید تاکنون رخ داده است.</value>
+  </data>
+  <data name="mbx_Update_NewVersionAvailable" xml:space="preserve">
+    <value>نسخه جدید ({0}) در دسترس است. شما از نسخه {1} استفاده می‌کنید.
+آیا می‌خواهید هم‌اکنون برنامه را به‌روزرسانی کنید؟</value>
+  </data>
+  <data name="lbl_Update_Title" xml:space="preserve">
+    <value>GeoTagNinja - در حال به‌روزرسانی</value>
+  </data>
+  <data name="lbl_Update_Downloading" xml:space="preserve">
+    <value>در حال دانلود نسخه جدید...</value>
+  </data>
+  <data name="mbx_Update_DownloadFailed" xml:space="preserve">
+    <value>دانلود به‌روزرسانی انجام نشد: {0}</value>
+  </data>
 </root>

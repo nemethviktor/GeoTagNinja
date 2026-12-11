@@ -2304,4 +2304,50 @@ A caixa de pesquisa do mapa usa o mesmo nome de utilizador: primeiro consulta o 
   <data name="mbx_FrmImportExportGpx_NoPositionsToApply" xml:space="preserve">
     <value>A trilha não forneceu novas posições: os arquivos selecionados já as têm, ou a hora em que foram tiradas não está dentro do intervalo da trilha. Se não era o esperado, verifique as configurações de fuso horário e de deslocamento de hora.</value>
   </data>
+  <data name="lbl_About_VersionBuild" xml:space="preserve">
+    <value>Versão/Build:</value>
+  </data>
+  <data name="lbl_About_Rights" xml:space="preserve">
+    <value>Direitos autorais:</value>
+  </data>
+  <data name="lbl_About_WrittenBy" xml:space="preserve">
+    <value>Escrito por:</value>
+  </data>
+  <data name="lbl_About_ExifToolVersion" xml:space="preserve">
+    <value>Versão do ExifTool:</value>
+  </data>
+  <data name="lbl_Changelog_TitleUpdate" xml:space="preserve">
+    <value>GeoTagNinja - Atualização disponível</value>
+  </data>
+  <data name="lbl_Changelog_TitleWhatsNew" xml:space="preserve">
+    <value>GeoTagNinja - Novidades</value>
+  </data>
+  <data name="btn_Changelog_UpdateNow" xml:space="preserve">
+    <value>Atualizar agora</value>
+  </data>
+  <data name="btn_Changelog_Later" xml:space="preserve">
+    <value>Depois</value>
+  </data>
+  <data name="ckb_Changelog_DoNotShowAgain" xml:space="preserve">
+    <value>Não mostrar isto após atualizações (pode ser reativado em Configurações)</value>
+  </data>
+  <data name="mbx_Changelog_IntroBeforeUpdate" xml:space="preserve">
+    <value>A versão {0} está disponível. Você está usando a versão {1}. Estas são as alterações desde então. Deseja atualizar agora?</value>
+  </data>
+  <data name="mbx_Changelog_IntroAfterUpdate" xml:space="preserve">
+    <value>O GeoTagNinja foi atualizado para a versão {0}. Estas são as alterações desde a versão que você usou por último.</value>
+  </data>
+  <data name="mbx_Update_NewVersionAvailable" xml:space="preserve">
+    <value>Há uma nova versão ({0}) disponível. Você está usando a versão {1}.
+Deseja atualizar o aplicativo agora?</value>
+  </data>
+  <data name="lbl_Update_Title" xml:space="preserve">
+    <value>GeoTagNinja - Atualizando</value>
+  </data>
+  <data name="lbl_Update_Downloading" xml:space="preserve">
+    <value>Baixando a nova versão...</value>
+  </data>
+  <data name="mbx_Update_DownloadFailed" xml:space="preserve">
+    <value>Não foi possível baixar a atualização: {0}</value>
+  </data>
 </root>

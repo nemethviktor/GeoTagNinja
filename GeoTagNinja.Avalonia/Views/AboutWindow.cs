@@ -43,12 +43,12 @@ public sealed class AboutWindow : Window
 
         string build = version.Build.ToString(provider: CultureInfo.InvariantCulture);
         string builtOn = BuildDate(version: version);
-        content.Children.Add(item: Line(text: $"Version/Build: {version.Major}.{version.Minor}  /  {build}{builtOn}"));
-        content.Children.Add(item: Line(text: $"Rights: {Attribute<AssemblyCopyrightAttribute>(assembly: entry)?.Copyright}"));
-        content.Children.Add(item: Line(text: $"Written by: {Attribute<AssemblyCompanyAttribute>(assembly: entry)?.Company}"));
+        content.Children.Add(item: Line(text: $"{MainViewModel.Status(key: "lbl_About_VersionBuild", fallback: "Version/Build:")} {version.Major}.{version.Minor}  /  {build}{builtOn}"));
+        content.Children.Add(item: Line(text: $"{MainViewModel.Status(key: "lbl_About_Rights", fallback: "Rights:")} {Attribute<AssemblyCopyrightAttribute>(assembly: entry)?.Copyright}"));
+        content.Children.Add(item: Line(text: $"{MainViewModel.Status(key: "lbl_About_WrittenBy", fallback: "Written by:")} {Attribute<AssemblyCompanyAttribute>(assembly: entry)?.Company}"));
         content.Children.Add(item: Link(label: "PayPal:", url: "https://paypal.me/NemethV"));
         content.Children.Add(item: Link(label: "GitHub:", url: "https://github.com/nemethviktor/GeoTagNinja"));
-        content.Children.Add(item: Line(text: $"ExifTool Ver: {HelperVariables.CurrentExifToolVersionLocal.ToString(provider: CultureInfo.InvariantCulture)}"));
+        content.Children.Add(item: Line(text: $"{MainViewModel.Status(key: "lbl_About_ExifToolVersion", fallback: "ExifTool version:")} {HelperVariables.CurrentExifToolVersionLocal.ToString(provider: CultureInfo.InvariantCulture)}"));
 
         Button ok = new()
         {

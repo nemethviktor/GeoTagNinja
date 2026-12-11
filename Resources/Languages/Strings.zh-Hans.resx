@@ -2304,4 +2304,50 @@ ArcGIS 自 2024 年 6 月起更改了注册流程。请在[此处](https://locat
   <data name="mbx_FrmImportExportGpx_NoPositionsToApply" xml:space="preserve">
     <value>轨迹没有提供新的位置：所选文件已包含这些位置，或拍摄时间不在轨迹的时间范围内。如果这不是您预期的结果，请检查时区和时间偏移设置。</value>
   </data>
+  <data name="lbl_About_VersionBuild" xml:space="preserve">
+    <value>版本/内部版本:</value>
+  </data>
+  <data name="lbl_About_Rights" xml:space="preserve">
+    <value>版权:</value>
+  </data>
+  <data name="lbl_About_WrittenBy" xml:space="preserve">
+    <value>作者:</value>
+  </data>
+  <data name="lbl_About_ExifToolVersion" xml:space="preserve">
+    <value>ExifTool 版本:</value>
+  </data>
+  <data name="lbl_Changelog_TitleUpdate" xml:space="preserve">
+    <value>GeoTagNinja - 有可用更新</value>
+  </data>
+  <data name="lbl_Changelog_TitleWhatsNew" xml:space="preserve">
+    <value>GeoTagNinja - 新功能</value>
+  </data>
+  <data name="btn_Changelog_UpdateNow" xml:space="preserve">
+    <value>立即更新</value>
+  </data>
+  <data name="btn_Changelog_Later" xml:space="preserve">
+    <value>稍后</value>
+  </data>
+  <data name="ckb_Changelog_DoNotShowAgain" xml:space="preserve">
+    <value>更新后不再显示此消息（可在设置中重新开启）</value>
+  </data>
+  <data name="mbx_Changelog_IntroBeforeUpdate" xml:space="preserve">
+    <value>版本 {0} 现已可用。您当前使用的是版本 {1}。以下是自那以后的变化。是否立即更新？</value>
+  </data>
+  <data name="mbx_Changelog_IntroAfterUpdate" xml:space="preserve">
+    <value>GeoTagNinja 已更新到版本 {0}。以下是自您上次使用的版本以来的变化。</value>
+  </data>
+  <data name="mbx_Update_NewVersionAvailable" xml:space="preserve">
+    <value>新版本 ({0}) 现已可用。您当前使用的是版本 {1}。
+是否立即更新应用程序？</value>
+  </data>
+  <data name="lbl_Update_Title" xml:space="preserve">
+    <value>GeoTagNinja - 正在更新</value>
+  </data>
+  <data name="lbl_Update_Downloading" xml:space="preserve">
+    <value>正在下载新版本...</value>
+  </data>
+  <data name="mbx_Update_DownloadFailed" xml:space="preserve">
+    <value>无法下载更新：{0}</value>
+  </data>
 </root>

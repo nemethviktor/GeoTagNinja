@@ -2304,4 +2304,50 @@ ArcGIS ২০২৪ সালের জুন থেকে তাদের ন�
   <data name="mbx_FrmImportExportGpx_NoPositionsToApply" xml:space="preserve">
     <value>ট্র্যাকে কোনো নতুন অবস্থান পাওয়া যায়নি: নির্বাচিত ফাইলগুলোতে সেগুলো আগে থেকেই আছে, অথবা ছবি তোলার সময় ট্র্যাকের সময়সীমার মধ্যে পড়ে না। এটি আপনার প্রত্যাশিত না হলে, সময় অঞ্চল ও সময় পরিবর্তনের সেটিংস দেখে নিন।</value>
   </data>
+  <data name="lbl_About_VersionBuild" xml:space="preserve">
+    <value>সংস্করণ/বিল্ড:</value>
+  </data>
+  <data name="lbl_About_Rights" xml:space="preserve">
+    <value>স্বত্ব:</value>
+  </data>
+  <data name="lbl_About_WrittenBy" xml:space="preserve">
+    <value>লিখেছেন:</value>
+  </data>
+  <data name="lbl_About_ExifToolVersion" xml:space="preserve">
+    <value>ExifTool সংস্করণ:</value>
+  </data>
+  <data name="lbl_Changelog_TitleUpdate" xml:space="preserve">
+    <value>GeoTagNinja - আপডেট উপলব্ধ</value>
+  </data>
+  <data name="lbl_Changelog_TitleWhatsNew" xml:space="preserve">
+    <value>GeoTagNinja - নতুন কী আছে</value>
+  </data>
+  <data name="btn_Changelog_UpdateNow" xml:space="preserve">
+    <value>এখনই আপডেট করুন</value>
+  </data>
+  <data name="btn_Changelog_Later" xml:space="preserve">
+    <value>পরে</value>
+  </data>
+  <data name="ckb_Changelog_DoNotShowAgain" xml:space="preserve">
+    <value>আপডেটের পর এটি আর দেখাবেন না (সেটিংসে আবার চালু করা যাবে)</value>
+  </data>
+  <data name="mbx_Changelog_IntroBeforeUpdate" xml:space="preserve">
+    <value>সংস্করণ {0} উপলব্ধ। আপনি সংস্করণ {1} ব্যবহার করছেন। এরপর থেকে যা যা পরিবর্তন হয়েছে তা এখানে দেওয়া হলো। আপনি কি এখনই আপডেট করতে চান?</value>
+  </data>
+  <data name="mbx_Changelog_IntroAfterUpdate" xml:space="preserve">
+    <value>GeoTagNinja সংস্করণ {0}-এ আপডেট করা হয়েছে। আপনি শেষবার যে সংস্করণ ব্যবহার করেছিলেন তার পর থেকে যা যা পরিবর্তন হয়েছে তা এখানে দেওয়া হলো।</value>
+  </data>
+  <data name="mbx_Update_NewVersionAvailable" xml:space="preserve">
+    <value>একটি নতুন সংস্করণ ({0}) উপলব্ধ। আপনি সংস্করণ {1} ব্যবহার করছেন।
+আপনি কি এখনই অ্যাপ্লিকেশনটি আপডেট করতে চান?</value>
+  </data>
+  <data name="lbl_Update_Title" xml:space="preserve">
+    <value>GeoTagNinja - আপডেট হচ্ছে</value>
+  </data>
+  <data name="lbl_Update_Downloading" xml:space="preserve">
+    <value>নতুন সংস্করণ ডাউনলোড হচ্ছে...</value>
+  </data>
+  <data name="mbx_Update_DownloadFailed" xml:space="preserve">
+    <value>আপডেটটি ডাউনলোড করা যায়নি: {0}</value>
+  </data>
 </root>

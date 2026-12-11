@@ -2304,4 +2304,50 @@ Kisanduku cha utafutaji wa ramani kinatumia jina la mtumiaji lile lile: kwanza h
   <data name="mbx_FrmImportExportGpx_NoPositionsToApply" xml:space="preserve">
     <value>Wimbo haukutoa nafasi mpya: faili zilizochaguliwa tayari zinazo, au muda zilipopigwa hauko ndani ya muda wa wimbo. Ikiwa hii si kile ulichotarajia, angalia mipangilio ya saa za eneo na mabadiliko ya muda.</value>
   </data>
+  <data name="lbl_About_VersionBuild" xml:space="preserve">
+    <value>Toleo/Muundo:</value>
+  </data>
+  <data name="lbl_About_Rights" xml:space="preserve">
+    <value>Hakimiliki:</value>
+  </data>
+  <data name="lbl_About_WrittenBy" xml:space="preserve">
+    <value>Imeandikwa na:</value>
+  </data>
+  <data name="lbl_About_ExifToolVersion" xml:space="preserve">
+    <value>Toleo la ExifTool:</value>
+  </data>
+  <data name="lbl_Changelog_TitleUpdate" xml:space="preserve">
+    <value>GeoTagNinja - Sasisho linapatikana</value>
+  </data>
+  <data name="lbl_Changelog_TitleWhatsNew" xml:space="preserve">
+    <value>GeoTagNinja - Kipya ni nini</value>
+  </data>
+  <data name="btn_Changelog_UpdateNow" xml:space="preserve">
+    <value>Sasisha sasa</value>
+  </data>
+  <data name="btn_Changelog_Later" xml:space="preserve">
+    <value>Baadaye</value>
+  </data>
+  <data name="ckb_Changelog_DoNotShowAgain" xml:space="preserve">
+    <value>Usionyeshe hili baada ya masasisho (linaweza kuwashwa tena katika Mipangilio)</value>
+  </data>
+  <data name="mbx_Changelog_IntroBeforeUpdate" xml:space="preserve">
+    <value>Toleo {0} linapatikana. Unatumia toleo {1}. Hizi ndizo mabadiliko tangu wakati huo. Je, ungependa kusasisha sasa?</value>
+  </data>
+  <data name="mbx_Changelog_IntroAfterUpdate" xml:space="preserve">
+    <value>GeoTagNinja imesasishwa hadi toleo {0}. Hizi ndizo mabadiliko tangu toleo ulilotumia mara ya mwisho.</value>
+  </data>
+  <data name="mbx_Update_NewVersionAvailable" xml:space="preserve">
+    <value>Toleo jipya ({0}) linapatikana. Unatumia toleo {1}.
+Je, ungependa kusasisha programu sasa?</value>
+  </data>
+  <data name="lbl_Update_Title" xml:space="preserve">
+    <value>GeoTagNinja - Inasasisha</value>
+  </data>
+  <data name="lbl_Update_Downloading" xml:space="preserve">
+    <value>Inapakua toleo jipya...</value>
+  </data>
+  <data name="mbx_Update_DownloadFailed" xml:space="preserve">
+    <value>Sasisho halikuweza kupakuliwa: {0}</value>
+  </data>
 </root>

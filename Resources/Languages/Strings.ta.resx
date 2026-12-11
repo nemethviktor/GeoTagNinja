@@ -2363,4 +2363,50 @@
   <data name="mbx_FrmImportExportGpx_NoPositionsToApply" xml:space="preserve">
     <value>பாதையிலிருந்து புதிய இடங்கள் எதுவும் கிடைக்கவில்லை: தேர்ந்தெடுக்கப்பட்ட கோப்புகளில் அவை ஏற்கனவே உள்ளன, அல்லது அவை எடுக்கப்பட்ட நேரம் பாதையின் கால அளவுக்குள் வரவில்லை. இது நீங்கள் எதிர்பார்த்ததல்ல என்றால், நேர மண்டலம் மற்றும் நேர மாற்ற அமைப்புகளைச் சரிபார்க்கவும்.</value>
   </data>
+  <data name="lbl_About_VersionBuild" xml:space="preserve">
+    <value>பதிப்பு/உருவாக்கம்:</value>
+  </data>
+  <data name="lbl_About_Rights" xml:space="preserve">
+    <value>உரிமைகள்:</value>
+  </data>
+  <data name="lbl_About_WrittenBy" xml:space="preserve">
+    <value>எழுதியவர்:</value>
+  </data>
+  <data name="lbl_About_ExifToolVersion" xml:space="preserve">
+    <value>ExifTool பதிப்பு:</value>
+  </data>
+  <data name="lbl_Changelog_TitleUpdate" xml:space="preserve">
+    <value>GeoTagNinja - புதுப்பிப்பு கிடைக்கிறது</value>
+  </data>
+  <data name="lbl_Changelog_TitleWhatsNew" xml:space="preserve">
+    <value>GeoTagNinja - புதியவை என்ன</value>
+  </data>
+  <data name="btn_Changelog_UpdateNow" xml:space="preserve">
+    <value>இப்போது புதுப்பி</value>
+  </data>
+  <data name="btn_Changelog_Later" xml:space="preserve">
+    <value>பின்னர்</value>
+  </data>
+  <data name="ckb_Changelog_DoNotShowAgain" xml:space="preserve">
+    <value>புதுப்பிப்புகளுக்குப் பிறகு இதைக் காட்ட வேண்டாம் (அமைப்புகளில் மீண்டும் இயக்கலாம்)</value>
+  </data>
+  <data name="mbx_Changelog_IntroBeforeUpdate" xml:space="preserve">
+    <value>பதிப்பு {0} கிடைக்கிறது. நீங்கள் பதிப்பு {1}ஐப் பயன்படுத்துகிறீர்கள். அதன் பிறகு மாறியவை இவை. இப்போது புதுப்பிக்க விரும்புகிறீர்களா?</value>
+  </data>
+  <data name="mbx_Changelog_IntroAfterUpdate" xml:space="preserve">
+    <value>GeoTagNinja பதிப்பு {0}க்குப் புதுப்பிக்கப்பட்டுள்ளது. நீங்கள் கடைசியாகப் பயன்படுத்திய பதிப்புக்குப் பிறகு மாறியவை இவை.</value>
+  </data>
+  <data name="mbx_Update_NewVersionAvailable" xml:space="preserve">
+    <value>புதிய பதிப்பு ({0}) கிடைக்கிறது. நீங்கள் பதிப்பு {1}ஐப் பயன்படுத்துகிறீர்கள்.
+இப்போது பயன்பாட்டைப் புதுப்பிக்க விரும்புகிறீர்களா?</value>
+  </data>
+  <data name="lbl_Update_Title" xml:space="preserve">
+    <value>GeoTagNinja - புதுப்பிக்கிறது</value>
+  </data>
+  <data name="lbl_Update_Downloading" xml:space="preserve">
+    <value>புதிய பதிப்பைப் பதிவிறக்குகிறது...</value>
+  </data>
+  <data name="mbx_Update_DownloadFailed" xml:space="preserve">
+    <value>புதுப்பிப்பைப் பதிவிறக்க முடியவில்லை: {0}</value>
+  </data>
 </root>

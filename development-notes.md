@@ -114,7 +114,7 @@ To announce something, add an entry to `Registry` with the build to compare agai
 - A notice can be conditional: the `messageFactory` constructor takes a `Func<string>` that runs when the box is about to be shown and returns the text, or null for 'not for this user' (the box is skipped if every due notice returns null). The 'now available in your language' notice uses it (`NewLanguageNoticeText`): shown to an existing user (stored build <= 9807, the last release without translations) whose app is in English while `LanguageManager.ResolveDefaultLanguage` finds a translation for the Windows display language (so one translated to at least 80%); never to someone already in another language.
 - The stored build is never lowered, so running an older build doesn't make a notice reappear.
 
-`Helpers/Startup/LegacyWindowsNotice.cs` is a separate, build-independent one-off: a Windows 7 (6.1) warning that support ends in 2027, shown once and remembered as `generic` / `win7EndOfSupportNoticeShown`. Delete it when Windows 7 support is dropped.
+`Helpers/Startup/LegacyWindowsNotice.cs` is a separate, build-independent one-off: a warning for Windows 7, 8, 8.1 and Windows 10 before 1809 that this is the last version for them (text `mbx_LegacyWindowsLastVersionNotice` in `Strings.resx`), shown once and remembered as `generic` / `legacyWindowsLastVersionNoticeShown`. It goes together with `UpdateCheckPolicy.ForceOffOnLegacyWindows`; delete both when support is dropped.
 
 ## Showing the changelog (before and after an update)
 

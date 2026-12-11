@@ -2304,4 +2304,50 @@
   <data name="mbx_FrmImportExportGpx_NoPositionsToApply" xml:space="preserve">
     <value>لم يُضف المسار أي مواقع جديدة: إما أن الملفات المحددة تحتوي عليها بالفعل، أو أن وقت التقاط الصور لا يقع ضمن نطاق المسار. إذا لم تكن هذه النتيجة متوقعة، فتحقق من إعدادات المنطقة الزمنية وإزاحة الوقت.</value>
   </data>
+  <data name="lbl_About_VersionBuild" xml:space="preserve">
+    <value>الإصدار/البناء:</value>
+  </data>
+  <data name="lbl_About_Rights" xml:space="preserve">
+    <value>الحقوق:</value>
+  </data>
+  <data name="lbl_About_WrittenBy" xml:space="preserve">
+    <value>المؤلف:</value>
+  </data>
+  <data name="lbl_About_ExifToolVersion" xml:space="preserve">
+    <value>إصدار ExifTool:</value>
+  </data>
+  <data name="lbl_Changelog_TitleUpdate" xml:space="preserve">
+    <value>GeoTagNinja - يتوفر تحديث</value>
+  </data>
+  <data name="lbl_Changelog_TitleWhatsNew" xml:space="preserve">
+    <value>GeoTagNinja - ما الجديد</value>
+  </data>
+  <data name="btn_Changelog_UpdateNow" xml:space="preserve">
+    <value>تحديث الآن</value>
+  </data>
+  <data name="btn_Changelog_Later" xml:space="preserve">
+    <value>لاحقاً</value>
+  </data>
+  <data name="ckb_Changelog_DoNotShowAgain" xml:space="preserve">
+    <value>لا تعرض هذا بعد التحديثات (يمكن إعادة تفعيله من الإعدادات)</value>
+  </data>
+  <data name="mbx_Changelog_IntroBeforeUpdate" xml:space="preserve">
+    <value>الإصدار {0} متاح. أنت تستخدم الإصدار {1}. هذه هي التغييرات منذ ذلك الحين. هل تريد التحديث الآن؟</value>
+  </data>
+  <data name="mbx_Changelog_IntroAfterUpdate" xml:space="preserve">
+    <value>تم تحديث GeoTagNinja إلى الإصدار {0}. هذه هي التغييرات منذ الإصدار الذي استخدمته آخر مرة.</value>
+  </data>
+  <data name="mbx_Update_NewVersionAvailable" xml:space="preserve">
+    <value>يتوفر إصدار جديد ({0}). أنت تستخدم الإصدار {1}.
+هل تريد تحديث التطبيق الآن؟</value>
+  </data>
+  <data name="lbl_Update_Title" xml:space="preserve">
+    <value>GeoTagNinja - جارٍ التحديث</value>
+  </data>
+  <data name="lbl_Update_Downloading" xml:space="preserve">
+    <value>جارٍ تنزيل الإصدار الجديد...</value>
+  </data>
+  <data name="mbx_Update_DownloadFailed" xml:space="preserve">
+    <value>تعذّر تنزيل التحديث: {0}</value>
+  </data>
 </root>

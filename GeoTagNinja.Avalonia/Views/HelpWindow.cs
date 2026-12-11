@@ -4,6 +4,7 @@ using Avalonia.Controls.Templates;
 using Avalonia.Input;
 using Avalonia.Layout;
 using GeoTagNinja.Avalonia.Controls;
+using GeoTagNinja.Avalonia.ViewModels;
 using GeoTagNinja.Helpers.Help;
 using System.Linq;
 
@@ -25,7 +26,7 @@ public sealed class HelpWindow : Window
 
     private HelpWindow()
     {
-        Title = "GeoTagNinja - Help";
+        Title = $"GeoTagNinja - {MainViewModel.Status(key: "tmi_Help", fallback: "Help")}";
         Width = 960;
         Height = 640;
         MinWidth = 560;

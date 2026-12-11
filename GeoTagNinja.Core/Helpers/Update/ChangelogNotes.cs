@@ -43,6 +43,18 @@ internal static class ChangelogNotes
             : 0;
     }
 
+    /// <summary>The window text in the app's language (<c>Strings.resx</c>), or the English fallback if the key is missing.</summary>
+    private static string Text(string key,
+                               string fallback,
+                               object arg0 = null,
+                               object arg1 = null)
+    {
+        string text = HelperControlAndMessageBoxHandling.ReturnControlText(controlName: key,
+            fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.MessageBox);
+        return string.Format(provider: CultureInfo.CurrentCulture,
+            format: string.IsNullOrWhiteSpace(value: text) || text == key ? fallback : text, arg0: arg0, arg1: arg1);
+    }
+
     /// <summary>The changelog as it was at the release of <paramref name="build" />.</summary>
     internal static string TagUrl(int build)
     {
@@ -102,8 +114,9 @@ internal static class ChangelogNotes
             }
 
             return UiServices.ShowChangelog(beforeUpdate: true,
-                intro: $"Version {newBuild} is available. You are using version {installedBuild}. " +
-                       "This is what has changed since then. Do you want to update now?",
+                intro: Text(key: "mbx_Changelog_IntroBeforeUpdate",
+                    fallback: "Version {0} is available. You are using version {1}. This is what has changed since then. Do you want to update now?",
+                    arg0: newBuild, arg1: installedBuild),
                 sections: sections, doNotShowAgain: out _);
         }
         catch (Exception ex)
@@ -138,8 +151,9 @@ internal static class ChangelogNotes
             }
 
             _ = UiServices.ShowChangelog(beforeUpdate: false,
-                intro: $"GeoTagNinja has been updated to version {currentBuild}. " +
-                       "This is what has changed since the version you used last.",
+                intro: Text(key: "mbx_Changelog_IntroAfterUpdate",
+                    fallback: "GeoTagNinja has been updated to version {0}. This is what has changed since the version you used last.",
+                    arg0: currentBuild),
                 sections: sections, doNotShowAgain: out bool doNotShowAgain);
 
             if (doNotShowAgain)

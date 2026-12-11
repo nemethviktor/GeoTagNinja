@@ -2304,4 +2304,50 @@ ArcGIS змінили процес реєстрації з червня 2024 р�
   <data name="mbx_FrmImportExportGpx_NoPositionsToApply" xml:space="preserve">
     <value>Трек не дав нових позицій: вибрані файли вже їх мають, або час їх знімання не потрапляє в проміжок треку. Якщо це не те, що ви очікували, перевірте налаштування часового поясу та зсуву часу.</value>
   </data>
+  <data name="lbl_About_VersionBuild" xml:space="preserve">
+    <value>Версія/збірка:</value>
+  </data>
+  <data name="lbl_About_Rights" xml:space="preserve">
+    <value>Права:</value>
+  </data>
+  <data name="lbl_About_WrittenBy" xml:space="preserve">
+    <value>Автор:</value>
+  </data>
+  <data name="lbl_About_ExifToolVersion" xml:space="preserve">
+    <value>Версія ExifTool:</value>
+  </data>
+  <data name="lbl_Changelog_TitleUpdate" xml:space="preserve">
+    <value>GeoTagNinja - Доступне оновлення</value>
+  </data>
+  <data name="lbl_Changelog_TitleWhatsNew" xml:space="preserve">
+    <value>GeoTagNinja - Що нового</value>
+  </data>
+  <data name="btn_Changelog_UpdateNow" xml:space="preserve">
+    <value>Оновити зараз</value>
+  </data>
+  <data name="btn_Changelog_Later" xml:space="preserve">
+    <value>Пізніше</value>
+  </data>
+  <data name="ckb_Changelog_DoNotShowAgain" xml:space="preserve">
+    <value>Не показувати після оновлень (можна ввімкнути знову в Налаштуваннях)</value>
+  </data>
+  <data name="mbx_Changelog_IntroBeforeUpdate" xml:space="preserve">
+    <value>Доступна версія {0}. Ви використовуєте версію {1}. Ось що змінилося відтоді. Бажаєте оновити зараз?</value>
+  </data>
+  <data name="mbx_Changelog_IntroAfterUpdate" xml:space="preserve">
+    <value>GeoTagNinja було оновлено до версії {0}. Ось що змінилося відтоді, як ви використовували попередню версію.</value>
+  </data>
+  <data name="mbx_Update_NewVersionAvailable" xml:space="preserve">
+    <value>Доступна нова версія ({0}). Ви використовуєте версію {1}.
+Бажаєте оновити застосунок зараз?</value>
+  </data>
+  <data name="lbl_Update_Title" xml:space="preserve">
+    <value>GeoTagNinja - Оновлення</value>
+  </data>
+  <data name="lbl_Update_Downloading" xml:space="preserve">
+    <value>Завантаження нової версії...</value>
+  </data>
+  <data name="mbx_Update_DownloadFailed" xml:space="preserve">
+    <value>Не вдалося завантажити оновлення: {0}</value>
+  </data>
 </root>

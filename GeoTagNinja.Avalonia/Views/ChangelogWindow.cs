@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Layout;
 using GeoTagNinja.Avalonia.Controls;
+using GeoTagNinja.Avalonia.ViewModels;
 using GeoTagNinja.Helpers.UI;
 using GeoTagNinja.Helpers.Update;
 using System.Collections.Generic;
@@ -14,13 +15,13 @@ namespace GeoTagNinja.Avalonia.Views;
 ///     The "what has changed" window, shown before an update (<c>Update now</c> / <c>Later</c>) and after one
 ///     (<c>Close</c> and a "don't show this again" box). One scrolling page with a heading and the notes of each
 ///     release (<see cref="ChangelogSection" />, drawn by <see cref="MarkdownBlock" /> so it follows the theme and
-///     the text size). The wording is English, as in the WinForms window: it is the changelog's own language.
+///     the text size). The captions are localised; the release notes themselves are English, as written in the changelog.
 /// </summary>
 public sealed class ChangelogWindow : Window
 {
     private readonly CheckBox _doNotShowAgain = new()
     {
-        Content = "Don't show this after updates (can be turned back on in Settings)",
+        Content = MainViewModel.Status(key: "ckb_Changelog_DoNotShowAgain", fallback: "Don't show this after updates (can be turned back on in Settings)"),
         VerticalAlignment = VerticalAlignment.Center
     };
 
@@ -31,8 +32,8 @@ public sealed class ChangelogWindow : Window
                             IReadOnlyList<ChangelogSection> sections)
     {
         Title = beforeUpdate
-            ? "GeoTagNinja - Update available"
-            : "GeoTagNinja - What's new";
+            ? MainViewModel.Status(key: "lbl_Changelog_TitleUpdate", fallback: "GeoTagNinja - Update available")
+            : MainViewModel.Status(key: "lbl_Changelog_TitleWhatsNew", fallback: "GeoTagNinja - What's new");
         Width = 760;
         Height = 620;
         MinWidth = 480;
@@ -77,13 +78,13 @@ public sealed class ChangelogWindow : Window
         };
         if (beforeUpdate)
         {
-            Button yes = MakeButton(caption: "Update now", result: UiDialogResult.Yes, isDefault: true);
+            Button yes = MakeButton(caption: MainViewModel.Status(key: "btn_Changelog_UpdateNow", fallback: "Update now"), result: UiDialogResult.Yes, isDefault: true);
             buttons.Children.Add(item: yes);
-            buttons.Children.Add(item: MakeButton(caption: "Later", result: UiDialogResult.No, isDefault: false));
+            buttons.Children.Add(item: MakeButton(caption: MainViewModel.Status(key: "btn_Changelog_Later", fallback: "Later"), result: UiDialogResult.No, isDefault: false));
         }
         else
         {
-            buttons.Children.Add(item: MakeButton(caption: "Close", result: UiDialogResult.OK, isDefault: true));
+            buttons.Children.Add(item: MakeButton(caption: MainViewModel.Status(key: "Generic_Close", fallback: "Close"), result: UiDialogResult.OK, isDefault: true));
         }
 
         DockPanel footer = new() { Margin = new Thickness(left: 20, top: 8, right: 20, bottom: 14), LastChildFill = false };

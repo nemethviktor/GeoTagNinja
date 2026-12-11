@@ -2304,4 +2304,50 @@ ArcGIS は 2024 年 6 月に登録手続きを変更しました。[こちら](h
   <data name="mbx_FrmImportExportGpx_NoPositionsToApply" xml:space="preserve">
     <value>トラックから新しい位置情報は得られませんでした。選択したファイルには既に位置情報があるか、撮影時刻がトラックの時間範囲に含まれていません。想定と異なる場合は、タイムゾーンと時刻のずれの設定を確認してください。</value>
   </data>
+  <data name="lbl_About_VersionBuild" xml:space="preserve">
+    <value>バージョン/ビルド：</value>
+  </data>
+  <data name="lbl_About_Rights" xml:space="preserve">
+    <value>著作権：</value>
+  </data>
+  <data name="lbl_About_WrittenBy" xml:space="preserve">
+    <value>作成者：</value>
+  </data>
+  <data name="lbl_About_ExifToolVersion" xml:space="preserve">
+    <value>ExifTool バージョン：</value>
+  </data>
+  <data name="lbl_Changelog_TitleUpdate" xml:space="preserve">
+    <value>GeoTagNinja - 更新があります</value>
+  </data>
+  <data name="lbl_Changelog_TitleWhatsNew" xml:space="preserve">
+    <value>GeoTagNinja - 新機能</value>
+  </data>
+  <data name="btn_Changelog_UpdateNow" xml:space="preserve">
+    <value>今すぐ更新</value>
+  </data>
+  <data name="btn_Changelog_Later" xml:space="preserve">
+    <value>後で</value>
+  </data>
+  <data name="ckb_Changelog_DoNotShowAgain" xml:space="preserve">
+    <value>更新後はこの画面を表示しない（設定で再び有効にできます）</value>
+  </data>
+  <data name="mbx_Changelog_IntroBeforeUpdate" xml:space="preserve">
+    <value>バージョン {0} が利用可能です。現在お使いのバージョンは {1} です。その後の変更点は次のとおりです。今すぐ更新しますか？</value>
+  </data>
+  <data name="mbx_Changelog_IntroAfterUpdate" xml:space="preserve">
+    <value>GeoTagNinja がバージョン {0} に更新されました。前回お使いのバージョンからの変更点は次のとおりです。</value>
+  </data>
+  <data name="mbx_Update_NewVersionAvailable" xml:space="preserve">
+    <value>新しいバージョン ({0}) が利用可能です。現在お使いのバージョンは {1} です。
+アプリケーションを今すぐ更新しますか？</value>
+  </data>
+  <data name="lbl_Update_Title" xml:space="preserve">
+    <value>GeoTagNinja - 更新中</value>
+  </data>
+  <data name="lbl_Update_Downloading" xml:space="preserve">
+    <value>新しいバージョンをダウンロードしています...</value>
+  </data>
+  <data name="mbx_Update_DownloadFailed" xml:space="preserve">
+    <value>更新をダウンロードできませんでした: {0}</value>
+  </data>
 </root>

@@ -2304,4 +2304,50 @@ Thông tin thêm: [GeoTagNinja issue 38](https://github.com/nemethviktor/GeoTagN
   <data name="mbx_FrmImportExportGpx_NoPositionsToApply" xml:space="preserve">
     <value>Track không cung cấp vị trí mới: các tệp đã chọn đã có sẵn vị trí, hoặc thời điểm chụp không nằm trong khoảng thời gian của track. Nếu không như bạn mong đợi, hãy kiểm tra cài đặt múi giờ và độ lệch thời gian.</value>
   </data>
+  <data name="lbl_About_VersionBuild" xml:space="preserve">
+    <value>Phiên bản/Bản dựng:</value>
+  </data>
+  <data name="lbl_About_Rights" xml:space="preserve">
+    <value>Bản quyền:</value>
+  </data>
+  <data name="lbl_About_WrittenBy" xml:space="preserve">
+    <value>Tác giả:</value>
+  </data>
+  <data name="lbl_About_ExifToolVersion" xml:space="preserve">
+    <value>Phiên bản ExifTool:</value>
+  </data>
+  <data name="lbl_Changelog_TitleUpdate" xml:space="preserve">
+    <value>GeoTagNinja - Có bản cập nhật</value>
+  </data>
+  <data name="lbl_Changelog_TitleWhatsNew" xml:space="preserve">
+    <value>GeoTagNinja - Có gì mới</value>
+  </data>
+  <data name="btn_Changelog_UpdateNow" xml:space="preserve">
+    <value>Cập nhật ngay</value>
+  </data>
+  <data name="btn_Changelog_Later" xml:space="preserve">
+    <value>Để sau</value>
+  </data>
+  <data name="ckb_Changelog_DoNotShowAgain" xml:space="preserve">
+    <value>Không hiển thị lại sau các lần cập nhật (có thể bật lại trong Cài đặt)</value>
+  </data>
+  <data name="mbx_Changelog_IntroBeforeUpdate" xml:space="preserve">
+    <value>Phiên bản {0} đã có sẵn. Bạn đang dùng phiên bản {1}. Đây là những thay đổi kể từ đó. Bạn có muốn cập nhật ngay không?</value>
+  </data>
+  <data name="mbx_Changelog_IntroAfterUpdate" xml:space="preserve">
+    <value>GeoTagNinja đã được cập nhật lên phiên bản {0}. Đây là những thay đổi kể từ phiên bản bạn dùng lần trước.</value>
+  </data>
+  <data name="mbx_Update_NewVersionAvailable" xml:space="preserve">
+    <value>Đã có phiên bản mới ({0}). Bạn đang dùng phiên bản {1}.
+Bạn có muốn cập nhật ứng dụng ngay bây giờ không?</value>
+  </data>
+  <data name="lbl_Update_Title" xml:space="preserve">
+    <value>GeoTagNinja - Đang cập nhật</value>
+  </data>
+  <data name="lbl_Update_Downloading" xml:space="preserve">
+    <value>Đang tải phiên bản mới...</value>
+  </data>
+  <data name="mbx_Update_DownloadFailed" xml:space="preserve">
+    <value>Không thể tải bản cập nhật: {0}</value>
+  </data>
 </root>

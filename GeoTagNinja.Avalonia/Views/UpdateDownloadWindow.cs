@@ -1,6 +1,7 @@
 ﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
+using GeoTagNinja.Avalonia.ViewModels;
 using GeoTagNinja.Helpers.Update;
 using System;
 using System.Threading;
@@ -19,14 +20,14 @@ public sealed class UpdateDownloadWindow : Window
 
     private UpdateDownloadWindow()
     {
-        Title = "GeoTagNinja - Updating";
+        Title = MainViewModel.Status(key: "lbl_Update_Title", fallback: "GeoTagNinja - Updating");
         Width = 420;
         SizeToContent = SizeToContent.Height;
         CanResize = false;
         ShowInTaskbar = false;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
 
-        Button cancel = new() { Content = "Cancel", MinWidth = 96, HorizontalAlignment = HorizontalAlignment.Right };
+        Button cancel = new() { Content = MainViewModel.Status(key: "Generic_Cancel", fallback: "Cancel"), MinWidth = 96, HorizontalAlignment = HorizontalAlignment.Right };
         cancel.Click += (_,
                          _) => _cancel.Cancel();
         Closing += (_,
@@ -35,7 +36,7 @@ public sealed class UpdateDownloadWindow : Window
         {
             Spacing = 12,
             Margin = new Thickness(uniformLength: 20),
-            Children = { new TextBlock { Text = "Downloading the new version..." }, _bar, cancel }
+            Children = { new TextBlock { Text = MainViewModel.Status(key: "lbl_Update_Downloading", fallback: "Downloading the new version...") }, _bar, cancel }
         };
     }
 
@@ -76,7 +77,7 @@ public sealed class UpdateDownloadWindow : Window
         if (error != null)
         {
             await MessageBoxWindow.ShowAsync(owner: owner,
-                message: $"The update could not be downloaded: {error.Message}", caption: "GeoTagNinja",
+                message: MainViewModel.Status(key: "mbx_Update_DownloadFailed", fallback: "The update could not be downloaded: {0}", arg0: error.Message), caption: "GeoTagNinja",
                 buttons: GeoTagNinja.Helpers.UI.UiMessageButtons.OK);
         }
 

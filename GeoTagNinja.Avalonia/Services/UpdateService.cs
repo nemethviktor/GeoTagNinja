@@ -1,4 +1,5 @@
 ﻿using Avalonia.Controls;
+using GeoTagNinja.Avalonia.ViewModels;
 using GeoTagNinja.Avalonia.Views;
 using GeoTagNinja.Helpers.API;
 using GeoTagNinja.Helpers.UI;
@@ -45,7 +46,7 @@ internal static class UpdateService
             UiDialogResult answer = await Task.Run(function: () =>
                                         ChangelogNotes.AskToUpdate(installedBuild: installed.Build, newBuild: offer.Version.Build) ??
                                         UiServices.ShowMessageBoxWithResult(
-                                            message: $"There is a new version ({offer.Version}) available. You are using version {installed}.{Environment.NewLine}Do you want to update the application now?",
+                                            message: MainViewModel.Status(key: "mbx_Update_NewVersionAvailable", fallback: "There is a new version ({0}) available. You are using version {1}.\r\nDo you want to update the application now?", arg0: offer.Version, arg1: installed),
                                             icon: UiMessageIcon.Question, buttons: UiMessageButtons.YesNo));
             if (answer != UiDialogResult.Yes && answer != UiDialogResult.OK)
             {
