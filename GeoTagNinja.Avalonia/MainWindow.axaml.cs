@@ -1597,5 +1597,16 @@ public partial class MainWindow : Window
         }
 
         await _viewModel.OpenFolderAsync(folder: Startup.AvaloniaStartup.GetStartFolder(folderToLaunchIn: folderToLaunchIn));
+
+        // The main window is up: now the one-off "this changed" messages and, after an update, what's new (the changelog
+        // window). They are modal, so they wait for the folder to be shown first.
+        try
+        {
+            global::GeoTagNinja.Helpers.Startup.UpgradeNotices.ShowPendingNotices();
+        }
+        catch (Exception ex)
+        {
+            NLog.LogManager.GetCurrentClassLogger().Warn(exception: ex, message: "The upgrade notices could not be shown");
+        }
     }
 }

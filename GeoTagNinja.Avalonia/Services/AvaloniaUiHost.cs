@@ -60,10 +60,10 @@ internal sealed class AvaloniaUiHost : IUiHost
                                         IReadOnlyList<ChangelogSection> sections,
                                         out bool doNotShowAgain)
     {
-        // The changelog dialog (and the update flow it belongs to) comes with the dialogs phase.
-        Log.Info(message: "Changelog dialog requested; not available in the Avalonia app yet.");
-        doNotShowAgain = false;
-        return UiDialogResult.OK;
+        (UiDialogResult result, bool dontShow) = UiThread.RunAndWait(action: () => Views.ChangelogWindow.ShowAsync(
+            owner: OwnerWindow, beforeUpdate: beforeUpdate, intro: intro, sections: sections));
+        doNotShowAgain = dontShow;
+        return result;
     }
 
     public void SetWaitStage(UiWaitStage stage)

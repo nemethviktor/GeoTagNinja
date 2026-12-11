@@ -68,6 +68,8 @@
     <!-- The map page and its arrow-head plug-in (read at run time by Core's MapPage). -->
     <Content Include="..\Resources\map.html" Link="Resources\map.html" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\Resources\leaflet.polylineDecorator.js" Link="Resources\leaflet.polylineDecorator.js" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The changelog is read from here after an update (Core's ChangelogNotes). -->
+    <Content Include="..\changelog.md" Link="changelog.md" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\Resources\.ExifTool_config" Link="Resources\.ExifTool_config" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 

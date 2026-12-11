@@ -357,7 +357,7 @@ Checked 2026-12-10 against the WinForms menus and `View/Forms`. Master gets a la
 **Ported:** Settings, Favourites (manage, map strip, GeoSetter import), Batch Rename, Column selection, Edit file data and templates, Paste What, Please wait, splash, message boxes, map strip, Exif tab, thumbnails, themes and text size.
 
 **Not ported yet (menu or form exists in WinForms, none in Avalonia):**
-- Changelog window (`AvaloniaUiHost.ShowChangelog` is a stub). (The Help menu with F1 Help, About, Donate, Feedback and Bug report is ported: `HelpWindow`, `AboutWindow`, `RevolutQrWindow`; F1 in a dialog opens Help at its topic via `HelpWindow.Attach`.)
+- Update check and install (`APIVersionCheckers.CheckForNewVersions` is not called at start-up yet, so About shows ExifTool 0; the update question before downloading the MSI is the `ChangelogWindow` before-update mode, already built). (The Changelog window `ChangelogWindow` after an update is ported and runs from `UpgradeNotices.ShowPendingNotices` at the end of `MainWindow.StartAsync`. The Help menu with F1 Help, About, Donate, Feedback and Bug report is ported: `HelpWindow`, `AboutWindow`, `RevolutQrWindow`; F1 in a dialog opens Help at its topic via `HelpWindow.Attach`.)
 - Context menu: Remove cached data, Open coordinates in a browser (Bing, GeoNames Maps, Google, WeGoHere, OpenStreetMap), Open in API.
 - Debug menu: Customise controls (`FrmCustomiseFormControls`); probably dropped, as it is WinForms-specific.
 - Auto-update (`AutoUpdaterCallbacks`), the "don't ask again" place-name checkbox, main-window English leftovers.

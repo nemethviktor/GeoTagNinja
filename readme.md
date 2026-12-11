@@ -6,10 +6,12 @@ GeoTagNinja is an open-source photo geotagger GUI for Windows. GTN uses [ExifToo
 
 There is a "short" (15 mins) demo on [YouTube](https://youtu.be/ulP1ZG7mH-I) if you feel like watching it. It's from the original (Aug 2022) release but it still covers the main features more or less. It's only gotten better since...
 
+> **This is the `avalonia-port` branch: GeoTagNinja 2.0, a rewrite on [Avalonia](https://avaloniaui.net/) and .NET 10 for Windows 10 (1809) and 11.** The WinForms app (1.x, Windows 7+) lives on the `master` branch and gets one last release (1.20); 2.0 replaces it. Both read and write the same settings, favourites and templates. [`changelog.md`](changelog.md) on this branch lists only what 2.0 changes compared with that last WinForms release. While 2.0 is a pre-release some WinForms features are not ported yet (see `development-notes.md`, "Not ported yet").
+
 ## Table of Contents
 
 - [Welcome to GeoTagNinja](#welcome-to-geotagninja)
-  - [Download & Install (Windows 7+ x64 only)](#download-&-install-(windows-7+-x64-only))
+  - [Download & Install (Windows 10 x64 and newer)](#download-&-install-(windows-10-x64-and-newer))
   - [System Requirements](#system-requirements)
   - [Features at-a-glance](#features-at-a-glance)
   - [Parameters](#parameters)
@@ -25,18 +27,18 @@ There is a "short" (15 mins) demo on [YouTube](https://youtu.be/ulP1ZG7mH-I) if 
   - [Roadmap](#roadmap)
   - [When reporting bugs please specify](#when-reporting-bugs-please-specify)
 
-## Download & Install (Windows 7+ x64 only)
+## Download & Install (Windows 10 x64 and newer)
 
 - Download the .msi file from [Releases (latest)](https://github.com/nemethviktor/GeoTagNinja/releases/latest) - Click on `Assets` if they are not showing. 
 - The app is unsigned. This is because a certificate costs in the vicinity of £250 per year but the app is free, and I don't particularly feel like splurging out on this at the moment.
 	- Due to the lack of a signed certificate, when installing SmartScreen will complain that the app is unsafe. SmartScreen is meant to be called StupidScreen but MS made a typo there.
 	- Just run the installer. As the code is public and people may compile on their own, everyone is welcome to ascertain the app is safe should they feel like.
 - The app comes prepackaged with ExifTool as the official `exiftool-13.63_64.zip` (one file in the install folder). On first start GTN unpacks it into `%APPDATA%\GeoTagNinja` (that's where ExifTool lives, as an `exiftool.exe` plus an `exiftool_files` folder). GTN will automatically update ExifTool to whatever the current version is. You can always check the version it uses in the `Help/About` section. (Older GTN builds shipped the single-file 12.87, which cannot open paths of 260 characters or more; that build's `Resources\exiftool.exe` is kept only as a fallback.)
-- The initially bundled webView2 installer has been removed because it had been more of a pain in the backside than benefit. If the app breaks complaining about the lack of webView2, it's available [here](https://go.microsoft.com/fwlink/p/?LinkId=2124703); This is likely to only happen on Win7 systems.
+- The initially bundled webView2 installer has been removed because it had been more of a pain in the backside than benefit. If the app breaks complaining about the lack of webView2, it's available [here](https://go.microsoft.com/fwlink/p/?LinkId=2124703).
 
 ## System Requirements
 
-- Windows 7+ x64 is needed. As I mentioned in the Roadmap support for Win7 will end in early 2027; existing compatible builds will be retained on GitHub.
+- Windows 10 (version 1809 or newer) or Windows 11, x64. Windows 7, 8 and older Windows 10 builds are not supported by 2.0 (the .NET 10 runtime does not run there); they stay on the last WinForms release (1.20), which remains on GitHub.
 - **IMPORTANT:** You'll need a GeoNames username and password to use toponym search (the username is also used first by the map's search box). Register for free [here](https://www.geonames.org/)
     - Copypaste from below: I've been told that by default the GeoNames API usage is disabled for (some?) new accounts. In that case you have to activate the free web service ---> After registering and clicking the link in the activation email, you still need to activate your account for using web services. To do so, go to your `Manage Account` page [ [http://www.geonames.org/manageaccount](http://www.geonames.org/manageaccount) ] make sure your email shows up correctly. From here, click the `Free Webservice` activation link.
 - The map's search box no longer needs registration of its own. It tries [GeoNames](https://www.geonames.org/) first (using the username you've entered in `Settings`, place names only), then [Photon](https://photon.komoot.io/) (OpenStreetMap data, suggestions as you type), and finally [Nominatim](https://nominatim.openstreetmap.org/) (OpenStreetMap data, only when you press Enter). Street addresses are found by Photon and Nominatim. The old ArcGIS API key is no longer needed or offered in `Settings`.
@@ -72,7 +74,7 @@ There is a "short" (15 mins) demo on [YouTube](https://youtu.be/ulP1ZG7mH-I) if 
 
 ### Upcoming Features & Changes:
 
-Nothing yet: everything in `master` is in the latest release (Build 9823). See [`changelog.md`](changelog.md) for what each release brought.
+This branch is the 2.0 pre-release: a rewrite of the user interface on Avalonia and .NET 10 (see [`changelog.md`](changelog.md) for what differs from the last WinForms release). Still to port from WinForms: the Changelog window and the update check, parts of the file list's right-click menu, and a few smaller dialogs; the full list is in `development-notes.md`.
 
 ## Parameters
 
@@ -131,19 +133,19 @@ Things to note:
 
 ## Building & Testing
 
-If you want to build the project, Visual Studio is the most straightforward option. That said, the main project can also be built from VS Code.
+If you want to build the project, Visual Studio is the most straightforward option. That said, the app can also be built from VS Code.
 
-There are 2 parts to the project. One is the "main" app, the other is the installer. The installer is a [WiX](https://wixtoolset.org) v7 project (`GeoTagNinja.Setup.wixproj`, with `Package.wxs` and `Files.wxs`) in `GeoTagNinja.Setup/`, kept out of `GeoTagNinja.sln`. It builds from the command line (double-click `build-installer.bat` in the repo root, or `powershell -File .vscode\msbuild.ps1 -Action Installer`, or the `Build installer` VS Code task): a Release build of the app and the tests, then the installer, and the `.msi` lands in `%LOCALAPPDATA%\build\GeoTagNinja\GeoTagNinja.Setup\bin\x64\Release\GeoTagNinja_Setup.msi` (git-ignored). It packages the Release output by wildcard, so a new DLL or translation needs no installer edit.; the project file accepts its EULA (`<AcceptEula>wix7</AcceptEula>`). The installer's `UpgradeCode` (in `Package.wxs`) is what makes a new release replace an older install, including ones made by the old Visual Studio Installer Projects setup, so it must never change.
+There are 2 parts to the project. One is the app (`GeoTagNinja.Avalonia`, on top of the `GeoTagNinja.Core` library), the other is the installer. The installer is a [WiX](https://wixtoolset.org) v7 project (`GeoTagNinja.Setup.wixproj`, with `Package.wxs` and `Files.wxs`) in `GeoTagNinja.Setup/`, kept out of `GeoTagNinja.sln`. It builds from the command line (double-click `build-installer.bat` in the repo root, or `powershell -File .vscode\msbuild.ps1 -Action Installer`, or the `Build installer` VS Code task): a Release build of the app and the tests, then the installer, and the `.msi` lands in `%LOCALAPPDATA%\build\GeoTagNinja\GeoTagNinja.Setup\bin\x64\Release\GeoTagNinja_Setup.msi` (git-ignored). It packages the Release output by wildcard, so a new DLL or translation needs no installer edit.; the project file accepts its EULA (`<AcceptEula>wix7</AcceptEula>`). The installer's `UpgradeCode` (in `Package.wxs`) is what makes a new release replace an older install, including ones made by the old Visual Studio Installer Projects setup, so it must never change.
 
-For the "main" project you should be okay without anything separate once the proper toolchain is installed. This repo is an older-style .NET Framework 4.8 WinForms project, so VS Code is fine as an editor/task runner but it still relies on the Visual Studio/MSBuild toolchain underneath.
+The app and the library are SDK-style .NET 10 projects, so `dotnet` and the Visual Studio/MSBuild toolchain both work; VS Code is fine as an editor and task runner. (The old WinForms project `GeoTagNinja.csproj` is still in the folder until the last ports are done, but it is not in the solution and not built from this branch.)
 
-### Building the main app in VS Code
+### Building the app in VS Code
 
 Prerequisites:
 
-Install either Visual Studio or Visual Studio Build Tools with the `.NET desktop build tools` workload. Make sure the `.NET Framework 4.8 development tools` targeting pack is installed. The `C#` VS Code extension is recommended.
+Install the .NET 10 SDK, and either Visual Studio or Visual Studio Build Tools (MSBuild is what the tasks call). The `C#` VS Code extension is recommended.
 
-The repo includes VS Code workspace files under `.vscode/` for the main app:
+The repo includes VS Code workspace files under `.vscode/`:
 
 - `Restore GeoTagNinja packages`
 - `Build GeoTagNinja (Debug x64)`
@@ -152,7 +154,7 @@ The repo includes VS Code workspace files under `.vscode/` for the main app:
 - `Test GeoTagNinja` (runs the NUnit tests against the Debug build)
 - `Build installer (Release x64 + MSI)` (Release solution build and tests, then the WiX installer)
 
-`GeoTagNinja.Avalonia/` is the in-progress Avalonia rewrite (modern .NET, `net10.0-windows`, Windows 10 and 11). It builds as part of the same solution build. It is a pre-release effort and the WinForms app stays the main app for now. Avalonia itself is MIT and needs no licence key.
+`GeoTagNinja.Avalonia/` is the app (modern .NET, `net10.0-windows`, Windows 10 and 11). Avalonia itself is MIT and needs no licence key; Avalonia Accelerate components (WebView, TreeDataGrid) are deliberately not used.
 
 The tasks call `.vscode\msbuild.ps1`, which finds MSBuild through `vswhere`. F5 launches the exe from `%LOCALAPPDATA%\build\GeoTagNinja\`.
 
@@ -164,7 +166,7 @@ The tasks call `.vscode\msbuild.ps1`, which finds MSBuild through `vswhere`. F5 
 
 ### Where things live
 
-Notes for contributors are in the repository root: [`project-layout.md`](project-layout.md) (folder/namespace conventions, moving forms) and [`development-notes.md`](development-notes.md) (adding settings, keeping the designer loadable) and [`architecture-values.md`](architecture-values.md) (how a metadata value travels between file, memory and screen, and why formatting is culture-aware).
+Notes for contributors are in the repository root: [`project-layout.md`](project-layout.md) (folder/namespace conventions) and [`development-notes.md`](development-notes.md) (how-tos, the list of what is still to port) and [`architecture-values.md`](architecture-values.md) (how a metadata value travels between file, memory and screen, and why formatting is culture-aware).
 
 There is currently no preset release cycle. I don't expect one to happen in a systematic way.
 
@@ -230,14 +232,10 @@ As for code updates, I'm generally happy for anyone competent to add pull reques
 ## ToDos
 
 - IPTC Keywords & XMP Subjects alignment with the location data: the exact-match place names and `geo:` keywords now follow location edits (see Known Issues); the sync now shows in the keyword list of `Edit File(s)` before saving, and an old country is recognised by its code and English name too; recognising other place-name keywords (cities, states) is not possible, see Known Issues
-- A visually nicer UI (see Roadmap)
 
 ## Roadmap
 
-The UI is due for an overhaul - I started on WinForms back in 2022 because I was largely familiar with it but with AI around coding has become a lot faster and more efficient and so I'll be moving to a more modern UI, [Avalonia](https://avaloniaui.net/) in early 2027 most likely. 
-On top of that, the `Edit File(s)` form in particular has grown a lot of tabs and the fixed-position WinForms layout shows its age (the newer tabs are built in code for that reason, see `development-notes.md`). 
-
-Furthermore: The current .NET Framework 4.8 is a little obsolete. I haven't switched to 4.8.1 because that doesn't work on Win 7 and also offers nothing that's relevant for this app, but Avalonia doesn't support anything under .NET 8 and in all fairness Win7 is now very old. Existing releases will be retained on GitHub though.
+The UI move to [Avalonia](https://avaloniaui.net/) is this branch: 2.0 is a pre-release until it replaces the WinForms app (early 2027 most likely). Remaining before that: the last ports (Changelog window, update check), then removing the WinForms code and pointing the installer at the Avalonia app. Support for Windows 7 ends with the last WinForms release (1.20); existing releases stay on GitHub.
 
 ## When reporting bugs please specify
 
