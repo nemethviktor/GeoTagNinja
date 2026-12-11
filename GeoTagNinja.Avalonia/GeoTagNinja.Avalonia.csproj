@@ -18,6 +18,18 @@
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <!-- Not part of the end-user flow yet: keeps the exe distinguishable from the WinForms build. -->
     <Product>GeoTagNinja (Avalonia pre-release)</Product>
+    <Company>Viktor Nemeth &amp; Contributors</Company>
+    <Copyright>Viktor Nemeth - GPLv3 - 2022+</Copyright>
+    <Description>GeoTagNinja is an Open Source GPS Photo Tagger. Contributions on GitHub are most welcome. For detailed dependencies used and list of contributors please refer to the code.</Description>
+    <!-- 2.0.* : the third number (days since 1 January 2000) and the fourth (half the seconds since midnight) are stamped at
+         build time, as in the WinForms app. The update check and the changelog notes compare that build number, so it must
+         keep rising; a wildcard version needs non-deterministic builds. -->
+    <AssemblyVersion>2.0.*</AssemblyVersion>
+    <Deterministic>false</Deterministic>
+    <!-- The compiler stamps the wildcard into AssemblyVersion; without these the SDK would also write the literal text
+         "2.0.*" as the file/product version. With them off, the file version follows the stamped assembly version. -->
+    <GenerateAssemblyFileVersionAttribute>false</GenerateAssemblyFileVersionAttribute>
+    <GenerateAssemblyInformationalVersionAttribute>false</GenerateAssemblyInformationalVersionAttribute>
     <!-- MSB3277: the WebView2 package also brings Microsoft.Web.WebView2.Wpf (built for net5.0, WindowsBase 5.0.0.0), which
          conflicts with the net10 reference WindowsBase. Nothing here uses the WPF control (the map uses the Core
          control), so the conflict is harmless; silenced rather than chased. -->
@@ -49,6 +61,8 @@
   <ItemGroup>
     <AvaloniaResource Include="Assets\Toolbar\*.png" />
     <AvaloniaResource Include="Assets\Splash.png" />
+    <AvaloniaResource Include="Assets\RevolutQR.png" />
+    <AvaloniaResource Include="Assets\AboutLogo.png" />
     <Content Include="..\Resources\exiftool.exe" Link="Resources\exiftool.exe" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\Resources\exiftool-*.zip" Link="Resources\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <!-- The map page and its arrow-head plug-in (read at run time by Core's MapPage). -->

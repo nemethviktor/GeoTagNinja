@@ -31,6 +31,7 @@ public partial class SettingsWindow : Window
     public SettingsWindow()
     {
         InitializeComponent();
+        HelpWindow.Attach(window: this, topicId: "settings");
     }
 
     internal SettingsWindow(SettingsViewModel viewModel,

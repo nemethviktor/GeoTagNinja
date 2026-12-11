@@ -96,6 +96,19 @@
         <MenuItem x:Name="SortMenu" Header="_Sort by" />
         <MenuItem x:Name="ThemeMenu" Header="_Theme" />
       </MenuItem>
+      <MenuItem x:Name="HelpMenu" Header="_Help">
+        <MenuItem x:Name="HelpHelpMenuItem" Header="_Help" InputGesture="F1" Click="OnHelpClick" />
+        <MenuItem x:Name="HelpAboutMenuItem" Header="_About" Click="OnAboutClick" />
+        <Separator />
+        <MenuItem x:Name="DonateMenu" Header="_Donate">
+          <MenuItem x:Name="DonatePayPalMenuItem" Header="PayPal" Click="OnDonatePayPalClick" />
+          <MenuItem x:Name="DonateRevolutMenuItem" Header="Revolut" Click="OnDonateRevolutClick" />
+          <MenuItem x:Name="DonateBuyMeCoffeeMenuItem" Header="Buy Me A Coffee" Click="OnDonateClick" />
+        </MenuItem>
+        <Separator />
+        <MenuItem x:Name="HelpFeedbackMenuItem" Header="_Feedback / Feature request" Click="OnFeedbackClick" />
+        <MenuItem x:Name="HelpBugMenuItem" Header="Report a _bug" Click="OnBugReportClick" />
+      </MenuItem>
     </Menu>
 
     <Border DockPanel.Dock="Bottom" Background="{DynamicResource Brush.SurfaceAlt}"

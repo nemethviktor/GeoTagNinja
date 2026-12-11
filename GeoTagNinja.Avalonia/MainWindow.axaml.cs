@@ -15,6 +15,7 @@ using GeoTagNinja.Avalonia.Views;
 using GeoTagNinja.Helpers.Data;
 using GeoTagNinja.Helpers.Exif;
 using GeoTagNinja.Helpers.Geo;
+using GeoTagNinja.Helpers.Help;
 using GeoTagNinja.Helpers.UI;
 using GeoTagNinja.Model;
 using System;
@@ -92,6 +93,7 @@ public partial class MainWindow : Window
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+Shift+C"), Command = new RelayAction(action: () => _viewModel.CopyGeoData()) });
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+Shift+V"), Command = new RelayAction(action: () => _ = PasteGeoDataAsync()) });
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "F5"), Command = new RelayAction(action: () => _ = _viewModel.RefreshAsync()) });
+        KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "F1"), Command = new RelayAction(action: () => HelpWindow.ShowOrActivate(owner: this, topicId: HelpContent.DefaultTopicId)) });
         WireFileOperationKeys();
     }
 
@@ -382,6 +384,15 @@ public partial class MainWindow : Window
         FolderTreeMenuItem.Header = Menu(key: "tmi_View_FolderTree", fallback: "Folder tree");
         DetailsMenuItem.Header = Menu(key: "tmi_View_Details", fallback: "Details");
         ThumbnailsMenuItem.Header = Menu(key: "tmi_View_Thumbnails", fallback: "Thumbnails");
+        HelpMenu.Header = Menu(key: "tmi_Help", fallback: "Help");
+        HelpHelpMenuItem.Header = Menu(key: "tmi_Help_Help", fallback: "Help");
+        HelpAboutMenuItem.Header = Menu(key: "tmi_Help_About", fallback: "About");
+        DonateMenu.Header = Menu(key: "tmi_Help_Donate", fallback: "Donate");
+        DonatePayPalMenuItem.Header = Menu(key: "tmi_Help_Donate_PayPal", fallback: "PayPal");
+        DonateRevolutMenuItem.Header = Menu(key: "tmi_Help_Donate_Revolut", fallback: "Revolut");
+        DonateBuyMeCoffeeMenuItem.Header = Menu(key: "tmi_Help_Donate_BuyMeCoffee", fallback: "Buy Me A Coffee");
+        HelpFeedbackMenuItem.Header = Menu(key: "tmi_Help_FeedbackFeatureRequest", fallback: "Feedback / Feature request");
+        HelpBugMenuItem.Header = Menu(key: "tmi_Help_BugReport", fallback: "Report a bug");
         ThemeMenu.Header = Caption(key: "lbl_Theme", fallback: "Theme", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Label);
         GoButton.Content = Caption(key: "btn_FolderGo", fallback: "Go", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Button);
         LatitudeLabel.Text = Mnemonics.Strip(caption: Caption(key: "lbl_lat", fallback: "Latitude", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Label));
@@ -1088,6 +1099,30 @@ public partial class MainWindow : Window
                                RoutedEventArgs e)
     {
         OpenUrl(url: "https://buymeacoffee.com/nemethv");
+    }
+
+    private void OnHelpClick(object sender,
+                             RoutedEventArgs e)
+    {
+        HelpWindow.ShowOrActivate(owner: this, topicId: HelpContent.DefaultTopicId);
+    }
+
+    private void OnAboutClick(object sender,
+                              RoutedEventArgs e)
+    {
+        AboutWindow.ShowOver(owner: this);
+    }
+
+    private void OnDonatePayPalClick(object sender,
+                                     RoutedEventArgs e)
+    {
+        OpenUrl(url: "https://www.paypal.com/donate/?hosted_button_id=R5GSBXW8A5NNN");
+    }
+
+    private void OnDonateRevolutClick(object sender,
+                                      RoutedEventArgs e)
+    {
+        RevolutQrWindow.ShowOver(owner: this);
     }
 
     /// <summary>Opens a web page in the default browser.</summary>

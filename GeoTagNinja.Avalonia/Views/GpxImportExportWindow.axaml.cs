@@ -27,6 +27,7 @@ public partial class GpxImportExportWindow : Window
     public GpxImportExportWindow()
     {
         InitializeComponent();
+        HelpWindow.Attach(window: this, topicId: "gpx");
     }
 
     internal GpxImportExportWindow(GpxImportExportViewModel viewModel,

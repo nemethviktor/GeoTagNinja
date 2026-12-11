@@ -21,6 +21,7 @@ public partial class BatchRenameWindow : Window
     public BatchRenameWindow()
     {
         InitializeComponent();
+        HelpWindow.Attach(window: this, topicId: "batch-rename");
     }
 
     internal BatchRenameWindow(BatchRenameViewModel viewModel) : this()

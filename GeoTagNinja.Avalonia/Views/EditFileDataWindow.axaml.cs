@@ -29,6 +29,7 @@ public partial class EditFileDataWindow : Window
     public EditFileDataWindow()
     {
         InitializeComponent();
+        HelpWindow.Attach(window: this, topicId: "edit-files");
     }
 
     internal EditFileDataWindow(EditFileViewModel viewModel) : this()

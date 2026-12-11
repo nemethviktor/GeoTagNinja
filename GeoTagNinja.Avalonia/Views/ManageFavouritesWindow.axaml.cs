@@ -19,6 +19,7 @@ public partial class ManageFavouritesWindow : Window
     public ManageFavouritesWindow()
     {
         InitializeComponent();
+        HelpWindow.Attach(window: this, topicId: "favourites");
     }
 
     internal ManageFavouritesWindow(FavouritesViewModel viewModel) : this()
