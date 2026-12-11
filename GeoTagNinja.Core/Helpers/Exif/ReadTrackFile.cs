@@ -3,6 +3,7 @@ using GeoTagNinja.Helpers.Data;
 using GeoTagNinja.Helpers.FileSystem;
 using GeoTagNinja.Helpers.UI;
 using GeoTagNinja.Model;
+using NLog;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -19,6 +20,8 @@ namespace GeoTagNinja.Helpers.Exif;
 
 internal static class ReadTrackFile
 {
+    private static readonly Logger Log = LogManager.GetCurrentClassLogger();
+
     /// <summary>
     ///     A position found for a file, held back until the user has said whether to apply it.
     /// </summary>
@@ -121,6 +124,7 @@ internal static class ReadTrackFile
                 timeShiftSeconds: timeShiftSeconds
             );
 
+            Log.Info(message: $"Track import: ExifTool made {diTmpLocFiles.EnumerateFiles().Count()} sidecar file(s) for {imageFileList.Count} photo(s) from {trackFileList.Count} track file(s). Output: {HelperVariables._sOutputAndErrorMsg.Replace(oldValue: Environment.NewLine, newValue: " | ")}");
             foreach (FileInfo exifFileIn in diTmpLocFiles.EnumerateFiles())
             {
                 // note to self -> this is the xmp file in the folder produced by the track parsing, not an xmp file that belongs to a nef file etc.
@@ -181,6 +185,11 @@ internal static class ReadTrackFile
                                     element.ItemNameWithoutPath.StartsWith(value: trackedFileName,
                                         comparisonType: StringComparison.OrdinalIgnoreCase));
 
+                            if (matchedElement == null)
+                            {
+                                Log.Warn(message: $"Track import: no listed file matches the sidecar '{exifFileIn.Name}'.");
+                            }
+
                             if (matchedElement != null)
                             {
 
@@ -218,6 +227,7 @@ internal static class ReadTrackFile
                                     !(currentLat == strLatInTrackFile &&
                                       currentLng == strLngInTrackFile &&
                                       currentAltitude == altitudeInTrackFile);
+                                Log.Info(message: $"Track import: {matchedElement.ItemNameWithoutPath}: now {currentLat}, {currentLng}, {currentAltitude}; track {strLatInTrackFile}, {strLngInTrackFile}, {altitudeInTrackFile}; changed: {coordinatesHaveChanged}");
                                 if (coordinatesHaveChanged)
                                 {
                                     pendingTags.Add(item: new PendingTrackTag(
@@ -232,9 +242,10 @@ internal static class ReadTrackFile
                             }
                         }
                     }
-                    catch
+                    catch (Exception ex)
                     {
-                        // nothing. errors should have already come up
+                        // The user is told through the review notes and the count; the details go to the log.
+                        Log.Error(exception: ex, message: $"Track import: could not read the sidecar '{exifFileIn.Name}'.");
                     }
 #if !DEBUG
                     finally
@@ -248,9 +259,22 @@ internal static class ReadTrackFile
 
         if (UiServices.Host != null)
         {
+            Log.Info(message: $"Track import: {pendingTags.Count} position(s) to offer.");
+            if (pendingTags.Count == 0)
+            {
+                // Nothing to ask about: say so, rather than closing the dialog as if nothing had been tried.
+                UiServices.ShowMessageBox(
+                    message: HelperControlAndMessageBoxHandling.ReturnControlText(
+                        controlName: "mbx_FrmImportExportGpx_NoPositionsToApply",
+                        fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.MessageBox),
+                    icon: UiMessageIcon.Information);
+            }
+
             bool apply = pendingTags.Count > 0 && UiServices.ConfirmTrackImport(
                 positionCount: pendingTags.Count,
-                reviewText: BuildReviewText());
+                rows: BuildReviewRows(),
+                notes: TrackImportReview.ParseNotes(exifToolOutput: HelperVariables._sOutputAndErrorMsg));
+            Log.Info(message: $"Track import: apply = {apply}.");
             if (apply)
             {
                 await ApplyPendingTagsAsync();
@@ -268,23 +292,15 @@ internal static class ReadTrackFile
             }
         }
 
-        // One line per file, so the user can see what Apply would do; ExifTool's own output follows, for problems.
-        string BuildReviewText()
+        // One row per file, so the user can see what Apply would do (the host shows them in a grid).
+        List<TrackImportRow> BuildReviewRows()
         {
-            StringBuilder sb = new();
-            foreach (PendingTrackTag pending in pendingTags)
-            {
-                _ = sb.AppendLine(value:
-                    $"{pending.Element.ItemNameWithoutPath}: {pending.PreviousLatitude}, {pending.PreviousLongitude}" +
-                    $" -> {pending.Latitude}, {pending.Longitude} ({pending.Altitude})");
-            }
-
-            if (!string.IsNullOrWhiteSpace(value: HelperVariables._sOutputAndErrorMsg))
-            {
-                _ = sb.AppendLine().AppendLine(value: HelperVariables._sOutputAndErrorMsg);
-            }
-
-            return sb.ToString();
+            return pendingTags.Select(selector: pending => new TrackImportRow(
+                FileName: pending.Element.ItemNameWithoutPath,
+                PreviousPosition: TrackImportReview.PositionText(latitude: pending.PreviousLatitude, longitude: pending.PreviousLongitude),
+                Latitude: pending.Latitude,
+                Longitude: pending.Longitude,
+                Altitude: pending.Altitude)).ToList();
         }
 
         async Task ApplyPendingTagsAsync()

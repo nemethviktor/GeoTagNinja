@@ -357,10 +357,7 @@ Checked 2026-12-10 against the WinForms menus and `View/Forms`. Master gets a la
 **Ported:** Settings, Favourites (manage, map strip, GeoSetter import), Batch Rename, Column selection, Edit file data and templates, Paste What, Please wait, splash, message boxes, map strip, Exif tab, thumbnails, themes and text size.
 
 **Not ported yet (menu or form exists in WinForms, none in Avalonia):**
-- Edit menu: Select All, Select None, Invert Selection.
-- File: Import/Export GPX (`FrmImportExportGpx`, track import choice box, toolbar buttons).
-- Help menu: About, Donate (PayPal, Revolut QR, BuyMeACoffee), Feedback / Feature request, Bug report; F1 Help window and Changelog window.
-- Toolbar actions: Get all from web, Remove geo data.
+- Help menu: About, Donate (PayPal, Revolut QR, BuyMeACoffee), Feedback / Feature request, Bug report; F1 Help window and Changelog window. (The toolbar already has Get all from web, Remove geo data, Feedback, Bug report and Donate.)
 - Context menu: Remove cached data, Open coordinates in a browser (Bing, GeoNames Maps, Google, WeGoHere, OpenStreetMap), Open in API.
 - Debug menu: Customise controls (`FrmCustomiseFormControls`); probably dropped, as it is WinForms-specific.
 - Auto-update (`AutoUpdaterCallbacks`), the "don't ask again" place-name checkbox, main-window English leftovers.

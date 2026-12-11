@@ -2280,4 +2280,28 @@ ArcGIS は 2024 年 6 月に登録手続きを変更しました。[こちら](h
   <data name="lbl_TextSize_xlarge" xml:space="preserve">
     <value>XL</value>
   </data>
+  <data name="Generic_TrackReviewPrevious" xml:space="preserve">
+    <value>以前の位置</value>
+  </data>
+  <data name="Generic_TrackReviewType" xml:space="preserve">
+    <value>種類</value>
+  </data>
+  <data name="Generic_TrackReviewMessage" xml:space="preserve">
+    <value>メッセージ</value>
+  </data>
+  <data name="Generic_TrackReviewNotes" xml:space="preserve">
+    <value>ExifTool からのメッセージ</value>
+  </data>
+  <data name="Generic_TrackReviewError" xml:space="preserve">
+    <value>エラー</value>
+  </data>
+  <data name="Generic_TrackReviewWarning" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="Generic_TrackReviewInfo" xml:space="preserve">
+    <value>情報</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_NoPositionsToApply" xml:space="preserve">
+    <value>トラックから新しい位置情報は得られませんでした。選択したファイルには既に位置情報があるか、撮影時刻がトラックの時間範囲に含まれていません。想定と異なる場合は、タイムゾーンと時刻のずれの設定を確認してください。</value>
+  </data>
 </root>

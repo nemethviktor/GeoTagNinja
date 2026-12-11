@@ -2280,4 +2280,28 @@ ArcGIS 自 2024 年 6 月起更改了注册流程。请在[此处](https://locat
   <data name="lbl_TextSize_xlarge" xml:space="preserve">
     <value>XL</value>
   </data>
+  <data name="Generic_TrackReviewPrevious" xml:space="preserve">
+    <value>原位置</value>
+  </data>
+  <data name="Generic_TrackReviewType" xml:space="preserve">
+    <value>类型</value>
+  </data>
+  <data name="Generic_TrackReviewMessage" xml:space="preserve">
+    <value>消息</value>
+  </data>
+  <data name="Generic_TrackReviewNotes" xml:space="preserve">
+    <value>来自 ExifTool 的消息</value>
+  </data>
+  <data name="Generic_TrackReviewError" xml:space="preserve">
+    <value>错误</value>
+  </data>
+  <data name="Generic_TrackReviewWarning" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="Generic_TrackReviewInfo" xml:space="preserve">
+    <value>信息</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_NoPositionsToApply" xml:space="preserve">
+    <value>轨迹没有提供新的位置：所选文件已包含这些位置，或拍摄时间不在轨迹的时间范围内。如果这不是您预期的结果，请检查时区和时间偏移设置。</value>
+  </data>
 </root>

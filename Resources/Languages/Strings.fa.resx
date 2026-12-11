@@ -2280,4 +2280,28 @@ ArcGIS از ژوئن ۲۰۲۴ روند ثبت‌نام خود را تغییر د
   <data name="lbl_TextSize_xlarge" xml:space="preserve">
     <value>XL</value>
   </data>
+  <data name="Generic_TrackReviewPrevious" xml:space="preserve">
+    <value>موقعیت قبلی</value>
+  </data>
+  <data name="Generic_TrackReviewType" xml:space="preserve">
+    <value>نوع</value>
+  </data>
+  <data name="Generic_TrackReviewMessage" xml:space="preserve">
+    <value>پیام</value>
+  </data>
+  <data name="Generic_TrackReviewNotes" xml:space="preserve">
+    <value>پیام‌های ExifTool</value>
+  </data>
+  <data name="Generic_TrackReviewError" xml:space="preserve">
+    <value>خطا</value>
+  </data>
+  <data name="Generic_TrackReviewWarning" xml:space="preserve">
+    <value>هشدار</value>
+  </data>
+  <data name="Generic_TrackReviewInfo" xml:space="preserve">
+    <value>اطلاعات</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_NoPositionsToApply" xml:space="preserve">
+    <value>مسیر هیچ موقعیت جدیدی ارائه نکرد: فایل‌های انتخاب‌شده از قبل آن‌ها را دارند، یا زمان گرفتن آن‌ها در بازه مسیر قرار نمی‌گیرد. اگر این نتیجه مورد انتظار شما نبود، تنظیمات منطقه زمانی و جابه‌جایی زمان را بررسی کنید.</value>
+  </data>
 </root>

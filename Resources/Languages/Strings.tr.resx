@@ -2280,4 +2280,28 @@ Haritanın arama kutusu aynı kullanıcı adını kullanır: önce GeoNames&apos
   <data name="lbl_TextSize_xlarge" xml:space="preserve">
     <value>XL</value>
   </data>
+  <data name="Generic_TrackReviewPrevious" xml:space="preserve">
+    <value>Önceki konum</value>
+  </data>
+  <data name="Generic_TrackReviewType" xml:space="preserve">
+    <value>Tür</value>
+  </data>
+  <data name="Generic_TrackReviewMessage" xml:space="preserve">
+    <value>İleti</value>
+  </data>
+  <data name="Generic_TrackReviewNotes" xml:space="preserve">
+    <value>ExifTool iletileri</value>
+  </data>
+  <data name="Generic_TrackReviewError" xml:space="preserve">
+    <value>Hata</value>
+  </data>
+  <data name="Generic_TrackReviewWarning" xml:space="preserve">
+    <value>Uyarı</value>
+  </data>
+  <data name="Generic_TrackReviewInfo" xml:space="preserve">
+    <value>Bilgi</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_NoPositionsToApply" xml:space="preserve">
+    <value>İz yeni konum vermedi: seçilen dosyalarda bu konumlar zaten var ya da fotoğrafların çekildiği zaman izin zaman aralığına denk gelmiyor. Beklediğiniz sonuç bu değilse, saat dilimi ve zaman kaydırma ayarlarını kontrol edin.</value>
+  </data>
 </root>

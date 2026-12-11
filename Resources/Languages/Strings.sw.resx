@@ -2280,4 +2280,28 @@ Kisanduku cha utafutaji wa ramani kinatumia jina la mtumiaji lile lile: kwanza h
   <data name="lbl_TextSize_xlarge" xml:space="preserve">
     <value>XL</value>
   </data>
+  <data name="Generic_TrackReviewPrevious" xml:space="preserve">
+    <value>Nafasi ya awali</value>
+  </data>
+  <data name="Generic_TrackReviewType" xml:space="preserve">
+    <value>Aina</value>
+  </data>
+  <data name="Generic_TrackReviewMessage" xml:space="preserve">
+    <value>Ujumbe</value>
+  </data>
+  <data name="Generic_TrackReviewNotes" xml:space="preserve">
+    <value>Ujumbe kutoka ExifTool</value>
+  </data>
+  <data name="Generic_TrackReviewError" xml:space="preserve">
+    <value>Hitilafu</value>
+  </data>
+  <data name="Generic_TrackReviewWarning" xml:space="preserve">
+    <value>Onyo</value>
+  </data>
+  <data name="Generic_TrackReviewInfo" xml:space="preserve">
+    <value>Taarifa</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_NoPositionsToApply" xml:space="preserve">
+    <value>Wimbo haukutoa nafasi mpya: faili zilizochaguliwa tayari zinazo, au muda zilipopigwa hauko ndani ya muda wa wimbo. Ikiwa hii si kile ulichotarajia, angalia mipangilio ya saa za eneo na mabadiliko ya muda.</value>
+  </data>
 </root>

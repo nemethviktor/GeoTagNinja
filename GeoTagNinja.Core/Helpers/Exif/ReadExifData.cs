@@ -158,7 +158,9 @@ internal static class ReadExifData
                 }
                 else
                 {
-                    if (!HelperVariables.errorsAlreadyShownHashSet.Contains(item: ctrlNameForLocalError))
+                    // An error reply from GeoNames has already been shown with its own message; only a silent failure is "offline".
+                    if (HelperVariables.OperationAPIReturnedOKResponse
+                        && !HelperVariables.errorsAlreadyShownHashSet.Contains(item: ctrlNameForLocalError))
                     {
                         UiServices.ShowMessageBox(
                             message: HelperControlAndMessageBoxHandling.ReturnControlText(

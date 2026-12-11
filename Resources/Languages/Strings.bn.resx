@@ -2280,4 +2280,28 @@ ArcGIS ২০২৪ সালের জুন থেকে তাদের ন�
   <data name="lbl_TextSize_xlarge" xml:space="preserve">
     <value>XL</value>
   </data>
+  <data name="Generic_TrackReviewPrevious" xml:space="preserve">
+    <value>পূর্ববর্তী অবস্থান</value>
+  </data>
+  <data name="Generic_TrackReviewType" xml:space="preserve">
+    <value>ধরন</value>
+  </data>
+  <data name="Generic_TrackReviewMessage" xml:space="preserve">
+    <value>বার্তা</value>
+  </data>
+  <data name="Generic_TrackReviewNotes" xml:space="preserve">
+    <value>ExifTool থেকে বার্তা</value>
+  </data>
+  <data name="Generic_TrackReviewError" xml:space="preserve">
+    <value>ত্রুটি</value>
+  </data>
+  <data name="Generic_TrackReviewWarning" xml:space="preserve">
+    <value>সতর্কতা</value>
+  </data>
+  <data name="Generic_TrackReviewInfo" xml:space="preserve">
+    <value>তথ্য</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_NoPositionsToApply" xml:space="preserve">
+    <value>ট্র্যাকে কোনো নতুন অবস্থান পাওয়া যায়নি: নির্বাচিত ফাইলগুলোতে সেগুলো আগে থেকেই আছে, অথবা ছবি তোলার সময় ট্র্যাকের সময়সীমার মধ্যে পড়ে না। এটি আপনার প্রত্যাশিত না হলে, সময় অঞ্চল ও সময় পরিবর্তনের সেটিংস দেখে নিন।</value>
+  </data>
 </root>

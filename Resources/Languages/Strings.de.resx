@@ -2281,4 +2281,28 @@ Das Suchfeld der Karte verwendet denselben Benutzernamen: Zuerst wird GeoNames a
   <data name="lbl_TextSize_xlarge" xml:space="preserve">
     <value>XL</value>
   </data>
+  <data name="Generic_TrackReviewPrevious" xml:space="preserve">
+    <value>Bisherige Position</value>
+  </data>
+  <data name="Generic_TrackReviewType" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="Generic_TrackReviewMessage" xml:space="preserve">
+    <value>Meldung</value>
+  </data>
+  <data name="Generic_TrackReviewNotes" xml:space="preserve">
+    <value>Meldungen von ExifTool</value>
+  </data>
+  <data name="Generic_TrackReviewError" xml:space="preserve">
+    <value>Fehler</value>
+  </data>
+  <data name="Generic_TrackReviewWarning" xml:space="preserve">
+    <value>Warnung</value>
+  </data>
+  <data name="Generic_TrackReviewInfo" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_NoPositionsToApply" xml:space="preserve">
+    <value>Der Track hat keine neuen Positionen ergeben: Die ausgewählten Dateien haben sie bereits, oder die Aufnahmezeit liegt nicht im Zeitraum des Tracks. Falls das nicht Ihren Erwartungen entspricht, prüfen Sie die Einstellungen für Zeitzone und Track-Datei-Zeit verschieben um.</value>
+  </data>
 </root>

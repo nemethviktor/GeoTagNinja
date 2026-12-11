@@ -2280,4 +2280,28 @@
   <data name="lbl_TextSize_xlarge" xml:space="preserve">
     <value>XL</value>
   </data>
+  <data name="Generic_TrackReviewPrevious" xml:space="preserve">
+    <value>Предыдущая позиция</value>
+  </data>
+  <data name="Generic_TrackReviewType" xml:space="preserve">
+    <value>Тип</value>
+  </data>
+  <data name="Generic_TrackReviewMessage" xml:space="preserve">
+    <value>Сообщение</value>
+  </data>
+  <data name="Generic_TrackReviewNotes" xml:space="preserve">
+    <value>Сообщения ExifTool</value>
+  </data>
+  <data name="Generic_TrackReviewError" xml:space="preserve">
+    <value>Ошибка</value>
+  </data>
+  <data name="Generic_TrackReviewWarning" xml:space="preserve">
+    <value>Предупреждение</value>
+  </data>
+  <data name="Generic_TrackReviewInfo" xml:space="preserve">
+    <value>Инфо</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_NoPositionsToApply" xml:space="preserve">
+    <value>Трек не дал новых позиций: выбранные файлы уже содержат их, или время съёмки не попадает в интервал трека. Если это не то, что вы ожидали, проверьте настройки часового пояса и сдвига времени.</value>
+  </data>
 </root>

@@ -38,28 +38,34 @@ internal static class GeoNamesToponomyExtractor
             $"findNearbyPlaceNameJSON?lat={latitude}&lng={longitude}&lang={HelperVariables.APILanguageToUse}{SOnlyShowFCodePPL}&style=FULL&radius={radius}&maxRows={HelperVariables.ToponyMaxRowsChoiceOfferCount}");
         RestResponse responseToponomy = client.ExecuteGet(request: requestToponomy);
         // check API reponse is OK and isn't telling us that we're out of our allocated limit
-        if (responseToponomy.Content != null & !
-            responseToponomy.Content.Contains(value: "the hourly limit of "))
+        // GeoNames answers a bad or missing user name ("user does not exist") with a "status" object and no places.
+        // That is not "offline", so it is reported with GeoNames' own message rather than falling through as an empty result.
+        string statusMessage = StatusMessageOf(content: responseToponomy.Content);
+        if (responseToponomy.Content != null && !
+            responseToponomy.Content.Contains(value: "the hourly limit of ") && statusMessage == null)
         {
             HelperVariables.OperationAPIReturnedOKResponse = true;
             JObject data = (JObject)JsonConvert.DeserializeObject(value: responseToponomy.Content);
             GeoResponseToponomy geoResponseToponomy = GeoResponseToponomy.FromJson(Json: data.ToString());
             returnVal = geoResponseToponomy;
         }
-        else
+        else if (responseToponomy.Content != null)
         {
-            string apiMessage = string.Empty;
-            try
+            string apiMessage = statusMessage ?? string.Empty;
+            if (statusMessage == null)
             {
-                // Parse the string into a JObject
-                JObject apiContentDetails = JObject.Parse(responseToponomy.Content);
+                try
+                {
+                    // Parse the string into a JObject
+                    JObject apiContentDetails = JObject.Parse(responseToponomy.Content);
 
-                // Access the nested "message" field
-                apiMessage = apiContentDetails["status"]["message"].ToString();
-            }
-            catch (Exception ex)
-            {
-                Debug.Print(ex.Message);
+                    // Access the nested "message" field
+                    apiMessage = apiContentDetails["status"]["message"].ToString();
+                }
+                catch (Exception ex)
+                {
+                    Debug.Print(ex.Message);
+                }
             }
             HelperVariables.OperationAPIReturnedOKResponse = false;
             UiServices.ShowMessageBox(
@@ -83,6 +89,24 @@ internal static class GeoNamesToponomyExtractor
         }
 
         return returnVal;
+    }
+
+    /// <summary>The "status.message" of a GeoNames error reply, or null when the content is not an error reply.</summary>
+    internal static string StatusMessageOf(string content)
+    {
+        if (string.IsNullOrWhiteSpace(value: content))
+        {
+            return null;
+        }
+
+        try
+        {
+            return JObject.Parse(json: content)["status"]?["message"]?.ToString();
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
     }
 
     /// <summary>Reads the GeoNames user name and password from the settings the first time they are needed.</summary>

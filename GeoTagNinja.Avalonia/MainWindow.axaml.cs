@@ -371,6 +371,7 @@ public partial class MainWindow : Window
         SaveAllMenuItem.Header = Menu(key: "tmi_File_SaveAll", fallback: "Save all");
         SaveSelectedMenuItem.Header = Menu(key: "tmi_File_SaveSelected", fallback: "Save selected");
         ExitMenuItem.Header = Menu(key: "tmi_File_Quit", fallback: "Exit");
+        ImportExportGpxMenuItem.Header = Menu(key: "tmi_File_ImportExportGPX", fallback: "Import/Export GPX...");
         EditMenu.Header = Menu(key: "tmi_Edit", fallback: "Edit");
         SelectAllMenuItem.Header = Menu(key: "tmi_Edit_SelectAll", fallback: "Select All");
         SelectNoneMenuItem.Header = Menu(key: "tmi_Edit_SelectNone", fallback: "Select None");
@@ -1041,6 +1042,28 @@ public partial class MainWindow : Window
                                             RoutedEventArgs e)
     {
         _ = await _viewModel.GetToponomyForSelectionAsync();
+    }
+
+    private void OnImportGpxClick(object sender,
+                                  RoutedEventArgs e)
+    {
+        _ = ShowGpxDialogAsync(tab: GpxDialogTab.Import);
+    }
+
+    private void OnExportGpxClick(object sender,
+                                  RoutedEventArgs e)
+    {
+        _ = ShowGpxDialogAsync(tab: GpxDialogTab.Export);
+    }
+
+    /// <summary>Opens the Import/Export GPX dialog on the given tab and carries out what it asks for.</summary>
+    private async Task ShowGpxDialogAsync(GpxDialogTab tab)
+    {
+        GpxDialogRequest request = await GpxImportExportWindow.AskAsync(owner: this, viewModel: await _viewModel.NewGpxViewModelAsync(), tab: tab);
+        if (request != null)
+        {
+            await _viewModel.RunGpxRequestAsync(request: request);
+        }
     }
 
     private async void OnRemoveGeoDataClick(object sender,

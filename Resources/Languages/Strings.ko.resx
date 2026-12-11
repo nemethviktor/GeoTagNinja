@@ -2280,4 +2280,28 @@ ArcGIS는 2024년 6월부터 등록 절차를 변경했습니다. [여기](https
   <data name="lbl_TextSize_xlarge" xml:space="preserve">
     <value>XL</value>
   </data>
+  <data name="Generic_TrackReviewPrevious" xml:space="preserve">
+    <value>이전 위치</value>
+  </data>
+  <data name="Generic_TrackReviewType" xml:space="preserve">
+    <value>종류</value>
+  </data>
+  <data name="Generic_TrackReviewMessage" xml:space="preserve">
+    <value>메시지</value>
+  </data>
+  <data name="Generic_TrackReviewNotes" xml:space="preserve">
+    <value>ExifTool 메시지</value>
+  </data>
+  <data name="Generic_TrackReviewError" xml:space="preserve">
+    <value>오류</value>
+  </data>
+  <data name="Generic_TrackReviewWarning" xml:space="preserve">
+    <value>경고</value>
+  </data>
+  <data name="Generic_TrackReviewInfo" xml:space="preserve">
+    <value>정보</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_NoPositionsToApply" xml:space="preserve">
+    <value>트랙에서 새로운 위치를 가져오지 못했습니다. 선택한 파일에 이미 위치 정보가 있거나, 촬영 시간이 트랙의 시간 범위에 포함되지 않습니다. 예상과 다르다면 시간대 및 시간 이동 설정을 확인하세요.</value>
+  </data>
 </root>

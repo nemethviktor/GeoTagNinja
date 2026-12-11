@@ -2280,4 +2280,28 @@ Pole wyszukiwania na mapie używa tej samej nazwy użytkownika: najpierw pyta Ge
   <data name="lbl_TextSize_xlarge" xml:space="preserve">
     <value>XL</value>
   </data>
+  <data name="Generic_TrackReviewPrevious" xml:space="preserve">
+    <value>Poprzednia pozycja</value>
+  </data>
+  <data name="Generic_TrackReviewType" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="Generic_TrackReviewMessage" xml:space="preserve">
+    <value>Komunikat</value>
+  </data>
+  <data name="Generic_TrackReviewNotes" xml:space="preserve">
+    <value>Komunikaty z ExifTool</value>
+  </data>
+  <data name="Generic_TrackReviewError" xml:space="preserve">
+    <value>Błąd</value>
+  </data>
+  <data name="Generic_TrackReviewWarning" xml:space="preserve">
+    <value>Ostrzeżenie</value>
+  </data>
+  <data name="Generic_TrackReviewInfo" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_NoPositionsToApply" xml:space="preserve">
+    <value>Ścieżka nie dodała żadnych nowych pozycji: wybrane pliki już je mają albo czas ich wykonania nie mieści się w zakresie ścieżki. Jeśli to nie jest zgodne z oczekiwaniami, sprawdź ustawienia strefy czasowej i przesunięcia czasu.</value>
+  </data>
 </root>

@@ -107,4 +107,27 @@ internal static class TimeZones
 
         return defaultDate;
     }
+
+    /// <summary>
+    ///     The UTC offset (<c>"+01:00"</c>) out of a drop-down entry as <see cref="GetTimeZones" /> builds it
+    ///     (<c>"(+01:00/+02:00) # Name"</c>): the standard one, or the daylight-saving one when asked.
+    /// </summary>
+    /// <returns>The offset, or an empty string for the blank entry or anything not in that shape.</returns>
+    internal static string OffsetFromChoice(string choice,
+                                            bool useDaylightSaving)
+    {
+        if (string.IsNullOrWhiteSpace(value: choice))
+        {
+            return string.Empty;
+        }
+
+        string head = choice.Split(separator: '#')[0].Trim();
+        // "(+01:00/+02:00)": "(" + 6 + "/" + 6 + ")"
+        if (head.Length != 15 || head[0] != '(' || head[7] != '/' || head[14] != ')')
+        {
+            return string.Empty;
+        }
+
+        return useDaylightSaving ? head.Substring(startIndex: 8, length: 6) : head.Substring(startIndex: 1, length: 6);
+    }
 }

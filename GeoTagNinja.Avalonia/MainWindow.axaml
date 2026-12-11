@@ -68,6 +68,7 @@
         <MenuItem x:Name="SaveAllMenuItem" Header="Save _all" InputGesture="Ctrl+S" Click="OnSaveAllClick" />
         <MenuItem x:Name="SaveSelectedMenuItem" Header="_Save selected" InputGesture="Ctrl+Shift+S" Click="OnSaveSelectedClick" />
         <Separator />
+        <MenuItem x:Name="ImportExportGpxMenuItem" Header="Import/Export _GPX..." Click="OnImportGpxClick" />
         <MenuItem x:Name="ImportFavouritesMenuItem" Header="Import favourites from GeoSetter..." Click="OnImportGeoSetterFavouritesClick" />
         <Separator />
         <MenuItem x:Name="CopyGeoMenuItem" Header="Copy All Geodata" InputGesture="Ctrl+Shift+C" Click="OnCopyGeoDataClick" />
@@ -101,12 +102,12 @@
             BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,1,0,0" Padding="8,4">
       <DockPanel>
         <ProgressBar DockPanel.Dock="Right" IsIndeterminate="True" IsVisible="{Binding IsBusy}" Width="120" />
-        <TextBlock Text="{Binding StatusText}" Foreground="{DynamicResource Brush.Text}" VerticalAlignment="Center" />
+        <TextBlock x:Name="StatusBarText" Text="{Binding StatusText}" Foreground="{DynamicResource Brush.Text}" VerticalAlignment="Center" />
       </DockPanel>
     </Border>
 
     <!-- The icon strip of the WinForms window, same icons, order and tooltip keys. An icon is added when its feature is
-         ported: still missing are Import and Export GPX (they sit after Remove location data, before the separator). -->
+         ported. -->
     <Border DockPanel.Dock="Top" Background="{DynamicResource Brush.SurfaceAlt}"
             BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,0,0,1" Padding="6,2">
       <StackPanel Orientation="Horizontal" Spacing="2">
@@ -124,6 +125,12 @@
           </Button>
           <Button Click="OnRemoveGeoDataClick" ToolTip.Tip="{Binding Toolbar.RemoveGeoData}" Padding="5,3" Classes="iconbtn">
             <Image Source="avares://GeoTagNinja.Avalonia/Assets/Toolbar/RemoveGeoData.png" Width="16" Height="16" />
+          </Button>
+          <Button Click="OnImportGpxClick" ToolTip.Tip="{Binding Toolbar.ImportGpx}" Padding="5,3" Classes="iconbtn">
+            <Image Source="avares://GeoTagNinja.Avalonia/Assets/Toolbar/ImportGPX.png" Width="16" Height="16" />
+          </Button>
+          <Button Click="OnExportGpxClick" ToolTip.Tip="{Binding Toolbar.ExportGpx}" Padding="5,3" Classes="iconbtn">
+            <Image Source="avares://GeoTagNinja.Avalonia/Assets/Toolbar/ExportGPX.png" Width="16" Height="16" />
           </Button>
           <Border Width="1" Margin="4,4" Background="{DynamicResource Brush.Border}" />
           <Button Click="OnFeedbackClick" ToolTip.Tip="{Binding Toolbar.Feedback}" Padding="5,3" Classes="iconbtn">

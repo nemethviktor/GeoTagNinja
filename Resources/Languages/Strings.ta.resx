@@ -2339,4 +2339,28 @@
   <data name="lbl_TextSize_xlarge" xml:space="preserve">
     <value>XL</value>
   </data>
+  <data name="Generic_TrackReviewPrevious" xml:space="preserve">
+    <value>முந்தைய இடம்</value>
+  </data>
+  <data name="Generic_TrackReviewType" xml:space="preserve">
+    <value>வகை</value>
+  </data>
+  <data name="Generic_TrackReviewMessage" xml:space="preserve">
+    <value>செய்தி</value>
+  </data>
+  <data name="Generic_TrackReviewNotes" xml:space="preserve">
+    <value>ExifTool செய்திகள்</value>
+  </data>
+  <data name="Generic_TrackReviewError" xml:space="preserve">
+    <value>பிழை</value>
+  </data>
+  <data name="Generic_TrackReviewWarning" xml:space="preserve">
+    <value>எச்சரிக்கை</value>
+  </data>
+  <data name="Generic_TrackReviewInfo" xml:space="preserve">
+    <value>தகவல்</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_NoPositionsToApply" xml:space="preserve">
+    <value>பாதையிலிருந்து புதிய இடங்கள் எதுவும் கிடைக்கவில்லை: தேர்ந்தெடுக்கப்பட்ட கோப்புகளில் அவை ஏற்கனவே உள்ளன, அல்லது அவை எடுக்கப்பட்ட நேரம் பாதையின் கால அளவுக்குள் வரவில்லை. இது நீங்கள் எதிர்பார்த்ததல்ல என்றால், நேர மண்டலம் மற்றும் நேர மாற்ற அமைப்புகளைச் சரிபார்க்கவும்.</value>
+  </data>
 </root>

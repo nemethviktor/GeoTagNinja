@@ -2280,4 +2280,28 @@ ArcGIS ਨੇ ਜੂਨ 2024 ਤੋਂ ਆਪਣੀ ਰਜਿਸਟ੍ਰੇਸ�
   <data name="lbl_TextSize_xlarge" xml:space="preserve">
     <value>XL</value>
   </data>
+  <data name="Generic_TrackReviewPrevious" xml:space="preserve">
+    <value>ਪਿਛਲੀ ਸਥਿਤੀ</value>
+  </data>
+  <data name="Generic_TrackReviewType" xml:space="preserve">
+    <value>ਕਿਸਮ</value>
+  </data>
+  <data name="Generic_TrackReviewMessage" xml:space="preserve">
+    <value>ਸੁਨੇਹਾ</value>
+  </data>
+  <data name="Generic_TrackReviewNotes" xml:space="preserve">
+    <value>ExifTool ਤੋਂ ਸੁਨੇਹੇ</value>
+  </data>
+  <data name="Generic_TrackReviewError" xml:space="preserve">
+    <value>ਗਲਤੀ</value>
+  </data>
+  <data name="Generic_TrackReviewWarning" xml:space="preserve">
+    <value>ਚੇਤਾਵਨੀ</value>
+  </data>
+  <data name="Generic_TrackReviewInfo" xml:space="preserve">
+    <value>ਜਾਣਕਾਰੀ</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_NoPositionsToApply" xml:space="preserve">
+    <value>ਟਰੈਕ ਨੇ ਕੋਈ ਨਵੀਂ ਥਾਂ ਨਹੀਂ ਦਿੱਤੀ: ਚੁਣੀਆਂ ਫ਼ਾਈਲਾਂ ਵਿੱਚ ਉਹ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹਨ, ਜਾਂ ਉਹਨਾਂ ਦੇ ਲਏ ਜਾਣ ਦਾ ਸਮਾਂ ਟਰੈਕ ਦੀ ਮਿਆਦ ਵਿੱਚ ਨਹੀਂ ਆਉਂਦਾ। ਜੇ ਇਹ ਉਮੀਦ ਮੁਤਾਬਕ ਨਹੀਂ, ਤਾਂ ਸਮਾਂ ਖੇਤਰ ਅਤੇ ਸਮਾਂ ਬਦਲਾਅ ਦੀਆਂ ਸੈਟਿੰਗਾਂ ਵੇਖੋ।</value>
+  </data>
 </root>

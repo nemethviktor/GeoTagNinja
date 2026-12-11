@@ -106,6 +106,8 @@ public sealed partial class MainViewModel : ObservableObject
             Edit = Tip(key: "tsb_EditFile"),
             GetAllFromWeb = Tip(key: "tsb_GetAllFromWeb"),
             RemoveGeoData = Tip(key: "tsb_RemoveGeoData"),
+            ImportGpx = Tip(key: "tsb_ImportGPX"),
+            ExportGpx = Tip(key: "tsb_ExportGPX"),
             Feedback = Tip(key: "tsb_FeedbackFeatureRequest"),
             Bug = Tip(key: "tsb_BugReport"),
             Donate = Tip(key: "tsb_Donate")
@@ -1204,6 +1206,8 @@ public sealed class ToolbarCaptions
     public string Edit { get; init; } = string.Empty;
     public string GetAllFromWeb { get; init; } = string.Empty;
     public string RemoveGeoData { get; init; } = string.Empty;
+    public string ImportGpx { get; init; } = string.Empty;
+    public string ExportGpx { get; init; } = string.Empty;
     public string Feedback { get; init; } = string.Empty;
     public string Bug { get; init; } = string.Empty;
     public string Donate { get; init; } = string.Empty;

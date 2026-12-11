@@ -2280,4 +2280,28 @@ A térkép keresőmezője ugyanazt a felhasználónevet használja: először a 
   <data name="lbl_TextSize_xlarge" xml:space="preserve">
     <value>XL</value>
   </data>
+  <data name="Generic_TrackReviewPrevious" xml:space="preserve">
+    <value>Korábbi pozíció</value>
+  </data>
+  <data name="Generic_TrackReviewType" xml:space="preserve">
+    <value>Típus</value>
+  </data>
+  <data name="Generic_TrackReviewMessage" xml:space="preserve">
+    <value>Üzenet</value>
+  </data>
+  <data name="Generic_TrackReviewNotes" xml:space="preserve">
+    <value>ExifTool üzenetei</value>
+  </data>
+  <data name="Generic_TrackReviewError" xml:space="preserve">
+    <value>Hiba</value>
+  </data>
+  <data name="Generic_TrackReviewWarning" xml:space="preserve">
+    <value>Figyelmeztetés</value>
+  </data>
+  <data name="Generic_TrackReviewInfo" xml:space="preserve">
+    <value>Infó</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_NoPositionsToApply" xml:space="preserve">
+    <value>A nyomvonal nem adott új pozíciókat: a kijelölt fájlokban már szerepelnek, vagy a készítésük ideje nem esik a nyomvonal időtartamába. Ha ez nem a várt eredmény, ellenőrizze az időzóna és az időeltolás beállításait.</value>
+  </data>
 </root>

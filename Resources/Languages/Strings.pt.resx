@@ -2280,4 +2280,28 @@ A caixa de pesquisa do mapa usa o mesmo nome de utilizador: primeiro consulta o 
   <data name="lbl_TextSize_xlarge" xml:space="preserve">
     <value>XL</value>
   </data>
+  <data name="Generic_TrackReviewPrevious" xml:space="preserve">
+    <value>Posição anterior</value>
+  </data>
+  <data name="Generic_TrackReviewType" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="Generic_TrackReviewMessage" xml:space="preserve">
+    <value>Mensagem</value>
+  </data>
+  <data name="Generic_TrackReviewNotes" xml:space="preserve">
+    <value>Mensagens do ExifTool</value>
+  </data>
+  <data name="Generic_TrackReviewError" xml:space="preserve">
+    <value>Erro</value>
+  </data>
+  <data name="Generic_TrackReviewWarning" xml:space="preserve">
+    <value>Aviso</value>
+  </data>
+  <data name="Generic_TrackReviewInfo" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_NoPositionsToApply" xml:space="preserve">
+    <value>A trilha não forneceu novas posições: os arquivos selecionados já as têm, ou a hora em que foram tiradas não está dentro do intervalo da trilha. Se não era o esperado, verifique as configurações de fuso horário e de deslocamento de hora.</value>
+  </data>
 </root>

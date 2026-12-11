@@ -3,6 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using GeoTagNinja.Avalonia.ViewModels;
 using GeoTagNinja.Avalonia.Views;
+using GeoTagNinja.Helpers.Exif;
 using GeoTagNinja.Helpers.Update;
 using GeoTagNinja.Helpers.UI;
 using GeoTagNinja.Model;
@@ -131,13 +132,10 @@ internal sealed class AvaloniaUiHost : IUiHost
     }
 
     public bool ConfirmTrackImport(int positionCount,
-                                   string reviewText)
+                                   IReadOnlyList<TrackImportRow> rows,
+                                   IReadOnlyList<TrackImportNote> notes)
     {
-        return ShowMessage(
-                   message: string.Format(format: EditFieldViewModel.LocalisedOr(controlName: "mbx_FrmImportExportGpx_QuestionApplyPositions", type: HelperControlAndMessageBoxHandling.FakeControlTypes.MessageBox, fallback: "{0} positions were found. Apply them?"), arg0: positionCount),
-                   caption: EditFieldViewModel.LocalisedOr(controlName: "Generic_ImportTrack", type: HelperControlAndMessageBoxHandling.FakeControlTypes.Generic, fallback: "Import track"),
-                   buttons: UiMessageButtons.OKCancel,
-                   icon: UiMessageIcon.Question) == UiDialogResult.OK;
+        return UiThread.RunAndWait(action: () => TrackImportWindow.AskAsync(owner: OwnerWindow, positionCount: positionCount, rows: rows, notes: notes));
     }
 
     public void ExitApplication()

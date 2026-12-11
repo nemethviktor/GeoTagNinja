@@ -1,4 +1,5 @@
-﻿using GeoTagNinja.Helpers.Update;
+﻿using GeoTagNinja.Helpers.Exif;
+using GeoTagNinja.Helpers.Update;
 using GeoTagNinja.Model;
 using NLog;
 using System.Collections.Generic;
@@ -160,11 +161,12 @@ internal interface IUiHost
 
     /// <summary>
     ///     After a track import has matched positions to files: tells the user how many were found and lets them
-    ///     cancel, review (the host shows <paramref name="reviewText" /> with Apply / Cancel) or apply right away.
+    ///     cancel, review (the host shows <paramref name="rows" /> and <paramref name="notes" /> as grids with Apply / Cancel) or apply right away.
     /// </summary>
     /// <returns>True when the positions should be applied.</returns>
     bool ConfirmTrackImport(int positionCount,
-                            string reviewText);
+                            IReadOnlyList<TrackImportRow> rows,
+                            IReadOnlyList<TrackImportNote> notes);
 
     /// <summary>
     ///     Closes the application (a start-up problem that can't be recovered from).
@@ -298,9 +300,10 @@ internal static class UiServices
     }
 
     internal static bool ConfirmTrackImport(int positionCount,
-                                            string reviewText)
+                                            IReadOnlyList<TrackImportRow> rows,
+                                            IReadOnlyList<TrackImportNote> notes)
     {
-        return Host?.ConfirmTrackImport(positionCount: positionCount, reviewText: reviewText) ?? false;
+        return Host?.ConfirmTrackImport(positionCount: positionCount, rows: rows, notes: notes) ?? false;
     }
 
     internal static void ExitApplication()

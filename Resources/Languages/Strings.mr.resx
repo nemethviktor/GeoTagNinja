@@ -2280,4 +2280,28 @@ ArcGIS ने जून 2024 पासून त्यांची नोंद�
   <data name="lbl_TextSize_xlarge" xml:space="preserve">
     <value>XL</value>
   </data>
+  <data name="Generic_TrackReviewPrevious" xml:space="preserve">
+    <value>मागील स्थान</value>
+  </data>
+  <data name="Generic_TrackReviewType" xml:space="preserve">
+    <value>प्रकार</value>
+  </data>
+  <data name="Generic_TrackReviewMessage" xml:space="preserve">
+    <value>संदेश</value>
+  </data>
+  <data name="Generic_TrackReviewNotes" xml:space="preserve">
+    <value>ExifTool कडील संदेश</value>
+  </data>
+  <data name="Generic_TrackReviewError" xml:space="preserve">
+    <value>त्रुटी</value>
+  </data>
+  <data name="Generic_TrackReviewWarning" xml:space="preserve">
+    <value>चेतावणी</value>
+  </data>
+  <data name="Generic_TrackReviewInfo" xml:space="preserve">
+    <value>माहिती</value>
+  </data>
+  <data name="mbx_FrmImportExportGpx_NoPositionsToApply" xml:space="preserve">
+    <value>ट्रॅकमधून कोणतीही नवीन स्थाने मिळाली नाहीत: निवडलेल्या फाइल्समध्ये ती आधीच आहेत, किंवा फोटो काढल्याची वेळ ट्रॅकच्या कालावधीत येत नाही. हे अपेक्षित नसल्यास, वेळ क्षेत्र (टाइम झोन) आणि वेळ बदल सेटिंग्ज तपासा.</value>
+  </data>
 </root>
