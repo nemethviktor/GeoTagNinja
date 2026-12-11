@@ -125,6 +125,25 @@ internal static class LanguageManager
         }
     }
 
+    /// <summary>True when the language is written right to left (Arabic, Persian, Urdu, Hebrew ...).</summary>
+    /// <param name="code">A TwoLetterISOLanguageName, as stored in the cbx_Language setting; null or unknown counts as left to right.</param>
+    public static bool IsRightToLeft(string code)
+    {
+        if (string.IsNullOrWhiteSpace(value: code))
+        {
+            return false;
+        }
+
+        try
+        {
+            return CultureFor(code: code).TextInfo.IsRightToLeft;
+        }
+        catch (CultureNotFoundException)
+        {
+            return false;
+        }
+    }
+
     /// <summary>
     ///     Picks the language a user who has never chosen one should get: the first of the Windows display language
     ///     (and its parents, e.g. hu-HU then hu) that is translated well enough, otherwise English.

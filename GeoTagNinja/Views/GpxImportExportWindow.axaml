@@ -35,13 +35,13 @@
                 <RadioButton x:Name="OneFileRadio" GroupName="Source" IsChecked="{Binding IsOneFile, Mode=TwoWay}" />
                 <DockPanel Margin="28,0,0,0" IsEnabled="{Binding IsOneFile}">
                   <Button DockPanel.Dock="Left" Content="…" Click="OnBrowseOneFileClick" Margin="0,0,8,0" />
-                  <TextBlock x:Name="OneFileText" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                  <TextBlock x:Name="OneFileText" Classes="ltr" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                 </DockPanel>
                 <RadioButton x:Name="CurrentFolderRadio" GroupName="Source" IsEnabled="{Binding HasCurrentFolder}" IsChecked="{Binding IsCurrentFolder, Mode=TwoWay}" />
                 <RadioButton x:Name="AnotherFolderRadio" GroupName="Source" IsChecked="{Binding IsAnotherFolder, Mode=TwoWay}" />
                 <DockPanel Margin="28,0,0,0" IsEnabled="{Binding IsAnotherFolder}">
                   <Button DockPanel.Dock="Left" Content="…" Click="OnBrowseAnotherFolderClick" Margin="0,0,8,0" />
-                  <TextBlock x:Name="AnotherFolderText" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                  <TextBlock x:Name="AnotherFolderText" Classes="ltr" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                 </DockPanel>
               </StackPanel>
             </Border>
@@ -114,7 +114,7 @@
               <TextBlock x:Name="SaveToLabel" />
               <DockPanel>
                 <Button DockPanel.Dock="Right" Content="…" Click="OnBrowseSaveToClick" Margin="8,0,0,0" />
-                <TextBox Text="{Binding SaveTrackTo, Mode=TwoWay}" />
+                <TextBox Classes="ltr" Text="{Binding SaveTrackTo, Mode=TwoWay}" />
               </DockPanel>
               <StackPanel Orientation="Horizontal" Spacing="8">
                 <TextBlock x:Name="TimeStampLabel" VerticalAlignment="Center" />

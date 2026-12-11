@@ -1,0 +1,28 @@
+﻿using GeoTagNinja.Helpers.Localisation;
+using NUnit.Framework;
+
+namespace GeoTagNinja.Tests;
+
+/// <summary>Which app languages are laid out right to left.</summary>
+[TestFixture]
+public class TextDirectionTests
+{
+    [TestCase("ar")]
+    [TestCase("fa")]
+    [TestCase("ur")]
+    public void ArabicScriptLanguages_AreRightToLeft(string code)
+    {
+        Assert.That(LanguageManager.IsRightToLeft(code: code), Is.True);
+    }
+
+    [TestCase("en")]
+    [TestCase("de")]
+    [TestCase("hi")]
+    [TestCase("zh-Hans")]
+    [TestCase("")]
+    [TestCase(null)]
+    public void OtherLanguages_AreLeftToRight(string code)
+    {
+        Assert.That(LanguageManager.IsRightToLeft(code: code), Is.False);
+    }
+}

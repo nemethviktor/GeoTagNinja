@@ -378,6 +378,7 @@ public partial class MainWindow : Window
     /// </summary>
     private void ApplyLanguage()
     {
+        TextDirection.Instance.Refresh(); // right-to-left languages mirror every window
         // WinForms captions carry '&amp;' access keys; Avalonia's use '_', so the keys are dropped and literal underscores doubled.
         static string Menu(string key, string fallback) => Mnemonics.Strip(caption: Caption(key: key, fallback: fallback)).Replace(oldValue: "_", newValue: "__");
 

@@ -62,7 +62,7 @@
           <RadioButton GroupName="Destination" Content="{Binding Captions[rbt_BatchRename_CopyToFolder]}" IsChecked="{Binding IsCopyToFolder, Mode=TwoWay}" />
           <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" Margin="24,0,0,0" IsEnabled="{Binding NeedsFolder}">
             <Button Grid.Column="0" Content="{Binding Captions[btn_BatchRename_Browse]}" MinWidth="90" HorizontalContentAlignment="Center" Click="OnBrowseClick" />
-            <TextBox Grid.Column="1" Text="{Binding DestinationFolder, Mode=TwoWay}" />
+            <TextBox Grid.Column="1" Classes="ltr" Text="{Binding DestinationFolder, Mode=TwoWay}" />
           </Grid>
         </StackPanel>
       </Border>

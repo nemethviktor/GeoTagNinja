@@ -78,7 +78,7 @@
                 <RadioButton GroupName="Startup" Content="{Binding Captions[rbt_SetStartup_Folder]}" IsChecked="{Binding StartupUsesFolder}" />
                 <DockPanel Margin="28,0,0,0" IsEnabled="{Binding StartupUsesFolder}">
                   <Button DockPanel.Dock="Right" Content="..." Click="OnBrowseStartupFolderClick" Margin="6,0,0,0" />
-                  <TextBox Text="{Binding StartupFolder}" IsReadOnly="True" />
+                  <TextBox Classes="ltr" Text="{Binding StartupFolder}" IsReadOnly="True" />
                 </DockPanel>
                 <RadioButton GroupName="Startup" Content="{Binding Captions[rbt_UseLastUsedFolder]}" IsChecked="{Binding StartupUsesLastFolder}" />
               </StackPanel>
@@ -100,7 +100,7 @@
                 <TextBlock Text="{Binding Captions[lbl_FfmpegPath]}" Margin="0,6,0,0" />
                 <DockPanel>
                   <Button DockPanel.Dock="Right" Content="{Binding Captions[btn_FfmpegBrowse]}" Click="OnBrowseFfmpegClick" Margin="6,0,0,0" />
-                  <TextBox x:Name="FfmpegBox" Text="{Binding FfmpegPath}" />
+                  <TextBox x:Name="FfmpegBox" Classes="ltr" Text="{Binding FfmpegPath}" />
                 </DockPanel>
               </StackPanel>
             </Border>

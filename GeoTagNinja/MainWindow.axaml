@@ -2,6 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:GeoTagNinja.ViewModels"
         xmlns:c="using:GeoTagNinja.Controls"
+        xmlns:svc="using:GeoTagNinja.Services"
         x:Class="GeoTagNinja.MainWindow"
         x:DataType="vm:MainViewModel"
         Title="GeoTagNinja"
@@ -175,7 +176,7 @@
       <DockPanel LastChildFill="True">
         <Button x:Name="UpButton" DockPanel.Dock="Left" Content="Up" Margin="0,0,8,0" Click="OnUpClick" />
         <Button x:Name="GoButton" DockPanel.Dock="Right" Content="Go" Margin="8,0,0,0" Click="OnGoClick" />
-        <TextBox x:Name="FolderBox" Text="{Binding FolderPath, Mode=OneWay}" IsReadOnly="{Binding IsCollectionMode}" KeyDown="OnFolderBoxKeyDown" />
+        <TextBox x:Name="FolderBox" Classes="ltr" Text="{Binding FolderPath, Mode=OneWay}" IsReadOnly="{Binding IsCollectionMode}" KeyDown="OnFolderBoxKeyDown" />
       </DockPanel>
     </Border>
 
@@ -208,7 +209,8 @@
           </TreeView.Styles>
           <TreeView.DataTemplates>
             <TreeDataTemplate DataType="vm:FolderNodeViewModel" ItemsSource="{Binding Children}">
-              <TextBlock Text="{Binding Name}" Foreground="{DynamicResource Brush.Text}" />
+              <TextBlock Classes="ltr" Text="{Binding Name}" Foreground="{DynamicResource Brush.Text}"
+                         TextAlignment="{ReflectionBinding LineStart, Source={x:Static svc:TextDirection.Instance}}" />
             </TreeDataTemplate>
           </TreeView.DataTemplates>
         </TreeView>
@@ -246,7 +248,7 @@
                                  HorizontalAlignment="Center" VerticalAlignment="Center"
                                  Foreground="{DynamicResource Brush.TextDisabled}" />
                     </Panel>
-                    <TextBlock Text="{Binding Name}" ToolTip.Tip="{Binding FullPath}" TextTrimming="CharacterEllipsis" HorizontalAlignment="Center"
+                    <TextBlock Classes="ltr" Text="{Binding Name}" ToolTip.Tip="{Binding FullPath}" TextTrimming="CharacterEllipsis" HorizontalAlignment="Center"
                                Foreground="{DynamicResource Brush.Text}" />
                   </StackPanel>
                 </Border>
