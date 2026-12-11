@@ -1,6 +1,8 @@
 ﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Shapes;
+using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Media;
 using GeoTagNinja.Services;
 using GeoTagNinja.Helpers.UI;
@@ -42,9 +44,21 @@ public partial class MessageBoxWindow : Window
             RememberBox.IsVisible = true;
         }
 
-        foreach ((string label, UiDialogResult result) in ButtonsFor(buttons: buttons))
+        List<(string Label, UiDialogResult Result)> set = [.. ButtonsFor(buttons: buttons)];
+        IReadOnlyList<ButtonAccessKeys.Assignment> keys = ButtonAccessKeys.Assign(labels: set.ConvertAll(converter: b => b.Label));
+        for (int i = 0; i < set.Count; i++)
         {
-            Button button = new() { Content = label, MinWidth = 80, HorizontalContentAlignment = global::Avalonia.Layout.HorizontalAlignment.Center };
+            UiDialogResult result = set[index: i].Result;
+            Button button = new()
+            {
+                Content = keys[index: i].Text,
+                MinWidth = 80,
+                HorizontalContentAlignment = global::Avalonia.Layout.HorizontalAlignment.Center,
+                // Enter presses the first button; Esc presses Cancel, or the only button of an OK box (a Yes/No box has no Esc).
+                IsDefault = i == 0,
+                IsCancel = result == UiDialogResult.Cancel || (set.Count == 1 && result == UiDialogResult.OK)
+            };
+            Avalonia.Automation.AutomationProperties.SetName(element: button, value: set[index: i].Label);
             button.Click += (_,
                              _) =>
             {
@@ -52,6 +66,35 @@ public partial class MessageBoxWindow : Window
                 Close();
             };
             ButtonRow.Children.Add(item: button);
+            if (keys[index: i].Key is char key)
+            {
+                _keys[key: key] = button;
+            }
+
+            // A caption without a key of its own (Japanese, Arabic...) still answers to the English Y / N.
+            else if (result == UiDialogResult.Yes && !_keys.ContainsKey(key: 'y'))
+            {
+                _keys['y'] = button;
+            }
+            else if (result == UiDialogResult.No && !_keys.ContainsKey(key: 'n'))
+            {
+                _keys['n'] = button;
+            }
+        }
+    }
+
+    /// <summary>The button each access key presses (lower case): a Windows message box takes the bare letter, without Alt.</summary>
+    private readonly Dictionary<char, Button> _keys = [];
+
+    /// <inheritdoc />
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e: e);
+        if (!e.Handled && e.KeyModifiers == KeyModifiers.None && !string.IsNullOrEmpty(value: e.KeySymbol) && e.KeySymbol.Length == 1
+            && _keys.TryGetValue(key: char.ToLowerInvariant(c: e.KeySymbol[index: 0]), value: out Button button))
+        {
+            e.Handled = true;
+            button.RaiseEvent(e: new RoutedEventArgs(routedEvent: Button.ClickEvent));
         }
     }
 

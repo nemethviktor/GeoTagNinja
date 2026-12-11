@@ -1,6 +1,7 @@
 ﻿<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
      xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui"
-     xmlns:netfx="http://wixtoolset.org/schemas/v4/wxs/netfx">
+     xmlns:netfx="http://wixtoolset.org/schemas/v4/wxs/netfx"
+     xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
 
   <!-- UpgradeCode is the identity that makes a new release replace an older install instead of sitting next to it.
        It is the same code the old GeoTagNinja_Setup.vdproj used, so people upgrading from any earlier .msi get
@@ -44,8 +45,40 @@
          runtime is missing when it starts). WebView2 is deliberately not bundled either (see readme). -->
     <netfx:DotNetCompatibilityCheck Id="DotNetRuntimeCheck" Property="DOTNETRUNTIMECHECK" RuntimeType="core"
                                     Version="10.0.0" RollForward="latestMinor" Platform="x64" />
-    <Launch Condition="Installed OR (DOTNETRUNTIMECHECK &lt;&gt; &quot;12289&quot; AND DOTNETRUNTIMECHECK &lt;&gt; &quot;12290&quot;)"
-            Message="GeoTagNinja needs the .NET 10 Runtime (x64). Please install it from https://dotnet.microsoft.com/en-us/download/dotnet/10.0 and run this setup again." />
+    <!-- Windows 10 version 1809 (build 17763) or newer. Checked before anything is removed or replaced, so a Windows 7/8 machine that
+         runs this setup stops here and keeps whatever GeoTagNinja it has (the 1.x WinForms release, which still supports it). -->
+    <Launch Condition="Installed OR (VersionNT &gt;= 1000 AND WindowsBuild &gt;= 17763)"
+            Message="GeoTagNinja 2.0 needs Windows 10 version 1809 or newer. Your existing GeoTagNinja has not been changed: Windows 7 and 8 stay on the 1.x release." />
+
+    <!-- Missing .NET runtime. With the normal setup wizard the DotNetMissingDlg page below is shown (it has a button that opens
+         the download page: a plain Launch message cannot hold a clickable link). Only a silent or basic-UI run (UILevel below 4)
+         is stopped by this condition, with a message that names the address. -->
+    <Launch Condition="Installed OR UILevel &gt;= 4 OR (DOTNETRUNTIMECHECK &lt;&gt; &quot;12289&quot; AND DOTNETRUNTIMECHECK &lt;&gt; &quot;12290&quot;)"
+            Message="GeoTagNinja needs the .NET 10 Runtime (x64). Install it from dotnet.microsoft.com/download/dotnet/10.0 and run this setup again." />
+
+    <Property Id="WixShellExecTarget" Value="https://dotnet.microsoft.com/en-us/download/dotnet/10.0" />
+    <CustomAction Id="OpenDotNetDownload" DllEntry="WixShellExec" BinaryRef="Wix4UtilCA_X64" Impersonate="yes" Return="ignore" />
+
+    <UI>
+      <Dialog Id="DotNetMissingDlg" Width="370" Height="270" Title="GeoTagNinja Setup">
+        <Control Id="Title" Type="Text" X="15" Y="15" Width="340" Height="20" Transparent="yes" NoPrefix="yes"
+                 Text="{\WixUI_Font_Title}The .NET 10 Runtime is required" />
+        <Control Id="Body" Type="Text" X="15" Y="50" Width="340" Height="100" Transparent="yes" NoPrefix="yes"
+                 Text="GeoTagNinja 2.0 runs on the .NET 10 Runtime (x64), which is not installed on this computer.&#xD;&#xA;&#xD;&#xA;Choose Download to open the Microsoft download page (pick the .NET Runtime for Windows x64), install it, then run this setup again. Nothing has been changed on this computer." />
+        <Control Id="Download" Type="PushButton" X="130" Y="236" Width="110" Height="17" Default="yes" Text="Download .NET 10">
+          <Publish Event="DoAction" Value="OpenDotNetDownload" />
+        </Control>
+        <Control Id="Cancel" Type="PushButton" X="244" Y="236" Width="56" Height="17" Cancel="yes" Text="Close">
+          <Publish Event="EndDialog" Value="Exit" />
+        </Control>
+      </Dialog>
+      <!-- Shown ahead of the first wizard page (AdvancedWelcomeEulaDlg) when the runtime is missing; its only exits are the
+           download button and Close, so the install cannot go on without the runtime. -->
+      <InstallUISequence>
+        <Show Dialog="DotNetMissingDlg" Before="AdvancedWelcomeEulaDlg"
+              Condition="NOT Installed AND (DOTNETRUNTIMECHECK = &quot;12289&quot; OR DOTNETRUNTIMECHECK = &quot;12290&quot;)" />
+      </InstallUISequence>
+    </UI>
 
     <!-- "Just me" / "Everyone" choice and a folder page, as in the old setup (default: Just me). -->
     <Property Id="ApplicationFolderName" Value="GeoTagNinja" />
