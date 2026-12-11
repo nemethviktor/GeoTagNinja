@@ -146,8 +146,86 @@ public sealed partial class MainViewModel : ObservableObject
     /// <summary>The rows currently selected, whichever view the user selected them in.</summary>
     public IReadOnlyList<FileRowViewModel> SelectedRows { get; private set; } = [];
 
-    /// <summary>The picture size of a thumbnail tile on screen (the cache stores 128 or 256 px).</summary>
-    public int ThumbnailDisplaySize { get; } = 128;
+    /// <summary>The smallest and largest picture size of a thumbnail tile (the cache stores 128 or 256 px).</summary>
+    public const int ThumbnailSizeMin = 64;
+
+    public const int ThumbnailSizeMax = 256;
+
+    /// <summary>The picture size of a thumbnail tile on screen: View &gt; Thumbnail size, the slider, Ctrl+wheel.</summary>
+    [ObservableProperty]
+    private int _thumbnailDisplaySize = 128;
+
+    /// <summary>
+    ///     True once the user has changed the size in this session and it has not been stored yet. The stored size
+    ///     (<c>nud_ThumbnailSize</c>) is written only then, so a user who never chose one keeps the default.
+    /// </summary>
+    private bool _thumbnailSizeChangedByUser;
+
+    private bool _applyingStoredThumbnailSize;
+    private CancellationTokenSource _persistSizeCts;
+
+    /// <summary>Keeps the size in range, and restarts thumbnail production when the size needs the other cache size.</summary>
+    partial void OnThumbnailDisplaySizeChanged(int oldValue,
+                                               int newValue)
+    {
+        int clamped = Math.Min(val1: ThumbnailSizeMax, val2: Math.Max(val1: ThumbnailSizeMin, val2: newValue));
+        if (clamped != newValue)
+        {
+            ThumbnailDisplaySize = clamped;
+            return;
+        }
+
+        if (!_applyingStoredThumbnailSize)
+        {
+            _thumbnailSizeChangedByUser = true;
+            SaveThumbnailSizeSoon();
+        }
+
+        if (ThumbnailsVisible && ThumbnailProvider.BucketFor(displaySize: newValue) != ThumbnailProvider.BucketFor(displaySize: oldValue))
+        {
+            // the stored thumbnails of the other size are needed now
+            RestartThumbnailsIfVisible();
+            foreach (FileRowViewModel row in Rows)
+            {
+                _thumbnails.Queue(element: row.Element);
+            }
+        }
+    }
+
+    /// <summary>Takes the size stored by an earlier run (without counting it as a change by the user).</summary>
+    public void LoadStoredThumbnailSize()
+    {
+        if (HelperVariables.UserSettingThumbnailSize > 0)
+        {
+            _applyingStoredThumbnailSize = true;
+            ThumbnailDisplaySize = HelperVariables.UserSettingThumbnailSize;
+            _applyingStoredThumbnailSize = false;
+        }
+    }
+
+    /// <summary>Stores the size a moment after the last change rather than on every wheel notch (each save refreshes the settings tables).</summary>
+    private void SaveThumbnailSizeSoon()
+    {
+        _persistSizeCts?.Cancel();
+        CancellationTokenSource cts = new();
+        _persistSizeCts = cts;
+        _ = Task.Delay(millisecondsDelay: 800, cancellationToken: cts.Token).ContinueWith(
+            continuationAction: _ => SaveThumbnailSize(),
+            cancellationToken: CancellationToken.None,
+            continuationOptions: TaskContinuationOptions.OnlyOnRanToCompletion,
+            scheduler: TaskScheduler.Default);
+    }
+
+    /// <summary>Writes the size if the user changed it and it is not stored yet (also called when the app closes).</summary>
+    public void SaveThumbnailSize()
+    {
+        if (_thumbnailSizeChangedByUser)
+        {
+            _thumbnailSizeChangedByUser = false;
+            MenuSettings.WriteInt(settingId: "nud_ThumbnailSize", value: ThumbnailDisplaySize);
+            HelperVariables.UserSettingThumbnailSize = ThumbnailDisplaySize;
+        }
+    }
 
     /// <summary>The cache size the tiles read from; the view passes it to <see cref="FileRowViewModel.LoadThumbnail" />.</summary>
     public int ThumbnailBucket => _thumbnails.Bucket;

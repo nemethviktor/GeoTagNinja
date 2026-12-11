@@ -76,6 +76,10 @@ public partial class MainWindow : Window
             {
                 OnScanningChanged(isScanning: _viewModel.IsScanning);
             }
+            else if (e.PropertyName == nameof(MainViewModel.ThumbnailDisplaySize))
+            {
+                ApplyTileSize();
+            }
         };
         _viewModel.FolderTree.PropertyChanged += (_,
                                                  e) =>
@@ -92,6 +96,16 @@ public partial class MainWindow : Window
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+Shift+S"), Command = new RelayAction(action: () => _ = _viewModel.SaveAsync(selectedOnly: true)) });
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+Shift+C"), Command = new RelayAction(action: () => _viewModel.CopyGeoData()) });
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "Ctrl+Shift+V"), Command = new RelayAction(action: () => _ = PasteGeoDataAsync()) });
+        foreach (string smaller in new[] { "Ctrl+OemMinus", "Ctrl+Subtract" })
+        {
+            KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: smaller), Command = new RelayAction(action: () => ChangeThumbnailSize(delta: -ThumbnailStep)) });
+        }
+
+        foreach (string larger in new[] { "Ctrl+OemPlus", "Ctrl+Add" })
+        {
+            KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: larger), Command = new RelayAction(action: () => ChangeThumbnailSize(delta: ThumbnailStep)) });
+        }
+
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "F5"), Command = new RelayAction(action: () => _ = _viewModel.RefreshAsync()) });
         KeyBindings.Add(new KeyBinding { Gesture = KeyGesture.Parse(gesture: "F1"), Command = new RelayAction(action: () => HelpWindow.ShowOrActivate(owner: this, topicId: HelpContent.DefaultTopicId)) });
         WireFileOperationKeys();
@@ -384,6 +398,14 @@ public partial class MainWindow : Window
         FolderTreeMenuItem.Header = Menu(key: "tmi_View_FolderTree", fallback: "Folder tree");
         DetailsMenuItem.Header = Menu(key: "tmi_View_Details", fallback: "Details");
         ThumbnailsMenuItem.Header = Menu(key: "tmi_View_Thumbnails", fallback: "Thumbnails");
+        ThumbnailSizeMenu.Header = Menu(key: "tmi_View_ThumbnailSize", fallback: "Thumbnail size");
+        SizeSmallMenuItem.Header = Menu(key: "tmi_View_ThumbnailSize_Small", fallback: "Small");
+        SizeMediumMenuItem.Header = Menu(key: "tmi_View_ThumbnailSize_Medium", fallback: "Medium");
+        SizeLargeMenuItem.Header = Menu(key: "tmi_View_ThumbnailSize_Large", fallback: "Large");
+        SizeExtraLargeMenuItem.Header = Menu(key: "tmi_View_ThumbnailSize_ExtraLarge", fallback: "Extra Large");
+        SmallerThumbnailsMenuItem.Header = Menu(key: "tmi_View_ThumbnailSize_Smaller", fallback: "Smaller thumbnails");
+        LargerThumbnailsMenuItem.Header = Menu(key: "tmi_View_ThumbnailSize_Larger", fallback: "Larger thumbnails");
+        ToolTip.SetTip(element: ThumbnailSizeSlider, value: Caption(key: "ttp_ThumbnailSize", fallback: "Thumbnail size", type: HelperControlAndMessageBoxHandling.FakeControlTypes.ToolTip));
         HelpMenu.Header = Menu(key: "tmi_Help", fallback: "Help");
         HelpHelpMenuItem.Header = Menu(key: "tmi_Help_Help", fallback: "Help");
         HelpAboutMenuItem.Header = Menu(key: "tmi_Help_About", fallback: "About");
@@ -765,6 +787,9 @@ public partial class MainWindow : Window
         FileGrid.AddHandler(routedEvent: PointerPressedEvent, handler: OnGridRightPressed, routes: RoutingStrategies.Tunnel, handledEventsToo: true);
         FileGrid.AddHandler(routedEvent: ContextRequestedEvent, handler: OnGridContextRequested, routes: RoutingStrategies.Tunnel);
         TileScroller.AddHandler(routedEvent: ContextRequestedEvent, handler: OnTileContextRequested, routes: RoutingStrategies.Tunnel);
+        // Ctrl + wheel resizes the thumbnails, as in other image browsers; the plain wheel scrolls
+        TileScroller.AddHandler(routedEvent: PointerWheelChangedEvent, handler: OnTileWheel, routes: RoutingStrategies.Tunnel);
+        ApplyTileSize();
     }
 
 
@@ -1078,6 +1103,25 @@ public partial class MainWindow : Window
     /// <summary>Opens the Import/Export GPX dialog on the given tab and carries out what it asks for.</summary>
     private async Task ShowGpxDialogAsync(GpxDialogTab tab)
     {
+        // As in WinForms: not while the metadata is still being read, and a warning in Flat Mode, where the track logic cannot
+        // tell identically named files in different folders apart.
+        if (HelperVariables.DirectoryElements.IsHydrating)
+        {
+            ShowOpenMessage(key: "mbx_FrmMainApp_WarningDataParseStillInProgress", fallback: "The data is still being read. Please wait.", icon: UiMessageIcon.Warning);
+            return;
+        }
+
+        if (_viewModel.FlatMode &&
+            UiServices.ShowMessageBoxWithResult(
+                message: HelperControlAndMessageBoxHandling.ReturnControlText(
+                    controlName: "mbx_FrmMainApp_QuestionRunImportExportInFlatMode",
+                    fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.MessageBox),
+                icon: UiMessageIcon.Question,
+                buttons: UiMessageButtons.YesNo) != UiDialogResult.Yes)
+        {
+            return;
+        }
+
         GpxDialogRequest request = await GpxImportExportWindow.AskAsync(owner: this, viewModel: await _viewModel.NewGpxViewModelAsync(), tab: tab);
         if (request != null)
         {
@@ -1368,6 +1412,7 @@ public partial class MainWindow : Window
             SaveColumnLayout();
             _viewModel.Map.SaveLastPosition();
             _viewModel.SaveLastFolder();
+            _viewModel.SaveThumbnailSize();
             _closeConfirmed = true;
             global::GeoTagNinja.Helpers.Startup.AppShutdown.Run();
             Close();
@@ -1486,6 +1531,66 @@ public partial class MainWindow : Window
     }
 
     /// <summary>A tile was created for a row that came into view: show its thumbnail and ask for the visible ones first.</summary>
+    /// <summary>The size step of the menu items, the keys and the mouse wheel.</summary>
+    private const int ThumbnailStep = 16;
+
+    private void ChangeThumbnailSize(int delta)
+    {
+        if (_viewModel.ThumbnailsVisible)
+        {
+            _viewModel.ThumbnailDisplaySize += delta;
+        }
+    }
+
+    private void OnTileWheel(object sender,
+                             PointerWheelEventArgs e)
+    {
+        if ((e.KeyModifiers & KeyModifiers.Control) != 0)
+        {
+            ChangeThumbnailSize(delta: e.Delta.Y > 0 ? ThumbnailStep : -ThumbnailStep);
+            e.Handled = true;
+        }
+    }
+
+    private void OnSmallerThumbnailsClick(object sender,
+                                          RoutedEventArgs e) => ChangeThumbnailSize(delta: -ThumbnailStep);
+
+    private void OnLargerThumbnailsClick(object sender,
+                                         RoutedEventArgs e) => ChangeThumbnailSize(delta: ThumbnailStep);
+
+    private void OnThumbnailPresetClick(object sender,
+                                        RoutedEventArgs e)
+    {
+        if (sender is MenuItem { Tag: string tag } && int.TryParse(s: tag, result: out int size))
+        {
+            _viewModel.ThumbnailDisplaySize = size;
+        }
+    }
+
+    /// <summary>Ticks the preset (Small ... Extra Large) that matches the size in use, if any.</summary>
+    private void OnThumbnailSizeMenuOpened(object sender,
+                                           RoutedEventArgs e)
+    {
+        foreach (MenuItem item in new[] { SizeSmallMenuItem, SizeMediumMenuItem, SizeLargeMenuItem, SizeExtraLargeMenuItem })
+        {
+            item.Icon = item.Tag is string tag && tag == _viewModel.ThumbnailDisplaySize.ToString(provider: System.Globalization.CultureInfo.InvariantCulture)
+                ? new TextBlock { Text = "✓" }
+                : null;
+        }
+    }
+
+    /// <summary>Sizes the tiles (picture, and the grid cell around it) to the chosen thumbnail size.</summary>
+    private void ApplyTileSize()
+    {
+        int size = _viewModel.ThumbnailDisplaySize;
+        Resources["ThumbnailPictureSize"] = (double)size;
+        if (TileRepeater.Layout is global::Avalonia.Layout.UniformGridLayout layout)
+        {
+            layout.MinItemWidth = size + 22;
+            layout.MinItemHeight = size + 42;
+        }
+    }
+
     private void OnTilePrepared(object sender,
                                 ItemsRepeaterElementPreparedEventArgs e)
     {
@@ -1606,6 +1711,8 @@ public partial class MainWindow : Window
             _viewModel.StatusText = MainViewModel.Status(key: "lbl_Status_StartupFailed", fallback: "Start-up failed: {0}", arg0: startupError.Message);
             return;
         }
+
+        _viewModel.LoadStoredThumbnailSize();
 
         // The columns need the saved layout, the folder tree the favourites and width: both come from the settings database.
         BuildColumns();

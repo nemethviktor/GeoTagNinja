@@ -90,6 +90,14 @@
         <Separator />
         <MenuItem x:Name="DetailsMenuItem" Header="_Details" ToggleType="Radio" GroupName="ViewMode" IsChecked="True" Click="OnShowDetailsClick" />
         <MenuItem x:Name="ThumbnailsMenuItem" Header="Th_umbnails" ToggleType="Radio" GroupName="ViewMode" Click="OnShowThumbnailsClick" />
+        <MenuItem x:Name="ThumbnailSizeMenu" Header="Thumbnail _size" IsEnabled="{Binding ThumbnailsVisible}" SubmenuOpened="OnThumbnailSizeMenuOpened">
+          <MenuItem x:Name="SizeSmallMenuItem" Header="Small" Tag="96" Click="OnThumbnailPresetClick" />
+          <MenuItem x:Name="SizeMediumMenuItem" Header="Medium" Tag="128" Click="OnThumbnailPresetClick" />
+          <MenuItem x:Name="SizeLargeMenuItem" Header="Large" Tag="192" Click="OnThumbnailPresetClick" />
+          <MenuItem x:Name="SizeExtraLargeMenuItem" Header="Extra Large" Tag="256" Click="OnThumbnailPresetClick" />
+        </MenuItem>
+        <MenuItem x:Name="SmallerThumbnailsMenuItem" Header="Smaller thumbnails" InputGesture="Ctrl+-" IsEnabled="{Binding ThumbnailsVisible}" Click="OnSmallerThumbnailsClick" />
+        <MenuItem x:Name="LargerThumbnailsMenuItem" Header="Larger thumbnails" InputGesture="Ctrl++" IsEnabled="{Binding ThumbnailsVisible}" Click="OnLargerThumbnailsClick" />
         <Separator />
         <!-- Filled in from ThemeService.Themes by the code-behind, so a new theme appears here without XAML changes. -->
         <MenuItem Header="_Columns..." Click="OnChooseColumnsClick" />
@@ -115,6 +123,9 @@
             BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,1,0,0" Padding="8,4">
       <DockPanel>
         <ProgressBar DockPanel.Dock="Right" IsIndeterminate="True" IsVisible="{Binding IsBusy}" Width="120" />
+        <Slider x:Name="ThumbnailSizeSlider" DockPanel.Dock="Right" Width="150" Margin="0,0,12,0" VerticalAlignment="Center"
+                Minimum="64" Maximum="256" SmallChange="8" LargeChange="32" IsVisible="{Binding ThumbnailsVisible}"
+                Value="{Binding ThumbnailDisplaySize, Mode=TwoWay}" />
         <TextBlock x:Name="StatusBarText" Text="{Binding StatusText}" Foreground="{DynamicResource Brush.Text}" VerticalAlignment="Center" />
       </DockPanel>
     </Border>
@@ -228,7 +239,7 @@
                 <Border Classes="tile" Classes.selected="{Binding IsSelected}" Classes.edited="{Binding IsDirty}" CornerRadius="8" Padding="6"
                         PointerPressed="OnTilePointerPressed" DoubleTapped="OnTileDoubleTapped">
                   <StackPanel Spacing="4">
-                    <Panel Height="128">
+                    <Panel Height="{DynamicResource ThumbnailPictureSize}">
                       <Border CornerRadius="4" ClipToBounds="True"><Image Source="{Binding Thumbnail}" Stretch="Uniform" /></Border>
                       <!-- Folders and files whose thumbnail isn't ready yet show their kind as text. -->
                       <TextBlock Text="{Binding Kind}" IsVisible="{Binding Thumbnail, Converter={x:Static ObjectConverters.IsNull}}"
