@@ -3,7 +3,7 @@
         x:Class="GeoTagNinja.Views.MessageBoxWindow"
         SizeToContent="WidthAndHeight" MinWidth="320" MaxWidth="640"
         WindowStartupLocation="CenterOwner" CanResize="False" ShowInTaskbar="False"
-        TransparencyLevelHint="Mica,AcrylicBlur,None" Background="Transparent">
+        TransparencyLevelHint="Mica,None" Background="Transparent">
   <!-- A plain message box: the icon (question, information, warning or error, drawn by MessageBoxWindow) beside the
        text, above a right-aligned row of buttons, which MessageBoxWindow fills in. -->
   <StackPanel Margin="20" Spacing="20">

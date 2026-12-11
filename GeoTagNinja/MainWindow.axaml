@@ -7,7 +7,7 @@
         x:DataType="vm:MainViewModel"
         Title="GeoTagNinja"
         Width="1200" Height="800"
-        TransparencyLevelHint="Mica,AcrylicBlur,None"
+        TransparencyLevelHint="Mica,None"
         Background="Transparent">
   <!-- Layout: menu on top, address bar, the file list filling the middle, status bar at the bottom. Colours only come
        from the Brush.* theme resources (see Themes/Semantic.axaml). Captions are English until the localisation phase. -->

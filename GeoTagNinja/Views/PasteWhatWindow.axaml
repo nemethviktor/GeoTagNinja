@@ -5,7 +5,7 @@
         x:DataType="vm:PasteWhatViewModel"
         Width="460" SizeToContent="Height" MinHeight="320" CanResize="False"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
-        TransparencyLevelHint="Mica,AcrylicBlur,None" Background="Transparent">
+        TransparencyLevelHint="Mica,None" Background="Transparent">
   <!-- Which values of the file shown to paste onto the other files being edited: group boxes of ticks, with All and None. -->
   <StackPanel Margin="12" Spacing="10">
     <ItemsControl ItemsSource="{Binding Groups}">

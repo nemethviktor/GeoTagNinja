@@ -2,7 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="GeoTagNinja.Views.ColumnSelectionWindow"
         Width="360" Height="560" CanResize="True" ShowInTaskbar="False"
-        WindowStartupLocation="CenterOwner" TransparencyLevelHint="Mica,AcrylicBlur,None" Background="Transparent">
+        WindowStartupLocation="CenterOwner" TransparencyLevelHint="Mica,None" Background="Transparent">
   <!-- Which columns the file list shows: a tick per column, with Select all / none. -->
   <DockPanel Margin="16">
     <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,12,0,0">

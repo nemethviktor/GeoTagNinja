@@ -77,8 +77,8 @@ public sealed class UpdateDownloadWindow : Window
         if (error != null)
         {
             await MessageBoxWindow.ShowAsync(owner: owner,
-                message: MainViewModel.Status(key: "mbx_Update_DownloadFailed", fallback: "The update could not be downloaded: {0}", arg0: error.Message), caption: "GeoTagNinja",
-                buttons: GeoTagNinja.Helpers.UI.UiMessageButtons.OK);
+                message: MainViewModel.Status(key: "mbx_Update_DownloadFailed", fallback: "The update could not be downloaded: {0}", arg0: error.Message), caption: null,
+                buttons: GeoTagNinja.Helpers.UI.UiMessageButtons.OK, icon: GeoTagNinja.Helpers.UI.UiMessageIcon.Error);
         }
 
         return path;

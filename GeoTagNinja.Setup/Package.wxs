@@ -45,9 +45,15 @@
          runtime is missing when it starts). WebView2 is deliberately not bundled either (see readme). -->
     <netfx:DotNetCompatibilityCheck Id="DotNetRuntimeCheck" Property="DOTNETRUNTIMECHECK" RuntimeType="core"
                                     Version="10.0.0" RollForward="latestMinor" Platform="x64" />
-    <!-- Windows 10 version 1809 (build 17763) or newer. Checked before anything is removed or replaced, so a Windows 7/8 machine that
-         runs this setup stops here and keeps whatever GeoTagNinja it has (the 1.x WinForms release, which still supports it). -->
-    <Launch Condition="Installed OR (VersionNT &gt;= 1000 AND WindowsBuild &gt;= 17763)"
+    <!-- Windows 10 version 1809 (build 17763) or newer, checked before anything is removed or replaced, so a Windows 7/8 machine
+         that runs this setup stops here and keeps whatever GeoTagNinja it has (the 1.x WinForms release, which still supports it).
+         The build number is read from the registry: Windows Installer's own VersionNT / WindowsBuild properties can report an
+         older Windows than the real one (that wrongly refused Windows 10 22H2). If the value cannot be read the setup carries on. -->
+    <Property Id="WINDOWSBUILDNUMBER">
+      <RegistrySearch Id="WindowsBuildNumberSearch" Root="HKLM" Key="SOFTWARE\Microsoft\Windows NT\CurrentVersion"
+                      Name="CurrentBuildNumber" Type="raw" Bitness="always64" />
+    </Property>
+    <Launch Condition="Installed OR NOT WINDOWSBUILDNUMBER OR WINDOWSBUILDNUMBER &gt;= 17763"
             Message="GeoTagNinja 2.0 needs Windows 10 version 1809 or newer. Your existing GeoTagNinja has not been changed: Windows 7 and 8 stay on the 1.x release." />
 
     <!-- Missing .NET runtime. With the normal setup wizard the DotNetMissingDlg page below is shown (it has a button that opens

@@ -40,7 +40,7 @@ public sealed class ChangelogWindow : Window
         MinHeight = 320;
         ShowInTaskbar = false;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
-        TransparencyLevelHint = [WindowTransparencyLevel.Mica, WindowTransparencyLevel.AcrylicBlur, WindowTransparencyLevel.None];
+        TransparencyLevelHint = [WindowTransparencyLevel.Mica, WindowTransparencyLevel.None];
         Background = global::Avalonia.Media.Brushes.Transparent;
 
         StackPanel notes = new() { Spacing = 8, Margin = new Thickness(left: 20, top: 12, right: 20, bottom: 12) };

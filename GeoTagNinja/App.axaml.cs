@@ -17,6 +17,7 @@ public class App : Application
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
+        WindowBackdrop.Register();
     }
 
     public override void OnFrameworkInitializationCompleted()

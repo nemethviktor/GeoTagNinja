@@ -6,7 +6,7 @@
         x:DataType="vm:SettingsViewModel"
         Width="900" Height="680" MinWidth="760" MinHeight="520"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
-        TransparencyLevelHint="Mica,AcrylicBlur,None" Background="Transparent">
+        TransparencyLevelHint="Mica,None" Background="Transparent">
   <!-- The Settings dialog. Every control edits a copy (see SettingsViewModel); only OK writes. Captions come from the
        view model's Captions dictionary (the WinForms resource keys), so a translation needs no XAML change. -->
   <Window.Styles>

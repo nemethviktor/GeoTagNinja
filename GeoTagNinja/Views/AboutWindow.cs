@@ -29,7 +29,7 @@ public sealed class AboutWindow : Window
         CanResize = false;
         ShowInTaskbar = false;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
-        TransparencyLevelHint = [WindowTransparencyLevel.Mica, WindowTransparencyLevel.AcrylicBlur, WindowTransparencyLevel.None];
+        TransparencyLevelHint = [WindowTransparencyLevel.Mica, WindowTransparencyLevel.None];
         Background = global::Avalonia.Media.Brushes.Transparent;
 
         StackPanel content = new() { Margin = new Thickness(uniformLength: 22), Spacing = 6, Width = 460 };

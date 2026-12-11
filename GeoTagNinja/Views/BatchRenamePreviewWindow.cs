@@ -18,7 +18,7 @@ internal sealed class BatchRenamePreviewWindow : Window
         MinHeight = 300;
         ShowInTaskbar = false;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
-        TransparencyLevelHint = [WindowTransparencyLevel.Mica, WindowTransparencyLevel.AcrylicBlur, WindowTransparencyLevel.None];
+        TransparencyLevelHint = [WindowTransparencyLevel.Mica, WindowTransparencyLevel.None];
         Background = global::Avalonia.Media.Brushes.Transparent;
 
         DataGrid grid = new()

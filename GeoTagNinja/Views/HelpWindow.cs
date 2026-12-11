@@ -33,7 +33,7 @@ public sealed class HelpWindow : Window
         MinHeight = 360;
         ShowInTaskbar = false;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
-        TransparencyLevelHint = [WindowTransparencyLevel.Mica, WindowTransparencyLevel.AcrylicBlur, WindowTransparencyLevel.None];
+        TransparencyLevelHint = [WindowTransparencyLevel.Mica, WindowTransparencyLevel.None];
         Background = global::Avalonia.Media.Brushes.Transparent;
 
         _topicList.ItemsSource = HelpContent.Topics;

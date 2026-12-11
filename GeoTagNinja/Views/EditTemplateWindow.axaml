@@ -5,7 +5,7 @@
         x:DataType="vm:EditTemplateViewModel"
         Title="{Binding Title}" Width="520" Height="520" MinWidth="400" MinHeight="320"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
-        TransparencyLevelHint="Mica,AcrylicBlur,None" Background="Transparent">
+        TransparencyLevelHint="Mica,None" Background="Transparent">
   <!-- Save as Template, Load from Template and Load from Image share this: an optional name over a list of ticked groups. -->
   <DockPanel Margin="12">
     <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,12,0,0">

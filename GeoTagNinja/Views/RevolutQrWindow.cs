@@ -19,7 +19,7 @@ public sealed class RevolutQrWindow : Window
         CanResize = false;
         ShowInTaskbar = false;
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
-        TransparencyLevelHint = [WindowTransparencyLevel.Mica, WindowTransparencyLevel.AcrylicBlur, WindowTransparencyLevel.None];
+        TransparencyLevelHint = [WindowTransparencyLevel.Mica, WindowTransparencyLevel.None];
         Background = global::Avalonia.Media.Brushes.Transparent;
 
         StackPanel content = new() { Margin = new Thickness(uniformLength: 18), Spacing = 12 };

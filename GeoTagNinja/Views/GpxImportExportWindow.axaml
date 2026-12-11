@@ -5,7 +5,7 @@
         x:DataType="vm:GpxImportExportViewModel"
         Width="820" Height="760" MinWidth="640" MinHeight="460"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
-        TransparencyLevelHint="Mica,AcrylicBlur,None" Background="Transparent">
+        TransparencyLevelHint="Mica,None" Background="Transparent">
   <Window.Styles>
     <!-- The default tab headers are heading-sized; these are dialog-sized. -->
     <Style Selector="TabItem">

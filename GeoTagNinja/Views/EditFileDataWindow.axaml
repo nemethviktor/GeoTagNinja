@@ -6,7 +6,7 @@
         x:Class="GeoTagNinja.Views.EditFileDataWindow"
         x:DataType="vm:EditFileViewModel"
         Width="980" Height="800" MinWidth="760" MinHeight="520"
-        WindowStartupLocation="CenterOwner" TransparencyLevelHint="Mica,AcrylicBlur,None" Background="Transparent">
+        WindowStartupLocation="CenterOwner" TransparencyLevelHint="Mica,None" Background="Transparent">
   <Window.Styles>
     <!-- A changed (not yet written) value is bold; a value that is not accepted has a red border. -->
     <Style Selector="TextBox.edited, ListBox.edited, NumericUpDown.edited, ComboBox.edited, CalendarDatePicker.edited"><Setter Property="FontWeight" Value="Bold" /></Style>

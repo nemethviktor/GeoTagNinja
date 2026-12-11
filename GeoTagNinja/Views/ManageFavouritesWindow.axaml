@@ -5,7 +5,7 @@
         x:DataType="vm:FavouritesViewModel"
         Title="{Binding Title}" Width="980" Height="700" MinWidth="820" MinHeight="560"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
-        TransparencyLevelHint="Mica,AcrylicBlur,None" Background="Transparent">
+        TransparencyLevelHint="Mica,None" Background="Transparent">
   <!-- Manage Favourites: a tree of the favourite locations (grouped), the selected one's details, and OK / Cancel.
        Everything edits a working copy; OK saves (see FavouritesViewModel). -->
   <Window.Styles>

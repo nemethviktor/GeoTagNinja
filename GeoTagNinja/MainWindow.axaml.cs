@@ -787,6 +787,7 @@ public partial class MainWindow : Window
     {
         // The list's right-click menus are built when the right button goes down (they depend on what was clicked).
         FileGrid.AddHandler(routedEvent: PointerPressedEvent, handler: OnGridRightPressed, routes: RoutingStrategies.Tunnel, handledEventsToo: true);
+        FileGrid.AddHandler(routedEvent: PointerPressedEvent, handler: OnGridPointerPressedTunnel, routes: RoutingStrategies.Tunnel);
         FileGrid.AddHandler(routedEvent: ContextRequestedEvent, handler: OnGridContextRequested, routes: RoutingStrategies.Tunnel);
         TileScroller.AddHandler(routedEvent: ContextRequestedEvent, handler: OnTileContextRequested, routes: RoutingStrategies.Tunnel);
         // Ctrl + wheel resizes the thumbnails, as in other image browsers; the plain wheel scrolls
@@ -1460,6 +1461,12 @@ public partial class MainWindow : Window
     private void OnGridDoubleTapped(object sender,
                                     TappedEventArgs e)
     {
+        // (A double-click on a column divider is handled earlier, in OnGridPointerPressedTunnel.)
+        if ((e.Source as global::Avalonia.Visual)?.FindAncestorOfType<DataGridColumnHeader>(includeSelf: true) != null)
+        {
+            return;
+        }
+
         // Only a double-click on a row counts (not on a header or scroll bar); the row is the one under the pointer.
         DataGridRow rowControl = (e.Source as global::Avalonia.Visual)?.FindAncestorOfType<DataGridRow>(includeSelf: true);
         if (rowControl?.DataContext is not FileRowViewModel row)
@@ -1468,6 +1475,77 @@ public partial class MainWindow : Window
         }
 
         OpenRowOrEdit(row: row);
+    }
+
+    /// <summary>
+    ///     A double-click on the divider between two column headers fits that column to its content, as in a spreadsheet.
+    ///     It is caught on the way down (the divider is a drag handle that captures the pointer, so a Tapped event never
+    ///     reaches the grid).
+    /// </summary>
+    private void OnGridPointerPressedTunnel(object sender,
+                                            PointerPressedEventArgs e)
+    {
+        if (e.ClickCount != 2 || e.Source is not global::Avalonia.Visual source || source.FindAncestorOfType<DataGridColumnHeader>(includeSelf: true) is not { } header)
+        {
+            return;
+        }
+
+        // The divider is not a control of its own: it is the last few pixels of a header (the grid resizes from there).
+        const double edge = 6;
+        double x = e.GetPosition(relativeTo: header).X;
+        bool rightEdge = x >= header.Bounds.Width - edge;
+        bool leftEdge = x <= edge;
+        if (!rightEdge && !leftEdge)
+        {
+            return;
+        }
+
+        // in a right-to-left window the header's right edge is the divider of the column after it
+        bool dividerBelongsToPrevious = (leftEdge && FlowDirection == global::Avalonia.Media.FlowDirection.LeftToRight) ||
+                                        (rightEdge && FlowDirection == global::Avalonia.Media.FlowDirection.RightToLeft);
+        AutoSizeColumnOf(header: header, leftGripper: dividerBelongsToPrevious);
+        e.Handled = true;
+    }
+
+    /// <summary>
+    ///     Sets the width of the column whose header divider was double-clicked to what its header and its widest cell need
+    ///     (the left divider of a header belongs to the column on its left). The width is then saved like any other the
+    ///     user sets.
+    /// </summary>
+    private void AutoSizeColumnOf(DataGridColumnHeader header,
+                                  bool leftGripper)
+    {
+        string caption = header.Content?.ToString();
+        DataGridColumn column = FileGrid.Columns.FirstOrDefault(predicate: c => c.IsVisible && string.Equals(a: c.Header?.ToString(), b: caption, comparisonType: StringComparison.Ordinal));
+        if (column != null && leftGripper)
+        {
+            column = FileGrid.Columns.Where(predicate: c => c.IsVisible).OrderBy(keySelector: c => c.DisplayIndex).LastOrDefault(predicate: c => c.DisplayIndex < column.DisplayIndex);
+        }
+
+        string key = column == null ? null : _columnsByKey.FirstOrDefault(predicate: pair => pair.Value == column).Key;
+        if (key == null)
+        {
+            return;
+        }
+
+        global::Avalonia.Media.Typeface typeface = new(fontFamily: FileGrid.FontFamily, style: FileGrid.FontStyle, weight: FileGrid.FontWeight);
+        double Measure(string text)
+        {
+            return string.IsNullOrEmpty(value: text)
+                ? 0
+                : new global::Avalonia.Media.FormattedText(textToFormat: text, culture: System.Globalization.CultureInfo.CurrentCulture, flowDirection: FlowDirection,
+                    typeface: typeface, emSize: FileGrid.FontSize, foreground: null).Width;
+        }
+
+        // header: text plus padding and room for the sort arrow; cells: text plus padding (the name column also holds an icon)
+        double width = Measure(text: caption) + 44;
+        double extra = key == FileListColumnCatalogue.FileName ? 40 : 24;
+        foreach (FileRowViewModel row in _viewModel.Rows)
+        {
+            width = Math.Max(val1: width, val2: Measure(text: row[key: key]) + extra);
+        }
+
+        column.Width = new DataGridLength(value: Math.Clamp(value: Math.Ceiling(a: width), min: 40, max: 800));
     }
 
     /// <summary>Keeps the view model's selection in step with the grid's.</summary>
