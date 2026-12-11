@@ -23,13 +23,6 @@
     <ProjectReference Include="..\GeoTagNinja.Core\GeoTagNinja.Core.csproj" />
   </ItemGroup>
 
-  <!-- This fixture tests code that still lives in the WinForms project (ThumbnailLayout), which this branch no longer
-       builds (Core is net10 only, WinForms is net48). It stays valid and runs on master; it comes back here when its
-       subject is ported to Core. -->
-  <ItemGroup>
-    <Compile Remove="ThumbnailLayoutTests.cs" />
-  </ItemGroup>
-
   <!-- Release builds only succeed if the tests pass. Debug builds are left alone so the
        edit-build loop stays fast; run the tests explicitly there. A failing test makes
        Exec return a non-zero exit code, which fails the build. -->

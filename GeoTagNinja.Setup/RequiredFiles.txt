@@ -1,20 +1,23 @@
 ﻿# Files the installed app cannot start (or cannot do something important) without. One per line, relative to the app
 # folder; blank lines and # comments are ignored. This list is checked in three places so a missing file fails
 # loudly instead of reaching a user (issue 239: SQLite's native DLL was not in the installer, again):
-#   1. GeoTagNinja.csproj    - after every build, the output folder must contain them (AfterBuild check)
-#   2. GeoTagNinja.Setup     - the installer build refuses to run if the Release output lacks them
-#   3. .vscode/msbuild.ps1   - after building the MSI, its File table must contain each one
-#   and InstallerRequiredFilesTests covers the list against the build output and Files.wxs.
+#   1. InstallerRequiredFilesTests - the build output of GeoTagNinja.Avalonia must contain them
+#   2. GeoTagNinja.Setup           - the installer build refuses to run if the Release output lacks them
+#   3. .vscode/msbuild.ps1         - after building the MSI, its File table must contain each one
 # When a package starts needing another native DLL, add it here.
 GeoTagNinja.exe
-GeoTagNinja.exe.config
+GeoTagNinja.dll
+GeoTagNinja.runtimeconfig.json
+GeoTagNinja.deps.json
 GeoTagNinja.Core.dll
 System.Data.SQLite.dll
-SQLite.Interop.dll
 e_sqlite3.dll
 SQLitePCLRaw.core.dll
 libSkiaSharp.dll
+libHarfBuzzSharp.dll
+av_libglesv2.dll
 Magick.Native-Q16-OpenMP-x64.dll
-libraw.dll
+raw_r.dll
 WebView2Loader.dll
 Resources\map.html
+Resources\.ExifTool_config

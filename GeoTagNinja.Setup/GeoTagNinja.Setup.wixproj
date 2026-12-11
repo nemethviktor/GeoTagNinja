@@ -1,6 +1,6 @@
 <Project Sdk="WixToolset.Sdk/7.0.0">
   <!-- Installer for GeoTagNinja (WiX v7, builds an .msi). Replaces the old Visual Studio Installer Projects
-       GeoTagNinja_Setup.vdproj. It packages the *Release* build output of GeoTagNinja.csproj, so build that first
+       GeoTagNinja_Setup.vdproj. It packages the *Release* build output of the GeoTagNinja project (the app, GeoTagNinja.exe), so build that first
        (`msbuild.ps1 -Action Installer` does both). Not in GeoTagNinja.sln on purpose: Visual Studio cannot open a .wixproj without the HeatWave extension. -->
   <PropertyGroup>
     <!-- Keep the file name: APIVersionCheckers downloads releases/download/b<build>/GeoTagNinja_Setup.msi by this name. -->
@@ -18,22 +18,23 @@
 
   <PropertyGroup>
     <!-- Where the main app's Release output lives (see Directory.Build.props). Override with /p:AppBinDir=... -->
-    <AppBinDir Condition="'$(AppBinDir)' == ''">$(LOCALAPPDATA)\build\GeoTagNinja\GeoTagNinja\bin\Release\</AppBinDir>
+    <AppBinDir Condition="'$(AppBinDir)' == ''">$(LOCALAPPDATA)\build\GeoTagNinja\GeoTagNinja\bin\Release\net10.0-windows10.0.17763.0\win-x64\</AppBinDir>
     <RepoRoot>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..\'))</RepoRoot>
     <DefineConstants>$(DefineConstants);AppBinDir=$(AppBinDir);RepoRoot=$(RepoRoot)</DefineConstants>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="WixToolset.UI.wixext" Version="7.0.0" />
+    <PackageReference Include="WixToolset.Netfx.wixext" Version="7.0.0" />
   </ItemGroup>
 
   <Target Name="CheckAppBuilt" BeforeTargets="BeforeBuild">
     <Error Condition="!Exists('$(AppBinDir)GeoTagNinja.exe')"
-           Text="GeoTagNinja.exe not found in $(AppBinDir). Build GeoTagNinja.csproj in Release first (a Release solution build does this)." />
+           Text="GeoTagNinja.exe not found in $(AppBinDir). Build GeoTagNinja in Release first (a Release solution build does this)." />
   </Target>
 
   <!-- Refuse to build an MSI from an output folder that lacks something the app needs (issue 239). Same list as the
-       main project's own post-build check and InstallerRequiredFilesTests. -->
+       InstallerRequiredFilesTests and the MSI check in .vscode/msbuild.ps1. -->
   <Target Name="CheckRequiredFiles" BeforeTargets="BeforeBuild" DependsOnTargets="CheckAppBuilt">
     <ReadLinesFromFile File="$(MSBuildProjectDirectory)\RequiredFiles.txt">
       <Output TaskParameter="Lines" ItemName="RequiredFileLine" />

@@ -1,4 +1,4 @@
-using GeoTagNinja.Helpers.Exif;
+﻿using GeoTagNinja.Helpers.Exif;
 using GeoTagNinja.Model;
 using NUnit.Framework;
 using System;

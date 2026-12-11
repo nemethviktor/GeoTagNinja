@@ -7,41 +7,16 @@ and touch nothing on your machine.
 
 In Visual Studio: Test Explorer, as normal.
 
-From a shell, build first with **full-framework MSBuild**, then run:
+From a shell, from the repo root:
 
 ```powershell
-$msb = "C:\Program Files\Microsoft Visual Studio\18\Insiders\MSBuild\Current\Bin\MSBuild.exe"
-& $msb GeoTagNinja.sln /t:Restore
-& $msb GeoTagNinja.sln /t:Build /p:Configuration=Debug
-
-dotnet test GeoTagNinja.Tests\GeoTagNinja.Tests.csproj --no-build --no-restore
+dotnet test GeoTagNinja.Tests\GeoTagNinja.Tests.csproj
 ```
 
-### Why not a plain `dotnet test`?
-
-Because it would try to build the main project, and it cannot. `GeoTagNinja.csproj` is a legacy
-(non-SDK) WinForms project: building it needs the .NET Framework MSBuild for reference resolution
-and the resx/WinForms tasks, which the SDK's CoreCLR MSBuild does not provide. A bare `dotnet test`
-produces a wall of "type or namespace not found" errors for every NuGet package.
-
-`--no-build --no-restore` sidesteps that: the assemblies are already there, so the SDK only has to
-run the test host. `vstest.console.exe` from the VS install works equally well if you prefer.
-
-If you ever convert `GeoTagNinja.csproj` to SDK-style (`<Project Sdk="Microsoft.NET.Sdk">` with
-`<UseWindowsForms>true</UseWindowsForms>`), a plain `dotnet test` starts working and these flags can
-go. That is a worthwhile change but not a small one - it touches the designer, the resx pipeline,
-the SQLite interop copy targets and the LibRaw props.
-
-### One gotcha
-
-The two toolchains share `obj/project.assets.json`. An SDK-side restore used to leave the project
-unbuildable by MSBuild with:
-
-> Your project file doesn't list 'win-x64' as a "RuntimeIdentifier"
-
-That is why `GeoTagNinja.csproj` now declares `<RuntimeIdentifiers>win-x64</RuntimeIdentifiers>`.
-Several packages ship RID-specific native assets (Magick.NET, Sdcb.LibRaw, SQLite interop) and since
-the move to PackageReference, NuGet needs that spelled out. Don't remove it.
+or, as the VS Code task does, build with `powershell -File .vscode\msbuild.ps1 -Action Build` and then
+`-Action Test` (`dotnet test --no-build --no-restore` against that build). All three projects are SDK style, so
+plain `dotnet build` and `dotnet test` work too. A Release build of the test project runs the tests as part of
+the build (`RunTestsOnRelease`), which is how the installer build gets its "tests must pass" gate.
 
 ## What they cover, and why
 
@@ -63,7 +38,7 @@ did not.) Logic that cannot depend on the locale does not use the matrix.
 | `VideoFrameProviderTests` | Which ffmpeg the Settings path points at (a file, a folder, quoted, missing, junk characters), that a file that is not ffmpeg is not taken for one, and the fallback order (invalid ffmpeg to the platform thumbnail to nothing). No ffmpeg is run. |
 | `VideoLocationArgumentsTests` | The ExifTool arguments for a video's location: the `lat, lon[, alt]` text is invariant in every locale, both QuickTime atoms are written, a coordinate not staged is kept from the file, imperial altitude goes in as metres, a removed value is not resurrected, removal clears everything, which attributes can go into a video's XMP (and that only their XMP tags are kept), and dates and EXIF-only values are flagged instead of written. |
 | `InstallerLanguageCoverageTests` | The WiX installer's `Files.wxs` losing the `**\GeoTagNinja.Core.resources.dll` wildcard that ships every translation (without it the installed app offers English only). Reads `Files.wxs` as text (one of the few tests that touch a source file). |
-| `InstallerRequiredFilesTests` | A file the app cannot run without (`GeoTagNinja.Setup/RequiredFiles.txt`: SQLite's native DLLs, Skia, Magick, LibRaw, WebView2 loader, `map.html`) missing from the build output, or `Files.wxs` no longer shipping root DLLs by wildcard. The build-output check is skipped when the app has not been built for the running configuration. |
+| `InstallerRequiredFilesTests` | A file the app cannot run without (`GeoTagNinja.Setup/RequiredFiles.txt`: `GeoTagNinja.runtimeconfig.json`, SQLite's native DLLs, Skia, Magick, LibRaw, WebView2 loader, `map.html`) missing from the build output, or `Files.wxs` no longer shipping root DLLs by wildcard. The build-output check is skipped when the app has not been built for the running configuration. |
 
 ## The bug these found on day one
 

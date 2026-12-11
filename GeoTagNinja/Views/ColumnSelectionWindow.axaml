@@ -1,0 +1,18 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="GeoTagNinja.Views.ColumnSelectionWindow"
+        Width="360" Height="560" CanResize="True" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" TransparencyLevelHint="Mica,AcrylicBlur,None" Background="Transparent">
+  <!-- Which columns the file list shows: a tick per column, with Select all / none. -->
+  <DockPanel Margin="16">
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,12,0,0">
+      <Button x:Name="OkButton" MinWidth="80" HorizontalContentAlignment="Center" Click="OnOkClick" IsDefault="True" />
+      <Button x:Name="CancelButton" MinWidth="80" HorizontalContentAlignment="Center" Click="OnCancelClick" IsCancel="True" />
+    </StackPanel>
+    <TextBlock x:Name="TitleText" DockPanel.Dock="Top" TextWrapping="Wrap" Margin="0,0,0,8" />
+    <CheckBox x:Name="AllBox" DockPanel.Dock="Top" Margin="0,0,0,8" IsCheckedChanged="OnAllChanged" />
+    <ScrollViewer>
+      <StackPanel x:Name="ColumnList" Spacing="2" />
+    </ScrollViewer>
+  </DockPanel>
+</Window>

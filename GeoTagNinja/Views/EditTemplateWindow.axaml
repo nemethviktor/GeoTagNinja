@@ -1,0 +1,39 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:GeoTagNinja.ViewModels"
+        x:Class="GeoTagNinja.Views.EditTemplateWindow"
+        x:DataType="vm:EditTemplateViewModel"
+        Title="{Binding Title}" Width="520" Height="520" MinWidth="400" MinHeight="320"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        TransparencyLevelHint="Mica,AcrylicBlur,None" Background="Transparent">
+  <!-- Save as Template, Load from Template and Load from Image share this: an optional name over a list of ticked groups. -->
+  <DockPanel Margin="12">
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,12,0,0">
+      <Button Content="{Binding OkCaption}" MinWidth="80" HorizontalContentAlignment="Center" IsEnabled="{Binding CanOk}" IsDefault="True" Click="OnOkClick" />
+      <Button Content="{Binding CancelCaption}" MinWidth="80" HorizontalContentAlignment="Center" IsCancel="True" Click="OnCancelClick" />
+    </StackPanel>
+
+    <StackPanel DockPanel.Dock="Top" IsVisible="{Binding ShowName}" Spacing="4" Margin="0,0,0,12">
+      <TextBlock Text="{Binding NameCaption}" />
+      <!-- Saving: type a name or pick one to replace. Loading: pick one (and optionally delete it). -->
+      <ComboBox IsVisible="{Binding IsSaveMode}" IsEditable="True" Text="{Binding TemplateName, Mode=TwoWay}" ItemsSource="{Binding Names}" HorizontalAlignment="Stretch" />
+      <Grid IsVisible="{Binding IsLoadMode}" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+        <ComboBox ItemsSource="{Binding Names}" SelectedItem="{Binding TemplateName, Mode=TwoWay}" HorizontalAlignment="Stretch" />
+        <Button Grid.Column="1" Content="{Binding DeleteCaption}" Command="{Binding DeleteCommand}" />
+      </Grid>
+    </StackPanel>
+
+    <TextBlock DockPanel.Dock="Top" Text="{Binding IncludeCaption}" Margin="0,0,0,4" />
+    <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="4" Padding="6">
+      <ScrollViewer>
+        <ItemsControl ItemsSource="{Binding Items}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:TemplateItemViewModel">
+              <CheckBox Content="{Binding Text}" IsChecked="{Binding IsChecked, Mode=TwoWay}" Margin="0,2" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </Border>
+  </DockPanel>
+</Window>

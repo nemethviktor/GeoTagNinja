@@ -35,7 +35,6 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="GeoTagNinja" />
-    <InternalsVisibleTo Include="GeoTagNinja.Avalonia" />
     <InternalsVisibleTo Include="GeoTagNinja.Tests" />
   </ItemGroup>
 

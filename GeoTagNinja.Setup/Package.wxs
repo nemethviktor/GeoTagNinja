@@ -1,5 +1,6 @@
 ﻿<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
-     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui"
+     xmlns:netfx="http://wixtoolset.org/schemas/v4/wxs/netfx">
 
   <!-- UpgradeCode is the identity that makes a new release replace an older install instead of sitting next to it.
        It is the same code the old GeoTagNinja_Setup.vdproj used, so people upgrading from any earlier .msi get
@@ -36,12 +37,15 @@
     <Property Id="ARPHELPLINK" Value="https://github.com/nemethviktor/GeoTagNinja" />
     <Property Id="ARPURLINFOABOUT" Value="https://geotag.ninja" />
 
-    <!-- .NET Framework 4.8 (Release >= 528040). The app is net48; WebView2 is deliberately not bundled (see readme). -->
-    <Property Id="NETFRAMEWORKRELEASE">
-      <RegistrySearch Id="NetFrameworkRelease" Root="HKLM" Key="SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full" Name="Release" Type="raw" Bitness="always64" />
-    </Property>
-    <Launch Condition="Installed OR (NETFRAMEWORKRELEASE &gt;= &quot;#528040&quot;)"
-            Message="GeoTagNinja needs the Microsoft .NET Framework 4.8. Please install it from https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48 and run this setup again." />
+    <!-- GeoTagNinja 2.0 runs on the .NET 10 runtime (Microsoft.NETCore.App; the desktop pack is not needed), which is not
+         bundled: the installer checks for it and stops with a pointer to the download. The check sets DOTNETRUNTIMECHECK;
+         only the two documented "not found" results (12289 no runtime at all, 12290 not a new enough one) block the
+         install, so an unexpected value can never lock anybody out (the app itself also shows a download prompt if the
+         runtime is missing when it starts). WebView2 is deliberately not bundled either (see readme). -->
+    <netfx:DotNetCompatibilityCheck Id="DotNetRuntimeCheck" Property="DOTNETRUNTIMECHECK" RuntimeType="core"
+                                    Version="10.0.0" RollForward="latestMinor" Platform="x64" />
+    <Launch Condition="Installed OR (DOTNETRUNTIMECHECK &lt;&gt; &quot;12289&quot; AND DOTNETRUNTIMECHECK &lt;&gt; &quot;12290&quot;)"
+            Message="GeoTagNinja needs the .NET 10 Runtime (x64). Please install it from https://dotnet.microsoft.com/en-us/download/dotnet/10.0 and run this setup again." />
 
     <!-- "Just me" / "Everyone" choice and a folder page, as in the old setup (default: Just me). -->
     <Property Id="ApplicationFolderName" Value="GeoTagNinja" />

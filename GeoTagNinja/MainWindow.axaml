@@ -1,0 +1,336 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:GeoTagNinja.ViewModels"
+        xmlns:c="using:GeoTagNinja.Controls"
+        x:Class="GeoTagNinja.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="GeoTagNinja"
+        Width="1200" Height="800"
+        TransparencyLevelHint="Mica,AcrylicBlur,None"
+        Background="Transparent">
+  <!-- Layout: menu on top, address bar, the file list filling the middle, status bar at the bottom. Colours only come
+       from the Brush.* theme resources (see Themes/Semantic.axaml). Captions are English until the localisation phase. -->
+  <Window.Styles>
+    <!-- Toolbar icon buttons: the bitmaps are dark, so on the dark theme they sit on a light chip (Brush.IconChip). -->
+    <Style Selector="Button.iconbtn">
+      <Setter Property="Background" Value="{DynamicResource Brush.IconChip}" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="MinHeight" Value="0" />
+    </Style>
+    <Style Selector="Button.iconbtn:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource Brush.IconChipHover}" />
+    </Style>
+    <!-- Thumbnail tiles: a transparent tile that takes the accent colour when selected. -->
+    <Style Selector="Border.tile">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="Border.tile:pointerover">
+      <Setter Property="Background" Value="{DynamicResource Brush.Hover}" />
+    </Style>
+    <Style Selector="Border.tile.edited">
+      <Setter Property="BorderBrush" Value="{DynamicResource Brush.Edited}" />
+    </Style>
+    <!-- The Map / Exif tabs: small and flat like the rest of the window (the theme's tabs are touch-sized). -->
+    <Style Selector="TabStrip#RightTabs">
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="Margin" Value="4,2,4,0" />
+    </Style>
+    <Style Selector="TabStrip#RightTabs > TabStripItem">
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="MinWidth" Value="0" />
+      <Setter Property="Height" Value="{DynamicResource Metric.TabHeight}" />
+      <Setter Property="FontSize" Value="{DynamicResource FontSize.Body}" />
+      <Setter Property="Padding" Value="12,0" />
+    </Style>
+    <Style Selector="TextBlock.changed">
+      <Setter Property="Foreground" Value="{DynamicResource Brush.Edited}" />
+    </Style>
+    <Style Selector="DataGridRow.edited">
+      <Setter Property="Background" Value="{DynamicResource Brush.EditedSubtle}" />
+      <Setter Property="Foreground" Value="{DynamicResource Brush.Edited}" />
+    </Style>
+    <Style Selector="Border.tile.selected">
+      <Setter Property="Background" Value="{DynamicResource Brush.SelectedSubtle}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource Brush.Accent}" />
+    </Style>
+  </Window.Styles>
+  <DockPanel>
+    <Menu DockPanel.Dock="Top">
+      <MenuItem x:Name="FileMenu" Header="_File" SubmenuOpened="OnFileMenuOpened">
+        <MenuItem Header="_Open folder..." InputGesture="Ctrl+O" Click="OnOpenFolderClick" />
+        <MenuItem x:Name="RefreshMenuItem" Header="_Refresh" InputGesture="F5" Click="OnRefreshClick" />
+        <MenuItem x:Name="FlatModeMenuItem" Header="Flat Mode (parse Subfolders)" ToggleType="CheckBox" Click="OnFlatModeClick" />
+        <Separator />
+        <MenuItem x:Name="EditDataMenuItem" Header="_Edit file data..." InputGesture="Ctrl+Enter" Click="OnEditFileDataClick" />
+        <MenuItem x:Name="BatchRenameMenuItem" Header="Batch _Rename..." InputGesture="Ctrl+Shift+R" Click="OnBatchRenameClick" />
+        <MenuItem x:Name="SaveAllMenuItem" Header="Save _all" InputGesture="Ctrl+S" Click="OnSaveAllClick" />
+        <MenuItem x:Name="SaveSelectedMenuItem" Header="_Save selected" InputGesture="Ctrl+Shift+S" Click="OnSaveSelectedClick" />
+        <Separator />
+        <MenuItem x:Name="ImportExportGpxMenuItem" Header="Import/Export _GPX..." Click="OnImportGpxClick" />
+        <MenuItem x:Name="ImportFavouritesMenuItem" Header="Import favourites from GeoSetter..." Click="OnImportGeoSetterFavouritesClick" />
+        <Separator />
+        <MenuItem x:Name="CopyGeoMenuItem" Header="Copy All Geodata" InputGesture="Ctrl+Shift+C" Click="OnCopyGeoDataClick" />
+        <MenuItem x:Name="PasteGeoMenuItem" Header="Paste Geodata" InputGesture="Ctrl+Shift+V" Click="OnPasteGeoDataClick" />
+        <Separator />
+        <MenuItem x:Name="ExitMenuItem" Header="E_xit" InputGesture="Alt+F4" Click="OnExitClick" />
+      </MenuItem>
+      <MenuItem x:Name="EditMenu" Header="_Edit">
+        <MenuItem x:Name="SelectAllMenuItem" Header="Select _All" InputGesture="Ctrl+A" Click="OnSelectAllClick" />
+        <MenuItem x:Name="SelectNoneMenuItem" Header="Select _None" Click="OnSelectNoneClick" />
+        <MenuItem x:Name="InvertSelectionMenuItem" Header="_Invert Selection" Click="OnInvertSelectionClick" />
+      </MenuItem>
+      <MenuItem x:Name="SettingsMenu" Header="_Settings">
+        <MenuItem x:Name="SettingsMenuItem" Header="_Settings..." Click="OnSettingsClick" />
+        <MenuItem x:Name="FavouritesMenuItem" Header="_Favourites..." Click="OnManageFavouritesClick" />
+      </MenuItem>
+      <MenuItem x:Name="ViewMenu" Header="_View">
+        <MenuItem x:Name="FolderTreeMenuItem" Header="Folder _tree" ToggleType="CheckBox" IsChecked="{Binding FolderTree.IsVisible, Mode=TwoWay}" InputGesture="Ctrl+B" />
+        <Separator />
+        <MenuItem x:Name="DetailsMenuItem" Header="_Details" ToggleType="Radio" GroupName="ViewMode" IsChecked="True" Click="OnShowDetailsClick" />
+        <MenuItem x:Name="ThumbnailsMenuItem" Header="Th_umbnails" ToggleType="Radio" GroupName="ViewMode" Click="OnShowThumbnailsClick" />
+        <Separator />
+        <!-- Filled in from ThemeService.Themes by the code-behind, so a new theme appears here without XAML changes. -->
+        <MenuItem Header="_Columns..." Click="OnChooseColumnsClick" />
+        <MenuItem x:Name="SortMenu" Header="_Sort by" />
+        <MenuItem x:Name="ThemeMenu" Header="_Theme" />
+      </MenuItem>
+      <MenuItem x:Name="HelpMenu" Header="_Help">
+        <MenuItem x:Name="HelpHelpMenuItem" Header="_Help" InputGesture="F1" Click="OnHelpClick" />
+        <MenuItem x:Name="HelpAboutMenuItem" Header="_About" Click="OnAboutClick" />
+        <Separator />
+        <MenuItem x:Name="DonateMenu" Header="_Donate">
+          <MenuItem x:Name="DonatePayPalMenuItem" Header="PayPal" Click="OnDonatePayPalClick" />
+          <MenuItem x:Name="DonateRevolutMenuItem" Header="Revolut" Click="OnDonateRevolutClick" />
+          <MenuItem x:Name="DonateBuyMeCoffeeMenuItem" Header="Buy Me A Coffee" Click="OnDonateClick" />
+        </MenuItem>
+        <Separator />
+        <MenuItem x:Name="HelpFeedbackMenuItem" Header="_Feedback / Feature request" Click="OnFeedbackClick" />
+        <MenuItem x:Name="HelpBugMenuItem" Header="Report a _bug" Click="OnBugReportClick" />
+      </MenuItem>
+    </Menu>
+
+    <Border DockPanel.Dock="Bottom" Background="{DynamicResource Brush.SurfaceAlt}"
+            BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,1,0,0" Padding="8,4">
+      <DockPanel>
+        <ProgressBar DockPanel.Dock="Right" IsIndeterminate="True" IsVisible="{Binding IsBusy}" Width="120" />
+        <TextBlock x:Name="StatusBarText" Text="{Binding StatusText}" Foreground="{DynamicResource Brush.Text}" VerticalAlignment="Center" />
+      </DockPanel>
+    </Border>
+
+    <!-- The icon strip of the WinForms window, same icons, order and tooltip keys. An icon is added when its feature is
+         ported. -->
+    <Border DockPanel.Dock="Top" Background="{DynamicResource Brush.SurfaceAlt}"
+            BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,0,0,1" Padding="6,2">
+      <StackPanel Orientation="Horizontal" Spacing="2">
+          <Button Click="OnSaveAllClick" ToolTip.Tip="{Binding Toolbar.Save}" Padding="5,3" Classes="iconbtn">
+            <Image Source="avares://GeoTagNinja/Assets/Toolbar/SaveFiles.png" Width="16" Height="16" />
+          </Button>
+          <Button Click="OnRefreshClick" ToolTip.Tip="{Binding Toolbar.Refresh}" Padding="5,3" Classes="iconbtn">
+            <Image Source="avares://GeoTagNinja/Assets/Toolbar/Refresh_lvwFileList.png" Width="16" Height="16" />
+          </Button>
+          <Button Click="OnEditFileDataClick" ToolTip.Tip="{Binding Toolbar.Edit}" Padding="5,3" Classes="iconbtn">
+            <Image Source="avares://GeoTagNinja/Assets/Toolbar/EditFile.png" Width="16" Height="16" />
+          </Button>
+          <Button Click="OnGetAllFromWebClick" ToolTip.Tip="{Binding Toolbar.GetAllFromWeb}" Padding="5,3" Classes="iconbtn">
+            <Image Source="avares://GeoTagNinja/Assets/Toolbar/GetAllFromWeb.png" Width="16" Height="16" />
+          </Button>
+          <Button Click="OnRemoveGeoDataClick" ToolTip.Tip="{Binding Toolbar.RemoveGeoData}" Padding="5,3" Classes="iconbtn">
+            <Image Source="avares://GeoTagNinja/Assets/Toolbar/RemoveGeoData.png" Width="16" Height="16" />
+          </Button>
+          <Button Click="OnImportGpxClick" ToolTip.Tip="{Binding Toolbar.ImportGpx}" Padding="5,3" Classes="iconbtn">
+            <Image Source="avares://GeoTagNinja/Assets/Toolbar/ImportGPX.png" Width="16" Height="16" />
+          </Button>
+          <Button Click="OnExportGpxClick" ToolTip.Tip="{Binding Toolbar.ExportGpx}" Padding="5,3" Classes="iconbtn">
+            <Image Source="avares://GeoTagNinja/Assets/Toolbar/ExportGPX.png" Width="16" Height="16" />
+          </Button>
+          <Border Width="1" Margin="4,4" Background="{DynamicResource Brush.Border}" />
+          <Button Click="OnFeedbackClick" ToolTip.Tip="{Binding Toolbar.Feedback}" Padding="5,3" Classes="iconbtn">
+            <Image Source="avares://GeoTagNinja/Assets/Toolbar/FeedbackFeatureRequest.png" Width="16" Height="16" />
+          </Button>
+          <Button Click="OnBugReportClick" ToolTip.Tip="{Binding Toolbar.Bug}" Padding="5,3" Classes="iconbtn">
+            <Image Source="avares://GeoTagNinja/Assets/Toolbar/BugReport.png" Width="16" Height="16" />
+          </Button>
+          <Border Width="1" Margin="4,4" Background="{DynamicResource Brush.Border}" />
+          <Button Click="OnDonateClick" ToolTip.Tip="{Binding Toolbar.Donate}" Padding="5,3" Classes="iconbtn">
+            <Image Source="avares://GeoTagNinja/Assets/Toolbar/Donate.png" Width="16" Height="16" />
+          </Button>
+      </StackPanel>
+    </Border>
+
+    <Border DockPanel.Dock="Top" Background="{DynamicResource Brush.SurfaceAlt}"
+            BorderBrush="{DynamicResource Brush.Border}" BorderThickness="0,0,0,1" Padding="8">
+      <DockPanel LastChildFill="True">
+        <Button x:Name="UpButton" DockPanel.Dock="Left" Content="Up" Margin="0,0,8,0" Click="OnUpClick" />
+        <Button x:Name="GoButton" DockPanel.Dock="Right" Content="Go" Margin="8,0,0,0" Click="OnGoClick" />
+        <TextBox x:Name="FolderBox" Text="{Binding FolderPath, Mode=OneWay}" KeyDown="OnFolderBoxKeyDown" />
+      </DockPanel>
+    </Border>
+
+    <!-- Same arrangement as the WinForms window. Left: the files (details grid or thumbnail tiles, one at a time) with the
+         preview of the selected file below them. Right: the map (the Exif tab joins it later). -->
+    <Grid x:Name="MainColumns" ColumnDefinitions="260,5,*">
+      <!-- The folder tree. Hidden by View > Folder tree (Ctrl+B): the column collapses to nothing. -->
+      <DockPanel x:Name="FolderTreePanel" Grid.Column="0" x:DataType="vm:FolderTreeViewModel"
+                 DataContext="{Binding FolderTree}" IsVisible="{Binding IsVisible}"
+                 Background="{DynamicResource Brush.SurfaceAlt}">
+        <DockPanel DockPanel.Dock="Top" Margin="6,4">
+          <Button DockPanel.Dock="Right" Content="&#xE711;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" ToolTip.Tip="{Binding Captions.Hide}" Padding="6,2" Click="OnHideFolderTreeClick" />
+          <Button DockPanel.Dock="Right" Content="&#xE72C;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" ToolTip.Tip="{Binding Captions.Refresh}" Padding="6,2" Margin="0,0,4,0" Click="OnRefreshFolderTreeClick" />
+          <Button DockPanel.Dock="Right" Content="&#xE734;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" ToolTip.Tip="{Binding Captions.Favourites}" Padding="6,2" Margin="0,0,4,0">
+            <Button.Flyout>
+              <!-- Items are rebuilt each time it opens (see OnFavouritesOpening): they depend on the current folder. -->
+              <MenuFlyout Opening="OnFavouritesOpening" />
+            </Button.Flyout>
+          </Button>
+          <TextBlock Text="{Binding Captions.Title}" VerticalAlignment="Center" Classes="subheading"
+                     Foreground="{DynamicResource Brush.Text}" />
+        </DockPanel>
+        <TreeView ItemsSource="{Binding Roots}" SelectedItem="{Binding SelectedNode, Mode=TwoWay}"
+                  Background="Transparent">
+          <TreeView.Styles>
+            <!-- Each node's expanded state is its own, so the tree can be expanded by code. -->
+            <Style Selector="TreeViewItem" x:DataType="vm:FolderNodeViewModel">
+              <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}" />
+            </Style>
+          </TreeView.Styles>
+          <TreeView.DataTemplates>
+            <TreeDataTemplate DataType="vm:FolderNodeViewModel" ItemsSource="{Binding Children}">
+              <TextBlock Text="{Binding Name}" Foreground="{DynamicResource Brush.Text}" />
+            </TreeDataTemplate>
+          </TreeView.DataTemplates>
+        </TreeView>
+      </DockPanel>
+
+      <GridSplitter Grid.Column="1" ResizeDirection="Columns" Background="{DynamicResource Brush.Border}"
+                    IsVisible="{Binding FolderTree.IsVisible}" DragCompleted="OnFolderTreeSplitterDragCompleted" />
+
+      <Grid Grid.Column="2" ColumnDefinitions="*,5,440">
+      <Grid Grid.Column="0" RowDefinitions="*,5,240">
+      <Grid Grid.Row="0">
+            <DataGrid x:Name="FileGrid" ItemsSource="{Binding Rows}" AutoGenerateColumns="False"
+                      IsReadOnly="True" IsVisible="{Binding !ThumbnailsVisible}" CanUserSortColumns="True" CanUserResizeColumns="True" CanUserReorderColumns="True"
+                      SelectionMode="Extended" GridLinesVisibility="All" VerticalGridLinesBrush="#30808080" Sorting="OnGridSorting"
+                      LoadingRow="OnGridLoadingRow" UnloadingRow="OnGridUnloadingRow" DoubleTapped="OnGridDoubleTapped" SelectionChanged="OnGridSelectionChanged">
+            </DataGrid>
+
+        <!-- Thumbnail tiles: ItemsRepeater only creates the tiles that are on screen. Selection is handled in the
+             code-behind (Ctrl and Shift as usual) because ItemsRepeater has none of its own. -->
+        <ScrollViewer x:Name="TileScroller" IsVisible="{Binding ThumbnailsVisible}" HorizontalScrollBarVisibility="Disabled">
+          <ItemsRepeater x:Name="TileRepeater" ItemsSource="{Binding Rows}" Margin="6"
+                         ElementPrepared="OnTilePrepared" ElementClearing="OnTileClearing">
+            <ItemsRepeater.Layout>
+              <UniformGridLayout MinItemWidth="150" MinItemHeight="170" MinRowSpacing="6" MinColumnSpacing="6" />
+            </ItemsRepeater.Layout>
+            <ItemsRepeater.ItemTemplate>
+              <DataTemplate x:DataType="vm:FileRowViewModel">
+                <Border Classes="tile" Classes.selected="{Binding IsSelected}" Classes.edited="{Binding IsDirty}" CornerRadius="8" Padding="6"
+                        PointerPressed="OnTilePointerPressed" DoubleTapped="OnTileDoubleTapped">
+                  <StackPanel Spacing="4">
+                    <Panel Height="128">
+                      <Border CornerRadius="4" ClipToBounds="True"><Image Source="{Binding Thumbnail}" Stretch="Uniform" /></Border>
+                      <!-- Folders and files whose thumbnail isn't ready yet show their kind as text. -->
+                      <TextBlock Text="{Binding Kind}" IsVisible="{Binding Thumbnail, Converter={x:Static ObjectConverters.IsNull}}"
+                                 HorizontalAlignment="Center" VerticalAlignment="Center"
+                                 Foreground="{DynamicResource Brush.TextDisabled}" />
+                    </Panel>
+                    <TextBlock Text="{Binding Name}" ToolTip.Tip="{Binding FullPath}" TextTrimming="CharacterEllipsis" HorizontalAlignment="Center"
+                               Foreground="{DynamicResource Brush.Text}" />
+                  </StackPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsRepeater.ItemTemplate>
+          </ItemsRepeater>
+        </ScrollViewer>
+      </Grid>
+
+      <GridSplitter Grid.Row="1" ResizeDirection="Rows" Background="{DynamicResource Brush.Border}" />
+
+      <Border Grid.Row="2" Background="{DynamicResource Brush.SurfaceAlt}" Padding="8">
+        <Panel>
+          <Image Source="{Binding PreviewImage}" Stretch="Uniform" />
+          <TextBlock Text="{Binding PreviewMessage}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                     Foreground="{DynamicResource Brush.TextDisabled}" />
+        </Panel>
+      </Border>
+      </Grid>
+
+      <GridSplitter Grid.Column="1" ResizeDirection="Columns" Background="{DynamicResource Brush.Border}" />
+
+      <!-- Right: the map. It is a native window, so nothing Avalonia draws can overlap it. -->
+      <Grid Grid.Column="2" RowDefinitions="Auto,*" x:DataType="vm:MainViewModel">
+        <!-- Two tabs, Map and Exif. Not a TabControl: that throws the hidden tab's content away, and the map is a native
+             browser window that would have to be rebuilt (and reload its page) on every switch. Both panels stay alive; one is hidden. -->
+        <TabStrip x:Name="RightTabs" Grid.Row="0" SelectedIndex="0" SelectionChanged="OnRightTabChanged">
+          <TabStripItem x:Name="MapTabItem" Content="{Binding Exif.MapTabCaption}" />
+          <TabStripItem x:Name="ExifTabItem" Content="{Binding Exif.ExifTabCaption}" />
+        </TabStrip>
+        <DockPanel x:Name="MapPanel" Grid.Row="1" Background="{DynamicResource Brush.SurfaceAlt}">
+          <StackPanel DockPanel.Dock="Bottom" Spacing="6" Margin="8,6">
+          <!-- The position: the boxes follow the map, the selected file and the favourites; type one and Show on Map, or put it on the selected files. -->
+          <WrapPanel Orientation="Horizontal">
+            <TextBlock x:Name="LatitudeLabel" Text="Latitude" VerticalAlignment="Center" Margin="0,0,6,0" />
+            <NumericUpDown x:Name="LatitudeBox" Width="130" Minimum="-90" Maximum="90" Increment="0.0001" FormatString="0.######"
+                           ShowButtonSpinner="False" Value="{Binding Map.Latitude, Mode=TwoWay}" Margin="0,0,10,0" KeyDown="OnPositionBoxKeyDown" />
+            <TextBlock x:Name="LongitudeLabel" Text="Longitude" VerticalAlignment="Center" Margin="0,0,6,0" />
+            <NumericUpDown x:Name="LongitudeBox" Width="130" Minimum="-180" Maximum="180" Increment="0.0001" FormatString="0.######"
+                           ShowButtonSpinner="False" Value="{Binding Map.Longitude, Mode=TwoWay}" Margin="0,0,10,0" KeyDown="OnPositionBoxKeyDown" />
+            <Button x:Name="ShowOnMapButton" Content="Show on Map" Margin="0,0,16,0" Click="OnShowOnMapClick" />
+            <Button x:Name="ApplyPositionButton" Content="Save to File(s)" Margin="0,0,6,0"
+                    IsEnabled="{Binding HasSelectedFiles}" Click="OnApplyPositionClick" />
+            <Button x:Name="ApplyDestinationButton" Content="Save to Destination"
+                    IsEnabled="{Binding HasSelectedFiles}" Click="OnApplyDestinationClick" />
+          </WrapPanel>
+          <!-- The favourite locations: pick one to go there, Save Photo makes one from the selected photo under the name typed, Apply to Photos puts a favourite on the selected photos, or Manage them. -->
+          <DockPanel>
+            <TextBlock x:Name="FavouritesLabel" DockPanel.Dock="Left" Text="Favourites" VerticalAlignment="Center" Margin="0,0,6,0" />
+            <Button x:Name="ManageFavouritesButton" DockPanel.Dock="Right" Content="Manage..." Margin="6,0,0,0" Click="OnManageFavouritesClick" />
+            <Button x:Name="LoadFavouriteButton" DockPanel.Dock="Right" Content="Apply to Photos" Margin="6,0,0,0" Click="OnLoadFavouriteClick" />
+            <Button x:Name="SaveFavouriteButton" DockPanel.Dock="Right" Content="Save Photo" Margin="6,0,0,0" Click="OnSaveFavouriteClick" />
+            <ComboBox x:Name="FavouritesCombo" IsEditable="True" ItemsSource="{Binding FavouriteNames}" Text="{Binding FavouriteText, Mode=TwoWay}"
+                      HorizontalAlignment="Stretch" SelectionChanged="OnFavouritePicked" />
+          </DockPanel>
+          </StackPanel>
+          <Panel>
+            <c:WebView2Host x:Name="MapHost" IsVisible="{Binding Map.IsAvailable}" />
+            <TextBlock Text="{Binding Map.UnavailableMessage}" TextWrapping="Wrap" Margin="12"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Foreground="{DynamicResource Brush.TextDisabled}" />
+          </Panel>
+        </DockPanel>
+        <!-- The Exif tab: the tags of the selected file, what the file holds beside what is waiting to be saved. -->
+        <DockPanel x:Name="ExifPanel" Grid.Row="1" IsVisible="False" Background="{DynamicResource Brush.SurfaceAlt}"
+                   DataContext="{Binding Exif}" x:DataType="vm:ExifViewModel">
+          <DockPanel DockPanel.Dock="Top" Margin="8,6">
+            <CheckBox DockPanel.Dock="Right" Content="{Binding ChangedOnlyCaption}" IsChecked="{Binding ChangedOnly, Mode=TwoWay}" />
+            <TextBlock Text="{Binding Header}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                       Foreground="{DynamicResource Brush.TextDisabled}" />
+          </DockPanel>
+          <DataGrid x:Name="ExifGrid" ItemsSource="{Binding Rows}" IsReadOnly="True" AutoGenerateColumns="False" CanUserSortColumns="False"
+                    SelectionMode="Extended" GridLinesVisibility="All" VerticalGridLinesBrush="#30808080" HorizontalScrollBarVisibility="Auto"
+                    KeyDown="OnExifGridKeyDown">
+            <DataGrid.Columns>
+              <DataGridTemplateColumn Header="Tag" Width="200">
+                <DataTemplate x:DataType="vm:ExifRowViewModel">
+                  <TextBlock Text="{Binding Tag}" Classes.changed="{Binding Changed}" Margin="6,0" VerticalAlignment="Center" />
+                </DataTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Header="Original" Width="*">
+                <DataTemplate x:DataType="vm:ExifRowViewModel">
+                  <TextBlock Text="{Binding Original}" Classes.changed="{Binding Changed}" Margin="6,0" VerticalAlignment="Center" />
+                </DataTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTemplateColumn Header="Modified" Width="*">
+                <DataTemplate x:DataType="vm:ExifRowViewModel">
+                  <TextBlock Text="{Binding Modified}" Classes.changed="{Binding Changed}" Margin="6,0" VerticalAlignment="Center" />
+                </DataTemplate>
+              </DataGridTemplateColumn>
+            </DataGrid.Columns>
+          </DataGrid>
+        </DockPanel>
+      </Grid>
+      </Grid>
+    </Grid>
+  </DockPanel>
+</Window>

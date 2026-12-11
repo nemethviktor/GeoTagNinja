@@ -2,20 +2,10 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": ".NET Framework Launch GeoTagNinja",
-      "type": "clr",
-      "request": "launch",
-      "program": "${env:LOCALAPPDATA}\\build\\GeoTagNinja\\GeoTagNinja\\bin\\Debug\\GeoTagNinja.exe",
-      "args": [],
-      "cwd": "${workspaceFolder}",
-      "stopAtEntry": false,
-      "preLaunchTask": "Build GeoTagNinja (Debug x64)"
-    },
-    {
-      "name": ".NET Launch GeoTagNinja Avalonia pre-release",
+      "name": ".NET Launch GeoTagNinja",
       "type": "coreclr",
       "request": "launch",
-      "program": "${env:LOCALAPPDATA}\\build\\GeoTagNinja\\GeoTagNinja.Avalonia\\bin\\Debug\\net10.0-windows10.0.17763.0\\win-x64\\GeoTagNinja.Avalonia.exe",
+      "program": "${env:LOCALAPPDATA}\\build\\GeoTagNinja\\GeoTagNinja\\bin\\Debug\\net10.0-windows10.0.17763.0\\win-x64\\GeoTagNinja.exe",
       "args": [],
       "cwd": "${workspaceFolder}",
       "stopAtEntry": false,

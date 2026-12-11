@@ -32,9 +32,10 @@ public class InstallerRequiredFilesTests
     public void RequiredFilesList_NamesSqliteNativeDlls()
     {
         string[] required = RequiredFiles();
-        Assert.That(actual: required, expression: Does.Contain(expected: "SQLite.Interop.dll"));
         Assert.That(actual: required, expression: Does.Contain(expected: "e_sqlite3.dll"));
         Assert.That(actual: required, expression: Does.Contain(expected: "System.Data.SQLite.dll"));
+        Assert.That(actual: required, expression: Does.Contain(expected: "GeoTagNinja.runtimeconfig.json"),
+            message: ".NET cannot start the exe without its runtimeconfig.json");
     }
 
     [Test]
@@ -59,11 +60,11 @@ public class InstallerRequiredFilesTests
     [Test]
     public void BuildOutput_ContainsEveryRequiredFile()
     {
-        // The test assembly sits in %LOCALAPPDATA%\build\GeoTagNinja\GeoTagNinja.Tests\bin\<config>\net48\ (see
-        // Directory.Build.props); the app's output is its sibling project's folder for the same configuration.
+        // The test assembly sits in %LOCALAPPDATA%\build\GeoTagNinja\GeoTagNinja.Tests\bin\<config>\<tfm>\ (see
+        // Directory.Build.props); the app's output is the Avalonia project's folder for the same configuration.
         DirectoryInfo tfm = new(path: AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar));
         string config = tfm.Parent?.Name ?? "";
-        string appBin = Path.GetFullPath(path: Path.Combine(paths: new[] { tfm.FullName, "..", "..", "..", "..", "GeoTagNinja", "bin", config }));
+        string appBin = Path.GetFullPath(path: Path.Combine(paths: new[] { tfm.FullName, "..", "..", "..", "..", "GeoTagNinja", "bin", config, tfm.Name, "win-x64" }));
         if (!File.Exists(path: Path.Combine(path1: appBin, path2: "GeoTagNinja.exe")))
         {
             Assert.Ignore(message: $"The main app has not been built into {appBin}.");

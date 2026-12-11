@@ -1,0 +1,181 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:GeoTagNinja.ViewModels"
+        xmlns:g="using:System.Globalization"
+        xmlns:views="using:GeoTagNinja.Views"
+        x:Class="GeoTagNinja.Views.EditFileDataWindow"
+        x:DataType="vm:EditFileViewModel"
+        Width="980" Height="800" MinWidth="760" MinHeight="520"
+        WindowStartupLocation="CenterOwner" TransparencyLevelHint="Mica,AcrylicBlur,None" Background="Transparent">
+  <Window.Styles>
+    <!-- A changed (not yet written) value is bold; a value that is not accepted has a red border. -->
+    <Style Selector="TextBox.edited, ListBox.edited, NumericUpDown.edited, ComboBox.edited, CalendarDatePicker.edited"><Setter Property="FontWeight" Value="Bold" /></Style>
+    <Style Selector="TextBox.invalid"><Setter Property="BorderBrush" Value="IndianRed" /><Setter Property="BorderThickness" Value="2" /></Style>
+    <!-- The theme's tab headers default to 28 px, which is far too big for a dialog. -->
+    <Style Selector="TabItem"><Setter Property="FontSize" Value="{DynamicResource FontSize.Tab}" /><Setter Property="MinHeight" Value="{DynamicResource Metric.DialogTabHeight}" /></Style>
+  </Window.Styles>
+  <!-- Like the WinForms form: left, the files being edited (always shown) with the picture of the selected one under them;
+       right, the tabs; bottom, the buttons. Fields use the control type the WinForms form had: text boxes, number boxes,
+       editable drop-downs, a date picker with number boxes and radio buttons for the dates. -->
+  <DockPanel Margin="12">
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,12,0,0">
+      <TextBlock Text="{Binding Message}" VerticalAlignment="Center" Margin="0,0,12,0"
+                 Foreground="{DynamicResource Brush.TextDisabled}" />
+      <Button x:Name="NextButton" Content="{Binding ApplyAndNextCaption}" Click="OnNextClick" IsVisible="{Binding HasSeveralFiles}" IsEnabled="{Binding HasNext}" />
+      <Button x:Name="OkButton" Content="{Binding OkCaption}" MinWidth="80" HorizontalContentAlignment="Center" Click="OnOkClick" />
+      <Button x:Name="CancelButton" Content="{Binding CancelCaption}" MinWidth="80" HorizontalContentAlignment="Center" Click="OnCancelClick" IsCancel="True" />
+    </StackPanel>
+
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8" Margin="0,8,0,0">
+      <Button Content="{Binding PasteWhatCaption}" Click="OnPasteWhatClick" IsEnabled="{Binding HasSeveralFiles}" />
+      <Button Content="{Binding LoadFromTemplateCaption}" Click="OnLoadFromTemplateClick" />
+      <Button Content="{Binding LoadFromImageCaption}" Click="OnLoadFromImageClick" />
+      <Button Content="{Binding SaveAsTemplateCaption}" Click="OnSaveAsTemplateClick" />
+    </StackPanel>
+
+    <Grid DockPanel.Dock="Left" Width="240" Margin="0,0,12,0" RowDefinitions="*,Auto">
+      <!-- The framed list of the files being edited (the WinForms form had it in a group box). -->
+      <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="8" Padding="4">
+        <ListBox ItemsSource="{Binding FileNames}" SelectedIndex="{Binding SelectedFileIndex, Mode=TwoWay}" SelectionMode="Multiple" Background="Transparent"
+                 SelectionChanged="OnFilesSelectionChanged" />
+      </Border>
+      <Border Grid.Row="1" Height="200" Margin="0,8,0,0" CornerRadius="8" ClipToBounds="True" Background="{DynamicResource Brush.SurfaceAlt}">
+        <Panel>
+          <Image Source="{Binding PreviewImage}" Stretch="Uniform" />
+          <TextBlock Text="{Binding PreviewMessage}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                     Foreground="{DynamicResource Brush.TextDisabled}" />
+        </Panel>
+      </Border>
+    </Grid>
+
+    <TabControl ItemsSource="{Binding Tabs}" LostFocus="OnTabLostFocus">
+      <TabControl.ItemTemplate>
+        <DataTemplate x:DataType="vm:EditTabViewModel"><TextBlock Text="{Binding Title}" /></DataTemplate>
+      </TabControl.ItemTemplate>
+      <TabControl.ContentTemplate>
+        <DataTemplate x:DataType="vm:EditTabViewModel">
+          <ScrollViewer>
+            <StackPanel Margin="8" Spacing="6">
+              <ItemsControl ItemsSource="{Binding PlainFields}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:EditFieldViewModel">
+                    <Grid ColumnDefinitions="190,*,Auto" Margin="0,3">
+                      <TextBlock Text="{Binding Caption}" VerticalAlignment="Top" Margin="0,8,8,0" TextWrapping="Wrap" />
+                      <!-- Text: TextBox. Number: NumericUpDown. Choice: editable ComboBox. Offset: ComboBox + DST tick + read-only offset. -->
+                      <TextBox Grid.Column="1" IsVisible="{Binding IsText}" Text="{Binding Text, Mode=TwoWay}" PlaceholderText="{Binding Hint}"
+                               AcceptsReturn="{Binding IsMultiLine}" TextWrapping="Wrap" MinHeight="{Binding BoxMinHeight}"
+                               Classes.edited="{Binding IsEdited}" Classes.invalid="{Binding IsInvalid}" />
+                      <!-- Single-line free text: an editable drop-down that offers what was typed there before. -->
+                      <ComboBox Grid.Column="1" IsVisible="{Binding HasHistory}" IsEditable="True" Text="{Binding Text, Mode=TwoWay}"
+                                ItemsSource="{Binding History}" HorizontalAlignment="Stretch" Classes.edited="{Binding IsEdited}" />
+                      <Button Grid.Column="2" Content="..." IsVisible="{Binding HasMenu}" Click="OnMoreClick" Margin="4,0,0,0"
+                              VerticalAlignment="Top" MinWidth="32" HorizontalContentAlignment="Center" />
+                      <StackPanel Grid.Column="1" IsVisible="{Binding IsNumber}" Orientation="Horizontal" Spacing="8">
+                        <NumericUpDown Value="{Binding NumberValue, Mode=TwoWay}"
+                                       Minimum="{Binding MinValue}" Maximum="{Binding MaxValue}" Increment="{Binding Step}"
+                                       FormatString="{Binding NumberFormat}" NumberFormat="{x:Static g:NumberFormatInfo.InvariantInfo}"
+                                       Width="170" ParsingNumberStyle="Float" Classes.edited="{Binding IsEdited}" />
+                        <!-- Coordinates: the same value as degrees, minutes, seconds (typed into, it sets the number box). -->
+                        <TextBox IsVisible="{Binding HasSexagesimal}" Text="{Binding SexagesimalText, Mode=TwoWay}" Width="170"
+                                 LostFocus="OnSexagesimalLostFocus" KeyDown="OnSexagesimalKeyDown" />
+                        <!-- Image direction: the nearest compass point. -->
+                        <ComboBox IsVisible="{Binding HasCompass}" ItemsSource="{Binding CompassPoints}" SelectedIndex="{Binding CompassIndex, Mode=TwoWay}" Width="120" />
+                        <Button IsVisible="{Binding HasWebAltitude}" Content="{Binding WebAltitudeCaption}" Command="{Binding GetAltitudeFromWebCommand}" />
+                        <TextBlock IsVisible="{Binding HasInfoTip}" Text="&#xE946;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="{DynamicResource Metric.IconGlyph}"
+                                   VerticalAlignment="Center" ToolTip.Tip="{Binding InfoTip}" />
+                      </StackPanel>
+                      <ComboBox Grid.Column="1" IsVisible="{Binding IsChoice}" SelectedItem="{Binding ChoiceItem, Mode=TwoWay}"
+                                ItemsSource="{Binding Choices}" HorizontalAlignment="Stretch"
+                                Classes.edited="{Binding IsEdited}" />
+                      <Grid Grid.Column="1" IsVisible="{Binding IsOffset}" ColumnDefinitions="*,Auto,110" ColumnSpacing="8">
+                        <ComboBox ItemsSource="{Binding Choices}" SelectedItem="{Binding SelectedZone, Mode=TwoWay}" HorizontalAlignment="Stretch">
+                          <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                              <TextBlock Text="{Binding ., Converter={x:Static views:ZoneCaption.Friendly}}" TextTrimming="CharacterEllipsis" />
+                            </DataTemplate>
+                          </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <CheckBox Grid.Column="1" Content="{Binding UseDstCaption}" IsChecked="{Binding UseDst, Mode=TwoWay}" />
+                        <TextBox Grid.Column="2" Text="{Binding Text}" IsReadOnly="True" Classes.edited="{Binding IsEdited}" ToolTip.Tip="{Binding InfoTip}" />
+                      </Grid>
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+
+              <!-- Keyword-style lists (Categories/Keywords tab): an entry box (Enter adds) over the list (Delete removes). -->
+              <ItemsControl ItemsSource="{Binding ListFields}" Margin="0,6,0,0">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="16" /></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:EditFieldViewModel">
+                    <StackPanel Width="340" Spacing="4">
+                      <TextBlock Text="{Binding Caption}" />
+                      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="4">
+                        <ComboBox IsEditable="True" Text="{Binding EntryText, Mode=TwoWay}" ItemsSource="{Binding History}"
+                                  HorizontalAlignment="Stretch" KeyDown="OnListEntryKeyDown" />
+                        <Button Grid.Column="1" Content="..." Click="OnMoreClick" MinWidth="32" HorizontalContentAlignment="Center" />
+                      </Grid>
+                      <ListBox ItemsSource="{Binding Items}" SelectionMode="Multiple" Height="300" KeyDown="OnListKeyDown" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="4"
+                               Classes.edited="{Binding IsEdited}" />
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+
+              <!-- Location tab: the toponomy buttons and Remove geo data, as in the WinForms form. -->
+              <Border IsVisible="{Binding IsLocationTab}" BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,8,0,0">
+                <StackPanel Spacing="8">
+                  <TextBlock Text="{Binding ToponomyCaption}" Classes="subheading" />
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Content="{Binding GetFromWebCaption}" Command="{Binding Owner.GetPlaceFromWebCommand}" />
+                    <Button Content="{Binding GetAllFromWebCaption}" Command="{Binding Owner.GetAllFromWebCommand}" />
+                    <Button Content="{Binding RemoveGeoDataCaption}" Command="{Binding Owner.RemoveGeoDataCommand}" Margin="24,0,0,0" />
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+
+              <!-- The date/time tab: one group per date, like the two group boxes of the WinForms form. -->
+              <ItemsControl ItemsSource="{Binding DateGroups}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:EditDateGroupViewModel">
+                    <Border BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+                      <StackPanel Spacing="8">
+                        <TextBlock Text="{Binding Title}" Classes="subheading" />
+                        <RadioButton Content="{Binding FixedCaption}" GroupName="{Binding GroupName}"
+                                     IsChecked="{Binding IsFixedMode, Mode=TwoWay}" IsEnabled="{Binding HasValue}" />
+                        <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,0">
+                          <CalendarDatePicker SelectedDate="{Binding PickedDate, Mode=TwoWay}" DisplayDateStart="{Binding MinDate}"
+                                              DisplayDateEnd="{Binding MaxDate}" IsEnabled="{Binding PickersEnabled}"
+                                              Classes.edited="{Binding IsEdited}" />
+                          <TimePicker SelectedTime="{Binding PickedTime, Mode=TwoWay}" UseSeconds="True" ClockIdentifier="24HourClock"
+                                      IsEnabled="{Binding PickersEnabled}" />
+                          <Button Content="{Binding InsertCaption}" Command="{Binding InsertCommand}" IsVisible="{Binding CanInsert}" />
+                          <Button Content="{Binding InsertFromTakenCaption}" Command="{Binding InsertFromTakenCommand}"
+                                  IsVisible="{Binding IsCreateGroup}" IsEnabled="{Binding CanInsertFromTaken}" />
+                        </StackPanel>
+                        <RadioButton Content="{Binding ShiftCaption}" GroupName="{Binding GroupName}"
+                                     IsChecked="{Binding IsShiftMode, Mode=TwoWay}" IsEnabled="{Binding CanShift}" />
+                        <StackPanel Orientation="Horizontal" Spacing="8" Margin="24,0,0,0" IsEnabled="{Binding ShiftEnabled}">
+                          <StackPanel Spacing="2"><TextBlock Text="{Binding DaysCaption}" />
+                            <NumericUpDown Value="{Binding Days, Mode=TwoWay}" Minimum="{Binding DaysLimit, Converter={x:Static vm:Negate.Instance}}" Maximum="{Binding DaysLimit}" FormatString="0" Width="112" /></StackPanel>
+                          <StackPanel Spacing="2"><TextBlock Text="{Binding HoursCaption}" />
+                            <NumericUpDown Value="{Binding Hours, Mode=TwoWay}" Minimum="{Binding HoursLimit, Converter={x:Static vm:Negate.Instance}}" Maximum="{Binding HoursLimit}" FormatString="0" Width="112" /></StackPanel>
+                          <StackPanel Spacing="2"><TextBlock Text="{Binding MinutesCaption}" />
+                            <NumericUpDown Value="{Binding Minutes, Mode=TwoWay}" Minimum="{Binding MinutesLimit, Converter={x:Static vm:Negate.Instance}}" Maximum="{Binding MinutesLimit}" FormatString="0" Width="112" /></StackPanel>
+                          <StackPanel Spacing="2"><TextBlock Text="{Binding SecondsCaption}" />
+                            <NumericUpDown Value="{Binding Seconds, Mode=TwoWay}" Minimum="{Binding SecondsLimit, Converter={x:Static vm:Negate.Instance}}" Maximum="{Binding SecondsLimit}" FormatString="0" Width="112" /></StackPanel>
+                        </StackPanel>
+                      </StackPanel>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </ScrollViewer>
+        </DataTemplate>
+      </TabControl.ContentTemplate>
+    </TabControl>
+  </DockPanel>
+</Window>

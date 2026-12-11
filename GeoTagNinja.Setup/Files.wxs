@@ -1,6 +1,6 @@
 ﻿<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
 
-  <!-- What gets installed: the Release build output of GeoTagNinja.csproj. Wildcards, so a new dependency or a new
+  <!-- What gets installed: the Release build output of GeoTagNinja. Wildcards, so a new dependency or a new
        translation needs no installer edit (the old vdproj listed ~60 files by hand).
        Deliberately NOT shipped: *.pdb, *.xml docs, libSkiaSharp.dylib, the x86/arm64/runtimes folders and the
        stray language folders NuGet packages drop next to the exe (cs, da, lv ...). -->
@@ -17,9 +17,11 @@
         <File Id="LicenceRtf" Source="$(RepoRoot)Resources\gpl-3.0.rtf" KeyPath="yes" />
       </Component>
 
-      <!-- Managed and native DLLs, app config and the bundled docs, all in the exe folder. -->
+      <!-- Managed and native DLLs, the runtime configuration (.NET needs GeoTagNinja.runtimeconfig.json and
+           GeoTagNinja.deps.json next to the exe) and the bundled docs, all in the exe folder. -->
       <Files Include="$(AppBinDir)*.dll" />
-      <Files Include="$(AppBinDir)GeoTagNinja.exe.config" />
+      <Files Include="$(AppBinDir)GeoTagNinja.runtimeconfig.json" />
+      <Files Include="$(AppBinDir)GeoTagNinja.deps.json" />
       <Files Include="$(AppBinDir)*.md" />
 
       <!-- Content folders: see the DirectoryRef below. A wildcard on its own would flatten them into the exe folder
@@ -28,13 +30,11 @@
       <!-- Translations: one <code>\GeoTagNinja.Core.resources.dll per Strings.<code>.resx. The pattern, not a list,
            is what makes a new language ship (InstallerLanguageCoverageTests checks it is still here). -->
       <Files Include="$(AppBinDir)**\GeoTagNinja.Core.resources.dll" />
-      <Files Include="$(AppBinDir)**\AutoUpdater.NET.resources.dll" />
     </ComponentGroup>
 
     <!-- Files keeps sub-folders only below the wildcard, so each content folder gets its own Directory. -->
     <ComponentGroup Id="AppContentFolders">
       <Files Include="$(AppBinDir)Resources\**" Subdirectory="Resources" Directory="APPLICATIONFOLDER" />
-      <Files Include="$(AppBinDir)Images\**" Subdirectory="Images" Directory="APPLICATIONFOLDER" />
     </ComponentGroup>
   </Fragment>
 </Wix>

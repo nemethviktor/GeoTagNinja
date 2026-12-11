@@ -1,16 +1,15 @@
-# Helper for the VS Code tasks: locates full-framework MSBuild (the legacy csproj cannot be built with
-# `dotnet build`) and runs one action. Keep in step with the Build and test section of CLAUDE.md.
+# Helper for the VS Code tasks: locates Visual Studio's MSBuild and runs one action (the .sln builds with plain
+# `dotnet build` too; MSBuild is what the installer build and these tasks use). Keep in step with the Build and test
+# section of CLAUDE.md.
 param(
-    [Parameter(Mandatory)][ValidateSet('Restore', 'Build', 'Run', 'RunAvalonia', 'Test', 'Installer')][string]$Action
+    [Parameter(Mandatory)][ValidateSet('Restore', 'Build', 'Run', 'Test', 'Installer')][string]$Action
 )
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
 
-# Output lives outside the repo (see Directory.Build.props).
-$exe = Join-Path $env:LOCALAPPDATA 'build\GeoTagNinja\GeoTagNinja\bin\Debug\GeoTagNinja.exe'
-
-# The Avalonia pre-release exe (net10.0-windows, win-x64 RuntimeIdentifier puts it one folder deeper).
-$avaloniaBin = Join-Path $env:LOCALAPPDATA 'build\GeoTagNinja\GeoTagNinja.Avalonia\bin\Debug'
+# Output lives outside the repo (see Directory.Build.props). The app is the GeoTagNinja project (GeoTagNinja.exe);
+# the win-x64 RuntimeIdentifier puts it one folder below the target framework.
+$appBin = Join-Path $env:LOCALAPPDATA 'build\GeoTagNinja\GeoTagNinja\bin\Debug'
 
 function Stop-StaleExifTool {
     # A leftover stay_open exiftool locks files in the build output.
@@ -49,13 +48,9 @@ switch ($Action) {
     }
     'Run' {
         Stop-StaleExifTool
-        if (-not (Test-Path $exe)) { throw "Build output not found at $exe. Run the build task first." }
-        Start-Process -FilePath $exe -WorkingDirectory (Split-Path -Parent $exe)
-    }
-    'RunAvalonia' {
-        $avaloniaExe = Get-ChildItem -LiteralPath $avaloniaBin -Recurse -Filter 'GeoTagNinja.Avalonia.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
-        if (-not $avaloniaExe) { throw "Build output not found under $avaloniaBin. Run the build task first." }
-        Start-Process -FilePath $avaloniaExe.FullName -WorkingDirectory $avaloniaExe.DirectoryName
+        $exe = Get-ChildItem -LiteralPath $appBin -Recurse -Filter 'GeoTagNinja.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+        if (-not $exe) { throw "Build output not found under $appBin. Run the build task first." }
+        Start-Process -FilePath $exe.FullName -WorkingDirectory $exe.DirectoryName
     }
     'Installer' {
         # Release solution build (app, then the tests: a failing test fails it), then the WiX installer. The installer is
@@ -69,13 +64,13 @@ switch ($Action) {
         & $msb 'GeoTagNinja.Setup\GeoTagNinja.Setup.wixproj' -restore /t:Build /p:Configuration=Release
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-        # The "current" build number is the third part of the exe's version (1.19.<build>.x, it auto-increments), which is
+        # The "current" build number is the third part of the exe's version (2.0.<build>.x, it auto-increments), which is
         # also what the MSI is stamped with and what the release tag uses (b<build>). Cross-check it against the newest
         # changelog entry, then leave a copy of the MSI in a per-build folder (the file name must stay
         # GeoTagNinja_Setup.msi: the in-app updater downloads it by that name).
         $root = Join-Path $env:LOCALAPPDATA 'build\GeoTagNinja'
         $msi = Join-Path $root 'GeoTagNinja.Setup\bin\x64\Release\GeoTagNinja_Setup.msi'
-        $releaseExe = Join-Path $root 'GeoTagNinja\bin\Release\GeoTagNinja.exe'
+        $releaseExe = Join-Path $root 'GeoTagNinja\bin\Release\net10.0-windows10.0.17763.0\win-x64\GeoTagNinja.exe'
         $build = (Get-Item $releaseExe).VersionInfo.FileBuildPart
         $top = Select-String -Path 'changelog.md' -Pattern '^\*\*Build (\d+)' | Select-Object -First 1
         if ($top -and [int]$top.Matches[0].Groups[1].Value -ne $build) {
@@ -101,7 +96,7 @@ switch ($Action) {
         exit 0
     }
     'Test' {
-        # --no-build --no-restore is mandatory: dotnet cannot build the main project.
+        # Run against the Debug build the previous task made.
         & dotnet test 'GeoTagNinja.Tests\GeoTagNinja.Tests.csproj' --no-build --no-restore
         exit $LASTEXITCODE
     }

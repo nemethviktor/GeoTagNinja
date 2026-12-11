@@ -6,7 +6,7 @@ GeoTagNinja is an open-source photo geotagger GUI for Windows. GTN uses [ExifToo
 
 There is a "short" (15 mins) demo on [YouTube](https://youtu.be/ulP1ZG7mH-I) if you feel like watching it. It's from the original (Aug 2022) release but it still covers the main features more or less. It's only gotten better since...
 
-> **This is the `avalonia-port` branch: GeoTagNinja 2.0, a rewrite on [Avalonia](https://avaloniaui.net/) and .NET 10 for Windows 10 (1809) and 11.** The WinForms app (1.x, Windows 7+) lives on the `master` branch and gets one last release (1.20); 2.0 replaces it. Both read and write the same settings, favourites and templates. [`changelog.md`](changelog.md) on this branch lists only what 2.0 changes compared with that last WinForms release. While 2.0 is a pre-release some WinForms features are not ported yet (see `development-notes.md`, "Not ported yet").
+> **This is the `avalonia-port` branch: GeoTagNinja 2.0, a rewrite on [Avalonia](https://avaloniaui.net/) and .NET 10 for Windows 10 (1809) and 11.** The WinForms app (1.x, Windows 7+) lives on the `master` branch and gets one last release (1.20); 2.0 replaces it and its code is gone from this branch. Both read and write the same settings, favourites and templates. [`changelog.md`](changelog.md) on this branch lists only what 2.0 changes compared with that last WinForms release. A few WinForms features are not ported yet (see `development-notes.md`, "Ported from WinForms: gap inventory").
 
 ## Table of Contents
 
@@ -42,6 +42,7 @@ There is a "short" (15 mins) demo on [YouTube](https://youtu.be/ulP1ZG7mH-I) if 
 - **IMPORTANT:** You'll need a GeoNames username and password to use toponym search (the username is also used first by the map's search box). Register for free [here](https://www.geonames.org/)
     - Copypaste from below: I've been told that by default the GeoNames API usage is disabled for (some?) new accounts. In that case you have to activate the free web service ---> After registering and clicking the link in the activation email, you still need to activate your account for using web services. To do so, go to your `Manage Account` page [ [http://www.geonames.org/manageaccount](http://www.geonames.org/manageaccount) ] make sure your email shows up correctly. From here, click the `Free Webservice` activation link.
 - The map's search box no longer needs registration of its own. It tries [GeoNames](https://www.geonames.org/) first (using the username you've entered in `Settings`, place names only), then [Photon](https://photon.komoot.io/) (OpenStreetMap data, suggestions as you type), and finally [Nominatim](https://nominatim.openstreetmap.org/) (OpenStreetMap data, only when you press Enter). Street addresses are found by Photon and Nominatim. The old ArcGIS API key is no longer needed or offered in `Settings`.
+- The .NET 10 Runtime (x64; "Microsoft .NET Runtime", the desktop pack is not needed) must be installed: the installer checks and points you to [the download](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) if it is missing.
 - WebView2 is required but should come with your OS most likely. If not, get it from [here](https://go.microsoft.com/fwlink/p/?LinkId=2124703)
 
 ## Features at-a-glance
@@ -74,7 +75,7 @@ There is a "short" (15 mins) demo on [YouTube](https://youtu.be/ulP1ZG7mH-I) if 
 
 ### Upcoming Features & Changes:
 
-This branch is the 2.0 pre-release: a rewrite of the user interface on Avalonia and .NET 10 (see [`changelog.md`](changelog.md) for what differs from the last WinForms release). Still to port from WinForms: the Changelog window and the update check, parts of the file list's right-click menu, and a few smaller dialogs; the full list is in `development-notes.md`.
+This branch is GeoTagNinja 2.0: a rewrite of the user interface on Avalonia and .NET 10 (see [`changelog.md`](changelog.md) for what differs from the last WinForms release). Still to port from WinForms: parts of the file list's right-click menu (remove cached data, open coordinates in a browser) and a few smaller things; the list is in `development-notes.md`.
 
 ## Parameters
 
@@ -135,9 +136,9 @@ Things to note:
 
 If you want to build the project, Visual Studio is the most straightforward option. That said, the app can also be built from VS Code.
 
-There are 2 parts to the project. One is the app (`GeoTagNinja.Avalonia`, on top of the `GeoTagNinja.Core` library), the other is the installer. The installer is a [WiX](https://wixtoolset.org) v7 project (`GeoTagNinja.Setup.wixproj`, with `Package.wxs` and `Files.wxs`) in `GeoTagNinja.Setup/`, kept out of `GeoTagNinja.sln`. It builds from the command line (double-click `build-installer.bat` in the repo root, or `powershell -File .vscode\msbuild.ps1 -Action Installer`, or the `Build installer` VS Code task): a Release build of the app and the tests, then the installer, and the `.msi` lands in `%LOCALAPPDATA%\build\GeoTagNinja\GeoTagNinja.Setup\bin\x64\Release\GeoTagNinja_Setup.msi` (git-ignored). It packages the Release output by wildcard, so a new DLL or translation needs no installer edit.; the project file accepts its EULA (`<AcceptEula>wix7</AcceptEula>`). The installer's `UpgradeCode` (in `Package.wxs`) is what makes a new release replace an older install, including ones made by the old Visual Studio Installer Projects setup, so it must never change.
+There are 2 parts to the project. One is the app (`GeoTagNinja`, on top of the `GeoTagNinja.Core` library), the other is the installer. The installer is a [WiX](https://wixtoolset.org) v7 project (`GeoTagNinja.Setup.wixproj`, with `Package.wxs` and `Files.wxs`) in `GeoTagNinja.Setup/`, kept out of `GeoTagNinja.sln`. It builds from the command line (double-click `build-installer.bat` in the repo root, or `powershell -File .vscode\msbuild.ps1 -Action Installer`, or the `Build installer` VS Code task): a Release build of the app and the tests, then the installer, and the `.msi` lands in `%LOCALAPPDATA%\build\GeoTagNinja\GeoTagNinja.Setup\bin\x64\Release\GeoTagNinja_Setup.msi` (git-ignored). It packages the Release output by wildcard, so a new DLL or translation needs no installer edit.; the project file accepts its EULA (`<AcceptEula>wix7</AcceptEula>`). The installer's `UpgradeCode` (in `Package.wxs`) is what makes a new release replace an older install, including ones made by the old Visual Studio Installer Projects setup, so it must never change.
 
-The app and the library are SDK-style .NET 10 projects, so `dotnet` and the Visual Studio/MSBuild toolchain both work; VS Code is fine as an editor and task runner. (The old WinForms project `GeoTagNinja.csproj` is still in the folder until the last ports are done, but it is not in the solution and not built from this branch.)
+The app, the library and the tests are SDK-style .NET 10 projects, so `dotnet` and the Visual Studio/MSBuild toolchain both work; VS Code is fine as an editor and task runner. The installer needs the .NET 10 runtime to be installed on the PC (it checks and says so).
 
 ### Building the app in VS Code
 
@@ -150,13 +151,12 @@ The repo includes VS Code workspace files under `.vscode/`:
 - `Restore GeoTagNinja packages`
 - `Build GeoTagNinja (Debug x64)`
 - `Run GeoTagNinja (Debug x64)`
-- `Run GeoTagNinja Avalonia pre-release (Debug x64)` (builds the solution, then starts the Avalonia exe from `%LOCALAPPDATA%\build\GeoTagNinja\GeoTagNinja.Avalonia\`)
 - `Test GeoTagNinja` (runs the NUnit tests against the Debug build)
 - `Build installer (Release x64 + MSI)` (Release solution build and tests, then the WiX installer)
 
-`GeoTagNinja.Avalonia/` is the app (modern .NET, `net10.0-windows`, Windows 10 and 11). Avalonia itself is MIT and needs no licence key; Avalonia Accelerate components (WebView, TreeDataGrid) are deliberately not used.
+`GeoTagNinja/` is the app (modern .NET, `net10.0-windows`, Windows 10 and 11). Avalonia itself is MIT and needs no licence key; Avalonia Accelerate components (WebView, TreeDataGrid) are deliberately not used.
 
-The tasks call `.vscode\msbuild.ps1`, which finds MSBuild through `vswhere`. F5 launches the exe from `%LOCALAPPDATA%\build\GeoTagNinja\`.
+The tasks call `.vscode\msbuild.ps1`, which finds MSBuild through `vswhere`. F5 launches `GeoTagNinja.exe` from `%LOCALAPPDATA%\build\GeoTagNinja\GeoTagNinja\bin\Debug\...`.
 
 `GeoTagNinja.Setup/` (the WiX installer) is deliberately not in `GeoTagNinja.sln`: Visual Studio can only open a `.wixproj` with the (free) FireGiant HeatWave extension, so the project is built from the command line instead. Edit its `.wxs` files as plain text.
 
@@ -235,7 +235,7 @@ As for code updates, I'm generally happy for anyone competent to add pull reques
 
 ## Roadmap
 
-The UI move to [Avalonia](https://avaloniaui.net/) is this branch: 2.0 is a pre-release until it replaces the WinForms app (early 2027 most likely). Remaining before that: the last ports (Changelog window, update check), then removing the WinForms code and pointing the installer at the Avalonia app. Support for Windows 7 ends with the last WinForms release (1.20); existing releases stay on GitHub.
+The UI move to [Avalonia](https://avaloniaui.net/) is this branch: 2.0 is built and installable, and replaces the WinForms app once released (a first release is planned for early 2027). Support for Windows 7 (and 8, 8.1 and Windows 10 before 1809) ends with the last WinForms release (1.20); existing releases stay on GitHub.
 
 ## When reporting bugs please specify
 
