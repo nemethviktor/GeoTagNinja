@@ -80,6 +80,8 @@ public sealed partial class FolderTreeViewModel : ObservableObject
             Favourites = Text(controlName: "tsb_FolderTree_Favourites"),
             AddCurrent = Text(controlName: "tmi_FolderTree_AddCurrent"),
             RemoveCurrent = Text(controlName: "tmi_FolderTree_RemoveCurrent"),
+            AddThis = Text(controlName: "cmi_FolderTree_AddThis"),
+            RemoveThis = Text(controlName: "cmi_FolderTree_RemoveThis"),
             NoFavourites = Text(controlName: "tmi_FolderTree_NoFavourites"),
             Refresh = Text(controlName: "tsb_FolderTree_Refresh"),
             Hide = Text(controlName: "tsb_FolderTree_Hide")
@@ -249,6 +251,8 @@ public sealed partial class FolderTreeViewModel : ObservableObject
         public string Favourites { get; init; } = "Favourites";
         public string AddCurrent { get; init; } = "Add current folder";
         public string RemoveCurrent { get; init; } = "Remove current folder";
+        public string AddThis { get; init; } = "Add to favourites";
+        public string RemoveThis { get; init; } = "Remove from favourites";
         public string NoFavourites { get; init; } = "No favourite folders";
         public string Refresh { get; init; } = "Refresh";
         public string Hide { get; init; } = "Hide";

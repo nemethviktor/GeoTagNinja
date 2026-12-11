@@ -198,7 +198,7 @@
           <TextBlock Text="{Binding Captions.Title}" VerticalAlignment="Center" Classes="subheading"
                      Foreground="{DynamicResource Brush.Text}" />
         </DockPanel>
-        <TreeView ItemsSource="{Binding Roots}" SelectedItem="{Binding SelectedNode, Mode=TwoWay}"
+        <TreeView x:Name="FolderTreeView" ItemsSource="{Binding Roots}" SelectedItem="{Binding SelectedNode, Mode=TwoWay}"
                   Background="Transparent">
           <TreeView.Styles>
             <!-- Each node's expanded state is its own, so the tree can be expanded by code. -->

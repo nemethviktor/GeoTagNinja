@@ -78,7 +78,8 @@ public partial class MainWindow : Window
             }
             else if (e.PropertyName == nameof(MainViewModel.ThumbnailDisplaySize))
             {
-                ApplyTileSize();
+                FolderTreeView.AddHandler(routedEvent: ContextRequestedEvent, handler: OnFolderTreeContextRequested, routes: RoutingStrategies.Tunnel);
+        ApplyTileSize();
             }
         };
         _viewModel.FolderTree.PropertyChanged += (_,
@@ -1531,6 +1532,44 @@ public partial class MainWindow : Window
     }
 
     /// <summary>A tile was created for a row that came into view: show its thumbnail and ask for the visible ones first.</summary>
+    /// <summary>Right-click on a folder in the tree: add it to the favourites or remove it (as WinForms did).</summary>
+    private void OnFolderTreeContextRequested(object sender,
+                                              ContextRequestedEventArgs e)
+    {
+        FolderNodeViewModel node = (e.Source as global::Avalonia.Visual)?.GetSelfAndVisualAncestors()
+                                                       .OfType<global::Avalonia.StyledElement>()
+                                                       .Select(selector: element => element.DataContext)
+                                                       .OfType<FolderNodeViewModel>()
+                                                       .FirstOrDefault();
+        if (node == null || node.IsPlaceholder || string.IsNullOrEmpty(value: node.FullPath))
+        {
+            return;
+        }
+
+        FolderTreeViewModel tree = _viewModel.FolderTree;
+        string path = node.FullPath;
+        bool isFavourite = tree.IsFavourite(path: path);
+        MenuItem toggle = new() { Header = isFavourite ? tree.Captions.RemoveThis : tree.Captions.AddThis };
+        toggle.Click += (_,
+                         _) =>
+        {
+            if (isFavourite)
+            {
+                tree.RemoveFavourite(path: path);
+            }
+            else
+            {
+                tree.AddFavourite(path: path);
+            }
+        };
+        // From the mouse the menu opens at the pointer; from the keyboard (menu key, Shift+F10) there is no pointer, so it
+        // opens beside the folder instead of in the corner of the screen.
+        Control row = (e.Source as global::Avalonia.Visual)?.GetSelfAndVisualAncestors().OfType<TreeViewItem>().FirstOrDefault();
+        bool fromPointer = e.TryGetPosition(relativeTo: FolderTreeView, point: out _);
+        new MenuFlyout { Items = { toggle } }.ShowAt(placementTarget: fromPointer || row == null ? FolderTreeView : row, showAtPointer: fromPointer);
+        e.Handled = true;
+    }
+
     /// <summary>The size step of the menu items, the keys and the mouse wheel.</summary>
     private const int ThumbnailStep = 16;
 
