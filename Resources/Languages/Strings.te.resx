@@ -2350,4 +2350,7 @@ ArcGIS జూన్ 2024 నుండి వారి నమోదు ప్ర�
   <data name="mbx_Update_DownloadFailed" xml:space="preserve">
     <value>నవీకరణను డౌన్‌లోడ్ చేయలేకపోయాం: {0}</value>
   </data>
+  <data name="lbl_Status_FileNotFound" xml:space="preserve">
+    <value>ఫైల్ కనుగొనబడలేదు: {0}</value>
+  </data>
 </root>

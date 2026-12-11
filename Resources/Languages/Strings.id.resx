@@ -2350,4 +2350,7 @@ Apakah Anda ingin memperbarui aplikasi sekarang?</value>
   <data name="mbx_Update_DownloadFailed" xml:space="preserve">
     <value>Pembaruan tidak dapat diunduh: {0}</value>
   </data>
+  <data name="lbl_Status_FileNotFound" xml:space="preserve">
+    <value>File tidak ditemukan: {0}</value>
+  </data>
 </root>

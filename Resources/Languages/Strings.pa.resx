@@ -2350,4 +2350,7 @@ ArcGIS ਨੇ ਜੂਨ 2024 ਤੋਂ ਆਪਣੀ ਰਜਿਸਟ੍ਰੇਸ�
   <data name="mbx_Update_DownloadFailed" xml:space="preserve">
     <value>ਅੱਪਡੇਟ ਡਾਊਨਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ: {0}</value>
   </data>
+  <data name="lbl_Status_FileNotFound" xml:space="preserve">
+    <value>ਫ਼ਾਈਲ ਨਹੀਂ ਮਿਲੀ: {0}</value>
+  </data>
 </root>

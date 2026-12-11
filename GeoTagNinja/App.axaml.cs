@@ -42,7 +42,7 @@ public class App : Application
             Views.SplashWindow splash = new();
             desktop.ShutdownMode = global::Avalonia.Controls.ShutdownMode.OnExplicitShutdown;
             desktop.MainWindow = splash;
-            string folderArgument = desktop.Args?.FirstOrDefault();
+            global::GeoTagNinja.Helpers.Startup.StartupArguments launch = global::GeoTagNinja.Helpers.Startup.StartupArguments.Parse(args: desktop.Args);
             splash.Opened += async (_,
                                     _) =>
             {
@@ -67,11 +67,11 @@ public class App : Application
                 desktop.ShutdownMode = global::Avalonia.Controls.ShutdownMode.OnMainWindowClose;
                 window.Show();
                 splash.Close();
-                await window.StartAsync(folderToLaunchIn: folderArgument, startupError: startupError);
+                await window.StartAsync(launch: launch, startupError: startupError);
             };
 
-            // A second launch passes its folder here: bring the window to the front and open it.
-            SingleInstance.StartServer(onMessage: folder => UiThread.Post(action: () => window.BringToFrontAndOpen(folder: folder)));
+            // A second launch passes its folder or collection here: bring the window to the front and open it.
+            SingleInstance.StartServer(onMessage: request => UiThread.Post(action: () => window.BringToFrontAndOpen(request: request)));
         }
 
         base.OnFrameworkInitializationCompleted();

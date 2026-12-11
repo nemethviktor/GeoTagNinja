@@ -794,7 +794,7 @@ public partial class MainWindow : Window
     {
         _viewModel.FlatMode = !_viewModel.FlatMode;
         FlatModeMenuItem.IsChecked = _viewModel.FlatMode;
-        if (!string.IsNullOrEmpty(value: _viewModel.FolderPath))
+        if (!_viewModel.IsCollectionMode && !string.IsNullOrEmpty(value: _viewModel.FolderPath))
         {
             _ = _viewModel.OpenFolderAsync(folder: _viewModel.FolderPath, askFlatMode: false);
         }
@@ -991,8 +991,11 @@ public partial class MainWindow : Window
         }
     }
 
-    /// <summary>A second launch of the app: shows this window (restored and in front) and opens the folder it was given, if any.</summary>
-    internal void BringToFrontAndOpen(string folder)
+    /// <summary>
+    ///     A second launch of the app: shows this window (restored and in front) and opens the folder or collection it was
+    ///     given, if any.
+    /// </summary>
+    internal void BringToFrontAndOpen(string request)
     {
         if (WindowState == WindowState.Minimized)
         {
@@ -1000,9 +1003,14 @@ public partial class MainWindow : Window
         }
 
         Activate();
-        if (!string.IsNullOrWhiteSpace(value: folder) && System.IO.Directory.Exists(path: folder))
+        global::GeoTagNinja.Helpers.Startup.StartupArguments launch = global::GeoTagNinja.Helpers.Startup.StartupArguments.Parse(args: [request]);
+        if (launch.IsCollection)
         {
-            _ = _viewModel.OpenFolderAsync(folder: folder);
+            _ = _viewModel.OpenCollectionAsync(collectionFile: launch.CollectionFile);
+        }
+        else if (launch.Folder != null)
+        {
+            _ = _viewModel.OpenFolderAsync(folder: launch.Folder);
         }
     }
 
@@ -1339,6 +1347,7 @@ public partial class MainWindow : Window
         {
             SaveColumnLayout();
             _viewModel.Map.SaveLastPosition();
+            _viewModel.SaveLastFolder();
             _closeConfirmed = true;
             global::GeoTagNinja.Helpers.Startup.AppShutdown.Run();
             Close();
@@ -1364,14 +1373,17 @@ public partial class MainWindow : Window
     private void OnGoClick(object sender,
                            RoutedEventArgs e)
     {
-        _ = _viewModel.OpenFolderAsync(folder: FolderBox.Text);
+        if (!_viewModel.IsCollectionMode)
+        {
+            _ = _viewModel.OpenFolderAsync(folder: FolderBox.Text);
+        }
     }
 
     /// <summary>Enter in the address bar opens the typed folder.</summary>
     private void OnFolderBoxKeyDown(object sender,
                                     KeyEventArgs e)
     {
-        if (e.Key == Key.Enter)
+        if (e.Key == Key.Enter && !_viewModel.IsCollectionMode)
         {
             _ = _viewModel.OpenFolderAsync(folder: FolderBox.Text);
             e.Handled = true;
@@ -1564,9 +1576,9 @@ public partial class MainWindow : Window
     ///     once the shared start-up (database, settings, ExifTool; see <see cref="Startup.StartupRunner.RunAsync" />)
     ///     has run behind the splash screen and the window has been shown.
     /// </summary>
-    /// <param name="folderToLaunchIn">The command-line folder, or null.</param>
+    /// <param name="launch">What the command line asked for (a folder, a collection file, or neither).</param>
     /// <param name="startupError">The exception the shared start-up ended with, or null.</param>
-    internal async Task StartAsync(string folderToLaunchIn,
+    internal async Task StartAsync(global::GeoTagNinja.Helpers.Startup.StartupArguments launch,
                                    Exception startupError = null)
     {
         if (startupError != null)
@@ -1597,7 +1609,14 @@ public partial class MainWindow : Window
             _viewModel.Map.OnUnavailable(exception: ex);
         }
 
-        await _viewModel.OpenFolderAsync(folder: Startup.StartupRunner.GetStartFolder(folderToLaunchIn: folderToLaunchIn));
+        if (launch.IsCollection)
+        {
+            await _viewModel.OpenCollectionAsync(collectionFile: launch.CollectionFile);
+        }
+        else
+        {
+            await _viewModel.OpenFolderAsync(folder: Startup.StartupRunner.GetStartFolder(folderToLaunchIn: launch.Folder));
+        }
 
         // The main window is up: now the one-off "this changed" messages and, after an update, what's new (the changelog
         // window). They are modal, so they wait for the folder to be shown first.

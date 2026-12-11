@@ -2350,4 +2350,7 @@
   <data name="mbx_Update_DownloadFailed" xml:space="preserve">
     <value>تعذّر تنزيل التحديث: {0}</value>
   </data>
+  <data name="lbl_Status_FileNotFound" xml:space="preserve">
+    <value>الملف غير موجود: {0}</value>
+  </data>
 </root>

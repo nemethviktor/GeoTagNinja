@@ -2350,4 +2350,7 @@ ArcGIS ২০২৪ সালের জুন থেকে তাদের ন�
   <data name="mbx_Update_DownloadFailed" xml:space="preserve">
     <value>আপডেটটি ডাউনলোড করা যায়নি: {0}</value>
   </data>
+  <data name="lbl_Status_FileNotFound" xml:space="preserve">
+    <value>ফাইল পাওয়া যায়নি: {0}</value>
+  </data>
 </root>

@@ -2350,4 +2350,7 @@ ArcGIS ने जून 2024 पासून त्यांची नोंद�
   <data name="mbx_Update_DownloadFailed" xml:space="preserve">
     <value>अपडेट डाउनलोड करता आले नाही: {0}</value>
   </data>
+  <data name="lbl_Status_FileNotFound" xml:space="preserve">
+    <value>फाइल सापडली नाही: {0}</value>
+  </data>
 </root>

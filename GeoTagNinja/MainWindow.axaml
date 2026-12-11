@@ -164,7 +164,7 @@
       <DockPanel LastChildFill="True">
         <Button x:Name="UpButton" DockPanel.Dock="Left" Content="Up" Margin="0,0,8,0" Click="OnUpClick" />
         <Button x:Name="GoButton" DockPanel.Dock="Right" Content="Go" Margin="8,0,0,0" Click="OnGoClick" />
-        <TextBox x:Name="FolderBox" Text="{Binding FolderPath, Mode=OneWay}" KeyDown="OnFolderBoxKeyDown" />
+        <TextBox x:Name="FolderBox" Text="{Binding FolderPath, Mode=OneWay}" IsReadOnly="{Binding IsCollectionMode}" KeyDown="OnFolderBoxKeyDown" />
       </DockPanel>
     </Border>
 

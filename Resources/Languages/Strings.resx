@@ -2799,6 +2799,10 @@ The map's search box uses the same username: it asks GeoNames first, and falls b
     <value>Folder not found: {0}</value>
     <comment>Location: main window status bar. {0} is the folder path</comment>
   </data>
+  <data name="lbl_Status_FileNotFound" xml:space="preserve">
+    <value>File not found: {0}</value>
+    <comment>Location: main window status bar, when the collection file given on the command line has disappeared. {0} is the file path</comment>
+  </data>
   <data name="lbl_Status_ReadingMetadata" xml:space="preserve">
     <value>{0} files - reading metadata ...</value>
     <comment>Location: main window status bar. {0} is the number of files</comment>

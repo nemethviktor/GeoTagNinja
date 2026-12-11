@@ -2350,4 +2350,7 @@ Bạn có muốn cập nhật ứng dụng ngay bây giờ không?</value>
   <data name="mbx_Update_DownloadFailed" xml:space="preserve">
     <value>Không thể tải bản cập nhật: {0}</value>
   </data>
+  <data name="lbl_Status_FileNotFound" xml:space="preserve">
+    <value>Không tìm thấy tệp: {0}</value>
+  </data>
 </root>

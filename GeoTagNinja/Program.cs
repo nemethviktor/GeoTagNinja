@@ -1,5 +1,5 @@
 ﻿using System;
-using System.Linq;
+using GeoTagNinja.Helpers.Startup;
 using GeoTagNinja.Services;
 using Avalonia;
 
@@ -10,8 +10,8 @@ internal static class Program
     [STAThread]
     public static void Main(string[] args)
     {
-        // One copy at a time, as in the WinForms app: a later launch hands its folder to the first one and exits.
-        if (!SingleInstance.TryBecomePrimary(folderArgument: args.FirstOrDefault()))
+        // One copy at a time, as in the WinForms app: a later launch hands its folder (or collection) to the first one and exits.
+        if (!SingleInstance.TryBecomePrimary(request: StartupArguments.Parse(args: args).ToPipeLine()))
         {
             return;
         }

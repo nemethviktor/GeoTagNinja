@@ -57,6 +57,9 @@ public sealed partial class GpxImportExportViewModel : ObservableObject
 
     private readonly string _currentFolder;
 
+    /// <summary>False in collection mode, where the list has no folder to import from (the radio is disabled, as in WinForms).</summary>
+    public bool HasCurrentFolder => _currentFolder != null;
+
     /// <param name="currentFolder">The folder the file list shows, for "import from the current folder".</param>
     internal GpxImportExportViewModel(string currentFolder)
     {
@@ -85,7 +88,7 @@ public sealed partial class GpxImportExportViewModel : ObservableObject
 
         switch (HelperVariables.UserSettingImportGPXImportSource)
         {
-            case "rbt_importFromCurrentFolder":
+            case "rbt_importFromCurrentFolder" when HasCurrentFolder:
                 IsCurrentFolder = true;
                 break;
             case "rbt_importFromAnotherFolder":

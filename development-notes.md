@@ -1,4 +1,4 @@
-﻿# Development notes
+# Development notes
 
 How-tos and known loose ends. For where files live, see [project-layout.md](project-layout.md).
 
@@ -228,9 +228,10 @@ Checked 2026-12-10 against the WinForms menus and `View/Forms`. Master gets a la
 **Ported:** Settings, Favourites (manage, map strip, GeoSetter import), Batch Rename, Column selection, Edit file data and templates, Paste What, Please wait, splash, message boxes, map strip, Exif tab, thumbnails, themes and text size.
 
 **Not ported (the WinForms code is gone from this branch; it lives on `master` and in git history):**
-- Context menu: Remove cached data, Open coordinates in a browser (Bing, GeoNames Maps, Google, WeGoHere, OpenStreetMap), Open in API.
-- The "don't ask again" place-name checkbox, main-window English leftovers, `--collection` (Lightroom) mode, Flat Mode details to be checked.
+- The "don't ask again" place-name checkbox and main-window English leftovers; Flat Mode details still to be checked.
 - Debug menu: Customise controls (`FrmCustomiseFormControls`) is dropped, as it was WinForms-specific.
+
+The file list's right-click menu (Remove cached data, Open coordinates in a browser or the API) is ported. So is the command line (`StartupArguments`: `-f`/`--folder`, a bare path, and `-c`/`--collection` for Lightroom's file list; `MainViewModel.OpenCollectionAsync`, the address bar shows a marker and is read-only, the GPX dialog's "current folder" source is disabled, a second launch hands its request to the running window) and saving the last used folder on exit (`MainViewModel.SaveLastFolder`).
 
 Done since the inventory: the Changelog window (`ChangelogWindow`, run from `UpgradeNotices.ShowPendingNotices`), the Help menu (`HelpWindow`, `AboutWindow`, `RevolutQrWindow`; F1 in a dialog opens Help at its topic via `HelpWindow.Attach`) and the update check and install: `UpdateService.CheckAsync` runs at the end of `MainWindow.StartAsync` (`APIVersionCheckers.CheckForNewVersions`, then `AppUpdater.ReadPendingOffer` reads `updateJsonData.json` and compares the build, `ChangelogNotes.AskToUpdate`, `UpdateDownloadWindow` with an HTTPS download and an MSI signature check, and the installer started from the main window's `Closed` event). The manifest comes from GitHub's `releases/latest`; 1.20 (the last WinForms release) locks update checks off on Windows 7, 8, 8.1 and Windows 10 before 1809 so they are never offered 2.0. The offer and download path has not been run live.
 

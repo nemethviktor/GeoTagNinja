@@ -168,15 +168,60 @@ public sealed partial class MainViewModel : ObservableObject
     ///     True (navigating, refreshing) asks first, while flat mode is on, whether to turn it off, as WinForms does; the
     ///     File menu's Flat Mode item passes false because the user has just chosen.
     /// </param>
-    public async Task OpenFolderAsync(string folder,
-                                      bool askFlatMode = true)
+    public Task OpenFolderAsync(string folder,
+                                bool askFlatMode = true)
     {
-        if (string.IsNullOrWhiteSpace(value: folder))
+        return LoadAsync(folder: folder, collectionFile: null, askFlatMode: askFlatMode);
+    }
+
+    /// <summary>
+    ///     Opens a collection (<c>--collection</c>): the files listed in a text file, one path per line, instead of a
+    ///     folder (how Lightroom hands over a selection). The address bar then shows a marker and cannot be edited; opening
+    ///     any folder leaves collection mode.
+    /// </summary>
+    public Task OpenCollectionAsync(string collectionFile)
+    {
+        return LoadAsync(folder: null, collectionFile: collectionFile, askFlatMode: false);
+    }
+
+    /// <summary>True while a collection (not a folder) is open.</summary>
+    public bool IsCollectionMode => _collectionFile != null;
+
+    /// <summary>The collection file being shown, or null when a folder is.</summary>
+    private string _collectionFile;
+
+    /// <summary>The text the address bar shows in collection mode (as WinForms did).</summary>
+    internal const string CollectionMarker = "** collectionMode enabled **";
+
+    /// <summary>
+    ///     Remembers the open folder as the next start-up folder when the setting "Start in the last used folder" is on
+    ///     (never a collection, which has no folder).
+    /// </summary>
+    public void SaveLastFolder()
+    {
+        if (HelperVariables.UserSettingUseLastUsedFolderAsStartup && !IsCollectionMode && !string.IsNullOrEmpty(value: FolderPath))
+        {
+            MenuSettings.Write(settingId: "tbx_LastUsed_Folder", value: FolderPath);
+        }
+    }
+
+    private async Task LoadAsync(string folder,
+                                 string collectionFile,
+                                 bool askFlatMode)
+    {
+        bool collection = collectionFile != null;
+        if (!collection && string.IsNullOrWhiteSpace(value: folder))
         {
             return;
         }
 
-        if (!System.IO.Directory.Exists(path: folder))
+        if (collection && !System.IO.File.Exists(path: collectionFile))
+        {
+            StatusText = Status(key: "lbl_Status_FileNotFound", fallback: "File not found: {0}", arg0: collectionFile);
+            return;
+        }
+
+        if (!collection && !System.IO.Directory.Exists(path: folder))
         {
             StatusText = Status(key: "lbl_Status_FolderNotFound", fallback: "Folder not found: {0}", arg0: folder);
             return;
@@ -189,7 +234,7 @@ public sealed partial class MainViewModel : ObservableObject
             Map.ShowTrack();
         }
 
-        bool turnFlatModeOff = askFlatMode && FlatMode &&
+        bool turnFlatModeOff = askFlatMode && FlatMode && !collection &&
                                UiServices.ShowMessageBoxWithResult(message: Message(key: "mbx_FrmMainApp_QuestionDisableFlatMode", fallback: "Flat mode is on. Do you want to turn it off?"),
                                    icon: UiMessageIcon.Question, buttons: UiMessageButtons.YesNo) == UiDialogResult.Yes;
 
@@ -209,8 +254,19 @@ public sealed partial class MainViewModel : ObservableObject
         CancellationTokenSource cts = new();
         _loadCts = cts;
 
-        FolderPath = folder.EndsWith(value: "\\") ? folder : $"{folder}\\";
-        _ = FolderTree.SelectFolderAsync(path: FolderPath); // keep the tree on the folder the list shows
+        _collectionFile = collectionFile;
+        HelperVariables.CollectionFileLocation = collectionFile;
+        OnPropertyChanged(propertyName: nameof(IsCollectionMode));
+        if (collection)
+        {
+            FolderPath = CollectionMarker;
+        }
+        else
+        {
+            FolderPath = folder.EndsWith(value: "\\") ? folder : $"{folder}\\";
+            _ = FolderTree.SelectFolderAsync(path: FolderPath); // keep the tree on the folder the list shows
+        }
+
         foreach (FileRowViewModel row in Rows)
         {
             row.ReleaseThumbnail();
@@ -220,7 +276,7 @@ public sealed partial class MainViewModel : ObservableObject
         _allRows.Clear();
         _rowsByElement.Clear();
         _filters = []; // a filter belongs to the folder it was set in
-        _flatRoot = FlatMode ? FolderPath : null;
+        _flatRoot = FlatMode && !collection ? FolderPath : null;
         lock (_batchLock)
         {
             _newElements = []; // batches of the previous folder must not land in this one
@@ -244,9 +300,9 @@ public sealed partial class MainViewModel : ObservableObject
             try
             {
                 await HelperVariables.DirectoryElements.ParseFolderOrFileListToDEsAsync(
-                    folderOrCollectionFileName: FolderPath,
+                    folderOrCollectionFileName: collection ? collectionFile : FolderPath,
                     updateProgressHandler: text => UiThread.Post(action: () => StatusText = text),
-                    collectionModeEnabled: false,
+                    collectionModeEnabled: collection,
                     processSubFolders: FlatMode,
                     cts: scanCts,
                     onElementFound: element =>
@@ -614,12 +670,17 @@ public sealed partial class MainViewModel : ObservableObject
     /// <summary>Re-reads the open folder (also drops edits that were never written, as in WinForms).</summary>
     public Task RefreshAsync()
     {
-        return OpenFolderAsync(folder: FolderPath);
+        return IsCollectionMode ? OpenCollectionAsync(collectionFile: _collectionFile) : OpenFolderAsync(folder: FolderPath);
     }
 
     /// <summary>The parent of the open folder, or null at a drive root.</summary>
     public string GetParentFolder()
     {
+        if (IsCollectionMode)
+        {
+            return null; // a collection has no folder above it
+        }
+
         string trimmed = FolderPath.TrimEnd('\\');
         return string.IsNullOrEmpty(value: trimmed) ? null : System.IO.Path.GetDirectoryName(path: trimmed);
     }

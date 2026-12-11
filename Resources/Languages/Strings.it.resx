@@ -2350,4 +2350,7 @@ Vuoi aggiornare l'applicazione ora?</value>
   <data name="mbx_Update_DownloadFailed" xml:space="preserve">
     <value>Impossibile scaricare l'aggiornamento: {0}</value>
   </data>
+  <data name="lbl_Status_FileNotFound" xml:space="preserve">
+    <value>File non trovato: {0}</value>
+  </data>
 </root>

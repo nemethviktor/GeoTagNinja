@@ -2350,4 +2350,7 @@ Je, ungependa kusasisha programu sasa?</value>
   <data name="mbx_Update_DownloadFailed" xml:space="preserve">
     <value>Sasisho halikuweza kupakuliwa: {0}</value>
   </data>
+  <data name="lbl_Status_FileNotFound" xml:space="preserve">
+    <value>Faili haijapatikana: {0}</value>
+  </data>
 </root>

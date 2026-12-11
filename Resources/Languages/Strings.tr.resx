@@ -2350,4 +2350,7 @@ Uygulamayı şimdi güncellemek ister misiniz?</value>
   <data name="mbx_Update_DownloadFailed" xml:space="preserve">
     <value>Güncelleme indirilemedi: {0}</value>
   </data>
+  <data name="lbl_Status_FileNotFound" xml:space="preserve">
+    <value>Dosya bulunamadı: {0}</value>
+  </data>
 </root>

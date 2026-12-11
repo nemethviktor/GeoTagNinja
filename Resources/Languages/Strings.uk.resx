@@ -2350,4 +2350,7 @@ ArcGIS змінили процес реєстрації з червня 2024 р�
   <data name="mbx_Update_DownloadFailed" xml:space="preserve">
     <value>Не вдалося завантажити оновлення: {0}</value>
   </data>
+  <data name="lbl_Status_FileNotFound" xml:space="preserve">
+    <value>Файл не знайдено: {0}</value>
+  </data>
 </root>

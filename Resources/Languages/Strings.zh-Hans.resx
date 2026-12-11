@@ -2350,4 +2350,7 @@ ArcGIS 自 2024 年 6 月起更改了注册流程。请在[此处](https://locat
   <data name="mbx_Update_DownloadFailed" xml:space="preserve">
     <value>无法下载更新：{0}</value>
   </data>
+  <data name="lbl_Status_FileNotFound" xml:space="preserve">
+    <value>未找到文件：{0}</value>
+  </data>
 </root>

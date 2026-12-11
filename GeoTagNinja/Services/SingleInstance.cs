@@ -8,7 +8,7 @@ namespace GeoTagNinja.Services;
 
 /// <summary>
 ///     Keeps GeoTagNinja to one running copy, as the WinForms app does (a named mutex), and lets a second launch hand its
-///     folder argument to the first (a named pipe) before it exits, so the first window comes to the front and opens that
+///     folder or collection to the first (a named pipe) before it exits, so the first window comes to the front and opens that
 ///     folder (WinForms showed a stray message box instead). The names differ from the WinForms app's, so the two
 ///     apps do not trip over each other's pipe.
 /// </summary>
@@ -22,9 +22,9 @@ internal static class SingleInstance
 
     /// <summary>
     ///     Claims the right to run. Returns true for the first instance; for a later one it passes
-    ///     <paramref name="folderArgument" /> to the first (empty when there is none) and returns false, and the caller exits.
+    ///     <paramref name="request" /> (see <c>StartupArguments.ToPipeLine</c>) to the first (empty when there is none) and returns false, and the caller exits.
     /// </summary>
-    internal static bool TryBecomePrimary(string folderArgument)
+    internal static bool TryBecomePrimary(string request)
     {
         try
         {
@@ -39,11 +39,11 @@ internal static class SingleInstance
             return true; // the previous owner was killed: ownership is ours now
         }
 
-        Notify(folderArgument: folderArgument);
+        Notify(request: request);
         return false;
     }
 
-    /// <summary>Starts listening for later launches. <paramref name="onMessage" /> gets the folder they passed (may be empty), on a worker thread.</summary>
+    /// <summary>Starts listening for later launches. <paramref name="onMessage" /> gets what they passed (may be empty), on a worker thread.</summary>
     internal static void StartServer(Action<string> onMessage)
     {
         _ = Task.Run(function: async () =>
@@ -84,14 +84,14 @@ internal static class SingleInstance
         }
     }
 
-    private static void Notify(string folderArgument)
+    private static void Notify(string request)
     {
         try
         {
             using NamedPipeClientStream client = new(serverName: ".", pipeName: PipeName, direction: PipeDirection.Out, options: PipeOptions.CurrentUserOnly);
             client.Connect(timeout: 5000);
             using StreamWriter writer = new(stream: client);
-            writer.WriteLine(value: folderArgument ?? string.Empty);
+            writer.WriteLine(value: request ?? string.Empty);
             writer.Flush();
         }
         catch (Exception)

@@ -20,7 +20,7 @@ public sealed partial class MainViewModel
     internal async Task<GpxImportExportViewModel> NewGpxViewModelAsync()
     {
         await AppStartup.AppStartupApplyDefaults(settingTabPage: "tpg_ImportExport_Import", actuallyRunningAtStartup: false);
-        return new GpxImportExportViewModel(currentFolder: FolderPath);
+        return new GpxImportExportViewModel(currentFolder: IsCollectionMode ? null : FolderPath);
     }
 
     /// <summary>

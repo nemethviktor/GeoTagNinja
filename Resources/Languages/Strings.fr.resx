@@ -2409,4 +2409,7 @@ Voulez-vous mettre l'application à jour maintenant ?</value>
   <data name="mbx_Update_DownloadFailed" xml:space="preserve">
     <value>La mise à jour n'a pas pu être téléchargée : {0}</value>
   </data>
+  <data name="lbl_Status_FileNotFound" xml:space="preserve">
+    <value>Fichier introuvable : {0}</value>
+  </data>
 </root>

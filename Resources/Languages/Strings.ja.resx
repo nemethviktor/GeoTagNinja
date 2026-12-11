@@ -2350,4 +2350,7 @@ ArcGIS は 2024 年 6 月に登録手続きを変更しました。[こちら](h
   <data name="mbx_Update_DownloadFailed" xml:space="preserve">
     <value>更新をダウンロードできませんでした: {0}</value>
   </data>
+  <data name="lbl_Status_FileNotFound" xml:space="preserve">
+    <value>ファイルが見つかりません: {0}</value>
+  </data>
 </root>

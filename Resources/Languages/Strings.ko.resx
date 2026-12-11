@@ -2350,4 +2350,7 @@ ArcGIS는 2024년 6월부터 등록 절차를 변경했습니다. [여기](https
   <data name="mbx_Update_DownloadFailed" xml:space="preserve">
     <value>업데이트를 다운로드할 수 없습니다: {0}</value>
   </data>
+  <data name="lbl_Status_FileNotFound" xml:space="preserve">
+    <value>파일을 찾을 수 없습니다: {0}</value>
+  </data>
 </root>

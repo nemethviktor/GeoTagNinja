@@ -2350,4 +2350,7 @@ El cuadro de búsqueda del mapa usa el mismo nombre de usuario: primero consulta
   <data name="mbx_Update_DownloadFailed" xml:space="preserve">
     <value>No se pudo descargar la actualización: {0}</value>
   </data>
+  <data name="lbl_Status_FileNotFound" xml:space="preserve">
+    <value>Archivo no encontrado: {0}</value>
+  </data>
 </root>

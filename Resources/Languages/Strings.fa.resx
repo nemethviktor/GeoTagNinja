@@ -2350,4 +2350,7 @@ ArcGIS از ژوئن ۲۰۲۴ روند ثبت‌نام خود را تغییر د
   <data name="mbx_Update_DownloadFailed" xml:space="preserve">
     <value>دانلود به‌روزرسانی انجام نشد: {0}</value>
   </data>
+  <data name="lbl_Status_FileNotFound" xml:space="preserve">
+    <value>پرونده پیدا نشد: {0}</value>
+  </data>
 </root>

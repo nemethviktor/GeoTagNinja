@@ -2409,4 +2409,7 @@
   <data name="mbx_Update_DownloadFailed" xml:space="preserve">
     <value>புதுப்பிப்பைப் பதிவிறக்க முடியவில்லை: {0}</value>
   </data>
+  <data name="lbl_Status_FileNotFound" xml:space="preserve">
+    <value>கோப்பு கிடைக்கவில்லை: {0}</value>
+  </data>
 </root>

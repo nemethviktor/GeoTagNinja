@@ -37,7 +37,7 @@
                   <Button DockPanel.Dock="Left" Content="…" Click="OnBrowseOneFileClick" Margin="0,0,8,0" />
                   <TextBlock x:Name="OneFileText" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                 </DockPanel>
-                <RadioButton x:Name="CurrentFolderRadio" GroupName="Source" IsChecked="{Binding IsCurrentFolder, Mode=TwoWay}" />
+                <RadioButton x:Name="CurrentFolderRadio" GroupName="Source" IsEnabled="{Binding HasCurrentFolder}" IsChecked="{Binding IsCurrentFolder, Mode=TwoWay}" />
                 <RadioButton x:Name="AnotherFolderRadio" GroupName="Source" IsChecked="{Binding IsAnotherFolder, Mode=TwoWay}" />
                 <DockPanel Margin="28,0,0,0" IsEnabled="{Binding IsAnotherFolder}">
                   <Button DockPanel.Dock="Left" Content="…" Click="OnBrowseAnotherFolderClick" Margin="0,0,8,0" />
