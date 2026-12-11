@@ -2353,4 +2353,7 @@ Bạn có muốn cập nhật ứng dụng ngay bây giờ không?</value>
   <data name="lbl_Status_FileNotFound" xml:space="preserve">
     <value>Không tìm thấy tệp: {0}</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>Không có tệp nào được chọn có vị trí, vì vậy tệp track không chứa điểm nào. (Vị trí chỉ có trong tệp .xmp đi kèm sẽ không được sử dụng.)</value>
+  </data>
 </root>

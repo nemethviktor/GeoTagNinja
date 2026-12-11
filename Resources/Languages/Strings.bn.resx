@@ -2353,4 +2353,7 @@ ArcGIS ২০২৪ সালের জুন থেকে তাদের ন�
   <data name="lbl_Status_FileNotFound" xml:space="preserve">
     <value>ফাইল পাওয়া যায়নি: {0}</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>নির্বাচিত ফাইলগুলোর কোনোটিতেই অবস্থান নেই, তাই ট্র্যাক ফাইলে কোনো বিন্দু নেই। (শুধু একটি সহায়ক .xmp ফাইলে থাকা অবস্থান ব্যবহার করা হয় না।)</value>
+  </data>
 </root>

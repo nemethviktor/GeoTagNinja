@@ -2353,4 +2353,7 @@ Szeretné most frissíteni az alkalmazást?</value>
   <data name="lbl_Status_FileNotFound" xml:space="preserve">
     <value>A fájl nem található: {0}</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>A kijelölt fájlok egyikében sincs pozíció, ezért a nyomvonalfájl nem tartalmaz pontokat. (A csak egy .xmp segédfájlban lévő pozíciót nem használjuk.)</value>
+  </data>
 </root>

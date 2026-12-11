@@ -2353,4 +2353,7 @@ ArcGIS జూన్ 2024 నుండి వారి నమోదు ప్ర�
   <data name="lbl_Status_FileNotFound" xml:space="preserve">
     <value>ఫైల్ కనుగొనబడలేదు: {0}</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>ఎంచుకున్న ఫైళ్లలో ఏదానికీ స్థానం లేదు, కాబట్టి ట్రాక్ ఫైల్‌లో ఏ పాయింట్లూ లేవు. (సహాయక .xmp ఫైల్‌లో మాత్రమే ఉన్న స్థానం ఉపయోగించబడదు.)</value>
+  </data>
 </root>

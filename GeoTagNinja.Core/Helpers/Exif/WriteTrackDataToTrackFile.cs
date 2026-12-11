@@ -89,11 +89,13 @@ internal class WriteTrackDataToTrackFile
 
             ///////////////
 
+            // A file with no points (no selected photo had a position in the file itself) is not a completed export.
+            bool hasPoints = TrackPointCounter.Count(trackFilePath: outFilePath) > 0;
             UiServices.ShowMessageBox(
                 message: HelperControlAndMessageBoxHandling.ReturnControlText(
-                    controlName: "mbx_FrmImportExportGpx_ExportCompleted",
+                    controlName: hasPoints ? "mbx_FrmImportExportGpx_ExportCompleted" : "mbx_FrmImportExportGpx_ExportNoPositions",
                     fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.MessageBox),
-                icon: UiMessageIcon.Information,
+                icon: hasPoints ? UiMessageIcon.Information : UiMessageIcon.Warning,
                 buttons: UiMessageButtons.OK);
         }
         else

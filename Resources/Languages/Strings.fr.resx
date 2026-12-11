@@ -2412,4 +2412,7 @@ Voulez-vous mettre l'application à jour maintenant ?</value>
   <data name="lbl_Status_FileNotFound" xml:space="preserve">
     <value>Fichier introuvable : {0}</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>Aucun des fichiers sélectionnés ne possède de position, donc le fichier de trace ne contient aucun point. (Une position présente uniquement dans un fichier .xmp associé n'est pas utilisée.)</value>
+  </data>
 </root>

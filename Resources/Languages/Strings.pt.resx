@@ -2353,4 +2353,7 @@ Deseja atualizar o aplicativo agora?</value>
   <data name="lbl_Status_FileNotFound" xml:space="preserve">
     <value>Ficheiro não encontrado: {0}</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>Nenhum dos ficheiros selecionados tem posição, pelo que o ficheiro de trajeto não contém pontos. (Uma posição que esteja apenas num ficheiro .xmp associado não é utilizada.)</value>
+  </data>
 </root>

@@ -2353,4 +2353,7 @@ El cuadro de búsqueda del mapa usa el mismo nombre de usuario: primero consulta
   <data name="lbl_Status_FileNotFound" xml:space="preserve">
     <value>Archivo no encontrado: {0}</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>Ninguno de los archivos seleccionados tiene una posición, así que el archivo de track no contiene puntos. (No se usa una posición que solo esté en un archivo .xmp complementario.)</value>
+  </data>
 </root>

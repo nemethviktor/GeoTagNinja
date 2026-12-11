@@ -2353,4 +2353,7 @@ ArcGIS از ژوئن ۲۰۲۴ روند ثبت‌نام خود را تغییر د
   <data name="lbl_Status_FileNotFound" xml:space="preserve">
     <value>پرونده پیدا نشد: {0}</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>هیچ‌یک از فایل‌های انتخاب‌شده موقعیت ندارند، بنابراین فایل مسیر هیچ نقطه‌ای ندارد. (موقعیتی که فقط در یک فایل .xmp همراه وجود دارد استفاده نمی‌شود.)</value>
+  </data>
 </root>

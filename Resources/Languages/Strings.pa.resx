@@ -2353,4 +2353,7 @@ ArcGIS ਨੇ ਜੂਨ 2024 ਤੋਂ ਆਪਣੀ ਰਜਿਸਟ੍ਰੇਸ�
   <data name="lbl_Status_FileNotFound" xml:space="preserve">
     <value>ਫ਼ਾਈਲ ਨਹੀਂ ਮਿਲੀ: {0}</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>ਚੁਣੀਆਂ ਗਈਆਂ ਫ਼ਾਈਲਾਂ ਵਿੱਚੋਂ ਕਿਸੇ ਵਿੱਚ ਵੀ ਸਥਿਤੀ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਟਰੈਕ ਫ਼ਾਈਲ ਵਿੱਚ ਕੋਈ ਬਿੰਦੂ ਨਹੀਂ ਹੈ। (ਸਿਰਫ਼ ਸਹਾਇਕ .xmp ਫ਼ਾਈਲ ਵਿੱਚ ਮੌਜੂਦ ਸਥਿਤੀ ਵਰਤੀ ਨਹੀਂ ਜਾਂਦੀ।)</value>
+  </data>
 </root>

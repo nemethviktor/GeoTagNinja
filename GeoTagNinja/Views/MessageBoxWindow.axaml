@@ -4,9 +4,14 @@
         SizeToContent="WidthAndHeight" MinWidth="320" MaxWidth="640"
         WindowStartupLocation="CenterOwner" CanResize="False" ShowInTaskbar="False"
         TransparencyLevelHint="Mica,AcrylicBlur,None" Background="Transparent">
-  <!-- A plain message box: text above a right-aligned row of buttons, which MessageBoxWindow fills in. -->
+  <!-- A plain message box: the icon (question, information, warning or error, drawn by MessageBoxWindow) beside the
+       text, above a right-aligned row of buttons, which MessageBoxWindow fills in. -->
   <StackPanel Margin="20" Spacing="20">
-    <TextBlock x:Name="MessageText" TextWrapping="Wrap" Foreground="{DynamicResource Brush.Text}" />
+    <Grid ColumnDefinitions="Auto,*">
+      <ContentControl x:Name="IconHost" Grid.Column="0" Width="32" Height="32" Margin="0,0,16,0" VerticalAlignment="Top" IsVisible="False" />
+      <TextBlock x:Name="MessageText" Grid.Column="1" TextWrapping="Wrap" VerticalAlignment="Center" Foreground="{DynamicResource Brush.Text}" />
+    </Grid>
+    <CheckBox x:Name="RememberBox" IsVisible="False" />
     <StackPanel x:Name="ButtonRow" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" />
   </StackPanel>
 </Window>

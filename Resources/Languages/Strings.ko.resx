@@ -2353,4 +2353,7 @@ ArcGIS는 2024년 6월부터 등록 절차를 변경했습니다. [여기](https
   <data name="lbl_Status_FileNotFound" xml:space="preserve">
     <value>파일을 찾을 수 없습니다: {0}</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>선택한 파일 중에 위치 정보가 있는 파일이 없으므로 트랙 파일에는 점이 없습니다. (사이드카 .xmp 파일에만 있는 위치는 사용되지 않습니다.)</value>
+  </data>
 </root>

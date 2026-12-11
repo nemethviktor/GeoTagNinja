@@ -52,7 +52,7 @@ internal sealed class UiHost : IUiHost
     {
         Log.Info(message: $"Message box '{caption}': {message}");
         return UiThread.RunAndWait(action: () => MessageBoxWindow.ShowAsync(
-            owner: OwnerWindow, message: message, caption: caption, buttons: buttons));
+            owner: OwnerWindow, message: message, caption: caption, buttons: buttons, icon: icon));
     }
 
     public UiDialogResult ShowChangelog(bool beforeUpdate,

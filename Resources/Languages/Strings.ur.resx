@@ -2353,4 +2353,7 @@ ArcGIS نے جون 2024 سے اپنا رجسٹریشن کا عمل تبدیل ک
   <data name="lbl_Status_FileNotFound" xml:space="preserve">
     <value>فائل نہیں ملی: {0}</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>منتخب کی گئی کسی بھی فائل میں مقام موجود نہیں، اس لیے ٹریک فائل میں کوئی نقطہ نہیں ہے۔ (صرف ساتھ والی .xmp فائل میں موجود مقام استعمال نہیں ہوتا۔)</value>
+  </data>
 </root>

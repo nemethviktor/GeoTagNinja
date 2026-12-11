@@ -2353,4 +2353,7 @@ ArcGIS ने जून 2024 पासून त्यांची नोंद�
   <data name="lbl_Status_FileNotFound" xml:space="preserve">
     <value>फाइल सापडली नाही: {0}</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>निवडलेल्या कोणत्याही फाइलमध्ये स्थान नाही, त्यामुळे ट्रॅक फाइलमध्ये एकही बिंदू नाही. (केवळ सहायक .xmp फाइलमध्ये असलेले स्थान वापरले जात नाही.)</value>
+  </data>
 </root>

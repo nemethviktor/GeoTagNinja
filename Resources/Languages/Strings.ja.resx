@@ -2353,4 +2353,7 @@ ArcGIS は 2024 年 6 月に登録手続きを変更しました。[こちら](h
   <data name="lbl_Status_FileNotFound" xml:space="preserve">
     <value>ファイルが見つかりません: {0}</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>選択したファイルのいずれにも位置情報がないため、トラックファイルにポイントはありません。（付属の .xmp ファイルにのみある位置情報は使用されません。）</value>
+  </data>
 </root>

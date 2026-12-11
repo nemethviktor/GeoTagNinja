@@ -2353,4 +2353,7 @@ ArcGIS 自 2024 年 6 月起更改了注册流程。请在[此处](https://locat
   <data name="lbl_Status_FileNotFound" xml:space="preserve">
     <value>未找到文件：{0}</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>所选文件均没有位置信息，因此轨迹文件中没有任何点。（仅存在于附属 .xmp 文件中的位置不会被使用。）</value>
+  </data>
 </root>

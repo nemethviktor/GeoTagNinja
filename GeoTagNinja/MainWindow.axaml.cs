@@ -1233,6 +1233,11 @@ public partial class MainWindow : Window
         await SavePositionToFilesAsync();
     }
 
+    /// <summary>The answer to "look up the place names too?" and whether the user ticked "Don't ask again" (kept until the app closes).</summary>
+    private bool _lookUpChoice;
+
+    private bool _rememberLookUpChoice;
+
     /// <summary>"Save to File(s)": stages the position in the boxes on the selected files, asking about place names.</summary>
     private async Task SavePositionToFilesAsync()
     {
@@ -1241,12 +1246,27 @@ public partial class MainWindow : Window
             return;
         }
 
-        bool lookUp = UiServices.ShowMessageBoxWithResult(
-            message: HelperControlAndMessageBoxHandling.ReturnControlText(
-                controlName: "lbl_QuestionAddToponomy",
-                fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.Label),
-            icon: UiMessageIcon.Question,
-            buttons: UiMessageButtons.YesNo) == UiDialogResult.Yes;
+        if (!_rememberLookUpChoice)
+        {
+            // "Don't ask again" keeps the answer, yes or no, until the app closes (as in WinForms).
+            (UiDialogResult answer, bool remember) = await MessageBoxWindow.ShowWithCheckBoxAsync(
+                owner: this,
+                message: HelperControlAndMessageBoxHandling.ReturnControlText(
+                    controlName: "lbl_QuestionAddToponomy",
+                    fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.Label),
+                caption: HelperControlAndMessageBoxHandling.ReturnControlText(
+                    controlName: HelperControlAndMessageBoxHandling.MessageBoxCaption.Question.ToString(),
+                    fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.MessageBoxCaption),
+                buttons: UiMessageButtons.YesNo,
+                icon: UiMessageIcon.Question,
+                checkBoxText: HelperControlAndMessageBoxHandling.ReturnControlText(
+                    controlName: "ckb_QuestionDontAskAgain",
+                    fakeControlType: HelperControlAndMessageBoxHandling.FakeControlTypes.CheckBox));
+            _lookUpChoice = answer == UiDialogResult.Yes;
+            _rememberLookUpChoice = remember;
+        }
+
+        bool lookUp = _lookUpChoice;
 
         IReadOnlyList<DirectoryElement> noPlace = await _viewModel.ApplyPositionToSelectionAsync(
             latitude: lat, longitude: lng, lookUpPlace: lookUp);

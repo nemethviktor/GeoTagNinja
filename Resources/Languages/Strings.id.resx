@@ -2353,4 +2353,7 @@ Apakah Anda ingin memperbarui aplikasi sekarang?</value>
   <data name="lbl_Status_FileNotFound" xml:space="preserve">
     <value>File tidak ditemukan: {0}</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>Tidak ada file yang dipilih yang memiliki posisi, jadi file track tidak berisi titik. (Posisi yang hanya ada di file pendamping .xmp tidak digunakan.)</value>
+  </data>
 </root>

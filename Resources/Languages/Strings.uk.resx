@@ -2353,4 +2353,7 @@ ArcGIS змінили процес реєстрації з червня 2024 р�
   <data name="lbl_Status_FileNotFound" xml:space="preserve">
     <value>Файл не знайдено: {0}</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>Жоден із вибраних файлів не має координат, тож файл треку не містить точок. (Координати, які є лише у супутньому файлі .xmp, не використовуються.)</value>
+  </data>
 </root>

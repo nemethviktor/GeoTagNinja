@@ -2353,4 +2353,7 @@ ArcGIS ने जून 2024 से अपनी पंजीकरण प्र
   <data name="lbl_Status_FileNotFound" xml:space="preserve">
     <value>फ़ाइल नहीं मिली: {0}</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>चुनी गई किसी भी फ़ाइल में स्थान नहीं है, इसलिए ट्रैक फ़ाइल में कोई बिंदु नहीं है। (केवल साइडकार .xmp फ़ाइल में मौजूद स्थान का उपयोग नहीं किया जाता।)</value>
+  </data>
 </root>

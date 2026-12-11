@@ -2354,4 +2354,7 @@ Möchten Sie die Anwendung jetzt aktualisieren?</value>
   <data name="lbl_Status_FileNotFound" xml:space="preserve">
     <value>Datei nicht gefunden: {0}</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>Keine der ausgewählten Dateien hat eine Position, daher enthält die Track-Datei keine Punkte. (Eine Position, die nur in einer .xmp-Begleitdatei steht, wird nicht verwendet.)</value>
+  </data>
 </root>

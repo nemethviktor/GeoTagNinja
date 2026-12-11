@@ -2353,4 +2353,7 @@ Czy chcesz teraz zaktualizować aplikację?</value>
   <data name="lbl_Status_FileNotFound" xml:space="preserve">
     <value>Nie znaleziono pliku: {0}</value>
   </data>
+  <data name="mbx_FrmImportExportGpx_ExportNoPositions" xml:space="preserve">
+    <value>Żaden z wybranych plików nie ma pozycji, więc plik trasy nie zawiera punktów. (Pozycja zapisana wyłącznie w towarzyszącym pliku .xmp nie jest używana.)</value>
+  </data>
 </root>
