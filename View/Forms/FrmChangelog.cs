@@ -1,5 +1,4 @@
 ﻿using GeoTagNinja.Helpers.UI;
-using GeoTagNinja.Helpers.UI;
 using GeoTagNinja.Helpers.Update;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
