@@ -336,7 +336,8 @@ internal static class WriteSaveToFile
                                     {
                                         if (
                                             !objectTagNameOut.EndsWith(value: "DateTimeOriginal") && // TakenDate
-                                            !objectTagNameOut.EndsWith(value: "CreateDate") // CreateDate
+                                            !objectTagNameOut.EndsWith(value: "CreateDate") && // CreateDate
+                                            !objectTagNameOut.EndsWith(value: "GPSAltitude") // written below, unsigned, with its Ref
                                         )
                                         {
                                             UpdateArgsFile(
@@ -356,7 +357,32 @@ internal static class WriteSaveToFile
                                                 exifArgsForSidecar: ref exifArgsForSidecar);
                                         }
 
-                                        //if lat/long/alt then add Ref. 
+                                        // altitude: magnitude + Ref, for every tag that holds it (the XMP one included)
+                                        if (exifToolAttribute.EndsWith(value: "GPSAltitude"))
+                                        {
+                                            // The model altitude is signed (negative = below sea level); the file's is not:
+                                            // GPSAltitude is an unsigned rational (metres) and GPSAltitudeRef (0 above,
+                                            // 1 below) carries the sign. So write the magnitude and the Ref.
+                                            (string altitudeText, string altitudeRef) = AltitudeFileValues(
+                                                modelAltitude: updateExifVal,
+                                                useImperial: HelperVariables.UserSettingUseImperial);
+                                            if (altitudeText != null)
+                                            {
+                                                UpdateArgsFile(
+                                                    argfileToUpdate: ArgfileToUpdate.Both,
+                                                    whatText: $"-{exifToolAttribute}Ref={altitudeRef}",
+                                                    exifArgsForOriginalFile: ref exifArgsForOriginalFile,
+                                                    exifArgsForSidecar: ref exifArgsForSidecar);
+
+                                                UpdateArgsFile(
+                                                    argfileToUpdate: ArgfileToUpdate.Both,
+                                                    whatText: $"-{exifToolAttribute}={altitudeText}",
+                                                    exifArgsForOriginalFile: ref exifArgsForOriginalFile,
+                                                    exifArgsForSidecar: ref exifArgsForSidecar);
+                                            }
+                                        }
+
+                                        //if lat/long then add Ref. 
                                         if (!exifToolAttribute.StartsWith(value: "XMP"))
                                         {
                                             if (exifToolAttribute.EndsWith(value: "GPSLatitude") ||
@@ -407,41 +433,6 @@ internal static class WriteSaveToFile
                                                         exifArgsForSidecar: ref exifArgsForSidecar);
                                                 }
                                             }
-                                            else if (exifToolAttribute.EndsWith(value: "GPSAltitude"))
-                                            {
-                                                // a leading minus is below sea level (it used to be dropped, which wrote 0)
-                                                _ = double.TryParse(
-                                                    s: updateExifVal,
-                                                    style: NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign,
-                                                    provider: CultureInfo
-                                                       .InvariantCulture,
-                                                    result: out double tmpAltitude);
-                                                updateExifVal = (HelperVariables
-                                                       .UserSettingUseImperial
-                                                        ? Math.Round(
-                                                            value: tmpAltitude /
-                                                                   HelperVariables.MetreToFeet,
-                                                            digits: 2)
-                                                        : tmpAltitude)
-                                                   .ToString(
-                                                        provider:
-                                                        CultureInfo.InvariantCulture);
-
-                                                // add ref -- "ExifTool will also accept number when writing this tag, with negative numbers indicating below sea level"
-                                                UpdateArgsFile(
-                                                    argfileToUpdate: ArgfileToUpdate.Both,
-                                                    whatText: $"-{exifToolAttribute}Ref={(tmpAltitude >= 0
-                                                        ? "0"
-                                                        : "-1")}", exifArgsForOriginalFile: ref exifArgsForOriginalFile,
-                                                    exifArgsForSidecar: ref exifArgsForSidecar);
-
-                                                // same as below/generic
-                                                UpdateArgsFile(
-                                                    argfileToUpdate: ArgfileToUpdate.Both,
-                                                    whatText: $"-{exifToolAttribute}={updateExifVal}",
-                                                    exifArgsForOriginalFile: ref exifArgsForOriginalFile,
-                                                    exifArgsForSidecar: ref exifArgsForSidecar);
-                                            }
                                         }
                                     }
                                     else //delete tag
@@ -451,6 +442,17 @@ internal static class WriteSaveToFile
                                             whatText: $"-{exifToolAttribute}=",
                                             exifArgsForOriginalFile: ref exifArgsForOriginalFile,
                                             exifArgsForSidecar: ref exifArgsForSidecar);
+
+                                        // the XMP altitude's Ref goes with it (the generic branch below skips XMP tags)
+                                        if (exifToolAttribute.StartsWith(value: "XMP") &&
+                                            exifToolAttribute.EndsWith(value: "GPSAltitude"))
+                                        {
+                                            UpdateArgsFile(
+                                                argfileToUpdate: ArgfileToUpdate.Both,
+                                                whatText: $"-{exifToolAttribute}Ref=",
+                                                exifArgsForOriginalFile: ref exifArgsForOriginalFile,
+                                                exifArgsForSidecar: ref exifArgsForSidecar);
+                                        }
 
                                         //if lat/long then add Ref. 
                                         if (!exifToolAttribute.StartsWith(value: "XMP"))
@@ -636,6 +638,42 @@ internal static class WriteSaveToFile
         UiServices.SetTaskbarProgress(state: UiTaskbarProgress.NoProgress);
         UiServices.SetStatusText(text: $"{HelperControlAndMessageBoxHandling.ReturnControlText("Generic_Ready", HelperControlAndMessageBoxHandling.FakeControlTypes.Generic)}.");
         FileLocking.FilesAreBeingSaved = false;
+    }
+
+    /// <summary>
+    ///     What goes into the file for a model altitude: the unsigned magnitude in metres, and the
+    ///     <c>GPSAltitudeRef</c> that carries the sign.
+    /// </summary>
+    /// <remarks>
+    ///     EXIF stores GPSAltitude as an unsigned rational and GPSAltitudeRef as 0 (above sea level) or 1 (below), so a
+    ///     negative number must never reach the tag. The model altitude is signed and in the display unit (feet when
+    ///     <paramref name="useImperial" />).
+    ///     The Ref is written as text, not as 0/1: ExifTool (print conversion on, as the app runs it) reads a bare number
+    ///     as "positive = above, negative = below", so <c>-GPSAltitudeRef=1</c> writes 0 (above sea level). Verified with
+    ///     ExifTool 12.87. It also silently drops the sign of a negative <c>GPSAltitude</c> without setting the Ref.
+    /// </remarks>
+    /// <param name="modelAltitude">The model altitude as invariant text (numbers are invariant in every context).</param>
+    /// <param name="useImperial">True when the model altitude is in feet.</param>
+    /// <returns>The magnitude in metres and "Above Sea Level" or "Below Sea Level"; both null when the text is not a number.</returns>
+    internal static (string AltitudeText, string AltitudeRef) AltitudeFileValues(string modelAltitude,
+                                                                                bool useImperial)
+    {
+        if (!double.TryParse(s: modelAltitude,
+                style: NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign,
+                provider: CultureInfo.InvariantCulture,
+                result: out double altitude))
+        {
+            return (null, null);
+        }
+
+        double metres = useImperial
+            ? Math.Round(value: altitude / HelperVariables.MetreToFeet, digits: 2)
+            : altitude;
+        double magnitude = Math.Abs(value: metres);
+
+        // a value that rounds to zero is "above" (0 m), not "-0"
+        return (magnitude.ToString(provider: CultureInfo.InvariantCulture),
+            metres < 0 && magnitude > 0 ? "Below Sea Level" : "Above Sea Level");
     }
 
     private const int MaxQuietRetryPasses = 20;

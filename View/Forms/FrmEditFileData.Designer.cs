@@ -321,6 +321,11 @@ namespace GeoTagNinja.View.Forms
             0,
             0,
             0});
+            this.nud_GPSAltitude.Minimum = new decimal(new int[] {
+            65536,
+            0,
+            0,
+            -2147483648});
             this.nud_GPSAltitude.Name = "nud_GPSAltitude";
             this.nud_GPSAltitude.ValueChanged += new System.EventHandler(this.tbx_cbx_dtp_nud_Any_TextChanged);
             this.nud_GPSAltitude.Enter += new System.EventHandler(this.any_nud_Enter);

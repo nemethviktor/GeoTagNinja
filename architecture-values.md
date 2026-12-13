@@ -104,6 +104,20 @@ in metres while imperial is selected is wrong twice over: shown as metres under 
 divided by 3.28084 on the way back out, writing roughly a third of the real altitude into a tag that is
 still declared in metres.
 
+**The model altitude is also signed; the file's is not.** EXIF `GPSAltitude` is an unsigned rational and
+`GPSAltitudeRef` (0 above, 1 below sea level) carries the sign (ExifTool's "negative number" shortcut is
+documented on the Ref tag, not on the altitude). So the model holds a negative number for below sea level,
+and the two edges map it:
+
+- **Read** - `T2M_GPSAltitude` (the overload with the dependency delegate) takes the sign from the text
+  ("12 m Below Sea Level" from the Composite tag, or a leading minus), else from the parsed
+  `GPSAltitudeRef`. Photos and GPX-track sidecars both come through it.
+- **Write** - `WriteSaveToFile.AltitudeFileValues` gives the magnitude in metres and the Ref as text
+  (`Above Sea Level` / `Below Sea Level`). Not `1`: with print conversion on, ExifTool reads a bare number as
+  "positive = above, negative = below", so `-GPSAltitudeRef=1` writes *above* (checked with ExifTool 12.87 and
+  13.68). ExifTool also drops the sign of a negative `GPSAltitude` without setting the Ref, so the generic
+  `-Tag=value` line is skipped for altitude and the magnitude is written.
+
 That is precisely what the track-file path used to do, which is what the merge below fixed.
 
 ## Multi-value tags are a `TagList`
