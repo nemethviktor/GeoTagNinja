@@ -1,4 +1,4 @@
-﻿# GeoTagNinja Changelog
+# GeoTagNinja Changelog
 
 **Build 9xxx [202xxxxx]** (upcoming release: version 2.0)
 - ABOUT THIS FILE:
@@ -18,6 +18,7 @@
 	- Windows are solid on Windows 10 (the Mica backdrop is a Windows 11 feature; builds before this showed the blurred desktop through the window).
 	- Right-to-left languages (Arabic, Persian, Urdu) now get a mirrored layout: menus, toolbar, folder tree, columns, dialogs and tabs run right to left. Paths, file names and numbers stay left to right so they read correctly.
 - FIXED:
+	- Altitude below sea level. A file's `GPSAltitude` is always a positive number and `GPSAltitudeRef` says above or below, but the sign was only looked at when writing, never when reading: a photo with 12 m below sea level showed as +12 m and was written back as above sea level the next time you saved the altitude, and a GPX track point with a negative elevation came in positive. The reference is now read (also for the `.xmp` sidecar of a track import) and applied, and written as the specification wants it: the positive altitude plus `GPSAltitudeRef` (`Below Sea Level` where it applies), for the `XMP` tag as well (it used to get a negative number and no reference, and a deleted XMP altitude left its reference behind).
 	- Exporting a track from photos that have no position in the file itself (RAW photos whose position is only in the `.xmp` sidecar, for instance) wrote an empty track file and still said `GPX File Export Completed`. It now warns that the track holds no points.
 	- The `What's new` and update windows, the update download window, the About box labels and the Help window title are translated (they were English only).
 	- A new ExifTool downloaded by the weekly check is now saved under a temporary name until it is complete, and one that will not unpack is dropped. Before, closing GeoTagNinja while it was downloading left a cut-off zip that failed to unpack on every later start, so ExifTool never updated. Closing now also cleans up the settings database, the thumbnail cache and the user folder, and unpacks a downloaded ExifTool, as the WinForms version did.

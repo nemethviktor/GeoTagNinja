@@ -86,9 +86,49 @@ internal class TagsToModelValueTransformations
     }
 
     /// <summary>
-    ///     Extract altitude from given string that also contains text
-    ///     Supports ###/### m 
+    ///     The altitude as the model holds it: signed (negative is below sea level), in the user's display unit.
     /// </summary>
+    /// <remarks>
+    ///     In a file the altitude is unsigned (EXIF rational) and <c>GPSAltitudeRef</c> (0 above, 1 below) carries the
+    ///     sign, so the sign is taken from, in order: the text itself ("12 m Below Sea Level" from the Composite tag, or
+    ///     a leading minus from a non-conforming writer), then the Ref tag. The Ref is published into
+    ///     <paramref name="parsed_Values" /> by the dependency parse, so it is read only once.
+    /// </remarks>
+    /// <param name="parseResult">The raw tag value from ExifTool.</param>
+    /// <param name="parsed_Values">The dictionary of values already parsed in this pass.</param>
+    /// <param name="ParseMissingAttribute">A delegate to trigger parsing of a dependent attribute if not yet available.</param>
+    public static double? T2M_GPSAltitude(
+        string parseResult,
+        IDictionary<ElementAttribute, IConvertible> parsed_Values,
+        Func<ElementAttribute, bool> ParseMissingAttribute)
+    {
+        double? parsed = T2M_GPSAltitude(parseResult: parseResult);
+        if (parsed == null)
+        {
+            return null;
+        }
+
+        double magnitude = Math.Abs(value: parsed.Value);
+        if (parsed.Value < 0 ||
+            parseResult.Contains(value: "below", comparisonType: StringComparison.OrdinalIgnoreCase))
+        {
+            return -magnitude;
+        }
+
+        bool below = ParseMissingAttribute(arg: ElementAttribute.GPSAltitudeRef) &&
+                     parsed_Values.TryGetValue(key: ElementAttribute.GPSAltitudeRef, out IConvertible? refValue) &&
+                     string.Equals(a: refValue.ToString(provider: CultureInfo.InvariantCulture),
+                         b: BELOW_SEA_LEVEL, comparisonType: StringComparison.Ordinal);
+        return below ? -magnitude : magnitude;
+    }
+
+    private const string BELOW_SEA_LEVEL = "Below Sea Level";
+
+    /// <summary>
+    ///     Extract altitude from given string that also contains text
+    ///     Supports ###/### m
+    /// </summary>
+    /// <remarks>Does not look at the Ref tag; the model altitude comes from the overload that does.</remarks>
     public static double? T2M_GPSAltitude(string parseResult)
     {
         if (parseResult == null)
@@ -158,11 +198,13 @@ internal class TagsToModelValueTransformations
             return null; // not set
         }
 
-        return parseResult.ToLower()
-                .Contains(value: "below") ||
-            parseResult.Contains(value: "1")
-            ? "Below Sea Level"
-            : "Above Sea Level";
+        // EXIF: 0 = above, 1 = below (ExifTool also knows 2 and 3, "positive/negative sea level" for a sea-level
+        // reference). Match the whole value, so that text such as "Above Sea Level" or a stray digit cannot flip it.
+        string text = parseResult.Trim();
+        bool below = text.StartsWith(value: "below", comparisonType: StringComparison.OrdinalIgnoreCase) ||
+                     text.StartsWith(value: "negative", comparisonType: StringComparison.OrdinalIgnoreCase) ||
+                     text is "1" or "3";
+        return below ? BELOW_SEA_LEVEL : "Above Sea Level";
     }
 
     /// <summary>
@@ -465,7 +507,9 @@ internal class TagsToModelValueTransformations
         switch (attribute)
         {
             case ElementAttribute.GPSAltitude:
-                return T2M_GPSAltitude(parseResult: parseResult);
+                return T2M_GPSAltitude(parseResult: parseResult,
+                    parsed_Values: parsed_Values,
+                    ParseMissingAttribute: ParseMissingAttribute);
 
             case ElementAttribute.GPSAltitudeRef:
                 return T2M_AltitudeRef(parseResult: parseResult);

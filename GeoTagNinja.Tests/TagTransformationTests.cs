@@ -51,6 +51,51 @@ public class TagTransformationTests
         Assert.That(actual: actual.Value, expression: Is.EqualTo(expected: expected).Within(amount: 0.01));
     }
 
+    /// <summary>
+    ///     A file holds an unsigned altitude and GPSAltitudeRef carries the sign; the model altitude is signed.
+    /// </summary>
+    [TestCase("12", "1", -12.0)]
+    [TestCase("12", "0", 12.0)]
+    [TestCase("12", "Below Sea Level", -12.0)]
+    [TestCase("12", "Above Sea Level", 12.0)]
+    [TestCase("12", null, 12.0)]
+    [TestCase("1335/10", "1", -133.5)]
+    [TestCase("12 m Below Sea Level", null, -12.0)]
+    [TestCase("-12", "0", -12.0)]
+    public void Altitude_TakesItsSignFromTheRef(string altitude,
+                                                string altitudeRef,
+                                                double expected)
+    {
+        Dictionary<string, string> tags = new() { ["EXIF:GPSAltitude"] = altitude };
+        if (altitudeRef != null)
+        {
+            tags["EXIF:GPSAltitudeRef"] = altitudeRef;
+        }
+
+        IDictionary<SourcesAndAttributes.ElementAttribute, IConvertible> parsed = ExifTagSetParser.ParseTagSet(dictTagsIn: tags);
+        Assert.That(actual: (double)parsed[key: SourcesAndAttributes.ElementAttribute.GPSAltitude],
+            expression: Is.EqualTo(expected: expected).Within(amount: 0.01), message: $"failed in {_culture.Name}");
+    }
+
+    /// <summary>
+    ///     The file gets the magnitude and a Ref ExifTool reads unambiguously: a bare "1" is read as a positive number, so
+    ///     it would write "above".
+    /// </summary>
+    [TestCase("12.5", false, "12.5", "Above Sea Level")]
+    [TestCase("-12.5", false, "12.5", "Below Sea Level")]
+    [TestCase("0", false, "0", "Above Sea Level")]
+    [TestCase("-0.001", true, "0", "Above Sea Level")]
+    [TestCase("-328.08", true, "100", "Below Sea Level")]
+    public void AltitudeFileValues_AreUnsignedWithARef(string model,
+                                                       bool imperial,
+                                                       string expectedText,
+                                                       string expectedRef)
+    {
+        (string text, string altitudeRef) = Helpers.Exif.WriteSaveToFile.AltitudeFileValues(modelAltitude: model, useImperial: imperial);
+        Assert.That(actual: text, expression: Is.EqualTo(expected: expectedText).Within(amount: 0.01).Or.EqualTo(expected: expectedText));
+        Assert.That(actual: altitudeRef, expression: Is.EqualTo(expected: expectedRef));
+    }
+
     /// <summary>GPSDOP is documented as numeric but is frequently written as a rational.</summary>
     [TestCase("4.3", 4.3)]
     [TestCase("2", 2.0)]
@@ -190,6 +235,7 @@ public class TagTransformationTests
     [TestCase("Below Sea Level", "Below Sea Level")]
     [TestCase("0", "Above Sea Level")]
     [TestCase("1", "Below Sea Level")]
+    [TestCase("10", "Above Sea Level")]
     public void AltitudeRef_IsNormalised(string raw,
                                          string expected)
     {
