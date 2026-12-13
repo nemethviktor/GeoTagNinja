@@ -58,7 +58,7 @@ Listed, not changed (debatable):
 | Creator contact | CreatorAddress ... CreatorURL | OK (names only) | all eight `XMP-iptcCore` flattened names are accepted; not round-tripped value by value |
 | Rating | Rating | debatable | see list |
 | Camera (read only) | Make, Model, ExposureTime, FNumber, FocalLength, 35 mm, ISO, Lens | OK, Lens debatable | read on a real NEF and JPEG; values parse (`72.0 mm`, `1/100`) |
-| Video | QuickTime Keys/UserData GPSCoordinates | not re-checked here | covered by `VideoLocationArgumentsTests` and the real-clip check in the changelog |
+| Video | QuickTime Keys/UserData GPSCoordinates, XMP text | OK | checked on an ffmpeg-made MP4: `lat, lon, alt` with negative values is accepted by both atoms and ExifTool reads it back as an unsigned altitude plus `Composite:GPSAltitudeRef` (so the Ref-aware altitude read gets the sign right for videos too); removal clears both atoms; XMP title/city/rating/keywords round-trip with non-ASCII text |
 
 ## Re-running the check
 
