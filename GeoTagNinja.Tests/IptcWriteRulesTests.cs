@@ -62,7 +62,7 @@ public class IptcWriteRulesTests
     public void KeywordItems_AreCutOneByOne()
     {
         System.Collections.Generic.IReadOnlyList<string> lines = ListTagArguments.Build(tag: "IPTC:Keywords",
-            items: TagList.Parse(text: new string(c: 'k', count: 70) + "; short"));
+            items: TagList.Parse(text: new string(c: 'k', count: 70) + "\n" + "short"));
         Assert.That(actual: lines[0], expression: Is.EqualTo(expected: "-IPTC:Keywords=" + new string(c: 'k', count: 64)));
         Assert.That(actual: lines[1], expression: Is.EqualTo(expected: "-IPTC:Keywords=short"));
 
