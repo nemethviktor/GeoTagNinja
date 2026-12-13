@@ -151,7 +151,7 @@ The repo includes VS Code workspace files under `.vscode/` for the main app:
 - `Test GeoTagNinja` (runs the NUnit tests against the Debug build)
 - `Build installer (Release x64 + MSI)` (Release solution build and tests, then the WiX installer)
 
-The tasks call `.vscode\msbuild.ps1`, which finds MSBuild through `vswhere`. F5 launches the exe from `%LOCALAPPDATA%\build\GeoTagNinja\`.
+The tasks call `.vscode\msbuild.ps1`, which finds MSBuild through `vswhere`. F5 launches the exe from `%LOCALAPPDATA%\build\GeoTagNinja-master\`.
 
 `GeoTagNinja.Setup/` (the WiX installer) is deliberately not in `GeoTagNinja.sln`: Visual Studio can only open a `.wixproj` with the (free) FireGiant HeatWave extension, so the project is built from the command line instead. Edit its `.wxs` files as plain text.
 

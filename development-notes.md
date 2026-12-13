@@ -2,6 +2,16 @@
 
 How-tos and known loose ends. For where files live, see [project-layout.md](project-layout.md).
 
+## Building next to the avalonia-port branch
+
+While `avalonia-port` still exists, both branches get built on the same PC. Their output folders must not be shared:
+this branch builds into `%LOCALAPPDATA%\build\GeoTagNinja-master\`, the Avalonia branch into
+`...\build\GeoTagNinja\`. Sharing one folder made each restore overwrite the other's `obj\project.assets.json` and left a
+stale `GeoTagNinja.Tests.dll` in place, which `dotnet test --no-build` then ran as if it were current (a test that did not
+compile went unnoticed, and the installer tests read the other branch's `RequiredFiles.txt` through `[CallerFilePath]`).
+`msbuild.ps1 -Action Test` now builds first and stops on a build error. After the merge the folder name goes back to
+`GeoTagNinja`.
+
 ## Adding a setting to the Application tab
 
 A checkbox on `FrmSettings`' `gbx_AppSettings` needs four things, and the form never needs to be taught

@@ -19,7 +19,7 @@ dotnet test GeoTagNinja.Tests\GeoTagNinja.Tests.csproj --no-build --no-restore -
 
 - A plain `dotnet build` / `dotnet test` cannot build the main project (a wall of CS0246). Always use `--no-build --no-restore` with `dotnet test`.
 - Both toolchains share `obj/project.assets.json`. Keep `<RuntimeIdentifiers>win-x64</RuntimeIdentifiers>` in the csproj, or MSBuild restores break.
-- Build output goes to `%LOCALAPPDATA%\build\GeoTagNinja\<project>\bin|obj\` (see `Directory.Build.props`), not the repo, because the repo lives on Google Drive. The exe is at `%LOCALAPPDATA%\build\GeoTagNinja\GeoTagNinja\bin\Debug\GeoTagNinja.exe`.
+- Build output goes to `%LOCALAPPDATA%\build\GeoTagNinja-master\<project>\bin|obj\` (see `Directory.Build.props`), not the repo, because the repo lives on Google Drive. The exe is at `%LOCALAPPDATA%\build\GeoTagNinja-master\GeoTagNinja\bin\Debug\GeoTagNinja.exe`.
 - A Release build of the main project runs the tests automatically (`RunTestsOnRelease` target in the test csproj).
 - There is no CI and no lint step. A green Debug and Release build, passing tests, and a launch check are the regression signal. Smoke test: `Start-Process -PassThru` the exe, wait about 15s, check `Responding`, then `CloseMainWindow()`.
 

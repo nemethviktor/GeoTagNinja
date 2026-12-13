@@ -1,8 +1,11 @@
 ﻿<Project>
+  <!-- master only: the folder is "GeoTagNinja-master", not "GeoTagNinja" as on the avalonia-port branch, because both
+       branches are built on one PC and their obj\ (project.assets.json, net48 vs net10) and bin\ would otherwise overwrite
+       each other, leaving a stale test DLL that the no-build test run happily used. See development-notes.md. -->
   <!-- Build output lives outside the repo: the repo is synced to Google Drive, and every rebuild
        would otherwise re-sync ~1300 files. Each project gets its own bin\ and obj\ underneath. -->
   <PropertyGroup>
-    <BuildRoot>$(LOCALAPPDATA)\build\GeoTagNinja\$(MSBuildProjectName)\</BuildRoot>
+    <BuildRoot>$(LOCALAPPDATA)\build\GeoTagNinja-master\$(MSBuildProjectName)\</BuildRoot>
     <BaseIntermediateOutputPath>$(BuildRoot)obj\</BaseIntermediateOutputPath>
     <BaseOutputPath>$(BuildRoot)bin\</BaseOutputPath>
     <MSBuildProjectExtensionsPath>$(BaseIntermediateOutputPath)</MSBuildProjectExtensionsPath>

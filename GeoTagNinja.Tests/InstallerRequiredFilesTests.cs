@@ -59,7 +59,7 @@ public class InstallerRequiredFilesTests
     [Test]
     public void BuildOutput_ContainsEveryRequiredFile()
     {
-        // The test assembly sits in %LOCALAPPDATA%\build\GeoTagNinja\GeoTagNinja.Tests\bin\<config>\net48\ (see
+        // The test assembly sits in %LOCALAPPDATA%\build\GeoTagNinja-master\GeoTagNinja.Tests\bin\<config>\net48\ (see
         // Directory.Build.props); the app's output is its sibling project's folder for the same configuration.
         DirectoryInfo tfm = new(path: AppContext.BaseDirectory.TrimEnd(Path.DirectorySeparatorChar));
         string config = tfm.Parent?.Name ?? "";

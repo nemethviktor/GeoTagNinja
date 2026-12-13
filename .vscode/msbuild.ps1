@@ -7,7 +7,7 @@ $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
 
 # Output lives outside the repo (see Directory.Build.props).
-$exe = Join-Path $env:LOCALAPPDATA 'build\GeoTagNinja\GeoTagNinja\bin\Debug\GeoTagNinja.exe'
+$exe = Join-Path $env:LOCALAPPDATA 'build\GeoTagNinja-master\GeoTagNinja\bin\Debug\GeoTagNinja.exe'
 
 function Stop-StaleExifTool {
     # A leftover stay_open exiftool locks files in the build output.
@@ -65,7 +65,7 @@ switch ($Action) {
         # also what the MSI is stamped with and what the release tag uses (b<build>). Cross-check it against the newest
         # changelog entry, then leave a copy of the MSI in a per-build folder (the file name must stay
         # GeoTagNinja_Setup.msi: the in-app updater downloads it by that name).
-        $root = Join-Path $env:LOCALAPPDATA 'build\GeoTagNinja'
+        $root = Join-Path $env:LOCALAPPDATA 'build\GeoTagNinja-master'
         $msi = Join-Path $root 'GeoTagNinja.Setup\bin\x64\Release\GeoTagNinja_Setup.msi'
         $releaseExe = Join-Path $root 'GeoTagNinja\bin\Release\GeoTagNinja.exe'
         $build = (Get-Item $releaseExe).VersionInfo.FileBuildPart
@@ -93,7 +93,12 @@ switch ($Action) {
         exit 0
     }
     'Test' {
-        # --no-build --no-restore is mandatory: dotnet cannot build the main project.
+        # --no-build --no-restore is mandatory: dotnet cannot build the main project. So build first, here, and stop if
+        # that fails: otherwise a compile error leaves the previous test DLL in place and the old tests "pass".
+        Stop-StaleExifTool
+        $msb = Get-MSBuild
+        & $msb 'GeoTagNinja.sln' /t:Build /p:Configuration=Debug /p:Platform=x64 /v:minimal
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         & dotnet test 'GeoTagNinja.Tests\GeoTagNinja.Tests.csproj' --no-build --no-restore
         exit $LASTEXITCODE
     }

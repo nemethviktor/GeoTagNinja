@@ -18,7 +18,7 @@
 
   <PropertyGroup>
     <!-- Where the main app's Release output lives (see Directory.Build.props). Override with /p:AppBinDir=... -->
-    <AppBinDir Condition="'$(AppBinDir)' == ''">$(LOCALAPPDATA)\build\GeoTagNinja\GeoTagNinja\bin\Release\</AppBinDir>
+    <AppBinDir Condition="'$(AppBinDir)' == ''">$(LOCALAPPDATA)\build\GeoTagNinja-master\GeoTagNinja\bin\Release\</AppBinDir>
     <RepoRoot>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..\'))</RepoRoot>
     <DefineConstants>$(DefineConstants);AppBinDir=$(AppBinDir);RepoRoot=$(RepoRoot)</DefineConstants>
   </PropertyGroup>
