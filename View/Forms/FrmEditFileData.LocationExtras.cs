@@ -65,7 +65,7 @@ public partial class FrmEditFileData
 
         AddGpsLabel(name: "lbl_Sexagesimal", english: "Sexagesimal", x: 260, y: 16);
 
-        nud_GPSImgDirection = NewCoordinateNud(name: "nud_GPSImgDirection", y: 93, decimalPlaces: 2, limit: 360,
+        nud_GPSImgDirection = NewCoordinateNud(name: "nud_GPSImgDirection", y: 93, decimalPlaces: 2, limit: 359.99m,
             lowest: 0);
         nud_GPSDestLatitude = NewCoordinateNud(name: "nud_GPSDestLatitude", y: 122, decimalPlaces: 6, limit: 90,
             lowest: -90);

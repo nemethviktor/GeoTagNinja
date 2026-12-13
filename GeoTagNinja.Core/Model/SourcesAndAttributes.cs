@@ -827,10 +827,12 @@ public static class SourcesAndAttributes
                             "EXIF:OffsetTimeOriginal",
                             "EXIF:OffsetTime"
                         ],
+                        // OffsetTime belongs to ModifyDate (EXIF 2.31), which is not written; the offset of CreateDate
+                        // (DateTimeDigitized) is OffsetTimeDigitized.
                         OutAttributes =
                         [
                             "EXIF:OffsetTimeOriginal",
-                            "EXIF:OffsetTime"
+                            "EXIF:OffsetTimeDigitized"
                         ],
                         OrderID = ORDER_INCREMENT_VALUE + (int)ElementAttribute.OffsetTime
                     }
