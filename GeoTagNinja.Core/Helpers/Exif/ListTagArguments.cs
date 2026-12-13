@@ -15,6 +15,7 @@ internal static class ListTagArguments
     ///     (<c>-Tag=a -Tag=b</c> gives two items and drops whatever was there), whereas <c>-Tag=a, b</c> would store a
     ///     single item containing a comma. An empty list yields one empty assignment, which deletes the tag. (Emptying
     ///     first and then appending with <c>+=</c> looks equivalent but does not work: ExifTool keeps the old items.)
+    ///     An IPTC item is cut to the IIM limit of its field (see <see cref="IptcWriteRules" />).
     /// </summary>
     /// <param name="tag">The ExifTool tag name, with its group, e.g. <c>IPTC:Keywords</c>.</param>
     /// <param name="items">The items to store.</param>
@@ -23,7 +24,7 @@ internal static class ListTagArguments
     {
         return items.IsEmpty
             ? [$"-{tag}="]
-            : items.Select(selector: item => $"-{tag}={item}")
+            : items.Select(selector: item => $"-{tag}={IptcWriteRules.Limit(tag: tag, value: item)}")
                    .ToList();
     }
 }

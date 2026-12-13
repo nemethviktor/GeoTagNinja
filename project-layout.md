@@ -26,7 +26,7 @@ GeoTagNinja.Core/              UI-free library (net10): everything that is not a
   Model/                       the domain: what a file's metadata is, independent of how it is shown
     DirectoryElement             one file, its attributes, and the pending edits to them
     DirectoryElementCollection   the folder being browsed; also drives the ExifTool read pass
-    SourcesAndAttributes         which ExifTool tags feed which attribute, and with what type
+    SourcesAndAttributes         which ExifTool tags feed which attribute, and with what type (checked in tag-audit.md)
     AttributeValueFormatter      the only place typed values become text - see architecture-values.md
     ExifTagSetParser             raw ExifTool tags -> typed values; the only reader, see architecture-values.md
     TagsToModelValueTransformations  per-attribute clean-up of raw ExifTool output

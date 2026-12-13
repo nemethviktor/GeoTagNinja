@@ -166,7 +166,7 @@ The tasks call `.vscode\msbuild.ps1`, which finds MSBuild through `vswhere`. F5 
 
 ### Where things live
 
-Notes for contributors are in the repository root: [`project-layout.md`](project-layout.md) (folder/namespace conventions) and [`development-notes.md`](development-notes.md) (how-tos, the list of what is still to port) and [`architecture-values.md`](architecture-values.md) (how a metadata value travels between file, memory and screen, and why formatting is culture-aware).
+Notes for contributors are in the repository root: [`project-layout.md`](project-layout.md) (folder/namespace conventions) and [`development-notes.md`](development-notes.md) (how-tos, the list of what is still to port) and [`architecture-values.md`](architecture-values.md) (how a metadata value travels between file, memory and screen, and why formatting is culture-aware) and [`tag-audit.md`](tag-audit.md) (every metadata tag the app reads or writes, checked against the standards and ExifTool).
 
 There is currently no preset release cycle. I don't expect one to happen in a systematic way.
 

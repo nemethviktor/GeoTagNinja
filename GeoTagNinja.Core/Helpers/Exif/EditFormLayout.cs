@@ -62,7 +62,7 @@ internal static class EditFormLayout
             new(ElementAttribute.GPSLatitude, EditFieldKind.Number, Min: -90, Max: 90, Decimals: 6),
             new(ElementAttribute.GPSLongitude, EditFieldKind.Number, Min: -180, Max: 180, Decimals: 6),
             new(ElementAttribute.GPSAltitude, EditFieldKind.Number, Min: -65536, Max: 65536, Decimals: 2),
-            new(ElementAttribute.GPSImgDirection, EditFieldKind.Number, Min: 0, Max: 360, Decimals: 2),
+            new(ElementAttribute.GPSImgDirection, EditFieldKind.Number, Min: 0, Max: 359.99, Decimals: 2),
             new(ElementAttribute.GPSDestLatitude, EditFieldKind.Number, Min: -90, Max: 90, Decimals: 6),
             new(ElementAttribute.GPSDestLongitude, EditFieldKind.Number, Min: -180, Max: 180, Decimals: 6),
             new(ElementAttribute.OffsetTime, EditFieldKind.Offset)

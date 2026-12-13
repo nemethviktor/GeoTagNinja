@@ -314,7 +314,17 @@ internal static class WriteSaveToFile
                                 foreach (string objectTagNameOut in orderedTags)
                                 {
                                     exifToolAttribute = objectTagNameOut;
-                                    updateExifVal = settingValue;
+
+                                    // IPTC text is cut to the IIM field size (the XMP copy is not) and declared as UTF-8;
+                                    // see IptcWriteRules for why both are needed.
+                                    updateExifVal = IptcWriteRules.Limit(tag: objectTagNameOut, value: settingValue);
+                                    if (settingValue != "" && IptcWriteRules.IsIptcTag(tag: objectTagNameOut))
+                                    {
+                                        UpdateArgsFile(argfileToUpdate: ArgfileToUpdate.Orig,
+                                            whatText: IptcWriteRules.CodedCharacterSetLine,
+                                            exifArgsForOriginalFile: ref exifArgsForOriginalFile,
+                                            exifArgsForSidecar: ref exifArgsForSidecar);
+                                    }
 
                                     // A multi-value tag is written item by item; the generic "-Tag=value" below would
                                     // store the whole list as one entry.
@@ -366,20 +376,24 @@ internal static class WriteSaveToFile
                                             (string altitudeText, string altitudeRef) = AltitudeFileValues(
                                                 modelAltitude: updateExifVal,
                                                 useImperial: HelperVariables.UserSettingUseImperial);
-                                            if (altitudeText != null)
+                                            if (altitudeText == null)
                                             {
-                                                UpdateArgsFile(
-                                                    argfileToUpdate: ArgfileToUpdate.Both,
-                                                    whatText: $"-{exifToolAttribute}Ref={altitudeRef}",
-                                                    exifArgsForOriginalFile: ref exifArgsForOriginalFile,
-                                                    exifArgsForSidecar: ref exifArgsForSidecar);
-
-                                                UpdateArgsFile(
-                                                    argfileToUpdate: ArgfileToUpdate.Both,
-                                                    whatText: $"-{exifToolAttribute}={altitudeText}",
-                                                    exifArgsForOriginalFile: ref exifArgsForOriginalFile,
-                                                    exifArgsForSidecar: ref exifArgsForSidecar);
+                                                continue; // not a number: write nothing rather than a made-up 0
                                             }
+
+                                            // the generic line at the end of the loop must not write the signed text again
+                                            updateExifVal = altitudeText;
+                                            UpdateArgsFile(
+                                                argfileToUpdate: ArgfileToUpdate.Both,
+                                                whatText: $"-{exifToolAttribute}Ref={altitudeRef}",
+                                                exifArgsForOriginalFile: ref exifArgsForOriginalFile,
+                                                exifArgsForSidecar: ref exifArgsForSidecar);
+
+                                            UpdateArgsFile(
+                                                argfileToUpdate: ArgfileToUpdate.Both,
+                                                whatText: $"-{exifToolAttribute}={altitudeText}",
+                                                exifArgsForOriginalFile: ref exifArgsForOriginalFile,
+                                                exifArgsForSidecar: ref exifArgsForSidecar);
                                         }
 
                                         //if lat/long then add Ref. 
