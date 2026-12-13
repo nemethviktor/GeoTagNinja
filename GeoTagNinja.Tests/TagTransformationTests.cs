@@ -92,7 +92,7 @@ public class TagTransformationTests
                                                        string expectedRef)
     {
         (string text, string altitudeRef) = Helpers.Exif.WriteSaveToFile.AltitudeFileValues(modelAltitude: model, useImperial: imperial);
-        Assert.That(actual: text, expression: Is.EqualTo(expected: expectedText).Within(amount: 0.01).Or.EqualTo(expected: expectedText));
+        Assert.That(actual: text, expression: Is.EqualTo(expected: expectedText));
         Assert.That(actual: altitudeRef, expression: Is.EqualTo(expected: expectedRef));
     }
 
