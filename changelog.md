@@ -4,6 +4,9 @@
 - ABOUT THIS FILE:
 	This file lists what is new or different in 2.0 compared with the last WinForms release (1.20, the `master` branch), whose notes are below and are not repeated. 2.0 is the Avalonia rewrite: .NET 10, Windows 10 and 11 only (Windows 7 stays on 1.20).
 - NEW & UPDATED:
+	- JPEG XL (`.jxl`) photos now show in the preview pane (#242). The decoder is built into the app, so no Windows extension is needed.
+	- The preview pane also shows AVIF, HIF, JPEG 2000, Photoshop (PSD/PSB), INSP, THM and MPO files, and RAW files with no embedded preview (some DNG, Canon CRW, Kodak DCR, Hasselblad FFF, Phase One IIQ, Mamiya MEF, Minolta MRW).
+	- Thumbnails now appear for RAW files whose embedded preview only ExifTool can find (cameras newer than the RAW library, Sigma X3F).
 	- GeoTagNinja is now an Avalonia application (.NET 10, Fluent theme, FluentAvalonia styling: rounded controls, Segoe UI Variable, your Windows accent colour, Mica backdrop on Windows 11) instead of WinForms. It reads the same settings, favourites and templates, shares the same value, ExifTool and place-name code, and offers the same windows, menus and shortcuts. Only what behaves differently is listed here.
 	- Windows 10 version 1809 or newer is required; Windows 7, 8 and early Windows 10 builds stay on 1.20.
 	- The installer (`GeoTagNinja_Setup.msi`, same name and same upgrade code, so it replaces a 1.x install) now installs this app: `GeoTagNinja.exe` is the Avalonia application. It needs the .NET 10 Runtime (x64) on the PC, which the installer checks for; if it is missing, the setup shows a page with a button that opens the download. The setup also refuses to run on Windows older than 10 version 1809, before it changes anything, so a Windows 7 or 8 PC keeps its 1.x install. The WinForms code is no longer part of this branch.

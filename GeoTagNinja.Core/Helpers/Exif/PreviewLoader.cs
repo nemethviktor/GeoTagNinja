@@ -12,9 +12,9 @@ namespace GeoTagNinja.Helpers.Exif;
 
 /// <summary>
 ///     Produces the large preview picture of a file as an upright SkiaSharp bitmap, with no UI types involved, so any
-///     front end can show it. Plain images are decoded directly, RAW files give up an embedded JPEG (LibRaw), HEIC and
-///     WebP go through Magick, videos give one frame, and as a last resort the running ExifTool is asked for an embedded
-///     preview. Slow-to-produce kinds are kept in <see cref="PreviewCache" />.
+///     front end can show it. Plain images are decoded directly, RAW files give up an embedded JPEG (LibRaw), HEIC,
+///     WebP, JPEG XL and the like go through Magick, videos give one frame; failing that, the running ExifTool is asked for an
+///     embedded preview, and Magick gets a last try. Slow-to-produce kinds are kept in <see cref="PreviewCache" />.
 /// </summary>
 /// <remarks>
 ///     The WinForms app has its own copy of this logic (it paints System.Drawing images); it can move over to this
@@ -63,7 +63,46 @@ internal static class PreviewLoader
             _ = DecodeGate.Release();
         }
 
-        return result ?? await Task.Run(function: () => LoadViaExifTool(fileNameWithPath: fileNameWithPath), cancellationToken: ct);
+        result ??= await Task.Run(function: () => LoadViaExifTool(fileNameWithPath: fileNameWithPath), cancellationToken: ct);
+        if (result != null)
+        {
+            return result;
+        }
+
+        // nothing embedded either: let Magick decode the whole picture (slow for a large RAW)
+        await DecodeGate.WaitAsync(cancellationToken: ct);
+        try
+        {
+            return await Task.Run(function: () => LoadViaMagick(fileNameWithPath: fileNameWithPath, extension: extension),
+                cancellationToken: ct);
+        }
+        finally
+        {
+            _ = DecodeGate.Release();
+        }
+    }
+
+    /// <summary>
+    ///     The fallback for files with no usable embedded picture. Skipped for videos, and for the formats that went to
+    ///     Magick in the first place.
+    /// </summary>
+    private static SKBitmap LoadViaMagick(string fileNameWithPath,
+                                          string extension)
+    {
+        if (SupportedFileExtensions.IsVideoFile(fileNameOrExtension: extension) ||
+            ThumbnailGenerator.IsMagickOnlyFormat(extension: extension))
+        {
+            return null;
+        }
+
+        PreviewEntry entry = ReadMagickAsJpeg(fileNameWithPath: fileNameWithPath);
+        if (entry == null)
+        {
+            return null;
+        }
+
+        PreviewCache.Add(fileNameWithPath: fileNameWithPath, entry: entry);
+        return RawPreview.DecodeOriented(jpeg: entry.Jpeg, exifOrientation: entry.ExifOrientation);
     }
 
     /// <summary>
@@ -121,7 +160,7 @@ internal static class PreviewLoader
     }
 
     /// <summary>
-    ///     HEIC, WebP and TIFF: decoded with Magick, orientation applied, handed back as JPEG bytes so the result can be
+    ///     HEIC, WebP, JPEG XL, TIFF and the other Magick formats: decoded with Magick, orientation applied, handed back as JPEG bytes so the result can be
     ///     cached cheaply. The orientation is already baked in, hence 0.
     /// </summary>
     private static PreviewEntry ReadMagickAsJpeg(string fileNameWithPath)
@@ -130,6 +169,7 @@ internal static class PreviewLoader
         {
             using MagickImage image = new(fileName: fileNameWithPath);
             image.AutoOrient();
+            ThumbnailGenerator.ToDisplayColours(image: image);
             image.Quality = 92;
             return new PreviewEntry(jpeg: image.ToByteArray(format: MagickFormat.Jpeg), exifOrientation: 0);
         }
