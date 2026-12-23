@@ -2,6 +2,9 @@
 
 **Build 9xxx [202xxxxx]** (upcoming release)
 - NEW & UPDATED:
+	- JPEG XL (`.jxl`) photos now show in the preview pane (#242). The decoder is built into the app, so no Windows extension is needed.
+	- The preview pane also shows AVIF, HIF, JPEG 2000, Photoshop (PSD/PSB), INSP, THM and MPO files, and RAW files with no embedded preview (some DNG, Canon CRW, Kodak DCR, Hasselblad FFF, Phase One IIQ, Mamiya MEF, Minolta MRW).
+	- Thumbnails now appear for RAW files whose embedded preview only ExifTool can find (cameras newer than the RAW library, Sigma X3F).
 	- Internal: this branch now builds into `%LOCALAPPDATA%\build\GeoTagNinja-master\` (the Avalonia branch keeps `...\GeoTagNinja\`), so building both on one PC no longer leaves stale binaries behind, and `msbuild.ps1 -Action Test` builds before it tests and stops on a compile error.
 	- **Last version for Windows 7, 8, 8.1 and Windows 10 before version 1809.** GeoTagNinja 2.0 (a rewrite on Avalonia and .NET 10) needs Windows 10 version 1809 or newer, so on an older Windows this version no longer checks for updates, of itself or of ExifTool (`Check for updates` in `Settings` is unticked and greyed out), and a one-off message says this is the last version for your Windows. It keeps working as before and stays available on GitHub, so those machines stay on it rather than being offered 2.0. The ExifTool that comes with the app keeps working; to update it yourself, replace `exiftool.exe` and `exiftool_files` in `%APPDATA%\GeoTagNinja`.
 	- Reading the metadata of a folder is several times faster: it now uses a few ExifTool processes side by side instead of one (8,000 photos took 187 s, now about 33 s; 2,310 large RAW files about 21 s). Small folders still use one process. Your photos and what is shown are unchanged.

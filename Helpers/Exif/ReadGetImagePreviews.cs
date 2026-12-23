@@ -117,6 +117,22 @@ internal static class ReadGetImagePreviews
             {
                 img = await LoadPreviewViaExifTool(directoryElement: directoryElement);
             }
+
+            // nothing embedded either: let Magick decode the whole picture (slow for a large RAW)
+            if (img == null &&
+                !request.IsCancellationRequested)
+            {
+                await DecodeGate.WaitAsync(cancellationToken: request.Token);
+                try
+                {
+                    img = await Task.Run(function: () => LoadPreviewViaMagick(fileNameWithPath: fileNameWithPath,
+                        extension: extension), cancellationToken: request.Token);
+                }
+                finally
+                {
+                    _ = DecodeGate.Release();
+                }
+            }
         }
         catch (OperationCanceledException)
         {
@@ -144,7 +160,7 @@ internal static class ReadGetImagePreviews
 
     /// <summary>
     ///     Produces the preview without any external process: plain images are decoded directly, RAW files give up
-    ///     a right-sized embedded JPEG (via LibRaw), HEIC/WebP are converted by Magick. The slow-to-produce kinds are
+    ///     a right-sized embedded JPEG (via LibRaw), HEIC, WebP, JPEG XL and the like are converted by Magick. The slow-to-produce kinds are
     ///     kept in <see cref="PreviewCache" />. Runs on a worker thread.
     /// </summary>
     /// <returns>The image (caller owns it), or null if nothing in-process could read the file.</returns>
@@ -197,7 +213,30 @@ internal static class ReadGetImagePreviews
     }
 
     /// <summary>
-    ///     HEIC/WebP etc: decode with Magick, apply orientation, hand back as JPEG bytes (so the result can be cached
+    ///     The fallback for files with no usable embedded picture. Skipped for videos, and for the formats that went to
+    ///     Magick in the first place.
+    /// </summary>
+    private static Image? LoadPreviewViaMagick(string fileNameWithPath,
+                                               string extension)
+    {
+        if (SupportedFileExtensions.IsVideoFile(fileNameOrExtension: extension) ||
+            ThumbnailGenerator.IsMagickOnlyFormat(extension: extension))
+        {
+            return null;
+        }
+
+        PreviewEntry? entry = ReadMagickAsJpeg(fileNameWithPath: fileNameWithPath);
+        if (entry == null)
+        {
+            return null;
+        }
+
+        PreviewCache.Add(fileNameWithPath: fileNameWithPath, entry: entry);
+        return DecodeEntry(entry: entry);
+    }
+
+    /// <summary>
+    ///     HEIC, WebP, JPEG XL and the other Magick formats: decode with Magick, apply orientation, hand back as JPEG bytes (so the result can be cached
     ///     cheaply). The orientation is already baked in, hence 0.
     /// </summary>
     private static PreviewEntry? ReadMagickAsJpeg(string fileNameWithPath)
@@ -206,6 +245,7 @@ internal static class ReadGetImagePreviews
         {
             using MagickImage image = new(fileName: fileNameWithPath);
             image.AutoOrient();
+            ThumbnailGenerator.ToDisplayColours(image: image);
             image.Quality = 92;
             return new PreviewEntry(jpeg: image.ToByteArray(format: MagickFormat.Jpeg), exifOrientation: 0);
         }

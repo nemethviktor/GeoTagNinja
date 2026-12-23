@@ -1,5 +1,7 @@
 ﻿using NLog;
 using GeoTagNinja.Helpers.Data;
+using GeoTagNinja.Helpers.FileSystem;
+using SkiaSharp;
 using GeoTagNinja.Model;
 using System;
 
@@ -48,7 +50,8 @@ internal static class ThumbnailProvider
         Log.Info(message: $"Thumbnail generation started for {path}");
         try
         {
-            byte[]? thumbnail = ThumbnailGenerator.CreateJpeg(fileNameWithPath: path, size: bucket);
+            byte[]? thumbnail = ThumbnailGenerator.CreateJpeg(fileNameWithPath: path, size: bucket) ??
+                               CreateViaExifTool(fileNameWithPath: path, size: bucket);
             if (thumbnail == null)
             {
                 return false;
@@ -63,5 +66,35 @@ internal static class ThumbnailProvider
             Log.Error(ex, message: $"Thumbnail generation failed for {path}");
             return false;
         }
+    }
+
+    /// <summary>
+    ///     Last resort, as in the preview pane: the already-running ExifTool finds embedded previews the built-in
+    ///     readers can't (a RAW from a camera newer than LibRaw, Sigma X3F).
+    /// </summary>
+    private static byte[]? CreateViaExifTool(string fileNameWithPath,
+                                             int size)
+    {
+        if (SupportedFileExtensions.IsVideoFile(fileNameOrExtension: fileNameWithPath))
+        {
+            return null;
+        }
+
+        ExifTool? exifTool = HelperVariables.DirectoryElements?.ExifTool;
+        if (exifTool == null ||
+            !exifTool.TryGetEmbeddedPreview(filename: fileNameWithPath, jpeg: out byte[] jpeg,
+                exifOrientation: out int exifOrientation))
+        {
+            return null;
+        }
+
+        using SKBitmap? upright = RawPreview.DecodeOriented(jpeg: jpeg, exifOrientation: exifOrientation);
+        if (upright == null)
+        {
+            return null;
+        }
+
+        using SKBitmap fitted = ImageOps.FitWithin(source: upright, maxEdge: size);
+        return ImageOps.EncodeJpeg(bitmap: fitted);
     }
 }
