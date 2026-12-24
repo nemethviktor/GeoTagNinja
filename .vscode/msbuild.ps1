@@ -61,7 +61,7 @@ switch ($Action) {
         & $msb 'GeoTagNinja.Setup\GeoTagNinja.Setup.wixproj' -restore /t:Build /p:Configuration=Release
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-        # The "current" build number is the third part of the exe's version (1.19.<build>.x, it auto-increments), which is
+        # The "current" build number is the third part of the exe's version (1.20.<build>.x, it auto-increments), which is
         # also what the MSI is stamped with and what the release tag uses (b<build>). Cross-check it against the newest
         # changelog entry, then leave a copy of the MSI in a per-build folder (the file name must stay
         # GeoTagNinja_Setup.msi: the in-app updater downloads it by that name).

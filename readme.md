@@ -36,7 +36,8 @@ There is a "short" (15 mins) demo on [YouTube](https://youtu.be/ulP1ZG7mH-I) if 
 
 ## System Requirements
 
-- Windows 7+ x64 is needed. This is the last version for Windows 7, 8, 8.1 and Windows 10 before 1809: GeoTagNinja 2.0 (Avalonia, .NET 10) needs Windows 10 version 1809 or newer. On those the update checks (of GeoTagNinja and of ExifTool) are switched off for good; existing builds stay available on GitHub.
+- Windows 7+ x64 and the [.NET Framework 4.8](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net48) are needed (Windows 7 needs Service Pack 1 first; the installer checks for the framework).
+- GeoTagNinja 1.20 is the last WinForms release, and the last version for Windows 7, 8, 8.1 and Windows 10 before 1809: GeoTagNinja 2.0 (Avalonia, .NET 10) needs Windows 10 version 1809 or newer. On those the update checks (of GeoTagNinja and of ExifTool) are switched off for good; existing builds stay available on GitHub.
 - **IMPORTANT:** You'll need a GeoNames username and password to use toponym search (the username is also used first by the map's search box). Register for free [here](https://www.geonames.org/)
     - Copypaste from below: I've been told that by default the GeoNames API usage is disabled for (some?) new accounts. In that case you have to activate the free web service ---> After registering and clicking the link in the activation email, you still need to activate your account for using web services. To do so, go to your `Manage Account` page [ [http://www.geonames.org/manageaccount](http://www.geonames.org/manageaccount) ] make sure your email shows up correctly. From here, click the `Free Webservice` activation link.
 - The map's search box no longer needs registration of its own. It tries [GeoNames](https://www.geonames.org/) first (using the username you've entered in `Settings`, place names only), then [Photon](https://photon.komoot.io/) (OpenStreetMap data, suggestions as you type), and finally [Nominatim](https://nominatim.openstreetmap.org/) (OpenStreetMap data, only when you press Enter). Street addresses are found by Photon and Nominatim. The old ArcGIS API key is no longer needed or offered in `Settings`.
@@ -72,7 +73,7 @@ There is a "short" (15 mins) demo on [YouTube](https://youtu.be/ulP1ZG7mH-I) if 
 
 ### Upcoming Features & Changes:
 
-Nothing yet: everything in `master` is in the latest release (Build 9823). See [`changelog.md`](changelog.md) for what each release brought.
+Nothing yet: everything in `master` is in the latest release (1.20, Build 9854). See [`changelog.md`](changelog.md) for what each release brought.
 
 ## Parameters
 
@@ -231,10 +232,9 @@ As for code updates, I'm generally happy for anyone competent to add pull reques
 
 ## Roadmap
 
-The UI is due for an overhaul - I started on WinForms back in 2022 because I was largely familiar with it but with AI around coding has become a lot faster and more efficient and so I'll be moving to a more modern UI, [Avalonia](https://avaloniaui.net/) in early 2027 most likely. 
-On top of that, the `Edit File(s)` form in particular has grown a lot of tabs and the fixed-position WinForms layout shows its age (the newer tabs are built in code for that reason, see `development-notes.md`). 
+GeoTagNinja 1.20 (Build 9854) is the last release of the WinForms app. GeoTagNinja 2.0, a rewrite on [Avalonia](https://avaloniaui.net/) and .NET 10, is in development on the [`avalonia-port` branch](https://github.com/nemethviktor/GeoTagNinja/tree/avalonia-port). **It has not been released yet**; early 2027 is the likely time. It will need Windows 10 version 1809 or newer, or Windows 11.
 
-Furthermore: The current .NET Framework 4.8 is a little obsolete. I haven't switched to 4.8.1 because that doesn't work on Win 7 and also offers nothing that's relevant for this app, but Avalonia doesn't support anything under .NET 8 and in all fairness Win7 is now very old. Existing releases will be retained on GitHub though.
+The move is because the UI is due for an overhaul (the `Edit File(s)` form in particular has grown a lot of tabs and the fixed-position WinForms layout shows its age) and because .NET Framework 4.8 is getting old. Windows 7 and 8 users can stay on 1.20: existing releases will be retained on GitHub.
 
 ## When reporting bugs please specify
 

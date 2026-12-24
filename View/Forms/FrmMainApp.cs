@@ -511,7 +511,7 @@ public partial class FrmMainApp : Form
         // have got going, so wait for both rather than opening it from inside OnLoad.
         await WaitUntilShownAsync();
         UpgradeNotices.ShowPendingNotices();
-        // Windows 7 users: once, support for it ends in 2027
+        // Windows that cannot run 2.0 (7, 8.x, 10 before 1809): once, "this is the last version for you"
         LegacyWindowsNotice.ShowIfNeeded();
 
         await APIVersionCheckers.CheckForNewVersions();

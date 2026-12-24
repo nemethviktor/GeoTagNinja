@@ -76,12 +76,17 @@ public partial class FrmSettings : Form
         _nowLoadingSettingsData = true;
         AssignControlLabelsAndValues();
         // (see UpdateCheckPolicy.ForceOffOnLegacyWindows, armed): when update checks are locked off the box shows
-        // as unticked and can't be changed.
-        if (UpdateCheckPolicy.IsLockedOff &&
-            Controls.Find(key: "ckb_CheckForUpdates", searchAllChildren: true).FirstOrDefault() is CheckBox updatesBox)
+        // as unticked and can't be changed, and neither can the pre-release one, which then has nothing to act on.
+        // Done while loading, so neither is queued for saving.
+        if (UpdateCheckPolicy.IsLockedOff)
         {
-            updatesBox.Checked = false;
-            updatesBox.Enabled = false;
+            if (Controls.Find(key: "ckb_CheckForUpdates", searchAllChildren: true).FirstOrDefault() is CheckBox updatesBox)
+            {
+                updatesBox.Checked = false;
+                updatesBox.Enabled = false;
+            }
+
+            ckb_UpdateCheckPreRelease.Enabled = false;
         }
         _nowLoadingSettingsData = false;
     }
