@@ -20,6 +20,7 @@ using GeoTagNinja.Helpers.UI;
 using GeoTagNinja.Model;
 using System;
 using System.ComponentModel;
+using System.Globalization;
 using System.IO;
 using System.IO.Compression;
 using System.Collections.Generic;
@@ -133,6 +134,54 @@ public partial class MainWindow : Window
             ? new GridLength(value: _viewModel.FolderTree.Width)
             : new GridLength(value: 0);
         MainColumns.ColumnDefinitions[1].Width = _viewModel.FolderTree.IsVisible ? new GridLength(value: 5) : new GridLength(value: 0);
+    }
+
+    private const string PanelSettingsTab = "generic";
+    private const string MapPaneWidthSettingId = "mapPaneWidth";
+    private const string PreviewHeightSettingId = "previewHeight";
+
+    /// <summary>The smallest stored pane size that is applied: a pane dragged (nearly) shut comes back usable.</summary>
+    private const int MinimumStoredPaneSize = 80;
+
+    /// <summary>True once the stored pane sizes are in place; until then closing must not overwrite them.</summary>
+    private bool _panelSizesApplied;
+
+    /// <summary>Gives the map pane and the preview the sizes they had when the app was last closed.</summary>
+    private void ApplyPanelSizes()
+    {
+        if (ReadPanelSize(settingId: MapPaneWidthSettingId) is { } width)
+        {
+            ContentColumns.ColumnDefinitions[2].Width = new GridLength(value: width);
+        }
+
+        if (ReadPanelSize(settingId: PreviewHeightSettingId) is { } height)
+        {
+            FileRows.RowDefinitions[2].Height = new GridLength(value: height);
+        }
+
+        _panelSizesApplied = true;
+    }
+
+    private static int? ReadPanelSize(string settingId)
+    {
+        string stored = ApplicationSettings.DataReadSQLiteSettings(dataTable: HelperVariables.DtHelperDataApplicationSettings,
+            settingTabPage: PanelSettingsTab,
+            settingId: settingId);
+        return int.TryParse(s: stored, style: NumberStyles.Integer, provider: CultureInfo.InvariantCulture, result: out int size) && size >= MinimumStoredPaneSize
+            ? size
+            : null;
+    }
+
+    /// <summary>Stores the sizes of the panes the splitters set (the folder tree's is stored as it is dragged).</summary>
+    private void SavePanelSizes()
+    {
+        if (!_panelSizesApplied)
+        {
+            return;
+        }
+
+        MenuSettings.WriteInt(settingId: MapPaneWidthSettingId, value: (int)Math.Round(a: ContentColumns.ColumnDefinitions[2].ActualWidth), settingTabPage: PanelSettingsTab);
+        MenuSettings.WriteInt(settingId: PreviewHeightSettingId, value: (int)Math.Round(a: FileRows.RowDefinitions[2].ActualHeight), settingTabPage: PanelSettingsTab);
     }
 
     private void OnFolderTreeSplitterDragCompleted(object sender,
@@ -1019,6 +1068,18 @@ public partial class MainWindow : Window
         }
     }
 
+    /// <summary>The state to go back to from minimised.</summary>
+    private WindowState _stateBeforeMinimise = WindowState.Maximized;
+
+    protected override void OnPropertyChanged(global::Avalonia.AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change: change);
+        if (change.Property == WindowStateProperty && change.NewValue is WindowState state && state != WindowState.Minimized)
+        {
+            _stateBeforeMinimise = state;
+        }
+    }
+
     /// <summary>
     ///     A second launch of the app: shows this window (restored and in front) and opens the folder or collection it was
     ///     given, if any.
@@ -1027,7 +1088,7 @@ public partial class MainWindow : Window
     {
         if (WindowState == WindowState.Minimized)
         {
-            WindowState = WindowState.Normal;
+            WindowState = _stateBeforeMinimise;
         }
 
         Activate();
@@ -1413,6 +1474,7 @@ public partial class MainWindow : Window
         if (await _viewModel.CanLeaveFolderAsync(appClosing: true))
         {
             SaveColumnLayout();
+            SavePanelSizes();
             _viewModel.Map.SaveLastPosition();
             _viewModel.SaveLastFolder();
             _viewModel.SaveThumbnailSize();
@@ -1840,6 +1902,7 @@ public partial class MainWindow : Window
         ApplyLanguage();
         WireContextMenus();
         ApplyFolderTreeWidth();
+        ApplyPanelSizes();
 
         // The page needs the settings (map colours, search language) that the start-up has just loaded. A map that
         // can't be built must not stop the folder from opening.

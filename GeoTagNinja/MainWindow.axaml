@@ -7,6 +7,7 @@
         x:DataType="vm:MainViewModel"
         Title="GeoTagNinja"
         Width="1200" Height="800"
+        WindowState="Maximized"
         TransparencyLevelHint="Mica,None"
         Background="Transparent">
   <!-- Layout: menu on top, address bar, the file list filling the middle, status bar at the bottom. Colours only come
@@ -219,8 +220,8 @@
       <GridSplitter Grid.Column="1" ResizeDirection="Columns" Background="{DynamicResource Brush.Border}"
                     IsVisible="{Binding FolderTree.IsVisible}" DragCompleted="OnFolderTreeSplitterDragCompleted" />
 
-      <Grid Grid.Column="2" ColumnDefinitions="*,5,440">
-      <Grid Grid.Column="0" RowDefinitions="*,5,240">
+      <Grid x:Name="ContentColumns" Grid.Column="2" ColumnDefinitions="*,5,440">
+      <Grid x:Name="FileRows" Grid.Column="0" RowDefinitions="*,5,240">
       <Grid Grid.Row="0">
             <DataGrid x:Name="FileGrid" ItemsSource="{Binding Rows}" AutoGenerateColumns="False"
                       IsReadOnly="True" IsVisible="{Binding !ThumbnailsVisible}" CanUserSortColumns="True" CanUserResizeColumns="True" CanUserReorderColumns="True"
